@@ -775,7 +775,16 @@
    "type": "income",
    "person": "严",
    "note": "18:00–23:00，5小时（含深夜1小时）"
+  },
+  {
+   "date": "2026-11-30",
+   "item": "牛奶（蚂蚁邦中野3丁目店）",
+   "amount": 236,
+   "currency": "JPY",
+   "category": "食材买菜",
+   "type": "expense",
+   "note": "酪农3.6牛奶 ¥219、消费税 ¥17、WeChat Pay支付"
   }
  ],
- "updatedAt": "2026-11-30T23:07:59+09:00"
+ "updatedAt": "2026-11-30T23:19:34+09:00"
 }
