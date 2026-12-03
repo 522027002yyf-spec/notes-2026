@@ -876,6 +876,15 @@
    "category": "学习教育",
    "note": "自动铅笔 ¥200、橡皮擦 ¥100、分摊税 ¥30、WeChat Pay",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-03",
+   "item": "简约手表（大创中野店）",
+   "amount": 550,
+   "currency": "JPY",
+   "category": "购物",
+   "note": "简约手表 ¥500、分摊税 ¥50、WeChat Pay",
+   "type": "expense"
   }
  ],
  "updatedAt": "2026-12-03T17:34:42+09:00"
