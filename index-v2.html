@@ -1781,12 +1781,6 @@ dialog.entry-dialog::backdrop {
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
-    <div class="draft-banner" id="draftBanner">
-      <span id="draftTxt"></span>
-      <div class="draft-actions">
-        <button class="text-btn" id="copyDraftsBtn" type="button">复制 JSON</button>
-        <button class="text-btn danger" id="clearDraftsBtn" type="button">清空暂存</button>
-      </div>
     </div>
     <div id="flow"></div>
   </section>
@@ -1813,78 +1807,10 @@ dialog.entry-dialog::backdrop {
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>
       <span>明细</span>
     </a>
-    <button class="dock-add" id="openEntryBtn" type="button">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      <span>记一笔</span>
-    </button>
   </div>
 </nav>
 
-<!-- Quick Entry Dialog -->
-<dialog class="entry-dialog" id="entryDialog" aria-labelledby="entryDialogTitle">
-  <div class="sheet-shell">
-    <div class="sheet-header">
-      <h2 id="entryDialogTitle">记一笔</h2>
-      <button class="icon-btn" id="closeEntryBtn" type="button" aria-label="关闭记账窗口">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <form class="sheet-body" id="entryForm" novalidate>
-      <div class="seg-control" role="group" aria-label="收支类型">
-        <button class="seg-btn" type="button" data-type="expense" aria-pressed="true">支出</button>
-        <button class="seg-btn" type="button" data-type="income" aria-pressed="false">收入</button>
-      </div>
 
-      <div class="field-row">
-        <div class="field">
-          <label for="fAmount">金额</label>
-          <input class="input input-amount num" id="fAmount" type="number" inputmode="decimal" min="1" step="1" placeholder="0" required>
-        </div>
-        <div class="field">
-          <label for="fCurrency">币种</label>
-          <select class="input" id="fCurrency">
-            <option value="JPY">JPY ¥</option>
-            <option value="CNY">CNY 元</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>分类</label>
-        <div class="cat-picker" id="fCatPicker" role="group" aria-label="选择分类"></div>
-      </div>
-
-      <div class="field" id="fPersonField" style="display:none">
-        <label>归属人</label>
-        <div class="person-picker" id="fPersonPicker" role="group" aria-label="选择归属人">
-          <button class="cat-opt" type="button" data-person="严" aria-pressed="true">严</button>
-          <button class="cat-opt" type="button" data-person="毛" aria-pressed="false">毛</button>
-          <button class="cat-opt" type="button" data-person="" aria-pressed="false">共同</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="fItem">项目名称</label>
-        <input class="input" id="fItem" type="text" placeholder="例如：买菜（萨米托）或 工资（玄 中野店）" required>
-      </div>
-
-      <div class="field">
-        <label for="fDate">日期</label>
-        <input class="input num" id="fDate" type="date" required>
-      </div>
-
-      <div class="field">
-        <label for="fNote">备注（可选）</label>
-        <input class="input" id="fNote" type="text" placeholder="例如：18:00–23:00，5小时 或 商品¥300、牛奶¥200">
-      </div>
-
-      <div class="form-error" id="formError" role="alert"></div>
-
-      <button class="submit-btn" type="submit">记入账本（本地暂存）</button>
-      <p class="form-hint">新记的账目会立即生效并保存在本机浏览器，不影响仓库里的 data.json；可随时在明细区一键复制 JSON 同步。</p>
-    </form>
-  </div>
-</dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1936,14 +1862,12 @@ const SVG_PATHS = {
 };
 
 const WD = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-const LOCAL_KEY = "couple_ledger_local_entries_v2";
 const THEME_KEY = "couple_ledger_theme_v2";
 
 const fmt = n => "¥" + Math.round(n).toLocaleString("ja-JP");
 const fmtSigned = n => (n < 0 ? "−" : "") + "¥" + Math.abs(Math.round(n)).toLocaleString("ja-JP");
 
 let remoteEntries = [];
-let localEntries = [];
 let monthlyHistory = [];
 let viewYM = null;
 let filterCat = null;
@@ -2042,23 +1966,7 @@ function noteHtml(e) {
 }
 
 function allEntries() {
-  return remoteEntries.concat(localEntries);
-}
-
-function loadLocalEntries() {
-  try {
-    const raw = localStorage.getItem(LOCAL_KEY);
-    localEntries = raw ? JSON.parse(raw) : [];
-    if (!Array.isArray(localEntries)) localEntries = [];
-  } catch (e) {
-    localEntries = [];
-  }
-}
-
-function saveLocalEntries() {
-  try {
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(localEntries));
-  } catch (e) { /* storage unavailable */ }
+  return remoteEntries;
 }
 
 function showToast(msg) {
@@ -2358,12 +2266,10 @@ function render() {
           '<div class="entry-sub">' +
             (e.person ? '<span>' + esc(e.person) + '</span>' : '') +
             '<span>' + esc(e.note || e.item) + '</span>' +
-            (e._localId ? '<span class="local-tag">本地暂存</span>' : '') +
           '</div>' +
         '</div>' +
         '<div class="entry-right">' +
           '<span class="entry-amt inc num">+' + (e.currency === "CNY" ? e.amount.toLocaleString("ja-JP") + " 元" : fmt(e.amount)) + '</span>' +
-          (e._localId ? '<button type="button" class="entry-del" data-del="' + esc(e._localId) + '" aria-label="删除此条暂存记录">删除</button>' : '') +
         '</div>' +
       '</div>'
     ).join("");
@@ -2405,15 +2311,6 @@ function render() {
       ).join("")
     : '<div class="empty-state">暂无月度记录</div>';
 
-  // Local draft banner
-  const draftBanner = document.getElementById("draftBanner");
-  if (localEntries.length) {
-    draftBanner.classList.add("show");
-    document.getElementById("draftTxt").textContent = "本机暂存 " + localEntries.length + " 笔新记录";
-  } else {
-    draftBanner.classList.remove("show");
-  }
-
   // 6. Expense Flow List
   const flow = document.getElementById("flow");
   const expMonth = month.filter(e => e.type !== "income");
@@ -2421,7 +2318,7 @@ function render() {
   document.getElementById("flowMeta").textContent = shown.length + " 笔";
 
   if (!expMonth.length) {
-    flow.innerHTML = '<div class="empty-state">这个月还没有支出记录<br>点击右下角「记一笔」，或跟各自的 Muse 说一句</div>';
+    flow.innerHTML = '<div class="empty-state">这个月还没有支出记录<br>跟各自的 Muse 说一句就会记上</div>';
   } else if (!shown.length) {
     flow.innerHTML = '<div class="empty-state">这个月没有「' + esc(filterCat) + '」的记录</div>';
   } else {
@@ -2439,13 +2336,11 @@ function render() {
             catBadge(e.category) +
             '<div class="entry-meta">' +
               '<div class="entry-item">' + esc(e.item) + '</div>' +
-              '<div class="entry-sub">' + catTag(e.category) +
-              (e._localId ? '<span class="local-tag">本地暂存</span>' : '') + '</div>' +
+              '<div class="entry-sub">' + catTag(e.category) + '</div>' +
               noteHtml(e) +
             '</div>' +
             '<div class="entry-right">' +
               '<span class="entry-amt num">' + (e.currency === "CNY" ? e.amount.toLocaleString("ja-JP") + " 元" : fmt(e.amount)) + '</span>' +
-              (e._localId ? '<button type="button" class="entry-del" data-del="' + esc(e._localId) + '" aria-label="删除此条暂存记录">删除</button>' : '') +
             '</div>' +
           '</div>'
         ).join("") +
@@ -2453,16 +2348,6 @@ function render() {
     }).join("");
   }
 
-  // Bind delete buttons for local draft entries
-  document.querySelectorAll("[data-del]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.del;
-      localEntries = localEntries.filter(e => e._localId !== id);
-      saveLocalEntries();
-      render();
-      showToast("已删除暂存记录");
-    });
-  });
 }
 
 function jumpToDay(ds) {
@@ -2478,124 +2363,6 @@ function jumpToDay(ds) {
   void el.offsetWidth;
   el.classList.add("flash");
 }
-
-/* Quick Entry Form Logic */
-const entryDialog = document.getElementById("entryDialog");
-const fCatPicker = document.getElementById("fCatPicker");
-const fPersonField = document.getElementById("fPersonField");
-const formError = document.getElementById("formError");
-
-function renderCatPicker() {
-  const list = formType === "income" ? INCOME_CATS : EXPENSE_CATS;
-  if (!list.includes(formCat)) formCat = list[0];
-  fPersonField.style.display = formType === "income" ? "flex" : "none";
-  fCatPicker.innerHTML = list.map(c =>
-    '<button type="button" class="cat-opt" data-pick="' + esc(c) + '" aria-pressed="' + (formCat === c ? 'true' : 'false') + '">' +
-      '<span style="color:' + (CAT_TOKEN[c] || "var(--ink)") + ';display:inline-flex">' + catIconSvg(c, 15) + '</span><span>' + esc(c) + '</span>' +
-    '</button>'
-  ).join("");
-  fCatPicker.querySelectorAll(".cat-opt").forEach(btn => {
-    btn.addEventListener("click", () => {
-      formCat = btn.dataset.pick;
-      renderCatPicker();
-    });
-  });
-}
-
-document.querySelectorAll(".seg-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    formType = btn.dataset.type;
-    document.querySelectorAll(".seg-btn").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-    renderCatPicker();
-  });
-});
-
-document.querySelectorAll("#fPersonPicker .cat-opt").forEach(btn => {
-  btn.addEventListener("click", () => {
-    formPerson = btn.dataset.person;
-    document.querySelectorAll("#fPersonPicker .cat-opt").forEach(b => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-  });
-});
-
-document.getElementById("openEntryBtn").addEventListener("click", () => {
-  formError.classList.remove("show");
-  document.getElementById("fDate").value = todayStr();
-  renderCatPicker();
-  entryDialog.showModal();
-  document.getElementById("fAmount").focus();
-});
-
-document.getElementById("closeEntryBtn").addEventListener("click", () => entryDialog.close());
-entryDialog.addEventListener("click", e => {
-  if (e.target === entryDialog) entryDialog.close();
-});
-
-document.getElementById("entryForm").addEventListener("submit", e => {
-  e.preventDefault();
-  const amountVal = Number(document.getElementById("fAmount").value);
-  const currencyVal = document.getElementById("fCurrency").value;
-  const itemVal = document.getElementById("fItem").value.trim();
-  const dateVal = document.getElementById("fDate").value;
-  const noteVal = document.getElementById("fNote").value.trim();
-
-  if (!amountVal || amountVal <= 0) {
-    formError.textContent = "请输入大于 0 的金额";
-    formError.classList.add("show");
-    document.getElementById("fAmount").focus();
-    return;
-  }
-  if (!itemVal) {
-    formError.textContent = "请填写项目名称（如：买菜、外食、工资）";
-    formError.classList.add("show");
-    document.getElementById("fItem").focus();
-    return;
-  }
-  if (!dateVal) {
-    formError.textContent = "请选择日期";
-    formError.classList.add("show");
-    return;
-  }
-
-  const newEntry = {
-    date: dateVal,
-    item: itemVal,
-    amount: Math.round(amountVal),
-    currency: currencyVal,
-    category: formCat,
-    type: formType,
-    _localId: "loc_" + Date.now()
-  };
-  if (noteVal) newEntry.note = noteVal;
-  if (formType === "income" && formPerson) newEntry.person = formPerson;
-
-  localEntries.push(newEntry);
-  saveLocalEntries();
-
-  viewYM = ymOf(dateVal);
-  filterCat = null;
-  document.getElementById("entryForm").reset();
-  entryDialog.close();
-  render();
-  showToast("已记入 " + dateVal + "（本地暂存）");
-});
-
-document.getElementById("copyDraftsBtn").addEventListener("click", async () => {
-  const clean = localEntries.map(({ _localId, ...rest }) => rest);
-  const txt = JSON.stringify(clean, null, 2);
-  try {
-    await navigator.clipboard.writeText(txt);
-    showToast("已复制暂存 JSON 到剪贴板");
-  } catch (e) {
-    showToast("复制失败，请手动查看控制台");
-  }
-});
-
-document.getElementById("clearDraftsBtn").addEventListener("click", () => {
-  localEntries = [];
-  saveLocalEntries();
-  render();
-  showToast("已清空本机暂存记录");
-});
 
 document.getElementById("toggleZeroCats").addEventListener("click", () => {
   showZeroCats = !showZeroCats;
@@ -2635,7 +2402,6 @@ document.getElementById("backnow").addEventListener("click", () => { viewYM = cu
 document.getElementById("fchip").addEventListener("click", () => { filterCat = null; render(); });
 
 initTheme();
-loadLocalEntries();
 load();
 setInterval(load, 60000);
 </script>
