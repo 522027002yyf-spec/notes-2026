@@ -428,24 +428,24 @@ button {
   /* Dark hero panel, mirroring the original ledger's green overview block.
      Scoped token overrides recolor every child (balance, ruler, KPI, pace)
      for the dark background in both light and dark themes. */
-  --ink: #F5F2EA;
-  --ink-secondary: rgba(245, 242, 234, 0.85);
-  --ink-muted: rgba(245, 242, 234, 0.68);
-  --line: rgba(255, 255, 255, 0.22);
-  --line-strong: rgba(255, 255, 255, 0.34);
+  --ink: #FFFFFF;
+  --ink-secondary: rgba(255, 255, 255, 0.88);
+  --ink-muted: rgba(255, 255, 255, 0.85);
+  --line: rgba(255, 255, 255, 0.30);
+  --line-strong: rgba(255, 255, 255, 0.40);
   --surface: rgba(0, 0, 0, 0.16);
   --surface-tint: rgba(255, 255, 255, 0.20);
   --surface-press: rgba(0, 0, 0, 0.24);
-  --inflow: #8FE3BC;
+  --inflow: #A9F0CD;
   --inflow-soft: rgba(255, 255, 255, 0.16);
-  --inflow-ink: #DFF7EA;
-  --outflow: #FFBBA6;
+  --inflow-ink: #FFFFFF;
+  --outflow: #FFDACB;
   --outflow-soft: rgba(255, 255, 255, 0.16);
-  --yan-color: #8FE3BC;
-  --mao-color: #F2BC7E;
-  --other-inc-color: #A9C6E2;
+  --yan-color: #A9F0CD;
+  --mao-color: #F7CB8F;
+  --other-inc-color: #BCD6F2;
   background-color: #1F6F50;
-  color: #F5F2EA;
+  color: #FFFFFF;
   border-radius: 20px;
   box-shadow: 0 6px 22px rgba(31, 111, 80, 0.22);
   padding: var(--space-5);
@@ -456,6 +456,30 @@ button {
 .masthead .ruler-tick {
   background-color: rgba(0, 0, 0, 0.30);
   opacity: 1;
+}
+
+/* Contrast pass on the dark panel: hero number in pure white,
+   tag and pace strip sit on darker chips so their text clears 6:1. */
+.masthead .balance-value {
+  color: #FFFFFF;
+}
+
+.masthead .balance-value.is-neg {
+  color: var(--outflow);
+}
+
+.masthead .balance-tag {
+  background-color: rgba(0, 0, 0, 0.18);
+  color: #FFFFFF;
+}
+
+.masthead .balance-tag.is-neg {
+  background-color: rgba(0, 0, 0, 0.18);
+  color: var(--outflow);
+}
+
+.masthead .pace-note {
+  background-color: rgba(0, 0, 0, 0.18);
 }
 
 .balance-row {
