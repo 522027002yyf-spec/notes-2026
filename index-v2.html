@@ -22,6 +22,10 @@
   --surface-tint: #EFEAE0;
   --surface-press: #E6DFD2;
   --paper-receipt: #FFFDF7;
+  --tint-cal: #E9EEF3;
+  --tint-cat: #F7ECD9;
+  --tint-wage: #E3EFE5;
+  --tint-month: #F6E9E7;
   --ink: #1C211E;
   --ink-secondary: #4E5852;
   --ink-muted: #5A645E;
@@ -102,6 +106,14 @@
     --surface-tint: #232A25;
     --surface-press: #2D3630;
     --paper-receipt: #202622;
+  --tint-cal: #1B232B;
+  --tint-cat: #28221A;
+  --tint-wage: #1D2A21;
+  --tint-month: #2A201F;
+    --tint-cal: #1B232B;
+    --tint-cat: #28221A;
+    --tint-wage: #1D2A21;
+    --tint-month: #2A201F;
     --ink: #ECE7DC;
     --ink-secondary: #B8C0B9;
     --ink-muted: #9BA69E;
@@ -152,6 +164,10 @@
   --surface-tint: #232A25;
   --surface-press: #2D3630;
   --paper-receipt: #202622;
+  --tint-cal: #1B232B;
+  --tint-cat: #28221A;
+  --tint-wage: #1D2A21;
+  --tint-month: #2A201F;
   --ink: #ECE7DC;
   --ink-secondary: #B8C0B9;
   --ink-muted: #9BA69E;
@@ -403,6 +419,21 @@ button {
 .sheet-section:last-of-type {
   border-bottom: none;
 }
+
+  /* Section tint panels — one designed hue family per section:
+     calendar = slate blue (time/grid), categories = warm amber (spending),
+     income & wages = green (inflow), monthly balance = soft rose (bottom line). */
+  #secCalendar, #secCats, #wageCard, #monthCard {
+    border-bottom: none;
+    border-radius: 16px;
+    padding: var(--space-5);
+    margin-top: var(--space-4);
+  }
+
+  #secCalendar { background-color: var(--tint-cal); }
+  #secCats { background-color: var(--tint-cat); }
+  #wageCard { background-color: var(--tint-wage); }
+  #monthCard { background-color: var(--tint-month); }
 
 .section-head {
   display: flex;
