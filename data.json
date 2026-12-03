@@ -885,6 +885,15 @@
    "category": "购物",
    "note": "简约手表 ¥500、分摊税 ¥50、WeChat Pay",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-03",
+   "item": "咖啡豆、辛拉面、上海炒面、越南米纸（Kaldi中野丸井店）",
+   "amount": 2061,
+   "currency": "JPY",
+   "category": "食材买菜",
+   "note": "Special Blend咖啡豆200g ¥1274、辛拉面×2 ¥276、上海炒面 ¥313、越南米纸 ¥198、消费税 ¥152、信用卡",
+   "type": "expense"
   }
  ],
  "updatedAt": "2026-12-03T17:34:42+09:00"
