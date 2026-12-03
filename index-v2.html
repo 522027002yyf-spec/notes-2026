@@ -425,9 +425,37 @@ button {
 
 /* 1. Overview Masthead & Signature Element (Couple Balance Ruler) */
 .masthead {
-  padding: var(--space-6) 0 var(--space-5);
-  border-bottom: 1px solid var(--line-strong);
+  /* Dark hero panel, mirroring the original ledger's green overview block.
+     Scoped token overrides recolor every child (balance, ruler, KPI, pace)
+     for the dark background in both light and dark themes. */
+  --ink: #F5F2EA;
+  --ink-secondary: rgba(245, 242, 234, 0.85);
+  --ink-muted: rgba(245, 242, 234, 0.68);
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --surface: rgba(0, 0, 0, 0.16);
+  --surface-tint: rgba(255, 255, 255, 0.20);
+  --surface-press: rgba(0, 0, 0, 0.24);
+  --inflow: #8FE3BC;
+  --inflow-soft: rgba(255, 255, 255, 0.16);
+  --inflow-ink: #DFF7EA;
+  --outflow: #FFBBA6;
+  --outflow-soft: rgba(255, 255, 255, 0.16);
+  --yan-color: #8FE3BC;
+  --mao-color: #F2BC7E;
+  --other-inc-color: #A9C6E2;
+  background-color: #1F6F50;
+  color: #F5F2EA;
+  border-radius: 20px;
+  box-shadow: 0 6px 22px rgba(31, 111, 80, 0.22);
+  padding: var(--space-5);
+  margin-top: var(--space-4);
   scroll-margin-top: calc(var(--header-h) + 8px);
+}
+
+.masthead .ruler-tick {
+  background-color: rgba(0, 0, 0, 0.30);
+  opacity: 1;
 }
 
 .balance-row {
