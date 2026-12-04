@@ -912,7 +912,34 @@
       "category": "饮料零食",
       "note": "天然水 ¥69、分摊税 ¥5、WeChat Pay",
       "type": "expense"
+    },
+    {
+      "date": "2026-12-04",
+      "item": "木棉豆腐、浅渍粉、浓口酱油、盐糀、寿喜烧汁、番茄等（Robin Food北新宿店）",
+      "amount": 2962,
+      "currency": "JPY",
+      "category": "食材买菜",
+      "note": "木棉豆腐×2 ¥76、浅渍粉 ¥199、浓口酱油 ¥299、冷藏食品 ¥99、青辣椒 ¥99、罗汉果代糖颗粒 ¥519、味之素 ¥179、盐糀 ¥299、Divella食品 ¥119、寿喜烧汁 ¥359、Premium Sweet ¥98、JA岐阜番茄小箱 ¥398、分摊税 ¥219、信用卡",
+      "type": "expense"
+    },
+    {
+      "date": "2026-12-04",
+      "item": "Milka巧克力、罐装薯片（Robin Food北新宿店）",
+      "amount": 883,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "note": "Milka气泡巧克力 ¥599、罐装薯片 ¥219、分摊税 ¥65、信用卡",
+      "type": "expense"
+    },
+    {
+      "date": "2026-12-04",
+      "item": "购物袋、牙刷（Robin Food北新宿店）",
+      "amount": 96,
+      "currency": "JPY",
+      "category": "日用家用",
+      "note": "购物袋 ¥10、橡胶柄牙刷 ¥79、分摊税 ¥8、信用卡",
+      "type": "expense"
     }
   ],
-  "updatedAt": "2026-12-04T10:39:20.394602+09:00"
+  "updatedAt": "2026-12-04T17:30:11.340364+09:00"
 }
