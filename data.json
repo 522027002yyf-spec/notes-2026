@@ -1020,7 +1020,16 @@
    "category": "食材买菜",
    "note": "口头报账",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-07",
+   "item": "味噌（Life中野站前店）",
+   "amount": 375,
+   "currency": "JPY",
+   "category": "食材买菜",
+   "note": "无添加糀美人味噌 ¥348、分摊税 ¥27、信用卡",
+   "type": "expense"
   }
  ],
- "updatedAt": "2026-12-07T17:00:29+09:00"
+ "updatedAt": "2026-12-07T21:26:17+09:00"
 }
