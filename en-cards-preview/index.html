@@ -591,6 +591,141 @@
       color: var(--tip-title);
     }
 
+    /* Phoneme Breakdown Section */
+    .phoneme-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .phoneme-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .phoneme-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .slow-read-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .slow-read-btn:active {
+      transform: scale(0.95);
+    }
+
+    .slow-read-btn.is-loading,
+    .slow-read-btn.is-playing {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .phoneme-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phoneme-unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .stress-mark {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-right: 1px;
+      user-select: none;
+    }
+
+    .phoneme-chip {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .phoneme-chip:active {
+      transform: scale(0.93);
+    }
+
+    .phoneme-chip.is-stressed {
+      border-color: var(--primary);
+    }
+
+    .phoneme-chip.is-active,
+    .phoneme-chip.is-highlight {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+      transform: translateY(-2px);
+    }
+
+    .phoneme-tip {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phoneme-tip.is-placeholder {
+      color: var(--text-muted);
+    }
+
+    .phoneme-tip-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
     /* Action Area */
     .action-area {
       display: flex;
@@ -1201,6 +1336,19 @@
                 <div class="meaning-line" id="back-meaning">鸡蛋</div>
               </div>
 
+              <div class="phoneme-box" id="phoneme-box" aria-label="音标拆解">
+                <div class="phoneme-header">
+                  <span class="phoneme-title">音标拆解</span>
+                  <button class="slow-read-btn" id="slow-read-btn" type="button" aria-label="慢速连读整个单词">
+                    <svg class="audio-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>慢速连读</span>
+                  </button>
+                </div>
+                <div class="phoneme-chips" id="phoneme-chips"></div>
+                <div class="phoneme-tip is-placeholder" id="phoneme-tip">点击上方音素块，听单音和发音要点</div>
+              </div>
+
               <div class="example-box">
                 <div class="example-content">
                   <div class="example-en" id="back-example-en">I buy eggs every week.</div>
@@ -1418,6 +1566,274 @@
       ];
 
       const WORD_MAP = Object.fromEntries(WORDS.map(w => [w.id, w]));
+
+      const PHONEME_DATA = {
+        "egg": {
+          "stressIndex": null,
+          "segments": [
+            {
+              "ipa": "e",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/e.mp3",
+              "tip": "「诶」的短促版，嘴巴放松，一下就完，别拖长"
+            },
+            {
+              "ipa": "ɡ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/g.mp3",
+              "tip": "舌后部堵住再放开，声带振动，像「哥」的开头但更靠喉咙"
+            }
+          ]
+        },
+        "tomato": {
+          "stressIndex": 3,
+          "segments": [
+            {
+              "ipa": "t",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
+              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
+            },
+            {
+              "ipa": "ə",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
+              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
+            },
+            {
+              "ipa": "m",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/m.mp3",
+              "tip": "双唇闭紧，鼻子出气"
+            },
+            {
+              "ipa": "eɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ei.mp3",
+              "tip": "从「诶」滑向「伊」，一口气滑完，是一个音（录音念的是字母 A）"
+            },
+            {
+              "ipa": "t",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
+              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
+            },
+            {
+              "ipa": "oʊ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ou.mp3",
+              "tip": "从「呕」滑向「乌」，嘴唇慢慢收圆（录音念的是字母 O）"
+            }
+          ]
+        },
+        "carrot": {
+          "stressIndex": 0,
+          "segments": [
+            {
+              "ipa": "k",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3",
+              "tip": "舌后部堵住再放开，送气，像「科」的开头"
+            },
+            {
+              "ipa": "æ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ae.mp3",
+              "tip": "嘴巴张大，在「啊」和「诶」之间，下巴明显往下掉"
+            },
+            {
+              "ipa": "r",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3",
+              "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行"
+            },
+            {
+              "ipa": "ə",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
+              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
+            },
+            {
+              "ipa": "t",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
+              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
+            }
+          ]
+        },
+        "onion": {
+          "stressIndex": 0,
+          "segments": [
+            {
+              "ipa": "ʌ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ah.mp3",
+              "tip": "短促的「啊」，喉咙放松，一触即收"
+            },
+            {
+              "ipa": "n",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3",
+              "tip": "舌尖顶上齿龈，走鼻音"
+            },
+            {
+              "ipa": "j",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/j.mp3",
+              "tip": "就是快速版的「伊」，如 yes 的开头"
+            },
+            {
+              "ipa": "ə",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
+              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
+            },
+            {
+              "ipa": "n",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3",
+              "tip": "舌尖顶上齿龈，走鼻音"
+            }
+          ]
+        },
+        "potato": {
+          "stressIndex": 3,
+          "segments": [
+            {
+              "ipa": "p",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/p.mp3",
+              "tip": "双唇爆破，送气很明显，像「坡」"
+            },
+            {
+              "ipa": "ə",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
+              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
+            },
+            {
+              "ipa": "t",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
+              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
+            },
+            {
+              "ipa": "eɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ei.mp3",
+              "tip": "从「诶」滑向「伊」，一口气滑完，是一个音（录音念的是字母 A）"
+            },
+            {
+              "ipa": "t",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
+              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
+            },
+            {
+              "ipa": "oʊ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ou.mp3",
+              "tip": "从「呕」滑向「乌」，嘴唇慢慢收圆（录音念的是字母 O）"
+            }
+          ]
+        },
+        "chicken": {
+          "stressIndex": 0,
+          "segments": [
+            {
+              "ipa": "tʃ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ch.mp3",
+              "tip": "像「吃」但更短、舌面放平，别拖成两个音"
+            },
+            {
+              "ipa": "ɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
+              "tip": "短而松的「伊」，不是拉长的「衣——」"
+            },
+            {
+              "ipa": "k",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3",
+              "tip": "舌后部堵住再放开，送气，像「科」的开头"
+            },
+            {
+              "ipa": "ɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
+              "tip": "短而松的「伊」，不是拉长的「衣——」"
+            },
+            {
+              "ipa": "n",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3",
+              "tip": "舌尖顶上齿龈，走鼻音"
+            }
+          ]
+        },
+        "fish": {
+          "stressIndex": null,
+          "segments": [
+            {
+              "ipa": "f",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/f.mp3",
+              "tip": "上牙轻咬下唇，吹气"
+            },
+            {
+              "ipa": "ɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
+              "tip": "短而松的「伊」，不是拉长的「衣——」"
+            },
+            {
+              "ipa": "ʃ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/sh.mp3",
+              "tip": "发「嘘——」的音，嘴唇微微撅起"
+            }
+          ]
+        },
+        "rice": {
+          "stressIndex": null,
+          "segments": [
+            {
+              "ipa": "r",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3",
+              "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行"
+            },
+            {
+              "ipa": "aɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ai.mp3",
+              "tip": "从「啊」滑向「伊」（录音念的是 eye）"
+            },
+            {
+              "ipa": "s",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/s.mp3",
+              "tip": "牙齿合拢吹气，就是「丝」"
+            }
+          ]
+        },
+        "bread": {
+          "stressIndex": null,
+          "segments": [
+            {
+              "ipa": "b",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/b.mp3",
+              "tip": "双唇爆破，声带振动，不送气"
+            },
+            {
+              "ipa": "r",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3",
+              "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行"
+            },
+            {
+              "ipa": "e",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/e.mp3",
+              "tip": "「诶」的短促版，嘴巴放松，一下就完，别拖长"
+            },
+            {
+              "ipa": "d",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/d.mp3",
+              "tip": "舌尖顶上齿龈，声带振动"
+            }
+          ]
+        },
+        "milk": {
+          "stressIndex": null,
+          "segments": [
+            {
+              "ipa": "m",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/m.mp3",
+              "tip": "双唇闭紧，鼻子出气"
+            },
+            {
+              "ipa": "ɪ",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
+              "tip": "短而松的「伊」，不是拉长的「衣——」"
+            },
+            {
+              "ipa": "l",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/l.mp3",
+              "tip": "舌尖顶住上齿龈，气从舌头两侧流出；词尾别加「乌」的尾巴"
+            },
+            {
+              "ipa": "k",
+              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3",
+              "tip": "舌后部堵住再放开，送气，像「科」的开头"
+            }
+          ]
+        }
+      };
       const STORAGE_KEY = 'english_pic_cards_srs_v1';
       const GOOD_INTERVALS = [1, 3, 7, 14, 30];
       const DAY_MS = 24 * 60 * 60 * 1000;
@@ -1537,6 +1953,8 @@
       const dictPendingFetch = new Map(); // word -> Promise<string | null>
       const wordAudioCache = new Map(); // word -> { audio: HTMLAudioElement, url: string }
       const wordPreloadInFlight = new Map(); // word -> Promise<{ audio, url } | null>
+      const phonemeAudioCache = new Map(); // audioUrl -> HTMLAudioElement
+      let slowHighlightTimers = [];
       let currentAudioEl = null;
       let currentAudioIsCached = false;
       let activeAudioBtn = null;
@@ -1568,8 +1986,16 @@
         btnEl.classList.remove('is-loading', 'is-playing');
       }
 
+      function clearSlowHighlights() {
+        slowHighlightTimers.forEach(id => clearTimeout(id));
+        slowHighlightTimers = [];
+        const chips = document.querySelectorAll('.phoneme-chip.is-highlight');
+        chips.forEach(el => el.classList.remove('is-highlight'));
+      }
+
       function stopAllAudio() {
         playToken += 1;
+        clearSlowHighlights();
         if (currentAudioEl) {
           try {
             currentAudioEl.pause();
@@ -2015,6 +2441,122 @@
         }
       }
 
+      function preloadPhonemesForWord(wordId) {
+        const info = PHONEME_DATA[wordId];
+        if (!info || !Array.isArray(info.segments)) return;
+        info.segments.forEach(seg => {
+          if (!seg.audio || phonemeAudioCache.has(seg.audio)) return;
+          const audio = new Audio();
+          audio.preload = 'auto';
+          audio.src = seg.audio;
+          try {
+            audio.load();
+          } catch (e) {}
+          phonemeAudioCache.set(seg.audio, audio);
+        });
+      }
+
+      async function playPhoneme(seg, chipEl) {
+        if (!seg || !seg.audio) return;
+        stopAllAudio();
+        const myToken = playToken;
+
+        // Highlight active chip & show pronunciation tip
+        document.querySelectorAll('.phoneme-chip.is-active').forEach(el => el.classList.remove('is-active'));
+        if (chipEl) {
+          chipEl.classList.add('is-active');
+          activeAudioBtn = chipEl;
+        }
+        phonemeTipEl.classList.remove('is-placeholder');
+        phonemeTipEl.innerHTML = `<span class="phoneme-tip-badge">/${seg.ipa}/</span><span>${seg.tip}</span>`;
+
+        let audio = phonemeAudioCache.get(seg.audio);
+        if (!audio) {
+          audio = new Audio();
+          audio.preload = 'auto';
+          audio.src = seg.audio;
+          phonemeAudioCache.set(seg.audio, audio);
+        }
+
+        try {
+          await playCachedAudio(audio, myToken, chipEl);
+        } catch (e) {
+          // Ignore single phoneme play error silently; tip remains visible
+        } finally {
+          if (myToken === playToken && chipEl) {
+            clearBtnState(chipEl);
+            if (activeAudioBtn === chipEl) activeAudioBtn = null;
+          }
+        }
+      }
+
+      function speakWordSlow(wordId, btnEl) {
+        const wordObj = WORD_MAP[wordId];
+        if (!wordObj || !('speechSynthesis' in window)) return;
+        stopAllAudio();
+        const myToken = playToken;
+
+        if (btnEl) {
+          btnEl.classList.add('is-playing');
+          activeAudioBtn = btnEl;
+        }
+
+        const chips = Array.from(phonemeChipsEl.querySelectorAll('.phoneme-chip'));
+        chips.forEach(el => el.classList.remove('is-active', 'is-highlight'));
+
+        const finish = () => {
+          if (myToken === playToken) {
+            clearSlowHighlights();
+            if (btnEl) clearBtnState(btnEl);
+            if (activeAudioBtn === btnEl) activeAudioBtn = null;
+          }
+        };
+
+        const utter = new SpeechSynthesisUtterance(wordObj.word);
+        utter.lang = 'en-US';
+        utter.rate = 0.5;
+        if (!cachedEnVoice) cachedEnVoice = pickEnUSVoice();
+        if (cachedEnVoice) utter.voice = cachedEnVoice;
+
+        const startSequentialHighlight = () => {
+          if (myToken !== playToken || chips.length === 0) return;
+          clearSlowHighlights();
+          const stepMs = Math.max(180, Math.round(1050 / chips.length));
+          chips.forEach((chip, idx) => {
+            const tId = setTimeout(() => {
+              if (myToken !== playToken) return;
+              chips.forEach(c => c.classList.remove('is-highlight'));
+              chip.classList.add('is-highlight');
+            }, idx * stepMs);
+            slowHighlightTimers.push(tId);
+          });
+        };
+
+        let highlightStarted = false;
+        utter.onstart = () => {
+          if (!highlightStarted) {
+            highlightStarted = true;
+            startSequentialHighlight();
+          }
+        };
+        utter.onend = finish;
+        utter.onerror = finish;
+
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+        window.speechSynthesis.speak(utter);
+
+        // Fallback start in case iOS Safari delays or omits onstart
+        const fallbackStart = setTimeout(() => {
+          if (myToken === playToken && !highlightStarted) {
+            highlightStarted = true;
+            startSequentialHighlight();
+          }
+        }, 120);
+        slowHighlightTimers.push(fallbackStart);
+      }
+
       // ===== 4. App State =====
       let currentMode = 'recognize';
       let lastStudyMode = 'recognize';
@@ -2060,6 +2602,9 @@
       const backSpeakBtn = document.getElementById('back-speak-btn');
       const backPhonetic = document.getElementById('back-phonetic');
       const backMeaning = document.getElementById('back-meaning');
+      const phonemeChipsEl = document.getElementById('phoneme-chips');
+      const phonemeTipEl = document.getElementById('phoneme-tip');
+      const slowReadBtn = document.getElementById('slow-read-btn');
       const backExampleEn = document.getElementById('back-example-en');
       const backExampleZh = document.getElementById('back-example-zh');
       const exampleSpeakBtn = document.getElementById('example-speak-btn');
@@ -2214,6 +2759,7 @@
         backWord.textContent = wordObj.word;
         backPhonetic.textContent = wordObj.phonetic;
         backMeaning.textContent = wordObj.meaning;
+        renderPhonemeBreakdown(wordObj.id);
         backExampleEn.textContent = wordObj.exampleEn;
         backExampleZh.textContent = wordObj.exampleZh;
         backTip.textContent = wordObj.tip;
@@ -2235,6 +2781,38 @@
         }
       }
 
+      function renderPhonemeBreakdown(wordId) {
+        const info = PHONEME_DATA[wordId];
+        phonemeChipsEl.innerHTML = '';
+        phonemeTipEl.className = 'phoneme-tip is-placeholder';
+        phonemeTipEl.textContent = '点击上方音素块，听单音和发音要点';
+        if (!info || !Array.isArray(info.segments)) return;
+
+        info.segments.forEach((seg, idx) => {
+          const isStressed = info.stressIndex !== null && idx === info.stressIndex;
+          const unit = document.createElement('span');
+          unit.className = 'phoneme-unit';
+
+          if (isStressed) {
+            const mark = document.createElement('span');
+            mark.className = 'stress-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = 'ˈ';
+            unit.appendChild(mark);
+          }
+
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'phoneme-chip' + (isStressed ? ' is-stressed' : '');
+          chip.textContent = seg.ipa;
+          chip.setAttribute('aria-label', `${isStressed ? '重读音素 ' : '音素 '}${seg.ipa}`);
+          chip.addEventListener('click', () => playPhoneme(seg, chip));
+
+          unit.appendChild(chip);
+          phonemeChipsEl.appendChild(unit);
+        });
+      }
+
       function flipToBack() {
         if (recFlipped) return;
         recFlipped = true;
@@ -2244,6 +2822,7 @@
 
         const entry = recQueue[recIndex];
         if (entry) {
+          preloadPhonemesForWord(entry.id);
           speakWord(WORD_MAP[entry.id].word, backSpeakBtn);
         }
       }
@@ -2619,6 +3198,11 @@
       exampleSpeakBtn.addEventListener('click', () => {
         const entry = recQueue[recIndex];
         if (entry) speakExample(WORD_MAP[entry.id].exampleEn, exampleSpeakBtn);
+      });
+
+      slowReadBtn.addEventListener('click', () => {
+        const entry = recQueue[recIndex];
+        if (entry) speakWordSlow(entry.id, slowReadBtn);
       });
 
       flipBtn.addEventListener('click', flipToBack);
