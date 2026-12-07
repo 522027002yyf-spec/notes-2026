@@ -1531,11 +1531,14 @@
       }
 
       // ===== 3. Real Pronunciation Engine =====
-      // Word: dictionaryapi.dev -> Youdao (type=2) -> speechSynthesis
-      // Example: Youdao (type=2) -> speechSynthesis
+      // Word: parallel race (dictionaryapi.dev vs Youdao type=2) with preload & memory cache -> speechSynthesis
+      // Example: Google Translate TTS -> speechSynthesis
       const dictAudioCache = new Map(); // word -> string | null
       const dictPendingFetch = new Map(); // word -> Promise<string | null>
+      const wordAudioCache = new Map(); // word -> { audio: HTMLAudioElement, url: string }
+      const wordPreloadInFlight = new Map(); // word -> Promise<{ audio, url } | null>
       let currentAudioEl = null;
+      let currentAudioIsCached = false;
       let activeAudioBtn = null;
       let playToken = 0;
       let cachedEnVoice = null;
@@ -1570,9 +1573,14 @@
         if (currentAudioEl) {
           try {
             currentAudioEl.pause();
-            currentAudioEl.src = '';
+            if (currentAudioIsCached) {
+              currentAudioEl.currentTime = 0;
+            } else {
+              currentAudioEl.src = '';
+            }
           } catch (e) {}
           currentAudioEl = null;
+          currentAudioIsCached = false;
         }
         if ('speechSynthesis' in window) {
           try {
@@ -1637,6 +1645,190 @@
 
         dictPendingFetch.set(key, promise);
         return promise;
+      }
+
+      function loadAudioElement(url, timeoutMs = 4500) {
+        return new Promise((resolve, reject) => {
+          if (!url) return reject(new Error('Empty audio URL'));
+          const audio = new Audio();
+          audio.preload = 'auto';
+
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              reject(new Error('Preload timeout'));
+            }
+          }, timeoutMs);
+
+          function cleanup() {
+            clearTimeout(timer);
+            audio.onloadeddata = null;
+            audio.oncanplay = null;
+            audio.oncanplaythrough = null;
+            audio.onerror = null;
+          }
+
+          function onReady() {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              resolve({ audio, url });
+            }
+          }
+
+          audio.onloadeddata = onReady;
+          audio.oncanplay = onReady;
+          audio.oncanplaythrough = onReady;
+          audio.onerror = () => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              reject(new Error('Audio load error'));
+            }
+          };
+
+          audio.src = url;
+          try {
+            audio.load();
+          } catch (e) {}
+          if (audio.readyState >= 2) {
+            onReady();
+          }
+        });
+      }
+
+      function raceFirstSuccess(promises) {
+        return new Promise(resolve => {
+          let remaining = promises.length;
+          let resolved = false;
+          if (remaining === 0) return resolve(null);
+
+          promises.forEach(p => {
+            Promise.resolve(p).then(
+              val => {
+                if (!resolved && val) {
+                  resolved = true;
+                  resolve(val);
+                } else {
+                  remaining -= 1;
+                  if (!resolved && remaining === 0) resolve(null);
+                }
+              },
+              () => {
+                remaining -= 1;
+                if (!resolved && remaining === 0) resolve(null);
+              }
+            );
+          });
+        });
+      }
+
+      function preloadWordAudio(word) {
+        if (!word) return Promise.resolve(null);
+        const key = word.toLowerCase();
+        if (wordAudioCache.has(key)) {
+          return Promise.resolve(wordAudioCache.get(key));
+        }
+        if (wordPreloadInFlight.has(key)) {
+          return wordPreloadInFlight.get(key);
+        }
+
+        const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(key)}&type=2`;
+
+        const dictTrack = fetchDictionaryAudioUrl(key).then(url => {
+          if (!url) throw new Error('No dict audio');
+          return loadAudioElement(url);
+        });
+        const youdaoTrack = loadAudioElement(youdaoUrl);
+
+        const racePromise = raceFirstSuccess([dictTrack, youdaoTrack]).then(winner => {
+          if (winner) {
+            wordAudioCache.set(key, winner);
+          }
+          wordPreloadInFlight.delete(key);
+          return winner;
+        });
+
+        wordPreloadInFlight.set(key, racePromise);
+        return racePromise;
+      }
+
+      function playCachedAudio(audio, token, btnEl) {
+        return new Promise((resolve, reject) => {
+          if (token !== playToken) return resolve();
+
+          currentAudioEl = audio;
+          currentAudioIsCached = true;
+
+          let settled = false;
+          const timeoutId = setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              reject(new Error('Audio timeout'));
+            }
+          }, 5500);
+
+          function cleanup() {
+            clearTimeout(timeoutId);
+            audio.onplaying = null;
+            audio.onended = null;
+            audio.onerror = null;
+          }
+
+          audio.onplaying = () => {
+            clearTimeout(timeoutId);
+            if (token === playToken && btnEl) {
+              btnEl.classList.remove('is-loading');
+              btnEl.classList.add('is-playing');
+            }
+          };
+
+          audio.onended = () => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              if (currentAudioEl === audio) {
+                currentAudioEl = null;
+                currentAudioIsCached = false;
+              }
+              resolve();
+            }
+          };
+
+          audio.onerror = () => {
+            if (!settled) {
+              settled = true;
+              cleanup();
+              if (currentAudioEl === audio) {
+                currentAudioEl = null;
+                currentAudioIsCached = false;
+              }
+              reject(new Error('Cached audio play error'));
+            }
+          };
+
+          try {
+            audio.currentTime = 0;
+          } catch (e) {}
+
+          const p = audio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(err => {
+              if (!settled) {
+                settled = true;
+                cleanup();
+                if (currentAudioEl === audio) {
+                  currentAudioEl = null;
+                  currentAudioIsCached = false;
+                }
+                reject(err);
+              }
+            });
+          }
+        });
       }
 
       function playHtmlAudio(url, token, btnEl) {
@@ -1741,6 +1933,7 @@
         if (!word) return;
         stopAllAudio();
         const myToken = playToken;
+        const key = word.toLowerCase();
         if (btnEl) {
           btnEl.classList.add('is-loading');
           activeAudioBtn = btnEl;
@@ -1754,29 +1947,35 @@
         };
 
         try {
-          const dictUrl = await fetchDictionaryAudioUrl(word);
-          if (myToken !== playToken) return;
-          if (dictUrl) {
+          // 1. Fast path: already preloaded & cached in memory -> play synchronously on tap
+          let cached = wordAudioCache.get(key);
+          if (cached) {
             try {
-              await playHtmlAudio(dictUrl, myToken, btnEl);
+              await playCachedAudio(cached.audio, myToken, btnEl);
               finish();
               return;
             } catch (e) {
-              // Fall through to Youdao
+              wordAudioCache.delete(key);
             }
           }
 
           if (myToken !== playToken) return;
-          const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`;
-          try {
-            await playHtmlAudio(youdaoUrl, myToken, btnEl);
-            finish();
-            return;
-          } catch (e) {
-            // Fall through to speechSynthesis
+
+          // 2. Parallel race (dictionaryapi.dev vs Youdao) — joins in-flight preload if already started
+          const winner = await preloadWordAudio(key);
+          if (myToken !== playToken) return;
+          if (winner) {
+            try {
+              await playCachedAudio(winner.audio, myToken, btnEl);
+              finish();
+              return;
+            } catch (e) {
+              wordAudioCache.delete(key);
+            }
           }
 
           if (myToken !== playToken) return;
+          // 3. Fallback to speechSynthesis
           await playSpeechSynthesis(word, myToken, btnEl);
         } finally {
           finish();
@@ -1800,9 +1999,9 @@
         };
 
         try {
-          const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(sentence)}&type=2`;
+          const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&q=${encodeURIComponent(sentence)}&client=tw-ob`;
           try {
-            await playHtmlAudio(youdaoUrl, myToken, btnEl);
+            await playHtmlAudio(googleTtsUrl, myToken, btnEl);
             finish();
             return;
           } catch (e) {
@@ -1918,8 +2117,8 @@
           img.decoding = 'async';
           img.src = w.imageUrl;
         }
-        // Pre-warm dictionary audio URL so first tap plays immediately
-        fetchDictionaryAudioUrl(w.word);
+        // Preload word audio (parallel race + memory cache) so first tap plays immediately
+        preloadWordAudio(w.word);
       }
 
       // ===== 7. View Switching =====
@@ -2026,8 +2225,8 @@
 
         updateProgress(recIndex + 1, recQueue.length);
 
-        // Pre-warm current audio and preload next 2 cards' photos + audio
-        fetchDictionaryAudioUrl(wordObj.word);
+        // Preload current word audio and next 2 cards' photos + audio
+        preloadWordAudio(wordObj.word);
         if (recIndex + 1 < recQueue.length) {
           preloadWordAssets(recQueue[recIndex + 1].id);
         }
@@ -2164,7 +2363,7 @@
         renderSpellSlotsAndBank();
         updateProgress(spellIndex + 1, spellQueue.length);
 
-        fetchDictionaryAudioUrl(wordObj.word);
+        preloadWordAudio(wordObj.word);
         if (spellIndex + 1 < spellQueue.length) {
           preloadWordAssets(spellQueue[spellIndex + 1]);
         }
