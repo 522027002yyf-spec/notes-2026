@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英语图片词卡 · 买菜做饭</title>
+<style>
+  :root{
+    --bg:#F8F4EE; --ink:#2B2620; --muted:#8A7F70; --line:#E3DACA;
+    --accent:#B4552D; --good:#3E7C4F; --mid:#B07D2B; --bad:#B03A2E;
+    --card:#FFFDF9;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans SC",sans-serif;}
+  .wrap{max-width:520px; margin:0 auto; padding:18px 16px 40px;}
+  header{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;}
+  h1{font-size:19px; margin:0; font-weight:700;}
+  .sub{color:var(--muted); font-size:13px;}
+  .tabs{display:flex; gap:8px; margin:14px 0 18px;}
+  .tab{flex:1; padding:11px 0; text-align:center; border:1px solid var(--line);
+    border-radius:999px; background:transparent; color:var(--muted); font-size:15px; cursor:pointer;}
+  .tab.on{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .progress{height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:16px;}
+  .progress i{display:block; height:100%; background:var(--accent); width:0%; transition:width .3s;}
+  .count{font-size:13px; color:var(--muted); text-align:center; margin-bottom:10px;}
+  .photo{background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .photo img{width:100%; height:300px; object-fit:cover; display:block; background:#EDE6D8;}
+  .under{display:flex; gap:10px; margin-top:14px;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .big{flex:1; padding:15px 0; font-size:16px; border-radius:14px; min-height:52px;}
+  .listen{background:#fff; border:1px solid var(--line); color:var(--ink); flex:0 0 118px;}
+  .flip{background:var(--ink); color:#fff;}
+  .back{display:none;}
+  .word{font-size:38px; font-weight:800; text-align:center; margin:16px 0 2px; letter-spacing:.5px;}
+  .ipa{text-align:center; color:var(--muted); font-size:17px;}
+  .cn{text-align:center; font-size:19px; margin:10px 0 4px;}
+  .ex{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 15px; margin-top:14px;}
+  .ex .en{font-size:16.5px; line-height:1.45;}
+  .ex .zh{color:var(--muted); font-size:14.5px; margin-top:4px;}
+  .pit{background:#FBF3E4; border:1px solid #EBD9AE; border-radius:14px; padding:12px 15px; margin-top:10px;
+    font-size:14.5px; line-height:1.55;}
+  .pit b{color:var(--mid);}
+  .rates{display:flex; gap:10px; margin-top:16px;}
+  .rate{flex:1; padding:15px 0; border-radius:14px; font-size:16px; min-height:52px; color:#fff;}
+  .r-bad{background:var(--bad);} .r-mid{background:var(--mid);} .r-good{background:var(--good);}
+  .tiles{display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin-top:18px;}
+  .tile{width:52px; height:56px; font-size:24px; font-weight:700; background:#fff;
+    border:1px solid var(--line); border-radius:12px; color:var(--ink);}
+  .tile.used{opacity:.25; pointer-events:none;}
+  .answer{min-height:56px; display:flex; gap:6px; justify-content:center; align-items:center;
+    background:var(--card); border:1px dashed var(--line); border-radius:14px; margin-top:16px;
+    font-size:26px; font-weight:800; letter-spacing:3px; padding:8px;}
+  .msg{text-align:center; font-size:16px; min-height:24px; margin-top:12px;}
+  .done{text-align:center; padding:44px 10px;}
+  .done .big-num{font-size:44px; font-weight:800;}
+  .done p{color:var(--muted); line-height:1.7;}
+  .again{background:var(--ink); color:#fff; padding:15px 34px; border-radius:14px; font-size:16px; margin-top:8px;}
+  .hintline{text-align:center; color:var(--muted); font-size:13px; margin-top:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>英语图片词卡</h1>
+    <div class="sub">试用包 · 买菜做饭 · 10词</div>
+  </header>
+  <div class="tabs">
+    <button class="tab on" id="tabLearn">认词</button>
+    <button class="tab" id="tabSpell">拼写</button>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="count" id="count"></div>
+  <div id="stage"></div>
+  <div class="hintline">进度保存在这台设备的浏览器里，固定用一台设备刷。</div>
+</div>
+
+<script>
+const IMG = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=900";
+const CARDS = [
+ {w:"egg",     ipa:"/eɡ/",          cn:"鸡蛋",        img:"6-Pack-Chicken-Eggs.jpg",
+  en:"I buy eggs every week.", zh:"我每周都买鸡蛋。",
+  pit:"两个 g 别漏一个；它以元音开头，前面用 an：an egg。"},
+ {w:"tomato",  ipa:"/təˈmeɪtoʊ/",   cn:"番茄、西红柿", img:"Bright red tomato and cross section02.jpg",
+  en:"This tomato is very fresh.", zh:"这个番茄很新鲜。",
+  pit:"重音在中间的「梅」上；复数加 -es：tomatoes。"},
+ {w:"carrot",  ipa:"/ˈkærət/",      cn:"胡萝卜",       img:"Carrots at Ljubljana Central Market.JPG",
+  en:"Carrots are good for your eyes.", zh:"胡萝卜对眼睛好。",
+  pit:"双 r 一个不能少；别按日语「キャロット」把音拖长。"},
+ {w:"onion",   ipa:"/ˈʌnjən/",      cn:"洋葱",         img:"Mixed onions.jpg",
+  en:"I need one onion for dinner.", zh:"晚饭我需要一个洋葱。",
+  pit:"长得像「欧尼奥恩」，其实读「阿尼恩」，别照字母硬拼。"},
+ {w:"potato",  ipa:"/pəˈteɪtoʊ/",   cn:"土豆",         img:"Irish potatoes in a sack in a market.jpg",
+  en:"We eat potatoes twice a week.", zh:"我们一周吃两次土豆。",
+  pit:"和 tomato 一样，复数加 -es；开头的 o 读轻声，不读「坡」。"},
+ {w:"chicken", ipa:"/ˈtʃɪkɪn/",     cn:"鸡肉",         img:"Whole raw chicken - Japan Dec 22 2019.jpeg",
+  en:"We have chicken for dinner tonight.", zh:"今晚我们吃鸡肉。",
+  pit:"ch 是一个连读音 /tʃ/；重音在前，别读成三拍的「チキン」。"},
+ {w:"fish",    ipa:"/fɪʃ/",         cn:"鱼",           img:"Freshly Caught Sardines in Basin Toledo city.jpg",
+  en:"This fish is fresh and cheap.", zh:"这条鱼又新鲜又便宜。",
+  pit:"sh 是一个音，别读出「fu」；复数一般还是 fish，不加 es。"},
+ {w:"rice",    ipa:"/raɪs/",        cn:"米饭、大米",   img:"A bowl of rice.jpg",
+  en:"I cook rice every day.", zh:"我每天做米饭。",
+  pit:"不可数，没有 rices；结尾 s 是清音，别拖成「ライス」三拍。"},
+ {w:"bread",   ipa:"/bred/",        cn:"面包",         img:"Fresh made bread 05.jpg",
+  en:"I buy bread at the bakery.", zh:"我在面包店买面包。",
+  pit:"ea 读短音 /e/，别读成 breed（品种）；拼写 b-r-ea-d。"},
+ {w:"milk",    ipa:"/mɪlk/",        cn:"牛奶",         img:"A carton of mik and cup on a table at home.jpg",
+  en:"I drink milk in the morning.", zh:"我早上喝牛奶。",
+  pit:"结尾 lk 连着收尾，别加元音读成「ミルク」三拍。"},
+];
+
+const KEY = "enCardsTrialV1";
+const INTERVALS = [1, 3, 7, 14, 30]; // days by level 0..4
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { store = {}; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
+function today(){ return Math.floor(Date.now() / 86400000); }
+
+function speak(text){
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.92;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+const stage = document.getElementById("stage");
+const bar = document.getElementById("bar");
+const count = document.getElementById("count");
+let mode = "learn";
+let queue = [], idx = 0, tally = {good:0, mid:0, bad:0}, requeue = [];
+
+function buildQueue(){
+  const t = today();
+  const due = CARDS.filter(c => store[c.w] && store[c.w].due <= t);
+  const fresh = CARDS.filter(c => !store[c.w]);
+  const later = CARDS.filter(c => store[c.w] && store[c.w].due > t);
+  queue = due.concat(fresh, later);
+  idx = 0; tally = {good:0, mid:0, bad:0}; requeue = [];
+}
+
+function setBar(){
+  const total = queue.length + tally.good + tally.mid + tally.bad;
+  const done = tally.good + tally.mid + tally.bad;
+  bar.style.width = (total ? Math.round(done/total*100) : 0) + "%";
+  count.textContent = queue.length
+    ? ("第 " + (done + 1) + " 张 · 还剩 " + queue.length + " 张")
+    : "";
+}
+
+function showDone(){
+  bar.style.width = "100%"; count.textContent = "";
+  stage.innerHTML = '<div class="done"><div class="big-num">' +
+    (tally.good + tally.mid + tally.bad) + ' 词</div>' +
+    '<p>认识 ' + tally.good + ' · 模糊 ' + tally.mid + ' · 不认识 ' + tally.bad +
+    '<br>不认识的明天会再出现，认识的过几天才回来考你。</p>' +
+    '<button class="again" onclick="restart()">再来一轮</button></div>';
+}
+function restart(){ buildQueue(); mode === "learn" ? showCard() : showSpell(); }
+
+function current(){
+  if (idx >= queue.length){
+    if (requeue.length){ queue = queue.concat(requeue); requeue = []; }
+    else return null;
+  }
+  return queue[idx];
+}
+
+/* ---------- 认词模式 ---------- */
+function showCard(){
+  setBar();
+  const c = current();
+  if (!c){ showDone(); return; }
+  stage.innerHTML =
+    '<div class="photo"><img src="' + IMG(c.img) + '" alt=""></div>' +
+    '<div class="under">' +
+      '<button class="big listen" onclick="speak(\'' + c.w + '\')">🔊 听发音</button>' +
+      '<button class="big flip" onclick="showBack()">看答案</button>' +
+    '</div>' +
+    '<div class="back" id="back"></div>';
+}
+function showBack(){
+  const c = current();
+  document.getElementById("back").style.display = "block";
+  document.getElementById("back").innerHTML =
+    '<div class="word">' + c.w + '</div>' +
+    '<div class="ipa">' + c.ipa + '</div>' +
+    '<div class="cn">' + c.cn + '</div>' +
+    '<div class="ex"><div class="en">' + c.en + '</div><div class="zh">' + c.zh + '</div></div>' +
+    '<div class="pit"><b>易错点：</b>' + c.pit + '</div>' +
+    '<div class="rates">' +
+      '<button class="rate r-bad" onclick="rate(0)">不认识</button>' +
+      '<button class="rate r-mid" onclick="rate(1)">模糊</button>' +
+      '<button class="rate r-good" onclick="rate(2)">认识</button>' +
+    '</div>';
+  speak(c.w);
+}
+function rate(kind){
+  const c = current();
+  const t = today();
+  const s = store[c.w] || {level:0, due:t};
+  if (kind === 0){ s.level = 0; s.due = t + 1; tally.bad++; requeue.push(c); }
+  if (kind === 1){ s.due = t + 2; tally.mid++; }
+  if (kind === 2){ s.level = Math.min(4, (s.level||0) + 1); s.due = t + INTERVALS[s.level]; tally.good++; }
+  store[c.w] = s; save();
+  idx++; showCard();
+}
+
+/* ---------- 拼写模式 ---------- */
+let spell = null;
+function showSpell(){
+  setBar();
+  const c = current();
+  if (!c){ showDone(); return; }
+  const letters = c.w.split("").sort(() => Math.random() - 0.5);
+  spell = {card:c, picked:[], used:new Array(letters.length).fill(false), letters};
+  stage.innerHTML =
+    '<div class="photo"><img src="' + IMG(c.img) + '" alt=""></div>' +
+    '<div class="under"><button class="big listen" style="flex:1" onclick="speak(\'' + c.w + '\')">🔊 再听一次</button></div>' +
+    '<div class="answer" id="ans">&nbsp;</div>' +
+    '<div class="tiles" id="tiles">' +
+      letters.map((ch,i) => '<button class="tile" id="tile' + i + '" onclick="pick(' + i + ')">' + ch + '</button>').join("") +
+    '</div>' +
+    '<div class="under">' +
+      '<button class="big listen" onclick="clearSpell()">清除</button>' +
+      '<button class="big flip" onclick="checkSpell()">检查</button>' +
+    '</div>' +
+    '<div class="msg" id="msg"></div>';
+  speak(c.w);
+}
+function pick(i){
+  if (spell.used[i]) return;
+  spell.used[i] = true; spell.picked.push(i);
+  document.getElementById("tile"+i).classList.add("used");
+  renderAns();
+}
+function clearSpell(){
+  spell.picked = []; spell.used = spell.used.map(() => false);
+  spell.letters.forEach((_,i) => document.getElementById("tile"+i).classList.remove("used"));
+  document.getElementById("msg").textContent = "";
+  renderAns();
+}
+function renderAns(){
+  const s = spell.picked.map(i => spell.letters[i]).join("");
+  document.getElementById("ans").innerHTML = s || "&nbsp;";
+}
+function checkSpell(){
+  const s = spell.picked.map(i => spell.letters[i]).join("");
+  const msg = document.getElementById("msg");
+  const c = spell.card, t = today();
+  if (s === c.w){
+    msg.innerHTML = '<span style="color:var(--good)">✓ 拼对了：' + c.w + ' ' + c.ipa + ' ' + c.cn + '</span>';
+    const st = store[c.w] || {level:0, due:t};
+    st.level = Math.min(4, (st.level||0) + 1); st.due = t + INTERVALS[st.level];
+    store[c.w] = st; save(); tally.good++;
+    idx++; setTimeout(showSpell, 1100);
+  } else {
+    msg.innerHTML = '<span style="color:var(--bad)">✗ 正确拼写是 ' + c.w + '，看清了再拼一次</span>';
+    const st = store[c.w] || {level:0, due:t};
+    st.level = 0; st.due = t + 1; store[c.w] = st; save();
+    setTimeout(clearSpell, 1300);
+  }
+}
+
+/* ---------- 模式切换 ---------- */
+document.getElementById("tabLearn").onclick = () => {
+  mode = "learn";
+  document.getElementById("tabLearn").classList.add("on");
+  document.getElementById("tabSpell").classList.remove("on");
+  buildQueue(); showCard();
+};
+document.getElementById("tabSpell").onclick = () => {
+  mode = "spell";
+  document.getElementById("tabSpell").classList.add("on");
+  document.getElementById("tabLearn").classList.remove("on");
+  buildQueue(); showSpell();
+};
+
+buildQueue(); showCard();
+</script>
+</body>
+</html>
