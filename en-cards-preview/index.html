@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="preconnect" href="https://images.pexels.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link rel="dns-prefetch" href="https://images.pexels.com" />
   <title>英语图片词卡</title>
   <style>
     :root {
@@ -731,6 +735,15 @@
       border-color: transparent;
     }
 
+    .spell-hint {
+      margin: 0;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
     .slots-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -1158,7 +1171,7 @@
             <!-- Front: Photo (fixed height 300px) + Pronunciation Button -->
             <section class="card-face card-front" aria-label="词卡正面">
               <div class="photo-box" id="front-photo-box">
-                <img id="front-img" alt="单词实物照片" decoding="async" />
+                <img id="front-img" alt="单词实物照片" fetchpriority="high" decoding="async" />
                 <div class="photo-fallback">
                   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                   <span>图片加载失败，可先听发音猜词</span>
@@ -1245,6 +1258,7 @@
             </button>
           </div>
 
+          <p class="spell-hint">点击字母，拼出图片里的单词</p>
           <div class="slots-wrap" id="spell-slots" aria-label="拼写输入区"></div>
 
           <div class="spell-feedback" id="spell-feedback" role="status" aria-live="polite"></div>
@@ -1306,7 +1320,7 @@
           word: 'egg',
           phonetic: '/eɡ/',
           meaning: '鸡蛋',
-          imageUrl: 'https://images.pexels.com/photos/36886478/pexels-photo-36886478.jpeg?auto=compress&cs=tinysrgb&w=900',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/egg.jpg',
           exampleEn: 'I buy eggs every week.',
           exampleZh: '我每周都买鸡蛋。',
           tip: '两个 g 别漏一个；它以元音开头，前面用 an：an egg。'
@@ -1316,7 +1330,7 @@
           word: 'tomato',
           phonetic: '/təˈmeɪtoʊ/',
           meaning: '番茄、西红柿',
-          imageUrl: 'https://images.unsplash.com/photo-1561619128-84d4badf416e?auto=format&fit=crop&w=900&q=80',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/tomato.jpg',
           exampleEn: 'This tomato is very fresh.',
           exampleZh: '这个番茄很新鲜。',
           tip: '重音在中间的「梅」上；复数加 -es：tomatoes。'
@@ -1326,7 +1340,7 @@
           word: 'carrot',
           phonetic: '/ˈkærət/',
           meaning: '胡萝卜',
-          imageUrl: 'https://images.pexels.com/photos/12945065/pexels-photo-12945065.jpeg?auto=compress&cs=tinysrgb&w=900',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/carrot.jpg',
           exampleEn: 'Carrots are good for your eyes.',
           exampleZh: '胡萝卜对眼睛好。',
           tip: '双 r 一个不能少；别按日语「キャロット」把音拖长。'
@@ -1336,7 +1350,7 @@
           word: 'onion',
           phonetic: '/ˈʌnjən/',
           meaning: '洋葱',
-          imageUrl: 'https://images.pexels.com/photos/15754938/pexels-photo-15754938.jpeg?auto=compress&cs=tinysrgb&w=900',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/onion.jpg',
           exampleEn: 'I need one onion for dinner.',
           exampleZh: '晚饭我需要一个洋葱。',
           tip: '长得像「欧尼奥恩」，其实读「阿尼恩」，别照字母硬拼。'
@@ -1346,7 +1360,7 @@
           word: 'potato',
           phonetic: '/pəˈteɪtoʊ/',
           meaning: '土豆',
-          imageUrl: 'https://images.pexels.com/photos/7774212/pexels-photo-7774212.jpeg?auto=compress&cs=tinysrgb&w=900',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/potato.jpg',
           exampleEn: 'We eat potatoes twice a week.',
           exampleZh: '我们一周吃两次土豆。',
           tip: '和 tomato 一样，复数加 -es；开头的 o 读轻声，不读「坡」。'
@@ -1356,7 +1370,7 @@
           word: 'chicken',
           phonetic: '/ˈtʃɪkɪn/',
           meaning: '鸡肉',
-          imageUrl: 'https://images.pexels.com/photos/11414299/pexels-photo-11414299.jpeg?auto=compress&cs=tinysrgb&w=900',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/chicken.jpg',
           exampleEn: 'We have chicken for dinner tonight.',
           exampleZh: '今晚我们吃鸡肉。',
           tip: 'ch 是一个连读音 /tʃ/；重音在前，别读成三拍的「チキン」。'
@@ -1366,7 +1380,7 @@
           word: 'fish',
           phonetic: '/fɪʃ/',
           meaning: '鱼',
-          imageUrl: 'https://images.unsplash.com/photo-1772155651134-fdea81eaffb7?auto=format&fit=crop&w=900&q=80',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/fish.jpg',
           exampleEn: 'This fish is fresh and cheap.',
           exampleZh: '这条鱼又新鲜又便宜。',
           tip: 'sh 是一个音，别读出「fu」；复数一般还是 fish，不加 es。'
@@ -1376,7 +1390,7 @@
           word: 'rice',
           phonetic: '/raɪs/',
           meaning: '米饭、大米',
-          imageUrl: 'https://images.pexels.com/photos/7378470/pexels-photo-7378470.jpeg?auto=compress&cs=tinysrgb&w=900',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/rice.jpg',
           exampleEn: 'I cook rice every day.',
           exampleZh: '我每天做米饭。',
           tip: '不可数，没有 rices；结尾 s 是清音，别拖成「ライス」三拍。'
@@ -1386,7 +1400,7 @@
           word: 'bread',
           phonetic: '/bred/',
           meaning: '面包',
-          imageUrl: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=900&q=80',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/bread.jpg',
           exampleEn: 'I buy bread at the bakery.',
           exampleZh: '我在面包店买面包。',
           tip: 'ea 读短音 /e/，别读成 breed（品种）；拼写 b-r-ea-d。'
@@ -1396,7 +1410,7 @@
           word: 'milk',
           phonetic: '/mɪlk/',
           meaning: '牛奶',
-          imageUrl: 'https://images.unsplash.com/photo-1643553110265-e76e397643a5?auto=format&fit=crop&w=900&q=80',
+          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/milk.jpg',
           exampleEn: 'I drink milk in the morning.',
           exampleZh: '我早上喝牛奶。',
           tip: '结尾 lk 连着收尾，别加元音读成「ミルク」三拍。'
@@ -1409,7 +1423,7 @@
       const DAY_MS = 24 * 60 * 60 * 1000;
 
       function getThumbUrl(url) {
-        return url.replace(/([?&])w=\d+/, '$1w=180');
+        return url;
       }
 
       // ===== 2. SRS Storage & Queue =====
@@ -2012,10 +2026,13 @@
 
         updateProgress(recIndex + 1, recQueue.length);
 
-        // Pre-warm current audio and preload next card photo + audio
+        // Pre-warm current audio and preload next 2 cards' photos + audio
         fetchDictionaryAudioUrl(wordObj.word);
         if (recIndex + 1 < recQueue.length) {
           preloadWordAssets(recQueue[recIndex + 1].id);
+        }
+        if (recIndex + 2 < recQueue.length) {
+          preloadWordAssets(recQueue[recIndex + 2].id);
         }
       }
 
@@ -2150,6 +2167,9 @@
         fetchDictionaryAudioUrl(wordObj.word);
         if (spellIndex + 1 < spellQueue.length) {
           preloadWordAssets(spellQueue[spellIndex + 1]);
+        }
+        if (spellIndex + 2 < spellQueue.length) {
+          preloadWordAssets(spellQueue[spellIndex + 2]);
         }
       }
 
@@ -2443,6 +2463,15 @@
 
       // ===== 12. Boot =====
       startRecognizeRound();
+
+      // Lazily pre-warm tiny word-list thumbnails after initial render so opening 词表 is instant
+      setTimeout(() => {
+        WORDS.forEach(w => {
+          const thumb = new Image();
+          thumb.decoding = 'async';
+          thumb.src = getThumbUrl(w.imageUrl);
+        });
+      }, 1200);
     })();
   </script>
 </body>
