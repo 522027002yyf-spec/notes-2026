@@ -1011,7 +1011,16 @@
    "category": "饮料零食",
    "note": "宝矿力水特 ¥159、分摊税 ¥12、WeChat Pay",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-07",
+   "item": "买菜（中国物産 新大久保店）",
+   "amount": 643,
+   "currency": "JPY",
+   "category": "食材买菜",
+   "note": "口头报账",
+   "type": "expense"
   }
  ],
- "updatedAt": "2026-12-07T13:13:07.315329+09:00"
+ "updatedAt": "2026-12-07T17:00:29+09:00"
 }
