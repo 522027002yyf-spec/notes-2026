@@ -1954,6 +1954,7 @@
       const wordAudioCache = new Map(); // word -> { audio: HTMLAudioElement, url: string }
       const wordPreloadInFlight = new Map(); // word -> Promise<{ audio, url } | null>
       const phonemeAudioCache = new Map(); // audioUrl -> HTMLAudioElement
+      const exampleAudioCache = new Map(); // sentence -> HTMLAudioElement
       let slowHighlightTimers = [];
       let currentAudioEl = null;
       let currentAudioIsCached = false;
@@ -2408,6 +2409,21 @@
         }
       }
 
+      function googleTtsUrlFor(sentence) {
+        return `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&q=${encodeURIComponent(sentence)}&client=tw-ob`;
+      }
+
+      function preloadExampleAudio(sentence) {
+        if (!sentence || exampleAudioCache.has(sentence)) return;
+        const audio = new Audio();
+        audio.preload = 'auto';
+        audio.src = googleTtsUrlFor(sentence);
+        try {
+          audio.load();
+        } catch (e) {}
+        exampleAudioCache.set(sentence, audio);
+      }
+
       async function speakExample(sentence, btnEl) {
         if (!sentence) return;
         stopAllAudio();
@@ -2425,9 +2441,28 @@
         };
 
         try {
-          const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&q=${encodeURIComponent(sentence)}&client=tw-ob`;
+          // 1. Preloaded element (same pattern as word/phoneme audio, which
+          //    plays reliably on iOS; a fresh element created at tap time
+          //    often stays silent there)
+          let cached = exampleAudioCache.get(sentence);
+          if (!cached) {
+            preloadExampleAudio(sentence);
+            cached = exampleAudioCache.get(sentence);
+          }
+          if (cached) {
+            try {
+              await playCachedAudio(cached, myToken, btnEl);
+              finish();
+              return;
+            } catch (e) {
+              exampleAudioCache.delete(sentence);
+            }
+          }
+
+          if (myToken !== playToken) return;
+          // 2. Fresh stream from Google TTS
           try {
-            await playHtmlAudio(googleTtsUrl, myToken, btnEl);
+            await playHtmlAudio(googleTtsUrlFor(sentence), myToken, btnEl);
             finish();
             return;
           } catch (e) {
@@ -2679,6 +2714,8 @@
         }
         // Preload word audio (parallel race + memory cache) so first tap plays immediately
         preloadWordAudio(w.word);
+        // Preload example-sentence TTS the same way, so its first tap also plays immediately
+        preloadExampleAudio(w.exampleEn);
       }
 
       // ===== 7. View Switching =====
