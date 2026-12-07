@@ -2490,9 +2490,10 @@
         }
       }
 
-      function speakWordSlow(wordId, btnEl) {
+      async function speakWordSlow(wordId, btnEl) {
+        const info = PHONEME_DATA[wordId];
         const wordObj = WORD_MAP[wordId];
-        if (!wordObj || !('speechSynthesis' in window)) return;
+        if (!info || !wordObj || !Array.isArray(info.segments)) return;
         stopAllAudio();
         const myToken = playToken;
 
@@ -2504,6 +2505,7 @@
         const chips = Array.from(phonemeChipsEl.querySelectorAll('.phoneme-chip'));
         chips.forEach(el => el.classList.remove('is-active', 'is-highlight'));
 
+        const sleep = ms => new Promise(r => setTimeout(r, ms));
         const finish = () => {
           if (myToken === playToken) {
             clearSlowHighlights();
@@ -2512,49 +2514,62 @@
           }
         };
 
-        const utter = new SpeechSynthesisUtterance(wordObj.word);
-        utter.lang = 'en-US';
-        utter.rate = 0.5;
-        if (!cachedEnVoice) cachedEnVoice = pickEnUSVoice();
-        if (cachedEnVoice) utter.voice = cachedEnVoice;
-
-        const startSequentialHighlight = () => {
-          if (myToken !== playToken || chips.length === 0) return;
-          clearSlowHighlights();
-          const stepMs = Math.max(180, Math.round(1050 / chips.length));
-          chips.forEach((chip, idx) => {
-            const tId = setTimeout(() => {
-              if (myToken !== playToken) return;
-              chips.forEach(c => c.classList.remove('is-highlight'));
-              chip.classList.add('is-highlight');
-            }, idx * stepMs);
-            slowHighlightTimers.push(tId);
-          });
-        };
-
-        let highlightStarted = false;
-        utter.onstart = () => {
-          if (!highlightStarted) {
-            highlightStarted = true;
-            startSequentialHighlight();
-          }
-        };
-        utter.onend = finish;
-        utter.onerror = finish;
-
         try {
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-        window.speechSynthesis.speak(utter);
-
-        // Fallback start in case iOS Safari delays or omits onstart
-        const fallbackStart = setTimeout(() => {
-          if (myToken === playToken && !highlightStarted) {
-            highlightStarted = true;
-            startSequentialHighlight();
+          // 1. Play each phoneme recording in order, highlighting its chip.
+          //    (Uses the same MP3 pipeline as the chips themselves, so it
+          //    works on iOS where speechSynthesis is unreliable.)
+          for (let i = 0; i < info.segments.length; i++) {
+            if (myToken !== playToken) return;
+            const seg = info.segments[i];
+            const chip = chips[i];
+            chips.forEach(c => c.classList.remove('is-highlight'));
+            if (chip) chip.classList.add('is-highlight');
+            if (seg && seg.audio) {
+              let audio = phonemeAudioCache.get(seg.audio);
+              if (!audio) {
+                audio = new Audio();
+                audio.preload = 'auto';
+                audio.src = seg.audio;
+                phonemeAudioCache.set(seg.audio, audio);
+              }
+              try {
+                await playCachedAudio(audio, myToken, null);
+              } catch (e) {}
+            }
+            if (myToken !== playToken) return;
+            await sleep(160);
           }
-        }, 120);
-        slowHighlightTimers.push(fallbackStart);
+
+          // 2. Brief pause, then the whole word at normal speed.
+          await sleep(280);
+          if (myToken !== playToken) return;
+          chips.forEach(c => c.classList.remove('is-highlight'));
+          const key = wordObj.word.toLowerCase();
+          let played = false;
+          const cached = wordAudioCache.get(key);
+          if (cached) {
+            try {
+              await playCachedAudio(cached.audio, myToken, null);
+              played = true;
+            } catch (e) {
+              wordAudioCache.delete(key);
+            }
+          }
+          if (!played && myToken === playToken) {
+            const winner = await preloadWordAudio(key);
+            if (winner && myToken === playToken) {
+              try {
+                await playCachedAudio(winner.audio, myToken, null);
+                played = true;
+              } catch (e) {}
+            }
+          }
+          if (!played && myToken === playToken) {
+            await playSpeechSynthesis(wordObj.word, myToken, null);
+          }
+        } finally {
+          finish();
+        }
       }
 
       // ===== 4. App State =====
