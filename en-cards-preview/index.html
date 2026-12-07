@@ -2413,18 +2413,22 @@
         return `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&q=${encodeURIComponent(sentence)}&client=tw-ob`;
       }
 
-      function preloadExampleAudio(sentence) {
-        if (!sentence || exampleAudioCache.has(sentence)) return;
+      function exampleAudioUrl(wordId) {
+        return `https://522027002yyf-spec.github.io/notes-2026/en-cards/examples/${wordId}.mp3`;
+      }
+
+      function preloadExampleAudio(wordId, sentence) {
+        if (!wordId || !sentence || exampleAudioCache.has(sentence)) return;
         const audio = new Audio();
         audio.preload = 'auto';
-        audio.src = googleTtsUrlFor(sentence);
+        audio.src = exampleAudioUrl(wordId);
         try {
           audio.load();
         } catch (e) {}
         exampleAudioCache.set(sentence, audio);
       }
 
-      async function speakExample(sentence, btnEl) {
+      async function speakExample(sentence, btnEl, wordId) {
         if (!sentence) return;
         stopAllAudio();
         const myToken = playToken;
@@ -2441,12 +2445,13 @@
         };
 
         try {
-          // 1. Preloaded element (same pattern as word/phoneme audio, which
-          //    plays reliably on iOS; a fresh element created at tap time
-          //    often stays silent there)
+          // 1. Preloaded self-hosted MP3 (same origin as the page).
+          //    NOTE: Google Translate TTS 404s any request that carries
+          //    this site's Referer, so it can never play from the page;
+          //    example audio is therefore generated and hosted locally.
           let cached = exampleAudioCache.get(sentence);
-          if (!cached) {
-            preloadExampleAudio(sentence);
+          if (!cached && wordId) {
+            preloadExampleAudio(wordId, sentence);
             cached = exampleAudioCache.get(sentence);
           }
           if (cached) {
@@ -2460,13 +2465,15 @@
           }
 
           if (myToken !== playToken) return;
-          // 2. Fresh stream from Google TTS
-          try {
-            await playHtmlAudio(googleTtsUrlFor(sentence), myToken, btnEl);
-            finish();
-            return;
-          } catch (e) {
-            // Fall through to speechSynthesis
+          // 2. Fresh stream of the same hosted file
+          if (wordId) {
+            try {
+              await playHtmlAudio(exampleAudioUrl(wordId), myToken, btnEl);
+              finish();
+              return;
+            } catch (e) {
+              // Fall through to speechSynthesis
+            }
           }
 
           if (myToken !== playToken) return;
@@ -2715,7 +2722,7 @@
         // Preload word audio (parallel race + memory cache) so first tap plays immediately
         preloadWordAudio(w.word);
         // Preload example-sentence TTS the same way, so its first tap also plays immediately
-        preloadExampleAudio(w.exampleEn);
+        preloadExampleAudio(wordId, w.exampleEn);
       }
 
       // ===== 7. View Switching =====
@@ -3249,7 +3256,7 @@
 
       exampleSpeakBtn.addEventListener('click', () => {
         const entry = recQueue[recIndex];
-        if (entry) speakExample(WORD_MAP[entry.id].exampleEn, exampleSpeakBtn);
+        if (entry) speakExample(WORD_MAP[entry.id].exampleEn, exampleSpeakBtn, entry.id);
       });
 
       slowReadBtn.addEventListener('click', () => {
