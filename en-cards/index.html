@@ -426,12 +426,162 @@
       flex-direction: column;
     }
 
-    /* Front: Pure photo only! */
+    /* Front: Photo + Chinese cue + task prompt + progressive hint + tap-to-flip */
     .card-front {
       transform: rotateY(0deg);
-      padding: 14px;
+      padding: 14px 14px 16px;
+      gap: 14px;
       align-self: start;
       pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-front:active {
+      transform: scale(0.99);
+    }
+
+    .front-cue-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 4px 8px 0;
+    }
+
+    .front-meaning {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .front-task-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+    }
+
+    .prompt-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .prompt-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .prompt-dot.en { background: var(--primary); }
+    .prompt-dot.ja { background: var(--ja-accent); }
+
+    .front-hint-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .front-hint-box.visible {
+      display: flex;
+    }
+
+    .front-hint-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .front-hint-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .front-hint-tag.en {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .front-hint-tag.ja {
+      background: var(--ja-soft);
+      color: var(--ja-accent);
+    }
+
+    .front-hint-mask {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .front-hint-extra {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .front-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .front-hint-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .front-hint-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+
+    .front-hint-btn:disabled {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    .front-tap-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-right: 4px;
     }
 
     /* Back: Rich vertically-stacked bilingual layout */
@@ -456,7 +606,7 @@
     .photo-box {
       position: relative;
       width: 100%;
-      height: 310px;
+      height: 270px;
       flex-shrink: 0;
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -1765,15 +1915,39 @@
       <div class="study-stage">
         <div class="card-scene">
           <div class="card-inner" id="flashcard">
-            <!-- Front: Pure Image Only -->
-            <section class="card-face card-front" aria-label="词卡正面">
+            <!-- Front: Photo + Chinese cue + task prompt + progressive hint + tap-to-flip -->
+            <section class="card-face card-front" id="card-front" role="button" tabindex="0" aria-label="词卡正面，点击翻看答案">
               <div class="photo-box" id="front-photo-box">
                 <img id="front-img" alt="词卡配图" fetchpriority="high" decoding="async" />
                 <div class="photo-fallback">
                   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-                  <span>图片加载失败，点击下方「看答案」</span>
+                  <span>图片加载失败，可看下方中文意思回忆</span>
                 </div>
                 <span class="retry-badge" id="retry-badge">本轮重现</span>
+              </div>
+
+              <div class="front-cue-block">
+                <div class="front-meaning" id="front-meaning">鸡蛋</div>
+                <div class="front-task-prompt">
+                  <span class="prompt-dots" aria-hidden="true">
+                    <span class="prompt-dot en"></span>
+                    <span class="prompt-dot ja"></span>
+                  </span>
+                  <span>说出它的英语和日语</span>
+                </div>
+              </div>
+
+              <div class="front-hint-box" id="front-hint-box" aria-live="polite"></div>
+
+              <div class="front-footer-row">
+                <button class="front-hint-btn" id="front-hint-btn" type="button">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.26A7 7 0 0 0 12 2z"/></svg>
+                  <span id="front-hint-btn-label">给点提示</span>
+                </button>
+                <span class="front-tap-cue" aria-hidden="true">
+                  <span>轻点卡片翻面</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </span>
               </div>
             </section>
 
@@ -3551,6 +3725,7 @@
       let recQueue = [];
       let recIndex = 0;
       let recFlipped = false;
+      let recHintStep = 0;
       let recFirstRatings = {};
 
       let spellQueue = [];
@@ -3583,9 +3758,14 @@
       const progressCount = document.getElementById('progress-count');
 
       const flashcard = document.getElementById('flashcard');
+      const cardFrontEl = document.getElementById('card-front');
       const frontPhotoBox = document.getElementById('front-photo-box');
       const frontImg = document.getElementById('front-img');
       const retryBadge = document.getElementById('retry-badge');
+      const frontMeaningEl = document.getElementById('front-meaning');
+      const frontHintBoxEl = document.getElementById('front-hint-box');
+      const frontHintBtn = document.getElementById('front-hint-btn');
+      const frontHintBtnLabel = document.getElementById('front-hint-btn-label');
 
       const backMiniImg = document.getElementById('back-mini-img');
       const backMeaning = document.getElementById('back-meaning');
@@ -3808,6 +3988,80 @@
         });
       }
 
+      function buildMaskedEnglish(word, step) {
+        // Never leak the complete word: always leave at least 1 letter masked
+        const chars = word.split('');
+        const letterIndices = [];
+        chars.forEach((ch, idx) => {
+          if (ch !== ' ') letterIndices.push(idx);
+        });
+        const totalLetters = letterIndices.length;
+        const maxSafeReveal = Math.max(1, totalLetters - 1);
+        const revealCount = step === 1
+          ? 1
+          : Math.min(maxSafeReveal, Math.max(2, Math.ceil(totalLetters * 0.5)));
+        const revealedSet = new Set(letterIndices.slice(0, revealCount));
+        return chars
+          .map((ch, idx) => {
+            if (ch === ' ') return '  ';
+            return revealedSet.has(idx) ? ch : '_';
+          })
+          .join(' ');
+      }
+
+      function buildMaskedKana(kana, step) {
+        // Never leak the complete kana: always leave at least 1 mora masked
+        const morae = splitKanaTiles(kana);
+        const total = morae.length;
+        const maxSafeReveal = Math.max(1, total - 1);
+        const revealCount = step === 1
+          ? 1
+          : Math.min(maxSafeReveal, Math.max(1, Math.ceil(total * 0.5)));
+        return morae
+          .map((m, idx) => (idx < revealCount ? m : '○'))
+          .join(' ');
+      }
+
+      function renderFrontHint(card) {
+        if (!card || recHintStep === 0) {
+          frontHintBoxEl.classList.remove('visible');
+          frontHintBoxEl.innerHTML = '';
+          frontHintBtn.disabled = false;
+          frontHintBtnLabel.textContent = '给点提示';
+          return;
+        }
+
+        const enMask = buildMaskedEnglish(card.en.word, recHintStep);
+        const jaMask = buildMaskedKana(card.ja.kana, recHintStep);
+        const enLettersCount = card.en.word.replace(/\s+/g, '').length;
+        const jaMoraCount = splitKanaTiles(card.ja.kana).length;
+
+        const enExtra = recHintStep >= 2 ? `共 ${enLettersCount} 字母` : '';
+        const jaExtra = recHintStep >= 2 ? `${card.ja.pos} · ${card.ja.level}` : `${jaMoraCount} 拍`;
+
+        frontHintBoxEl.innerHTML = `
+          <div class="front-hint-row">
+            <span class="front-hint-tag en">EN</span>
+            <span class="front-hint-mask">${escapeHtml(enMask)}</span>
+            ${enExtra ? `<span class="front-hint-extra">${escapeHtml(enExtra)}</span>` : ''}
+          </div>
+          <div class="front-hint-row">
+            <span class="front-hint-tag ja">JA</span>
+            <span class="front-hint-mask">${escapeHtml(jaMask)}</span>
+            <span class="front-hint-extra">${escapeHtml(jaExtra)}</span>
+          </div>
+        `;
+        frontHintBoxEl.classList.add('visible');
+
+        if (recHintStep === 1) {
+          frontHintBtn.disabled = false;
+          frontHintBtnLabel.textContent = '再多点提示 (1/2)';
+        } else {
+          frontHintBtn.disabled = true;
+          frontHintBtnLabel.textContent = '提示已展开 (2/2)';
+        }
+      }
+
       function renderRecognizeCard(animate) {
         if (recIndex >= recQueue.length) {
           showRecognizeSummary();
@@ -3818,6 +4072,7 @@
         const card = CARD_MAP[entry.id];
 
         recFlipped = false;
+        recHintStep = 0;
         flashcard.classList.remove('is-flipped');
         if (animate) {
           flashcard.classList.remove('card-enter');
@@ -3825,9 +4080,11 @@
           flashcard.classList.add('card-enter');
         }
 
-        // Front: Pure image only
+        // Front: Photo + Chinese cue + task prompt + reset progressive hint
         loadPhoto(frontImg, frontPhotoBox, card.imageUrl, card.meaning);
         retryBadge.classList.toggle('visible', Boolean(entry.isRetry));
+        frontMeaningEl.textContent = card.meaning;
+        renderFrontHint(card);
 
         // Back ①: Mini photo + Chinese meaning (once)
         backMiniImg.src = card.imageUrl;
@@ -4439,6 +4696,24 @@
       });
 
       flipBtn.addEventListener('click', flipToBack);
+
+      cardFrontEl.addEventListener('click', () => {
+        if (!recFlipped) flipToBack();
+      });
+      cardFrontEl.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && !recFlipped) {
+          e.preventDefault();
+          flipToBack();
+        }
+      });
+
+      frontHintBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const entry = recQueue[recIndex];
+        if (!entry || recFlipped || recHintStep >= 2) return;
+        recHintStep += 1;
+        renderFrontHint(CARD_MAP[entry.id]);
+      });
 
       btnAgain.addEventListener('click', () => handleRate('again'));
       btnHard.addEventListener('click', () => handleRate('hard'));
