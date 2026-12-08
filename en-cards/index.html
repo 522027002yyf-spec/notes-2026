@@ -2073,26 +2073,38 @@
 
     .sent-chunk-flow {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: wrap;
       gap: 8px;
       padding: 4px 0 2px;
     }
 
     .sent-chunk {
-      display: flex;
+      display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      width: 100%;
-      gap: 3px;
-      padding: 10px 13px;
-      border-radius: 13px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      gap: 2px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(66, 133, 244, 0.13);
+      border: none;
       text-align: left;
     }
 
+    .sent-chunk-flow .sent-chunk:nth-child(4n+2) {
+      background: rgba(52, 168, 83, 0.15);
+    }
+
+    .sent-chunk-flow .sent-chunk:nth-child(4n+3) {
+      background: rgba(251, 188, 4, 0.20);
+    }
+
+    .sent-chunk-flow .sent-chunk:nth-child(4n+4) {
+      background: rgba(234, 67, 53, 0.12);
+    }
+
     .sent-chunk-text {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.45;
       color: var(--text);
@@ -2112,6 +2124,10 @@
       line-height: 1.35;
       color: var(--text-muted);
       width: 100%;
+    }
+
+    .lang-section .sent-en-note {
+      margin-top: 10px;
     }
 
     .sent-en-note {
@@ -3589,10 +3605,7 @@
               </div>
             </div>
             <div class="sent-chunk-flow" id="sdetail-en-chunks"></div>
-          </div>
-
-          <!-- English Grammar Note -->
-          <div class="sent-en-note" id="sdetail-en-note" hidden>
+            <div class="sent-en-note" id="sdetail-en-note" hidden>
             <div class="sent-en-note-head">
               <span class="sent-en-note-badge">英语讲解</span>
             </div>
@@ -3607,6 +3620,8 @@
             </div>
             <div class="sent-sub-examples" id="sdetail-sub-examples"></div>
           </div>
+          </div>
+
 
           <!-- Sentence Tip -->
           <div class="tip-bar">
@@ -3751,10 +3766,7 @@
                   </div>
                 </div>
                 <div class="sent-chunk-flow" id="sent-en-chunks"></div>
-              </div>
-
-              <!-- English Grammar Note -->
-              <div class="sent-en-note" id="sent-en-note" hidden>
+                <div class="sent-en-note" id="sent-en-note" hidden>
                 <div class="sent-en-note-head">
                   <span class="sent-en-note-badge">英语讲解</span>
                 </div>
@@ -3769,6 +3781,8 @@
                 </div>
                 <div class="sent-sub-examples" id="sent-sub-examples"></div>
               </div>
+              </div>
+
 
               <!-- Sentence Tip -->
               <div class="tip-bar">
