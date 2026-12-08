@@ -3420,8 +3420,12 @@
         }
       }
 
-      async function speakEnglishExample(sentence, btnEl) {
+      async function speakEnglishExample(sentence, btnEl, wordId) {
         if (!sentence) return;
+        if (wordId) {
+          await playLocalMp3(`examples/${wordId}.mp3`, btnEl, sentence, 'en-US');
+          return;
+        }
         stopAllAudio();
         const myToken = playToken;
         if (btnEl) {
@@ -4410,7 +4414,7 @@
 
       enExSpeakBtn.addEventListener('click', () => {
         const entry = recQueue[recIndex];
-        if (entry) speakEnglishExample(CARD_MAP[entry.id].en.example, enExSpeakBtn);
+        if (entry) speakEnglishExample(CARD_MAP[entry.id].en.example, enExSpeakBtn, entry.id);
       });
 
       slowReadBtn.addEventListener('click', () => {
