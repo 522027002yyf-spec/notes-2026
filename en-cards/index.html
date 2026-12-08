@@ -2323,6 +2323,96 @@
       }
     }
 
+    /* ===== Phoneme Video Panel (美式发音示范视频) ===== */
+    .pvideo-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .pvideo-panel[hidden] {
+      display: none;
+    }
+
+    .pvideo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pvideo-info {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .pvideo-ipa {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Noto Sans", sans-serif;
+    }
+
+    .pvideo-word {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pvideo-close {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pvideo-close:active {
+      transform: scale(0.96);
+    }
+
+    @media (hover: hover) {
+      .pvideo-close:hover {
+        background: var(--surface-3);
+        color: var(--text);
+      }
+    }
+
+    .pvideo-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-2);
+    }
+
+    .pvideo-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     /* ===== Phoneme Tips Section (发音技巧 · 口型图 + 一句话讲解) ===== */
     .ptips-section {
       display: flex;
@@ -2372,10 +2462,20 @@
       justify-content: center;
       background: var(--tip-bg);
       border-color: var(--tip-border);
+      padding: 14px 16px;
+      gap: 6px;
+    }
+
+    .ptips-title {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 800;
+      color: var(--tip-title);
     }
 
     .ptips-card.is-text-only .ptips-text {
-      padding: 14px 16px;
+      padding: 0;
       color: var(--tip-text);
     }
 
@@ -2848,13 +2948,23 @@
     <!-- View 7: Phoneme Chart View (纯查阅板块，无 SRS / 无 localStorage) -->
     <main class="view" id="view-phonemes" aria-label="英语音标图">
       <div class="pchart-wrap" id="phoneme-chart-container"></div>
+      <section class="pvideo-panel" id="phoneme-video-panel" hidden aria-label="美式发音示范视频">
+        <div class="pvideo-head">
+          <div class="pvideo-info">
+            <span class="pvideo-ipa" id="phoneme-video-ipa"></span>
+            <span class="pvideo-word" id="phoneme-video-word"></span>
+          </div>
+          <button class="pvideo-close" id="phoneme-video-close" type="button" aria-label="关闭视频">关闭</button>
+        </div>
+        <div class="pvideo-frame-wrap" id="phoneme-video-frame-wrap"></div>
+      </section>
       <section class="ptips-section" id="phoneme-tips-section" aria-label="发音技巧">
         <div class="pchart-sec-head">
           <div class="pchart-sec-title-wrap">
             <h2 class="pchart-sec-title">发音技巧</h2>
             <span class="pchart-sec-note">口型图 · 区分易混音</span>
           </div>
-          <span class="pchart-sec-count">7</span>
+          <span class="pchart-sec-count">8</span>
         </div>
         <div class="ptips-grid">
           <article class="ptips-card">
@@ -2882,6 +2992,10 @@
           </article>
           <article class="ptips-card is-text-only">
             <p class="ptips-text">双元音是从一个音滑到另一个音，前重后轻：eɪ / aɪ / ɔɪ 滑向 ɪ，əʊ / aʊ 滑向 ʊ，ɪə / eə / ʊə 滑向 ə。</p>
+          </article>
+          <article class="ptips-card is-text-only is-wide">
+            <h3 class="ptips-title">美式读法提醒</h3>
+            <p class="ptips-text">这张图按美式发音：lot 里的 ɒ 和 father 里的 ɑː 是同一个音 /ɑ/；here、hair、tour 词尾要带上卷舌的 r 音；bird 是带 r 的 ɜr；show 读 oʊ。点音标格下面的视频就是美式示范，跟着视频的口型练。</p>
           </article>
         </div>
       </section>
@@ -6356,7 +6470,7 @@
 
         if (deck === 'phonemes') {
           brandTitleEl.textContent = '英语音标图';
-          dailySummaryText.innerHTML = '英式 RP · <strong>44</strong> 音 · 点击发音';
+          dailySummaryText.innerHTML = '美式发音 · <strong>44</strong> 音 · 点击发音';
           wordModeTabs.style.display = 'none';
           progressRow.style.display = 'none';
           Object.values(views).forEach(el => el.classList.remove('active'));
@@ -6366,6 +6480,7 @@
           viewPhonemes.classList.add('active');
           window.scrollTo({ top: 0, behavior: 'auto' });
         } else if (deck === 'sentences') {
+          closePhonemeVideo();
           viewPhonemes.classList.remove('active');
           brandTitleEl.textContent = '英日双语句子卡';
           wordModeTabs.style.display = 'none';
@@ -6376,6 +6491,7 @@
             renderSentenceCard(false);
           }
         } else {
+          closePhonemeVideo();
           viewPhonemes.classList.remove('active');
           brandTitleEl.textContent = '英日双语词卡';
           wordModeTabs.style.display = 'grid';
@@ -6474,10 +6590,94 @@
         }
       ];
 
+      const PHONEME_VIDEOS = {
+        // 单元音
+        'iː': 'PIu5WDIco0I',
+        'ɪ': 'Ok_HG-0lNCA',
+        'ʊ': 'moLTR-dLQQY',
+        'uː': 'lkM6CKBM2ns',
+        'e': 'OLG3cCLcNiI',
+        'ə': 'm1mDSUSwNls',
+        'ɜː': '6ppOrwjvslc',
+        'ɔː': 'ZbDrxmP4_S4',
+        'æ': 'mynucZiy-Ug',
+        'ʌ': 'X1utTZqC3AI',
+        'ɑː': 'x6E2L2vLH78',
+        'ɒ': 'R5CY1UniS68',
+        // 双元音
+        'ɪə': 'X0bkG5ZfzH4',
+        'eɪ': '0RXzfRcjk-s',
+        'ʊə': 'ZJnrTGH3aXo',
+        'ɔɪ': 'ZfjPBN22mK8',
+        'əʊ': '4kPJLHiiGdU',
+        'eə': 'ZjurI7xtCjE',
+        'aɪ': '8uD-GuuSgyk',
+        'aʊ': '-V690OA75bA',
+        // 辅音
+        'p': 'V_n_rUKQSew',
+        'b': 'LbCOXRz7Uf8',
+        't': 'mLlotV_0dRI',
+        'd': 'N73xPe0x79g',
+        'tʃ': 'WoyI_omRpcw',
+        'dʒ': 'zJJ3hhHtjtI',
+        'k': 'zxrveu6yu6E',
+        'ɡ': 'vP5XKYvxe0Q',
+        'f': '05f62-73nrY',
+        'v': 'U5Oro6v0klg',
+        'θ': 'qC0l6GQZtM4',
+        'ð': 'EZb_EWVCUoE',
+        's': '6hWPXaPXrnQ',
+        'z': 'ky7Jh9Bbjts',
+        'ʃ': 'wINb4HFguck',
+        'ʒ': 'k8ImSmVOSVA',
+        'm': 'tkiN8BsBEfA',
+        'n': '1eyr7O4TFmI',
+        'ŋ': '5xVq8T88oJw',
+        'h': 'dV6At0g4n78',
+        'l': 'JamM8TgB_AA',
+        'r': 'q5a2-KuHkBU',
+        'w': 'nMB5mX_PGHQ',
+        'j': '1G8SCotE2yg'
+      };
+
       const deckPhonemesBtn = document.getElementById('deck-phonemes-btn');
       const viewPhonemes = document.getElementById('view-phonemes');
       const phonemeChartContainer = document.getElementById('phoneme-chart-container');
+      const phonemeVideoPanel = document.getElementById('phoneme-video-panel');
+      const phonemeVideoIpa = document.getElementById('phoneme-video-ipa');
+      const phonemeVideoWord = document.getElementById('phoneme-video-word');
+      const phonemeVideoClose = document.getElementById('phoneme-video-close');
+      const phonemeVideoFrameWrap = document.getElementById('phoneme-video-frame-wrap');
+      let phonemeVideoIframe = null;
       let phonemeChartRendered = false;
+
+      function openPhonemeVideo(ipa, word) {
+        const videoId = PHONEME_VIDEOS[ipa];
+        if (!videoId) return;
+        phonemeVideoIpa.textContent = ipa;
+        phonemeVideoWord.textContent = word;
+        if (!phonemeVideoIframe) {
+          phonemeVideoIframe = document.createElement('iframe');
+          phonemeVideoIframe.className = 'pvideo-iframe';
+          phonemeVideoIframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          phonemeVideoIframe.referrerPolicy = 'strict-origin-when-cross-origin';
+          phonemeVideoIframe.allowFullscreen = true;
+          phonemeVideoFrameWrap.appendChild(phonemeVideoIframe);
+        }
+        phonemeVideoIframe.title = `${ipa} (${word}) 美式发音示范视频`;
+        phonemeVideoIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1&mute=0`;
+        phonemeVideoPanel.hidden = false;
+      }
+
+      function closePhonemeVideo() {
+        phonemeVideoPanel.hidden = true;
+        if (phonemeVideoIframe) {
+          phonemeVideoIframe.src = 'about:blank';
+          phonemeVideoIframe.removeAttribute('src');
+        }
+      }
+
+      phonemeVideoClose.addEventListener('click', closePhonemeVideo);
 
       function renderPhonemeChartOnce() {
         if (phonemeChartRendered) return;
@@ -6493,6 +6693,8 @@
                 class="pchart-cell"
                 type="button"
                 data-file="${escapeHtml(item.file)}"
+                data-ipa="${escapeHtml(item.ipa)}"
+                data-word="${escapeHtml(item.word)}"
                 aria-label="播放音标 ${escapeHtml(item.ipa)}，例词 ${escapeHtml(item.word)} ${escapeHtml(item.zh)}"
               >
                 <span class="pchart-ipa">${escapeHtml(item.ipa)}</span>
@@ -6528,8 +6730,14 @@
         const cell = e.target.closest('.pchart-cell');
         if (!cell) return;
         const file = cell.dataset.file;
-        if (!file) return;
-        playSentenceMp3(`${PHONEME_CHART_AUDIO_BASE}${file}`, cell, 1.0);
+        if (file) {
+          playSentenceMp3(`${PHONEME_CHART_AUDIO_BASE}${file}`, cell, 1.0);
+        }
+        const ipa = cell.dataset.ipa;
+        const word = cell.dataset.word || '';
+        if (ipa) {
+          openPhonemeVideo(ipa, word);
+        }
       });
 
       // Deck Switch & Sentence Deck Event Listeners
