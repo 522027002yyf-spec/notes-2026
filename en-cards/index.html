@@ -147,6 +147,7 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
+      overflow-x: clip;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Hiragino Sans", "PingFang SC", "Helvetica Neue", sans-serif;
@@ -391,6 +392,70 @@
       perspective: 1500px;
     }
 
+    .card-swipe-wrap {
+      position: relative;
+      width: 100%;
+      touch-action: pan-y;
+      will-change: transform, opacity;
+    }
+
+    .card-swipe-wrap img {
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+
+    .card-swipe-wrap.is-swiping {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grabbing;
+    }
+
+    .card-swipe-wrap.is-swiping .card-front:active {
+      transform: none;
+    }
+
+    .card-swipe-wrap.swipe-enter-right {
+      animation: cardSwipeInRight 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-swipe-wrap.swipe-enter-left {
+      animation: cardSwipeInLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardSwipeInRight {
+      from { opacity: 0; transform: translate3d(56px, 0, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    @keyframes cardSwipeInLeft {
+      from { opacity: 0; transform: translate3d(-56px, 0, 0) scale(0.97); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .swipe-good-badge {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.92);
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--success);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.34);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .swipe-good-badge.is-ready {
+      transform: translateX(-50%) scale(1.04);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.46);
+    }
+
     .card-inner {
       display: grid;
       grid-template-columns: 1fr;
@@ -398,6 +463,10 @@
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-inner.no-flip-transition {
+      transition: none !important;
     }
 
     .card-inner.is-flipped {
@@ -2299,8 +2368,10 @@
     <!-- View 1: Recognize Mode -->
     <main class="view active" id="view-recognize">
       <div class="study-stage">
-        <div class="card-scene">
-          <div class="card-inner" id="flashcard">
+        <div class="card-scene" id="rec-card-scene">
+          <div class="card-swipe-wrap" id="rec-card-swipe">
+            <div class="swipe-good-badge" id="swipe-good-badge" aria-hidden="true">✓ 认识</div>
+            <div class="card-inner" id="flashcard">
             <!-- Front: Photo + Chinese cue + task prompt + progressive hint + tap-to-flip -->
             <section class="card-face card-front" id="card-front" role="button" tabindex="0" aria-label="词卡正面，点击翻看答案">
               <div class="photo-box" id="front-photo-box">
@@ -2450,6 +2521,7 @@
                 </div>
               </div>
             </section>
+            </div>
           </div>
         </div>
 
@@ -4302,6 +4374,8 @@
       const progressFill = document.getElementById('progress-fill');
       const progressCount = document.getElementById('progress-count');
 
+      const recCardSwipe = document.getElementById('rec-card-swipe');
+      const swipeGoodBadge = document.getElementById('swipe-good-badge');
       const flashcard = document.getElementById('flashcard');
       const cardFrontEl = document.getElementById('card-front');
       const frontPhotoBox = document.getElementById('front-photo-box');
@@ -4437,6 +4511,7 @@
 
       function switchTab(mode) {
         stopAllAudio();
+        resetRecognizeSwipeVisual();
         if (spellAutoTimer) {
           clearTimeout(spellAutoTimer);
           spellAutoTimer = null;
@@ -4607,8 +4682,31 @@
         }
       }
 
-      function renderRecognizeCard(animate) {
+      let recSwipeAnimating = false;
+      let recSwipeCommitTimer = null;
+      let recSuppressFrontClickUntil = 0;
+
+      function resetRecognizeSwipeVisual() {
+        if (recSwipeCommitTimer) {
+          clearTimeout(recSwipeCommitTimer);
+          recSwipeCommitTimer = null;
+        }
+        recSwipeAnimating = false;
+        if (recCardSwipe) {
+          recCardSwipe.classList.remove('is-swiping', 'swipe-enter-right', 'swipe-enter-left');
+          recCardSwipe.style.transition = '';
+          recCardSwipe.style.transform = '';
+          recCardSwipe.style.opacity = '';
+        }
+        if (swipeGoodBadge) {
+          swipeGoodBadge.style.opacity = '0';
+          swipeGoodBadge.classList.remove('is-ready');
+        }
+      }
+
+      function renderRecognizeCard(animate, swipeDir = 0) {
         if (recIndex >= recQueue.length) {
+          resetRecognizeSwipeVisual();
           showRecognizeSummary();
           return;
         }
@@ -4616,13 +4714,26 @@
         const entry = recQueue[recIndex];
         const card = CARD_MAP[entry.id];
 
+        resetRecognizeSwipeVisual();
         recFlipped = false;
         recHintStep = 0;
-        flashcard.classList.remove('is-flipped');
-        if (animate) {
-          flashcard.classList.remove('card-enter');
+
+        if (swipeDir !== 0) {
+          // 从正面或背面滑走后切新卡：无翻转过渡地回到正面，避免背面切卡出现 3D 翻转残影
+          flashcard.classList.add('no-flip-transition');
+          flashcard.classList.remove('is-flipped', 'card-enter');
           void flashcard.offsetWidth;
-          flashcard.classList.add('card-enter');
+          flashcard.classList.remove('no-flip-transition');
+
+          const enterClass = swipeDir < 0 ? 'swipe-enter-right' : 'swipe-enter-left';
+          recCardSwipe.classList.add(enterClass);
+        } else {
+          flashcard.classList.remove('is-flipped');
+          if (animate) {
+            flashcard.classList.remove('card-enter');
+            void flashcard.offsetWidth;
+            flashcard.classList.add('card-enter');
+          }
         }
 
         // Front: Photo + Chinese cue + task prompt + reset progressive hint
@@ -4711,8 +4822,9 @@
         }
       }
 
-      function handleRate(rating) {
-        if (!recFlipped || recIndex >= recQueue.length) return;
+      function handleRate(rating, options = {}) {
+        const { allowUnflipped = false, swipeDir = 0 } = options;
+        if ((!recFlipped && !allowUnflipped) || recIndex >= recQueue.length) return;
         stopAllAudio();
         const entry = recQueue[recIndex];
         const id = entry.id;
@@ -4730,9 +4842,10 @@
 
         recIndex += 1;
         if (recIndex >= recQueue.length) {
+          resetRecognizeSwipeVisual();
           showRecognizeSummary();
         } else {
-          renderRecognizeCard(true);
+          renderRecognizeCard(true, swipeDir);
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
@@ -5243,8 +5356,155 @@
       flipBtn.addEventListener('click', flipToBack);
 
       cardFrontEl.addEventListener('click', () => {
+        if (Date.now() < recSuppressFrontClickUntil || recSwipeAnimating) return;
         if (!recFlipped) flipToBack();
       });
+
+      // 词卡认词模式：左右滑动标「认识」并翻到下一张（正反面均支持）
+      (function initRecognizeSwipe() {
+        if (!recCardSwipe) return;
+
+        let activePointerId = null;
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let lastDx = 0;
+        let axis = null; // 'x' | 'y' | null
+
+        const LOCK_X_PX = 12;
+        const LOCK_Y_PX = 10;
+
+        function getCommitThreshold() {
+          const w = recCardSwipe.offsetWidth || 360;
+          return Math.min(96, Math.max(68, w * 0.24));
+        }
+
+        function isInteractiveTarget(target) {
+          if (!target || typeof target.closest !== 'function') return false;
+          return Boolean(target.closest('button, a, input, textarea, select, .phoneme-chip, .furi-btn'));
+        }
+
+        function snapBack() {
+          recCardSwipe.classList.remove('is-swiping');
+          recCardSwipe.style.transition = 'transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+          recCardSwipe.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+          recCardSwipe.style.opacity = '1';
+          if (swipeGoodBadge) {
+            swipeGoodBadge.style.opacity = '0';
+            swipeGoodBadge.classList.remove('is-ready');
+          }
+        }
+
+        recCardSwipe.addEventListener('dragstart', e => {
+          e.preventDefault();
+        });
+
+        recCardSwipe.addEventListener('pointerdown', e => {
+          if (recSwipeAnimating) return;
+          if (currentMode !== 'recognize' || recIndex >= recQueue.length) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (isInteractiveTarget(e.target)) return;
+
+          activePointerId = e.pointerId;
+          startX = e.clientX;
+          startY = e.clientY;
+          startTime = Date.now();
+          lastDx = 0;
+          axis = null;
+        });
+
+        recCardSwipe.addEventListener('pointermove', e => {
+          if (activePointerId === null || e.pointerId !== activePointerId) return;
+
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+
+          if (axis === null) {
+            if (Math.abs(dy) >= LOCK_Y_PX && Math.abs(dy) > Math.abs(dx) * 1.15) {
+              // 纵向手势：交由页面正常上下滚动
+              axis = 'y';
+              activePointerId = null;
+              return;
+            }
+            if (Math.abs(dx) >= LOCK_X_PX && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              axis = 'x';
+              recCardSwipe.classList.add('is-swiping');
+              recCardSwipe.classList.remove('swipe-enter-right', 'swipe-enter-left');
+              recCardSwipe.style.transition = 'none';
+              try {
+                recCardSwipe.setPointerCapture(e.pointerId);
+              } catch (_) {}
+            } else {
+              return;
+            }
+          }
+
+          if (axis !== 'x') return;
+
+          lastDx = dx;
+          const rot = Math.max(-10, Math.min(10, dx * 0.035));
+          recCardSwipe.style.transform = `translate3d(${dx}px, 0, 0) rotate(${rot}deg)`;
+
+          if (swipeGoodBadge) {
+            const threshold = getCommitThreshold();
+            const ratio = Math.min(1, Math.abs(dx) / threshold);
+            swipeGoodBadge.style.opacity = String(Math.max(0, (ratio - 0.15) / 0.85));
+            swipeGoodBadge.classList.toggle('is-ready', Math.abs(dx) >= threshold);
+          }
+        });
+
+        function finishPointer(e, isCancel) {
+          if (activePointerId === null || e.pointerId !== activePointerId) return;
+          const wasHorizontal = axis === 'x';
+          const dx = lastDx;
+          const dt = Math.max(1, Date.now() - startTime);
+
+          activePointerId = null;
+          axis = null;
+          lastDx = 0;
+
+          if (!wasHorizontal) return;
+
+          // 阻止滑动结束后误触发正面点按翻卡
+          recSuppressFrontClickUntil = Date.now() + 400;
+
+          try {
+            if (recCardSwipe.hasPointerCapture(e.pointerId)) {
+              recCardSwipe.releasePointerCapture(e.pointerId);
+            }
+          } catch (_) {}
+
+          if (isCancel) {
+            snapBack();
+            return;
+          }
+
+          const threshold = getCommitThreshold();
+          const vx = Math.abs(dx) / dt;
+          const shouldCommit = Math.abs(dx) >= threshold || (Math.abs(dx) >= 44 && vx >= 0.45);
+
+          if (!shouldCommit) {
+            snapBack();
+            return;
+          }
+
+          const dir = dx > 0 ? 1 : -1;
+          const exitX = dir * ((recCardSwipe.offsetWidth || 360) + 72);
+          recSwipeAnimating = true;
+          recCardSwipe.classList.remove('is-swiping');
+          recCardSwipe.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+          recCardSwipe.style.transform = `translate3d(${exitX}px, 0, 0) rotate(${dir * 10}deg)`;
+          recCardSwipe.style.opacity = '0';
+
+          recSwipeCommitTimer = setTimeout(() => {
+            recSwipeCommitTimer = null;
+            handleRate('good', { allowUnflipped: true, swipeDir: dir });
+          }, 240);
+        }
+
+        recCardSwipe.addEventListener('pointerup', e => finishPointer(e, false));
+        recCardSwipe.addEventListener('pointercancel', e => finishPointer(e, true));
+      })();
       cardFrontEl.addEventListener('keydown', e => {
         if ((e.key === 'Enter' || e.key === ' ') && !recFlipped) {
           e.preventDefault();
