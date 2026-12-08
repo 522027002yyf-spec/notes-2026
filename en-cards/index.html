@@ -2710,7 +2710,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-width: 88%;
+      max-width: 98%;
     }
 
     .chat-msg.is-me {
@@ -2723,8 +2723,20 @@
       align-items: flex-start;
     }
 
+    .chat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .chat-msg.is-me .chat-row {
+      flex-direction: row-reverse;
+    }
+
     .chat-bubble {
-      width: 100%;
+      flex: 0 1 auto;
+      min-width: 0;
       min-height: 70px;
       padding: 11px 13px;
       display: flex;
@@ -2733,6 +2745,65 @@
       text-align: left;
       box-shadow: var(--shadow-sm);
       transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chat-audio-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .chat-audio-btn {
+      min-width: 44px;
+      min-height: 36px;
+      padding: 0 8px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-surface);
+      color: var(--ds-text-sub);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      transition: transform 0.12s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .chat-audio-btn.is-ja {
+      background: var(--ds-ja-sec-bg);
+      border-color: var(--ds-ja-sec-border);
+      color: var(--ds-ja-pill-text);
+    }
+
+    .chat-audio-btn.is-en {
+      background: var(--ds-en-sec-bg);
+      border-color: var(--ds-en-sec-border);
+      color: var(--ds-en-pill-text);
+    }
+
+    .chat-audio-btn:active {
+      transform: scale(0.94);
+    }
+
+    .chat-audio-btn.is-loading,
+    .chat-audio-btn.is-playing {
+      background: var(--ds-accent);
+      border-color: var(--ds-accent);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .chat-audio-btn .audio-wave {
+      height: 11px;
+      gap: 2px;
+    }
+
+    .chat-audio-btn .audio-wave i {
+      width: 2px;
     }
 
     .chat-bubble:active {
@@ -9072,13 +9143,27 @@
           const info = getSentStatusInfo(s.id);
           return `
             <div class="chat-msg ${isMe ? 'is-me' : 'is-other'}">
-              <button class="chat-bubble" type="button" data-sent-id="${escapeHtml(s.id)}" aria-label="${speakerLabel}：${escapeHtml(s.zh)}，点击查看详情">
-                <img class="chat-thumb" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" decoding="async" />
-                <span class="chat-bubble-body">
-                  <span class="chat-zh">${escapeHtml(s.zh)}</span>
-                  <span class="chat-tag">${escapeHtml(tagText)}</span>
-                </span>
-              </button>
+              <div class="chat-row">
+                <button class="chat-bubble" type="button" data-sent-id="${escapeHtml(s.id)}" aria-label="${speakerLabel}：${escapeHtml(s.zh)}，点击查看详情">
+                  <img class="chat-thumb" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" decoding="async" />
+                  <span class="chat-bubble-body">
+                    <span class="chat-zh">${escapeHtml(s.zh)}</span>
+                    <span class="chat-tag">${escapeHtml(tagText)}</span>
+                  </span>
+                </button>
+                <div class="chat-audio-actions" aria-label="快捷听读">
+                  <button class="chat-audio-btn is-ja" type="button" data-sent-id="${escapeHtml(s.id)}" data-lang="ja" aria-label="播放日语音频">
+                    <svg class="audio-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>日</span>
+                  </button>
+                  <button class="chat-audio-btn is-en" type="button" data-sent-id="${escapeHtml(s.id)}" data-lang="en" aria-label="播放英语音频">
+                    <svg class="audio-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span>英</span>
+                  </button>
+                </div>
+              </div>
               <div class="chat-meta">
                 <span>${speakerLabel}</span>
                 <span>·</span>
@@ -9759,6 +9844,15 @@
       chatBackBtn.addEventListener('click', () => openSentenceList(true));
 
       chatStream.addEventListener('click', e => {
+        const audioBtn = e.target.closest('.chat-audio-btn');
+        if (audioBtn) {
+          e.stopPropagation();
+          const s = SENT_MAP[audioBtn.dataset.sentId];
+          if (!s) return;
+          const url = audioBtn.dataset.lang === 'ja' ? getSentJaAudioUrl(s) : getSentEnAudioUrl(s);
+          playSentenceMp3(url, audioBtn, 1.0);
+          return;
+        }
         const bubble = e.target.closest('.chat-bubble');
         if (!bubble) return;
         const id = bubble.dataset.sentId;
