@@ -26,6 +26,10 @@
 
       --ja-accent: #E11D48;
       --ja-soft: rgba(225, 29, 72, 0.10);
+      --ja-border: rgba(225, 29, 72, 0.18);
+
+      --en-tint: #F8FAFF;
+      --ja-tint: #FFF9FA;
 
       --danger: #E11D48;
       --danger-soft: rgba(225, 29, 72, 0.10);
@@ -44,8 +48,12 @@
       --tip-title: #1D4ED8;
       --tip-text: #1E3A8A;
 
-      --colloc-bg: rgba(37, 99, 235, 0.12);
-      --colloc-text: #1D4ED8;
+      --ja-tip-bg: #FFF1F4;
+      --ja-tip-border: rgba(225, 29, 72, 0.16);
+      --ja-tip-text: #9F1239;
+
+      --colloc-bg: rgba(225, 29, 72, 0.12);
+      --colloc-text: #BE123C;
 
       --shadow-card:
         0 1px 2px rgba(15, 23, 42, 0.04),
@@ -87,6 +95,10 @@
 
         --ja-accent: #FB7185;
         --ja-soft: rgba(251, 113, 133, 0.16);
+        --ja-border: rgba(251, 113, 133, 0.28);
+
+        --en-tint: rgba(59, 130, 246, 0.06);
+        --ja-tint: rgba(251, 113, 133, 0.06);
 
         --danger: #FB7185;
         --danger-soft: rgba(251, 113, 133, 0.16);
@@ -105,8 +117,12 @@
         --tip-title: #93C5FD;
         --tip-text: #DBEAFE;
 
-        --colloc-bg: rgba(96, 165, 250, 0.22);
-        --colloc-text: #93C5FD;
+        --ja-tip-bg: rgba(251, 113, 133, 0.13);
+        --ja-tip-border: rgba(251, 113, 133, 0.26);
+        --ja-tip-text: #FFE4E6;
+
+        --colloc-bg: rgba(251, 113, 133, 0.22);
+        --colloc-text: #FDA4AF;
 
         --shadow-card:
           0 1px 0 rgba(255, 255, 255, 0.06) inset,
@@ -159,13 +175,13 @@
       max-width: 440px;
       min-height: 100dvh;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* ===== Top Header & Scope Bar ===== */
+    /* ===== Top Header ===== */
     .topbar {
       display: flex;
       flex-direction: column;
@@ -173,60 +189,49 @@
       flex-shrink: 0;
     }
 
-    .scope-row {
+    .brand-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    .scope-tabs {
+    .daily-summary-pill {
       flex: 1;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--surface-2);
-      padding: 4px;
-      border-radius: 16px;
-      border: 1px solid var(--border);
-      gap: 4px;
-    }
-
-    .scope-btn {
       min-height: 44px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .scope-btn:active {
-      transform: scale(0.97);
-    }
-
-    .scope-btn.active {
-      background: var(--surface);
-      color: var(--text);
+      justify-content: space-between;
+      gap: 8px;
       box-shadow: var(--shadow-sm);
     }
 
-    .scope-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
 
-    .scope-dot.en { background: var(--primary); }
-    .scope-dot.ja { background: var(--ja-accent); }
-    .scope-dot.today { background: var(--success); }
+    .daily-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-meta strong {
+      color: var(--text);
+      font-weight: 800;
+    }
 
     .settings-icon-btn {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 15px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -236,70 +241,11 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: transform 0.14s ease, color 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .settings-icon-btn:active {
       transform: scale(0.94);
-    }
-
-    /* Daily Dashboard Strip */
-    .daily-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .daily-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
-      text-align: left;
-      transition: transform 0.12s ease, border-color 0.2s ease;
-    }
-
-    .daily-pill:active {
-      transform: scale(0.98);
-    }
-
-    .daily-pill.is-focus {
-      border-color: var(--primary);
-    }
-
-    .daily-pill.is-focus.ja {
-      border-color: var(--ja-accent);
-    }
-
-    .daily-lang {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 7px;
-      flex-shrink: 0;
-    }
-
-    .daily-lang.en { background: var(--primary-soft); color: var(--primary); }
-    .daily-lang.ja { background: var(--ja-soft); color: var(--ja-accent); }
-
-    .daily-meta {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .daily-meta strong {
-      color: var(--text);
-      font-weight: 800;
     }
 
     /* Mode Tabs */
@@ -316,7 +262,7 @@
     .seg-btn {
       min-height: 44px;
       border-radius: 11px;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-muted);
       transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
@@ -371,6 +317,7 @@
     .view {
       display: none;
       flex-direction: column;
+      flex: 1;
     }
 
     .view.active {
@@ -383,7 +330,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ===== Audio Playback Visual Feedback ===== */
+    /* ===== Audio Wave Animation ===== */
     .audio-wave {
       display: none;
       align-items: center;
@@ -431,11 +378,12 @@
       50% { opacity: 0.68; }
     }
 
-    /* ===== Recognize View (Grid-Stacked 3D Flip) ===== */
+    /* ===== Recognize View (Unified Bilingual Card) ===== */
     .study-stage {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      flex: 1;
     }
 
     .card-scene {
@@ -449,7 +397,7 @@
       width: 100%;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
-      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-inner.is-flipped {
@@ -478,34 +426,37 @@
       flex-direction: column;
     }
 
+    /* Front: Pure photo only! */
     .card-front {
       transform: rotateY(0deg);
-      padding: 16px;
-      gap: 14px;
-      justify-content: space-between;
+      padding: 14px;
+      align-self: start;
       pointer-events: auto;
     }
 
+    /* Back: Rich vertically-stacked bilingual layout */
     .card-back {
       transform: rotateY(180deg);
-      padding: 22px 18px 20px;
+      padding: 16px;
       gap: 14px;
       pointer-events: none;
+      display: none;
     }
 
     .card-inner.is-flipped .card-front {
       pointer-events: none;
+      display: none;
     }
 
     .card-inner.is-flipped .card-back {
       pointer-events: auto;
+      display: flex;
     }
 
-    /* Fixed-height photo box */
     .photo-box {
       position: relative;
       width: 100%;
-      height: 290px;
+      height: 310px;
       flex-shrink: 0;
       border-radius: var(--radius-xl);
       overflow: hidden;
@@ -556,37 +507,17 @@
       display: flex;
     }
 
-    .card-badges-overlay {
+    .retry-badge {
       position: absolute;
       top: 12px;
-      left: 12px;
       right: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .lang-corner-badge {
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(225, 29, 72, 0.90);
       color: #FFFFFF;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      letter-spacing: 0.02em;
-    }
-
-    .retry-badge {
-      background: rgba(225, 29, 72, 0.88);
-      color: #FFFFFF;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
       display: none;
     }
@@ -596,121 +527,134 @@
       align-items: center;
     }
 
-    /* Japanese Front Word + 3-state Furigana Switch */
-    .ja-front-panel {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 4px 0 0;
-    }
-
-    .ja-front-panel.visible {
+    /* ===== Back Section 1: Small Thumbnail + Chinese Meaning (once) ===== */
+    .back-hero {
       display: flex;
-    }
-
-    .ja-front-word {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.4;
-      color: var(--text);
-      letter-spacing: 0.02em;
-      text-align: center;
-    }
-
-    .ja-front-word ruby rt {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-    }
-
-    .furigana-switch {
-      display: inline-grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: var(--surface-2);
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      gap: 3px;
-    }
-
-    .furi-btn {
-      min-height: 36px;
-      min-width: 60px;
-      padding: 0 10px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .furi-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .front-audio-bar {
-      display: flex;
-      justify-content: center;
       align-items: center;
-      padding: 2px 0;
-    }
-
-    .audio-pill-btn {
-      min-height: 52px;
-      min-width: 170px;
-      padding: 0 24px;
-      border-radius: var(--radius-pill);
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 16px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .audio-pill-btn:active {
-      transform: scale(0.95);
-    }
-
-    .audio-pill-btn.is-loading,
-    .audio-pill-btn.is-playing {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-btn);
-    }
-
-    /* Back Face Content */
-    .back-word-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-      padding-bottom: 14px;
+      gap: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
-    .word-line {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      max-width: 100%;
+    .back-mini-img {
+      width: 68px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
     }
 
-    .word-text {
-      font-size: 40px;
+    .back-hero-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .back-zh-meaning {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .back-hero-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* ===== Back Section 2 & 3: EN / JA Language Blocks ===== */
+    .lang-section {
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lang-section.en-sec {
+      background: var(--en-tint);
+    }
+
+    .lang-section.ja-sec {
+      background: var(--ja-tint);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-pill.en {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .lang-pill.ja {
+      background: var(--ja-soft);
+      color: var(--ja-accent);
+    }
+
+    .word-audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .word-head-left {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .en-word-big {
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--text);
+    }
+
+    .ja-word-big {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .ja-word-big ruby rt {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .phonetic-text {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
     .icon-audio-btn {
@@ -726,6 +670,11 @@
       transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease;
     }
 
+    .icon-audio-btn.ja-btn {
+      background: var(--ja-soft);
+      color: var(--ja-accent);
+    }
+
     .icon-audio-btn:active {
       transform: scale(0.92);
     }
@@ -737,26 +686,54 @@
       box-shadow: var(--shadow-btn);
     }
 
-    .phonetic-text {
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.01em;
-      line-height: 1.3;
+    .icon-audio-btn.ja-btn.is-loading,
+    .icon-audio-btn.ja-btn.is-playing {
+      background: var(--ja-accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.35);
     }
 
-    /* Japanese Pitch Accent Visualizer */
-    .ja-pitch-wrap {
-      display: none;
+    /* Furigana 3-state switch inside JA section */
+    .furigana-switch {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .furi-btn {
+      min-height: 32px;
+      padding: 0 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .furi-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Pitch Accent Visualizer */
+    .ja-pitch-row {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 2px;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .ja-pitch-wrap.visible {
+    .ja-pitch-wrap {
       display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .pitch-svg {
@@ -771,53 +748,45 @@
       border-radius: var(--radius-pill);
       background: var(--ja-soft);
       color: var(--ja-accent);
-      letter-spacing: 0.02em;
+    }
+
+    .plain-kana-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     .ja-tags-row {
-      display: none;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    .ja-tags-row.visible {
-      display: inline-flex;
     }
 
     .meta-tag {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: var(--radius-pill);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text-secondary);
       border: 1px solid var(--border);
     }
 
     .meta-tag.jlpt {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--ja-soft);
+      color: var(--ja-accent);
       border-color: transparent;
     }
 
-    .meaning-line {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.35;
-      margin-top: 2px;
-    }
-
+    /* Example Box */
     .example-box {
-      background: var(--surface-2);
-      border-radius: var(--radius-lg);
-      padding: 14px 14px 14px 16px;
+      background: var(--surface);
+      border-radius: 15px;
+      padding: 11px 12px 11px 14px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       border: 1px solid var(--border);
     }
 
@@ -826,11 +795,11 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .example-en {
-      font-size: 16px;
+    .example-main {
+      font-size: 15px;
       font-weight: 600;
       line-height: 1.5;
       color: var(--text);
@@ -845,20 +814,20 @@
     }
 
     .example-zh {
-      font-size: 14px;
+      font-size: 13px;
       line-height: 1.45;
       color: var(--text-muted);
     }
 
-    /* Japanese Verb Conjugation Strip */
+    /* Conjugation Strip */
     .conj-box {
       display: none;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 9px 12px;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .conj-box.visible {
@@ -869,13 +838,12 @@
       font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.03em;
     }
 
     .conj-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 10px;
+      gap: 5px 10px;
       font-size: 13px;
       line-height: 1.4;
       color: var(--text-secondary);
@@ -884,7 +852,7 @@
     .conj-item {
       display: inline-flex;
       align-items: baseline;
-      gap: 4px;
+      gap: 3px;
     }
 
     .conj-k {
@@ -898,35 +866,41 @@
       color: var(--text);
     }
 
+    /* Tip Bar */
     .tip-bar {
       background: var(--tip-bg);
       border: 1px solid var(--tip-border);
       color: var(--tip-text);
-      border-radius: 16px;
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      line-height: 1.55;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.5;
       font-weight: 500;
+    }
+
+    .tip-bar.ja-tip {
+      background: var(--ja-tip-bg);
+      border-color: var(--ja-tip-border);
+      color: var(--ja-tip-text);
     }
 
     .tip-icon {
       flex-shrink: 0;
       margin-top: 2px;
-      color: var(--tip-title);
     }
 
-    /* Phoneme Breakdown Section (English) */
+    /* English Phoneme Breakdown */
     .phoneme-box {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
+      border-radius: 16px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .phoneme-header {
@@ -937,24 +911,23 @@
     }
 
     .phoneme-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
     }
 
     .slow-read-btn {
-      min-height: 44px;
-      padding: 0 14px;
+      min-height: 40px;
+      padding: 0 12px;
       border-radius: var(--radius-pill);
       background: var(--primary-soft);
       color: var(--primary);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
     }
 
@@ -966,14 +939,13 @@
     .slow-read-btn.is-playing {
       background: var(--primary);
       color: #FFFFFF;
-      box-shadow: var(--shadow-btn);
     }
 
     .phoneme-chips {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .phoneme-unit {
@@ -982,7 +954,6 @@
       gap: 4px;
     }
 
-    /* Fix #1: Clear, unmistakable stress mark ˈ */
     .stress-mark {
       display: inline-flex;
       align-items: center;
@@ -1002,18 +973,17 @@
     .phoneme-chip {
       min-width: 44px;
       min-height: 44px;
-      padding: 0 12px;
-      border-radius: 13px;
-      background: var(--surface);
+      padding: 0 11px;
+      border-radius: 12px;
+      background: var(--surface-2);
       border: 1.5px solid var(--border-strong);
-      box-shadow: var(--shadow-sm);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
 
     .phoneme-chip:active {
@@ -1030,22 +1000,20 @@
       background: var(--primary);
       border-color: var(--primary);
       color: #FFFFFF;
-      box-shadow: var(--shadow-btn);
       transform: translateY(-2px);
     }
 
     .phoneme-tip {
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.5;
       color: var(--text-secondary);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-      min-height: 38px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-height: 34px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .phoneme-tip.is-placeholder {
@@ -1053,20 +1021,26 @@
     }
 
     .phoneme-tip-badge {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 2px 8px;
-      border-radius: 8px;
+      padding: 2px 7px;
+      border-radius: 7px;
       flex-shrink: 0;
     }
 
-    /* Action Area */
+    /* ===== Sticky Bottom Action / Rating Bar ===== */
     .action-area {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background: linear-gradient(to bottom, transparent 0%, var(--bg) 18%, var(--bg) 100%);
+      padding: 12px 0 calc(6px + env(safe-area-inset-bottom));
+      margin-top: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .primary-btn {
@@ -1082,7 +1056,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, background 0.18s ease;
     }
 
     .primary-btn:hover {
@@ -1096,27 +1070,27 @@
     .rating-wrap {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .rating-grid {
       width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .rate-btn {
-      min-height: 64px;
-      border-radius: var(--radius-lg);
-      padding: 10px 6px;
+      min-height: 60px;
+      border-radius: 16px;
+      padding: 8px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       border: 1.5px solid transparent;
-      transition: transform 0.14s ease, filter 0.15s ease;
+      transition: transform 0.14s ease;
     }
 
     .rate-btn:active {
@@ -1124,13 +1098,13 @@
     }
 
     .rate-btn .rate-label {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       line-height: 1.2;
     }
 
     .rate-btn .rate-sub {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       opacity: 0.9;
     }
@@ -1155,8 +1129,8 @@
 
     .skip-easy-btn {
       width: 100%;
-      min-height: 46px;
-      border-radius: 14px;
+      min-height: 44px;
+      border-radius: 13px;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-muted);
@@ -1166,7 +1140,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.14s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .skip-easy-btn:active {
@@ -1177,7 +1151,7 @@
     .spell-stage {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .spell-card {
@@ -1188,13 +1162,13 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
       position: relative;
       overflow: hidden;
     }
 
     .spell-photo-wrap {
-      height: 215px;
+      height: 210px;
       border-radius: 20px;
     }
 
@@ -1233,13 +1207,45 @@
       border-color: transparent;
     }
 
+    .spell-lang-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .spell-hint {
       margin: 0;
-      text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
-      line-height: 1.3;
+    }
+
+    .spell-lang-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .spell-lang-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .spell-lang-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
 
     .slots-wrap {
@@ -1248,7 +1254,7 @@
       justify-content: center;
       gap: 7px;
       padding: 4px 2px;
-      min-height: 56px;
+      min-height: 54px;
       align-items: center;
     }
 
@@ -1264,8 +1270,14 @@
       80% { transform: translateX(6px); }
     }
 
+    .slot-word-gap {
+      width: 14px;
+      height: 1px;
+      flex-shrink: 0;
+    }
+
     .letter-slot {
-      min-width: 46px;
+      min-width: 44px;
       height: 50px;
       padding: 0 8px;
       border-radius: 14px;
@@ -1324,7 +1336,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
     }
 
@@ -1344,26 +1356,21 @@
     }
 
     .spell-correct-word {
-      font-size: 19px;
-      letter-spacing: 0.04em;
+      font-size: 18px;
+      letter-spacing: 0.03em;
       font-weight: 800;
       margin-left: 4px;
     }
 
     .retry-pill-btn {
       min-height: 44px;
-      padding: 0 16px;
+      padding: 0 14px;
       border-radius: 12px;
       background: var(--danger);
       color: #FFFFFF;
       font-size: 14px;
       font-weight: 700;
       flex-shrink: 0;
-      transition: transform 0.14s ease;
-    }
-
-    .retry-pill-btn:active {
-      transform: scale(0.95);
     }
 
     .tile-bank {
@@ -1375,9 +1382,9 @@
     }
 
     .letter-tile {
-      min-width: 52px;
+      min-width: 50px;
       height: 52px;
-      padding: 0 14px;
+      padding: 0 13px;
       border-radius: 15px;
       background: var(--tile-bg);
       border: 1.5px solid var(--tile-border);
@@ -1424,14 +1431,13 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.14s ease, background 0.18s ease;
+      transition: transform 0.14s ease;
     }
 
     .ghost-btn:active {
       transform: scale(0.96);
     }
 
-    /* Confetti burst */
     .confetti-layer {
       position: absolute;
       inset: 0;
@@ -1559,13 +1565,13 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 10px 12px;
-      min-height: 76px;
+      min-height: 78px;
       display: flex;
       align-items: center;
       gap: 12px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease;
     }
 
     .word-row:active {
@@ -1573,8 +1579,8 @@
     }
 
     .word-thumb {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 14px;
       object-fit: cover;
       background: var(--surface-2);
@@ -1597,14 +1603,15 @@
     }
 
     .word-row-en {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--text);
     }
 
-    .word-row-ph {
-      font-size: 13px;
-      color: var(--text-muted);
+    .word-row-ja {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ja-accent);
     }
 
     .word-row-bottom {
@@ -1615,7 +1622,7 @@
     }
 
     .word-row-zh {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--text-secondary);
       font-weight: 600;
     }
@@ -1629,27 +1636,12 @@
       color: var(--text-muted);
     }
 
-    .level-tag.due {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
+    .level-tag.due { background: var(--warning-soft); color: var(--warning); }
+    .level-tag.mastered { background: var(--success-soft); color: var(--success); }
+    .level-tag.learning { background: var(--primary-soft); color: var(--primary); }
+    .level-tag.skipped { background: var(--surface-3); color: var(--text-muted); }
 
-    .level-tag.mastered {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .level-tag.learning {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .level-tag.skipped {
-      background: var(--surface-3);
-      color: var(--text-muted);
-    }
-
-    /* ===== Settings Modal (Export/Import & Skipped) ===== */
+    /* ===== Settings Modal ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1744,44 +1736,22 @@
   <div class="app">
     <!-- Top Header -->
     <header class="topbar">
-      <!-- Language / Scope Switcher + Settings -->
-      <div class="scope-row">
-        <nav class="scope-tabs" role="tablist" aria-label="语言与任务切换">
-          <button class="scope-btn active" id="scope-en" role="tab" aria-selected="true" data-scope="en">
-            <span class="scope-dot en" aria-hidden="true"></span><span>英语</span>
-          </button>
-          <button class="scope-btn" id="scope-ja" role="tab" aria-selected="false" data-scope="ja">
-            <span class="scope-dot ja" aria-hidden="true"></span><span>日语</span>
-          </button>
-          <button class="scope-btn" id="scope-today" role="tab" aria-selected="false" data-scope="today">
-            <span class="scope-dot today" aria-hidden="true"></span><span>今日任务</span>
-          </button>
-        </nav>
+      <div class="brand-row">
+        <div class="daily-summary-pill">
+          <span class="brand-title">英日双语词卡</span>
+          <span class="daily-meta" id="daily-summary-text">今日新卡 <strong>0/10</strong> · 待复习 <strong>0</strong></span>
+        </div>
         <button class="settings-icon-btn" id="open-settings-btn" type="button" aria-label="设置与进度备份">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
 
-      <!-- Separate Daily Progress Counters -->
-      <div class="daily-strip" aria-label="双语今日进度">
-        <button class="daily-pill is-focus" id="daily-en-pill" type="button">
-          <span class="daily-lang en">英</span>
-          <span class="daily-meta" id="daily-en-text">新词 0/10 · 复习 0</span>
-        </button>
-        <button class="daily-pill ja" id="daily-ja-pill" type="button">
-          <span class="daily-lang ja">日</span>
-          <span class="daily-meta" id="daily-ja-text">新词 0/10 · 复习 0</span>
-        </button>
-      </div>
-
-      <!-- Mode Switcher -->
       <nav class="segmented" role="tablist" aria-label="学习模式切换">
         <button class="seg-btn active" id="tab-recognize" role="tab" aria-selected="true" data-mode="recognize">认词</button>
         <button class="seg-btn" id="tab-spell" role="tab" aria-selected="false" data-mode="spell">拼写</button>
         <button class="seg-btn" id="tab-list" role="tab" aria-selected="false" data-mode="list">词表</button>
       </nav>
 
-      <!-- Progress Bar -->
       <div class="progress-row" id="progress-row">
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" id="progress-fill"></div>
@@ -1795,109 +1765,139 @@
       <div class="study-stage">
         <div class="card-scene">
           <div class="card-inner" id="flashcard">
-            <!-- Front -->
+            <!-- Front: Pure Image Only -->
             <section class="card-face card-front" aria-label="词卡正面">
               <div class="photo-box" id="front-photo-box">
-                <img id="front-img" alt="单词实物照片" fetchpriority="high" decoding="async" />
+                <img id="front-img" alt="词卡配图" fetchpriority="high" decoding="async" />
                 <div class="photo-fallback">
                   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-                  <span>图片加载失败，可先听发音猜词</span>
+                  <span>图片加载失败，点击下方「看答案」</span>
                 </div>
-                <div class="card-badges-overlay">
-                  <span class="lang-corner-badge" id="front-lang-badge">英语</span>
-                  <span class="retry-badge" id="retry-badge">本轮重现</span>
-                </div>
-              </div>
-
-              <!-- Japanese Front Word + Furigana 3-state switch -->
-              <div class="ja-front-panel" id="ja-front-panel">
-                <div class="ja-front-word" id="ja-front-word"></div>
-                <div class="furigana-switch" role="group" aria-label="振假名显示切换">
-                  <button class="furi-btn active" type="button" data-furi="ruby">注假名</button>
-                  <button class="furi-btn" type="button" data-furi="kanji">只汉字</button>
-                  <button class="furi-btn" type="button" data-furi="kana">只假名</button>
-                </div>
-              </div>
-
-              <div class="front-audio-bar">
-                <button class="audio-pill-btn" id="front-speak-btn" type="button" aria-label="播放单词发音">
-                  <svg class="audio-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>听发音</span>
-                </button>
+                <span class="retry-badge" id="retry-badge">本轮重现</span>
               </div>
             </section>
 
-            <!-- Back -->
+            <!-- Back: Stacked Bilingual (Hero -> EN -> JA) -->
             <section class="card-face card-back" aria-label="词卡背面">
-              <div class="back-word-block">
-                <div class="word-line">
-                  <span class="word-text" id="back-word">egg</span>
-                  <button class="icon-audio-btn" id="back-speak-btn" type="button" aria-label="再听一遍单词发音">
+              <!-- ① Mini Photo + Chinese Meaning (once) -->
+              <div class="back-hero">
+                <img class="back-mini-img" id="back-mini-img" alt="" decoding="async" />
+                <div class="back-hero-text">
+                  <div class="back-zh-meaning" id="back-meaning">鸡蛋</div>
+                  <div class="back-hero-sub" id="back-hero-sub">英日双语对照</div>
+                </div>
+              </div>
+
+              <!-- ② English Section -->
+              <div class="lang-section en-sec" aria-label="英语部分">
+                <div class="sec-head">
+                  <span class="lang-pill en">EN 英语</span>
+                </div>
+
+                <div class="word-audio-row">
+                  <div class="word-head-left">
+                    <div class="en-word-big" id="en-word">egg</div>
+                    <div class="phonetic-text" id="en-phonetic">/eɡ/</div>
+                  </div>
+                  <button class="icon-audio-btn" id="en-word-speak-btn" type="button" aria-label="播放英语单词发音">
                     <svg class="audio-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                     <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
                   </button>
                 </div>
 
-                <!-- English Phonetic -->
-                <div class="phonetic-text" id="back-phonetic">/eɡ/</div>
+                <!-- English Phoneme Breakdown (food cards only) -->
+                <div class="phoneme-box" id="phoneme-box" aria-label="音标拆解">
+                  <div class="phoneme-header">
+                    <span class="phoneme-title">音标拆解</span>
+                    <button class="slow-read-btn" id="slow-read-btn" type="button" aria-label="慢速连读英语单词">
+                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>慢速连读</span>
+                    </button>
+                  </div>
+                  <div class="phoneme-chips" id="phoneme-chips"></div>
+                  <div class="phoneme-tip is-placeholder" id="phoneme-tip">点击上方音素块，听单音和发音要点</div>
+                </div>
 
-                <!-- Japanese Pitch Accent + Kana -->
-                <div class="ja-pitch-wrap" id="ja-pitch-wrap"></div>
-
-                <!-- Chinese Meaning -->
-                <div class="meaning-line" id="back-meaning">鸡蛋</div>
-
-                <!-- Japanese POS + JLPT Tags -->
-                <div class="ja-tags-row" id="ja-tags-row"></div>
-              </div>
-
-              <!-- English Phoneme Breakdown -->
-              <div class="phoneme-box" id="phoneme-box" aria-label="音标拆解">
-                <div class="phoneme-header">
-                  <span class="phoneme-title">音标拆解</span>
-                  <button class="slow-read-btn" id="slow-read-btn" type="button" aria-label="慢速连读整个单词">
-                    <svg class="audio-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <!-- English Example -->
+                <div class="example-box">
+                  <div class="example-content">
+                    <div class="example-main" id="en-example"></div>
+                    <div class="example-zh" id="en-example-zh"></div>
+                  </div>
+                  <button class="icon-audio-btn" id="en-ex-speak-btn" type="button" aria-label="播放英语例句发音">
+                    <svg class="audio-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                     <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span>慢速连读</span>
                   </button>
                 </div>
-                <div class="phoneme-chips" id="phoneme-chips"></div>
-                <div class="phoneme-tip is-placeholder" id="phoneme-tip">点击上方音素块，听单音和发音要点</div>
-              </div>
 
-              <!-- Example Sentence -->
-              <div class="example-box">
-                <div class="example-content">
-                  <div class="example-en" id="back-example-en">I buy eggs every week.</div>
-                  <div class="example-zh" id="back-example-zh">我每周都买鸡蛋。</div>
+                <!-- English Tip -->
+                <div class="tip-bar">
+                  <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span id="en-tip"></span>
                 </div>
-                <button class="icon-audio-btn" id="example-speak-btn" type="button" aria-label="播放例句发音">
-                  <svg class="audio-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                </button>
               </div>
 
-              <!-- Japanese Verb Conjugation Mini-Table -->
-              <div class="conj-box" id="conj-box">
-                <span class="conj-label">动词活用简表</span>
-                <div class="conj-row" id="conj-row"></div>
-              </div>
+              <!-- ③ Japanese Section -->
+              <div class="lang-section ja-sec" aria-label="日语部分">
+                <div class="sec-head">
+                  <span class="lang-pill ja">JA 日语</span>
+                  <div class="furigana-switch" role="group" aria-label="振假名显示切换">
+                    <button class="furi-btn active" type="button" data-furi="ruby">注假名</button>
+                    <button class="furi-btn" type="button" data-furi="kanji">只汉字</button>
+                    <button class="furi-btn" type="button" data-furi="kana">只假名</button>
+                  </div>
+                </div>
 
-              <!-- Tip Bar -->
-              <div class="tip-bar">
-                <svg class="tip-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                <span id="back-tip"></span>
+                <div class="word-audio-row">
+                  <div class="word-head-left">
+                    <div class="ja-word-big" id="ja-word"></div>
+                  </div>
+                  <button class="icon-audio-btn ja-btn" id="ja-word-speak-btn" type="button" aria-label="播放日语单词发音">
+                    <svg class="audio-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                    <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </button>
+                </div>
+
+                <!-- Pitch Accent + POS/JLPT Tags -->
+                <div class="ja-pitch-row">
+                  <div class="ja-pitch-wrap" id="ja-pitch-wrap"></div>
+                  <div class="ja-tags-row" id="ja-tags-row"></div>
+                </div>
+
+                <!-- Japanese Example (with Collocation Highlight) -->
+                <div class="example-box">
+                  <div class="example-content">
+                    <div class="example-main" id="ja-example"></div>
+                    <div class="example-zh" id="ja-example-zh"></div>
+                  </div>
+                  <button class="icon-audio-btn ja-btn" id="ja-ex-speak-btn" type="button" aria-label="播放日语例句发音">
+                    <svg class="audio-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </button>
+                </div>
+
+                <!-- Verb Conjugation Mini-Table (verbs only) -->
+                <div class="conj-box" id="ja-conj-box">
+                  <span class="conj-label">动词活用简表</span>
+                  <div class="conj-row" id="ja-conj-row"></div>
+                </div>
+
+                <!-- Japanese Tip -->
+                <div class="tip-bar ja-tip">
+                  <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                  <span id="ja-tip"></span>
+                </div>
               </div>
             </section>
           </div>
         </div>
 
-        <!-- Action Area -->
+        <!-- ④ Sticky Bottom Action / Rating Bar -->
         <div class="action-area">
           <button class="primary-btn" id="flip-btn" type="button">看答案</button>
           <div class="rating-wrap" id="rating-wrap">
-            <div class="rating-grid" id="rating-grid">
+            <div class="rating-grid">
               <button class="rate-btn rate-again" id="btn-again" type="button">
                 <span class="rate-label">不认识</span>
                 <span class="rate-sub">明天 · 重现</span>
@@ -1937,9 +1937,15 @@
             </button>
           </div>
 
-          <p class="spell-hint" id="spell-hint">点击字母，拼出图片里的单词</p>
-          <div class="slots-wrap" id="spell-slots" aria-label="拼写输入区"></div>
+          <div class="spell-lang-bar">
+            <p class="spell-hint" id="spell-hint">点击字母，拼出图片里的单词</p>
+            <div class="spell-lang-switch" role="group" aria-label="拼写语言切换">
+              <button class="spell-lang-btn active" type="button" data-slang="en">拼英语</button>
+              <button class="spell-lang-btn" type="button" data-slang="ja">拼假名</button>
+            </div>
+          </div>
 
+          <div class="slots-wrap" id="spell-slots" aria-label="拼写输入区"></div>
           <div class="spell-feedback" id="spell-feedback" role="status" aria-live="polite"></div>
         </div>
 
@@ -1965,7 +1971,7 @@
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
         <h1 class="summary-title" id="summary-title">本轮完成！</h1>
-        <p class="summary-sub" id="summary-sub">每天 5 分钟，越刷越顺口</p>
+        <p class="summary-sub" id="summary-sub">每天 5 分钟，英日同步巩固</p>
 
         <div class="stat-grid" id="summary-stats"></div>
 
@@ -1980,7 +1986,7 @@
     <main class="view" id="view-list">
       <div class="wordlist-wrap">
         <div class="wordlist-header">
-          <span id="wordlist-title">全部 10 个英语词</span>
+          <span id="wordlist-title">全部 20 张英日双语卡</span>
           <span id="wordlist-due-summary"></span>
         </div>
         <div id="wordlist-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
@@ -1997,7 +2003,7 @@
       </div>
 
       <div class="modal-section">
-        <div class="modal-section-title">学习进度备份（英日双语通用 JSON）</div>
+        <div class="modal-section-title">学习进度备份（JSON 文件）</div>
         <div class="modal-btn-row">
           <button class="ghost-btn" id="export-json-btn" type="button">导出 JSON</button>
           <button class="ghost-btn" id="import-json-btn" type="button">导入恢复</button>
@@ -2017,595 +2023,678 @@
     (function () {
       'use strict';
 
-      // ===== 1. Vocabulary Data (EN 100% preserved + JA 10 N2 verbs exact) =====
-      const EN_WORDS = [
+      // ===== 1. Unified 20-Card Bilingual Deck (All verified data verbatim) =====
+      const CARDS = [
+        // ---- 10 Food Cards (primaryLang: 'en') ----
         {
           id: 'egg',
-          lang: 'en',
-          word: 'egg',
-          phonetic: '/eɡ/',
+          primaryLang: 'en',
           meaning: '鸡蛋',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/egg.jpg',
-          exampleEn: 'I buy eggs every week.',
-          exampleZh: '我每周都买鸡蛋。',
-          tip: '两个 g 别漏一个；它以元音开头，前面用 an：an egg。'
+          imageUrl: 'img/egg.jpg',
+          en: {
+            word: 'egg',
+            phonetic: '/eɡ/',
+            example: 'I buy eggs every week.',
+            exampleZh: '我每周都买鸡蛋。',
+            tip: '两个 g 别漏一个；它以元音开头，前面用 an：an egg。'
+          },
+          ja: {
+            word: '卵',
+            rubyHtml: '<ruby>卵<rt>たまご</rt></ruby>',
+            kana: 'たまご',
+            pitch: 2,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: '朝ごはんに卵を焼いた。',
+            exampleZh: '早饭煎了鸡蛋。',
+            collocation: '卵を焼いた',
+            tip: 'たまご在店里也常写成「玉子」，多指做好的蛋料理。',
+            wordAudioUrl: 'assets-ja/egg-ja.mp3',
+            exampleAudioUrl: 'assets-ja/egg-ja-ex.mp3'
+          }
         },
         {
           id: 'tomato',
-          lang: 'en',
-          word: 'tomato',
-          phonetic: '/təˈmeɪtoʊ/',
+          primaryLang: 'en',
           meaning: '番茄、西红柿',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/tomato.jpg',
-          exampleEn: 'This tomato is very fresh.',
-          exampleZh: '这个番茄很新鲜。',
-          tip: '重音在中间的「梅」上；复数加 -es：tomatoes。'
+          imageUrl: 'img/tomato.jpg',
+          en: {
+            word: 'tomato',
+            phonetic: '/təˈmeɪtoʊ/',
+            example: 'This tomato is very fresh.',
+            exampleZh: '这个番茄很新鲜。',
+            tip: '重音在中间的「梅」上；复数加 -es：tomatoes。'
+          },
+          ja: {
+            word: 'トマト',
+            rubyHtml: 'トマト',
+            kana: 'トマト',
+            pitch: 1,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: 'このトマトは甘くておいしい。',
+            exampleZh: '这个番茄又甜又好吃。',
+            collocation: 'トマトは',
+            tip: '外来语，重音在第一个「ト」上，别读成平的。',
+            wordAudioUrl: 'assets-ja/tomato-ja.mp3',
+            exampleAudioUrl: 'assets-ja/tomato-ja-ex.mp3'
+          }
         },
         {
           id: 'carrot',
-          lang: 'en',
-          word: 'carrot',
-          phonetic: '/ˈkærət/',
+          primaryLang: 'en',
           meaning: '胡萝卜',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/carrot.jpg',
-          exampleEn: 'Carrots are good for your eyes.',
-          exampleZh: '胡萝卜对眼睛好。',
-          tip: '双 r 一个不能少；别按日语「キャロット」把音拖长。'
+          imageUrl: 'img/carrot.jpg',
+          en: {
+            word: 'carrot',
+            phonetic: '/ˈkærət/',
+            example: 'Carrots are good for your eyes.',
+            exampleZh: '胡萝卜对眼睛好。',
+            tip: '双 r 一个不能少；别按日语「キャロット」把音拖长。'
+          },
+          ja: {
+            word: '人参',
+            rubyHtml: '<ruby>人参<rt>にんじん</rt></ruby>',
+            kana: 'にんじん',
+            pitch: 0,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: 'にんじんは目にいい。',
+            exampleZh: '胡萝卜对眼睛好。',
+            collocation: 'にんじんは',
+            tip: '「にん」は音读，别读成「ひと」；韩国的高丽参也是这个词，日常指胡萝卜。',
+            wordAudioUrl: 'assets-ja/carrot-ja.mp3',
+            exampleAudioUrl: 'assets-ja/carrot-ja-ex.mp3'
+          }
         },
         {
           id: 'onion',
-          lang: 'en',
-          word: 'onion',
-          phonetic: '/ˈʌnjən/',
+          primaryLang: 'en',
           meaning: '洋葱',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/onion.jpg',
-          exampleEn: 'I need one onion for dinner.',
-          exampleZh: '晚饭我需要一个洋葱。',
-          tip: '长得像「欧尼奥恩」，其实读「阿尼恩」，别照字母硬拼。'
+          imageUrl: 'img/onion.jpg',
+          en: {
+            word: 'onion',
+            phonetic: '/ˈʌnjən/',
+            example: 'I need one onion for dinner.',
+            exampleZh: '晚饭我需要一个洋葱。',
+            tip: '长得像「欧尼奥恩」，其实读「阿尼恩」，别照字母硬拼。'
+          },
+          ja: {
+            word: '玉ねぎ',
+            rubyHtml: '<ruby>玉<rt>たま</rt></ruby>ねぎ',
+            kana: 'たまねぎ',
+            pitch: 3,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: '玉ねぎを切ると目が痛くなる。',
+            exampleZh: '切洋葱会辣眼睛。',
+            collocation: '玉ねぎを切ると',
+            tip: '玉（圆球）＋ねぎ（葱）＝圆葱，靠样子记。',
+            wordAudioUrl: 'assets-ja/onion-ja.mp3',
+            exampleAudioUrl: 'assets-ja/onion-ja-ex.mp3'
+          }
         },
         {
           id: 'potato',
-          lang: 'en',
-          word: 'potato',
-          phonetic: '/pəˈteɪtoʊ/',
+          primaryLang: 'en',
           meaning: '土豆',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/potato.jpg',
-          exampleEn: 'We eat potatoes twice a week.',
-          exampleZh: '我们一周吃两次土豆。',
-          tip: '和 tomato 一样，复数加 -es；开头的 o 读轻声，不读「坡」。'
+          imageUrl: 'img/potato.jpg',
+          en: {
+            word: 'potato',
+            phonetic: '/pəˈteɪtoʊ/',
+            example: 'We eat potatoes twice a week.',
+            exampleZh: '我们一周吃两次土豆。',
+            tip: '和 tomato 一样，复数加 -es；开头的 o 读轻声，不读「坡」。'
+          },
+          ja: {
+            word: 'じゃがいも',
+            rubyHtml: 'じゃがいも',
+            kana: 'じゃがいも',
+            pitch: null,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: 'じゃがいもはカレーに入れる。',
+            exampleZh: '土豆要放进咖喱里。',
+            collocation: 'じゃがいもは',
+            tip: '词源是「ジャガタラ（雅加达）来的芋头」，记成"外国来的芋头"。',
+            wordAudioUrl: 'assets-ja/potato-ja.mp3',
+            exampleAudioUrl: 'assets-ja/potato-ja-ex.mp3'
+          }
         },
         {
           id: 'chicken',
-          lang: 'en',
-          word: 'chicken',
-          phonetic: '/ˈtʃɪkɪn/',
+          primaryLang: 'en',
           meaning: '鸡肉',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/chicken.jpg',
-          exampleEn: 'We have chicken for dinner tonight.',
-          exampleZh: '今晚我们吃鸡肉。',
-          tip: 'ch 是一个连读音 /tʃ/；重音在前，别读成三拍的「チキン」。'
+          imageUrl: 'img/chicken.jpg',
+          en: {
+            word: 'chicken',
+            phonetic: '/ˈtʃɪkɪn/',
+            example: 'We have chicken for dinner tonight.',
+            exampleZh: '今晚我们吃鸡肉。',
+            tip: 'ch 是一个连读音 /tʃ/；重音在前，别读成三拍的「チキン」。'
+          },
+          ja: {
+            word: '鶏肉',
+            rubyHtml: '<ruby>鶏肉<rt>とりにく</rt></ruby>',
+            kana: 'とりにく',
+            pitch: 0,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: '今夜は鶏肉を焼く。',
+            exampleZh: '今晚烤鸡肉。',
+            collocation: '鶏肉を焼く',
+            tip: '鸟＋肉；同理牛肉（ぎゅうにく）、豚肉（ぶたにく），一组记。',
+            wordAudioUrl: 'assets-ja/chicken-ja.mp3',
+            exampleAudioUrl: 'assets-ja/chicken-ja-ex.mp3'
+          }
         },
         {
           id: 'fish',
-          lang: 'en',
-          word: 'fish',
-          phonetic: '/fɪʃ/',
+          primaryLang: 'en',
           meaning: '鱼',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/fish.jpg',
-          exampleEn: 'This fish is fresh and cheap.',
-          exampleZh: '这条鱼又新鲜又便宜。',
-          tip: 'sh 是一个音，别读出「fu」；复数一般还是 fish，不加 es。'
+          imageUrl: 'img/fish.jpg',
+          en: {
+            word: 'fish',
+            phonetic: '/fɪʃ/',
+            example: 'This fish is fresh and cheap.',
+            exampleZh: '这条鱼又新鲜又便宜。',
+            tip: 'sh 是一个音，别读出「fu」；复数一般还是 fish，不加 es。'
+          },
+          ja: {
+            word: '魚',
+            rubyHtml: '<ruby>魚<rt>さかな</rt></ruby>',
+            kana: 'さかな',
+            pitch: 0,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: 'この魚は新鮮だ。',
+            exampleZh: '这条鱼很新鲜。',
+            collocation: '魚は',
+            tip: '鱼店叫「魚屋（さかなや）」，买菜时会碰到。',
+            wordAudioUrl: 'assets-ja/fish-ja.mp3',
+            exampleAudioUrl: 'assets-ja/fish-ja-ex.mp3'
+          }
         },
         {
           id: 'rice',
-          lang: 'en',
-          word: 'rice',
-          phonetic: '/raɪs/',
+          primaryLang: 'en',
           meaning: '米饭、大米',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/rice.jpg',
-          exampleEn: 'I cook rice every day.',
-          exampleZh: '我每天做米饭。',
-          tip: '不可数，没有 rices；结尾 s 是清音，别拖成「ライス」三拍。'
+          imageUrl: 'img/rice.jpg',
+          en: {
+            word: 'rice',
+            phonetic: '/raɪs/',
+            example: 'I cook rice every day.',
+            exampleZh: '我每天做米饭。',
+            tip: '不可数，没有 rices；结尾 s 是清音，别拖成「ライス」三拍。'
+          },
+          ja: {
+            word: 'ご飯',
+            rubyHtml: 'ご<ruby>飯<rt>はん</rt></ruby>',
+            kana: 'ごはん',
+            pitch: 1,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: 'ご飯を炊く。',
+            exampleZh: '煮饭。',
+            collocation: 'ご飯を炊く',
+            tip: 'ご飯既是"米饭"也是"一顿饭"，「ご飯に行く」就是去吃饭。',
+            wordAudioUrl: 'assets-ja/rice-ja.mp3',
+            exampleAudioUrl: 'assets-ja/rice-ja-ex.mp3'
+          }
         },
         {
           id: 'bread',
-          lang: 'en',
-          word: 'bread',
-          phonetic: '/bred/',
+          primaryLang: 'en',
           meaning: '面包',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/bread.jpg',
-          exampleEn: 'I buy bread at the bakery.',
-          exampleZh: '我在面包店买面包。',
-          tip: 'ea 读短音 /e/，别读成 breed（品种）；拼写 b-r-ea-d。'
+          imageUrl: 'img/bread.jpg',
+          en: {
+            word: 'bread',
+            phonetic: '/bred/',
+            example: 'I buy bread at the bakery.',
+            exampleZh: '我在面包店买面包。',
+            tip: 'ea 读短音 /e/，别读成 breed（品种）；拼写 b-r-ea-d。'
+          },
+          ja: {
+            word: 'パン',
+            rubyHtml: 'パン',
+            kana: 'パン',
+            pitch: 1,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: '朝はパンを食べることが多い。',
+            exampleZh: '早上经常吃面包。',
+            collocation: 'パンを食べる',
+            tip: '来自葡萄牙语，不是英语借词。',
+            wordAudioUrl: 'assets-ja/bread-ja.mp3',
+            exampleAudioUrl: 'assets-ja/bread-ja-ex.mp3'
+          }
         },
         {
           id: 'milk',
-          lang: 'en',
-          word: 'milk',
-          phonetic: '/mɪlk/',
+          primaryLang: 'en',
           meaning: '牛奶',
-          imageUrl: 'https://522027002yyf-spec.github.io/notes-2026/en-cards/img/milk.jpg',
-          exampleEn: 'I drink milk in the morning.',
-          exampleZh: '我早上喝牛奶。',
-          tip: '结尾 lk 连着收尾，别加元音读成「ミルク」三拍。'
-        }
-      ];
+          imageUrl: 'img/milk.jpg',
+          en: {
+            word: 'milk',
+            phonetic: '/mɪlk/',
+            example: 'I drink milk in the morning.',
+            exampleZh: '我早上喝牛奶。',
+            tip: '结尾 lk 连着收尾，别加元音读成「ミルク」三拍。'
+          },
+          ja: {
+            word: '牛乳',
+            rubyHtml: '<ruby>牛乳<rt>ぎゅうにゅう</rt></ruby>',
+            kana: 'ぎゅうにゅう',
+            pitch: 0,
+            pos: '名詞',
+            level: 'N5',
+            group: null,
+            example: '牛乳を一杯飲んだ。',
+            exampleZh: '喝了一杯牛奶。',
+            collocation: '牛乳を飲んだ',
+            tip: '牛（ぎゅう）＋乳；喝的牛奶说牛乳，配料表里也常见ミルク。',
+            wordAudioUrl: 'assets-ja/milk-ja.mp3',
+            exampleAudioUrl: 'assets-ja/milk-ja-ex.mp3'
+          }
+        },
 
-      const JA_WORDS = [
+        // ---- 10 Verb Cards (primaryLang: 'ja') ----
         {
           id: 'fueru',
-          lang: 'ja',
-          word: '増える',
-          rubyHtml: '<ruby>増<rt>ふ</rt></ruby>える',
-          kana: 'ふえる',
-          pitch: 2,
-          group: 'ichidan',
-          pos: '自動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '增加、增多',
           imageUrl: 'assets-ja/fueru.jpg',
-          wordAudioUrl: 'assets-ja/fueru.mp3',
-          exampleAudioUrl: 'assets-ja/fueru-ex.mp3',
-          exampleEn: '最近、駅前のカフェが増えている。',
-          exampleZh: '最近，车站前的咖啡馆变多了。',
-          collocation: 'カフェが増えている',
-          tip: '和「増やす」成对：増える是自己变多，増やす是人为让它增加，别混。'
+          en: {
+            word: 'increase',
+            phonetic: '/ɪnˈkriːs/',
+            example: 'The number of students is increasing every year.',
+            exampleZh: '学生人数每年都在增加。',
+            tip: 'increase 名词动词同形，重音在后面。'
+          },
+          ja: {
+            word: '増える',
+            rubyHtml: '<ruby>増<rt>ふ</rt></ruby>える',
+            kana: 'ふえる',
+            pitch: 2,
+            pos: '自動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '最近、駅前のカフェが増えている。',
+            exampleZh: '最近，车站前的咖啡馆变多了。',
+            collocation: 'カフェが増えている',
+            tip: '和「増やす」成对：増える是自己变多，増やす是人为让它增加，别混。',
+            wordAudioUrl: 'assets-ja/fueru.mp3',
+            exampleAudioUrl: 'assets-ja/fueru-ex.mp3'
+          }
         },
         {
           id: 'heru',
-          lang: 'ja',
-          word: '減る',
-          rubyHtml: '<ruby>減<rt>へ</rt></ruby>る',
-          kana: 'へる',
-          pitch: 0,
-          group: 'godan-ra',
-          pos: '自動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '减少',
           imageUrl: 'assets-ja/heru.jpg',
-          wordAudioUrl: 'assets-ja/heru.mp3',
-          exampleAudioUrl: 'assets-ja/heru-ex.mp3',
-          exampleEn: '電車の本数が減って、不便になった。',
-          exampleZh: '电车班次减少了，变得不方便。',
-          collocation: '本数が減って',
-          tip: '「減らす」是人为减少；体重が減る也是用它。'
+          en: {
+            word: 'decrease',
+            phonetic: '/dɪˈkriːs/',
+            example: 'The number of trains has decreased.',
+            exampleZh: '电车班次减少了。',
+            tip: 'decrease 是自己减少；reduce 是人为减少（他动），和日语一对。'
+          },
+          ja: {
+            word: '減る',
+            rubyHtml: '<ruby>減<rt>へ</rt></ruby>る',
+            kana: 'へる',
+            pitch: 0,
+            pos: '自動詞',
+            level: 'N2',
+            group: 'godan-ra',
+            example: '電車の本数が減って、不便になった。',
+            exampleZh: '电车班次减少了，变得不方便。',
+            collocation: '本数が減って',
+            tip: '「減らす」是人为减少；体重が減る也是用它。',
+            wordAudioUrl: 'assets-ja/heru.mp3',
+            exampleAudioUrl: 'assets-ja/heru-ex.mp3'
+          }
         },
         {
           id: 'kuraberu',
-          lang: 'ja',
-          word: '比べる',
-          rubyHtml: '<ruby>比<rt>くら</rt></ruby>べる',
-          kana: 'くらべる',
-          pitch: 0,
-          group: 'ichidan',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '比较',
           imageUrl: 'assets-ja/kuraberu.jpg',
-          wordAudioUrl: 'assets-ja/kuraberu.mp3',
-          exampleAudioUrl: 'assets-ja/kuraberu-ex.mp3',
-          exampleEn: '二つのプランを比べてから決めたい。',
-          exampleZh: '想比较两个方案后再决定。',
-          collocation: 'プランを比べて',
-          tip: '比较的对象用「と」：Aと比べる，别用「に」。'
+          en: {
+            word: 'compare',
+            phonetic: '/kəmˈper/',
+            example: 'Let me compare the two plans.',
+            exampleZh: '让我比较一下这两个方案。',
+            tip: 'compare A with B，比较对象用 with。'
+          },
+          ja: {
+            word: '比べる',
+            rubyHtml: '<ruby>比<rt>くら</rt></ruby>べる',
+            kana: 'くらべる',
+            pitch: 0,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '二つのプランを比べてから決めたい。',
+            exampleZh: '想比较两个方案后再决定。',
+            collocation: 'プランを比べて',
+            tip: '比较的对象用「と」：Aと比べる，别用「に」。',
+            wordAudioUrl: 'assets-ja/kuraberu.mp3',
+            exampleAudioUrl: 'assets-ja/kuraberu-ex.mp3'
+          }
         },
         {
           id: 'shiraberu',
-          lang: 'ja',
-          word: '調べる',
-          rubyHtml: '<ruby>調<rt>しら</rt></ruby>べる',
-          kana: 'しらべる',
-          pitch: 3,
-          group: 'ichidan',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '调查、查',
           imageUrl: 'assets-ja/shiraberu.jpg',
-          wordAudioUrl: 'assets-ja/shiraberu.mp3',
-          exampleAudioUrl: 'assets-ja/shiraberu-ex.mp3',
-          exampleEn: '分からない言葉は辞書で調べる。',
-          exampleZh: '不懂的词用词典查。',
-          collocation: '辞書で調べる',
-          tip: '查的对象用「を」，查的工具用「で」，别搞反。'
+          en: {
+            word: 'look up',
+            phonetic: '/lʊk ʌp/',
+            example: 'I look up new words in a dictionary.',
+            exampleZh: '我用词典查生词。',
+            tip: '查的东西接在 up 后面；用的词典说 in a dictionary。'
+          },
+          ja: {
+            word: '調べる',
+            rubyHtml: '<ruby>調<rt>しら</rt></ruby>べる',
+            kana: 'しらべる',
+            pitch: 3,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '分からない言葉は辞書で調べる。',
+            exampleZh: '不懂的词用词典查。',
+            collocation: '辞書で調べる',
+            tip: '查的对象用「を」，查的工具用「で」，别搞反。',
+            wordAudioUrl: 'assets-ja/shiraberu.mp3',
+            exampleAudioUrl: 'assets-ja/shiraberu-ex.mp3'
+          }
         },
         {
           id: 'atsumeru',
-          lang: 'ja',
-          word: '集める',
-          rubyHtml: '<ruby>集<rt>あつ</rt></ruby>める',
-          kana: 'あつめる',
-          pitch: 3,
-          group: 'ichidan',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '收集、聚集',
           imageUrl: 'assets-ja/atsumeru.jpg',
-          wordAudioUrl: 'assets-ja/atsumeru.mp3',
-          exampleAudioUrl: 'assets-ja/atsumeru-ex.mp3',
-          exampleEn: '趣味で切手を集めている。',
-          exampleZh: '出于爱好在收集邮票。',
-          collocation: '切手を集めている',
-          tip: '集める是人去收集（他动），集まる是人或东西自己聚过来（自动），成对记。'
+          en: {
+            word: 'collect',
+            phonetic: '/kəˈlekt/',
+            example: 'He collects stamps as a hobby.',
+            exampleZh: '他把收集邮票当作爱好。',
+            tip: 'collect 是人主动去收集，和集める一样是他动。'
+          },
+          ja: {
+            word: '集める',
+            rubyHtml: '<ruby>集<rt>あつ</rt></ruby>める',
+            kana: 'あつめる',
+            pitch: 3,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '趣味で切手を集めている。',
+            exampleZh: '出于爱好在收集邮票。',
+            collocation: '切手を集めている',
+            tip: '集める是人去收集（他动），集まる是人或东西自己聚过来（自动），成对记。',
+            wordAudioUrl: 'assets-ja/atsumeru.mp3',
+            exampleAudioUrl: 'assets-ja/atsumeru-ex.mp3'
+          }
         },
         {
           id: 'tsutaeru',
-          lang: 'ja',
-          word: '伝える',
-          rubyHtml: '<ruby>伝<rt>つた</rt></ruby>える',
-          kana: 'つたえる',
-          pitch: 0,
-          group: 'ichidan',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '转达、传达',
           imageUrl: 'assets-ja/tsutaeru.jpg',
-          wordAudioUrl: 'assets-ja/tsutaeru.mp3',
-          exampleAudioUrl: 'assets-ja/tsutaeru-ex.mp3',
-          exampleEn: '店長に休みの連絡を伝えた。',
-          exampleZh: '把请假的事转达给了店长。',
-          collocation: '店長に伝えた',
-          tip: '转达给谁用「に」，转达的内容用「を」。'
+          en: {
+            word: 'tell',
+            phonetic: '/tel/',
+            example: 'I told the manager about my day off.',
+            exampleZh: '我把请假的事告诉了店长。',
+            tip: 'tell 是"告诉某人某事"（tell + 人 + 事）；say 后面只接说的内容。'
+          },
+          ja: {
+            word: '伝える',
+            rubyHtml: '<ruby>伝<rt>つた</rt></ruby>える',
+            kana: 'つたえる',
+            pitch: 0,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '店長に休みの連絡を伝えた。',
+            exampleZh: '把请假的事转达给了店长。',
+            collocation: '店長に伝えた',
+            tip: '转达给谁用「に」，转达的内容用「を」。',
+            wordAudioUrl: 'assets-ja/tsutaeru.mp3',
+            exampleAudioUrl: 'assets-ja/tsutaeru-ex.mp3'
+          }
         },
         {
           id: 'todokeru',
-          lang: 'ja',
-          word: '届ける',
-          rubyHtml: '<ruby>届<rt>とど</rt></ruby>ける',
-          kana: 'とどける',
-          pitch: 3,
-          group: 'ichidan',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '送到、送达',
           imageUrl: 'assets-ja/todokeru.jpg',
-          wordAudioUrl: 'assets-ja/todokeru.mp3',
-          exampleAudioUrl: 'assets-ja/todokeru-ex.mp3',
-          exampleEn: '荷物を友達の家に届けた。',
-          exampleZh: '把包裹送到了朋友家。',
-          collocation: '家に届けた',
-          tip: '届ける是人主动送到；届く是东西自己到达（メールが届く）。'
+          en: {
+            word: 'deliver',
+            phonetic: '/dɪˈlɪvər/',
+            example: "I delivered the package to my friend's house.",
+            exampleZh: '我把包裹送到了朋友家。',
+            tip: 'deliver 是送的人；东西"到了"是 arrive，别混。'
+          },
+          ja: {
+            word: '届ける',
+            rubyHtml: '<ruby>届<rt>とど</rt></ruby>ける',
+            kana: 'とどける',
+            pitch: 3,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '荷物を友達の家に届けた。',
+            exampleZh: '把包裹送到了朋友家。',
+            collocation: '家に届けた',
+            tip: '届ける是人主动送到；届く是东西自己到达（メールが届く）。',
+            wordAudioUrl: 'assets-ja/todokeru.mp3',
+            exampleAudioUrl: 'assets-ja/todokeru-ex.mp3'
+          }
         },
         {
           id: 'tsutomeru',
-          lang: 'ja',
-          word: '務める',
-          rubyHtml: '<ruby>務<rt>つと</rt></ruby>める',
-          kana: 'つとめる',
-          pitch: 3,
-          group: 'ichidan',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '担任、任职',
           imageUrl: 'assets-ja/tsutomeru.jpg',
-          wordAudioUrl: 'assets-ja/tsutomeru.mp3',
-          exampleAudioUrl: 'assets-ja/tsutomeru-ex.mp3',
-          exampleEn: '彼は店でリーダーを務めている。',
-          exampleZh: '他在店里担任组长。',
-          collocation: 'リーダーを務めている',
-          tip: '務める（担任职务）和勤める（在单位上班）读音相同、汉字不同，考试爱考。'
+          en: {
+            word: 'serve as',
+            phonetic: '/sɜːv æz/',
+            example: 'He serves as the team leader at the shop.',
+            exampleZh: '他在店里担任组长。',
+            tip: 'serve as + 职务，就是"担任……"，固定搭配。'
+          },
+          ja: {
+            word: '務める',
+            rubyHtml: '<ruby>務<rt>つと</rt></ruby>める',
+            kana: 'つとめる',
+            pitch: 3,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '彼は店でリーダーを務めている。',
+            exampleZh: '他在店里担任组长。',
+            collocation: 'リーダーを務めている',
+            tip: '務める（担任职务）和勤める（在单位上班）读音相同、汉字不同，考试爱考。',
+            wordAudioUrl: 'assets-ja/tsutomeru.mp3',
+            exampleAudioUrl: 'assets-ja/tsutomeru-ex.mp3'
+          }
         },
         {
           id: 'oujiru',
-          lang: 'ja',
-          word: '応じる',
-          rubyHtml: '<ruby>応<rt>おう</rt></ruby>じる',
-          kana: 'おうじる',
-          pitch: 0,
-          group: 'ichidan',
-          pos: '自動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '响应、根据',
           imageUrl: 'assets-ja/oujiru.jpg',
-          wordAudioUrl: 'assets-ja/oujiru.mp3',
-          exampleAudioUrl: 'assets-ja/oujiru-ex.mp3',
-          exampleEn: '相手の希望に応じて、プランを変えた。',
-          exampleZh: '根据对方的希望改了方案。',
-          collocation: '希望に応じて',
-          tip: '固定搭配「〜に応じて」＝根据……而……，N2 高频。'
+          en: {
+            word: 'respond',
+            phonetic: '/rɪˈspɑnd/',
+            example: 'Please respond to my email.',
+            exampleZh: '请回复我的邮件。',
+            tip: 'respond to + 对象，to 不能省。'
+          },
+          ja: {
+            word: '応じる',
+            rubyHtml: '<ruby>応<rt>おう</rt></ruby>じる',
+            kana: 'おうじる',
+            pitch: 0,
+            pos: '自動詞',
+            level: 'N2',
+            group: 'ichidan',
+            example: '相手の希望に応じて、プランを変えた。',
+            exampleZh: '根据对方的希望改了方案。',
+            collocation: '希望に応じて',
+            tip: '固定搭配「〜に応じて」＝根据……而……，N2 高频。',
+            wordAudioUrl: 'assets-ja/oujiru.mp3',
+            exampleAudioUrl: 'assets-ja/oujiru-ex.mp3'
+          }
         },
         {
           id: 'nozomu',
-          lang: 'ja',
-          word: '望む',
-          rubyHtml: '<ruby>望<rt>のぞ</rt></ruby>む',
-          kana: 'のぞむ',
-          pitch: 0,
-          group: 'godan-ma',
-          pos: '他動詞',
-          level: 'N2',
+          primaryLang: 'ja',
           meaning: '期望、希望',
           imageUrl: 'assets-ja/nozomu.jpg',
-          wordAudioUrl: 'assets-ja/nozomu.mp3',
-          exampleAudioUrl: 'assets-ja/nozomu-ex.mp3',
-          exampleEn: '試験に合格することを望んでいる。',
-          exampleZh: '希望考试能合格。',
-          collocation: 'ことを望んでいる',
-          tip: '望む的对象用「を」；名词「望み」就是"愿望"。'
+          en: {
+            word: 'hope',
+            phonetic: '/hoʊp/',
+            example: 'I hope to pass the exam.',
+            exampleZh: '我希望考试合格。',
+            tip: 'hope to do = 希望做某事；wish 更多是"但愿（可惜不是）"的遗憾感。'
+          },
+          ja: {
+            word: '望む',
+            rubyHtml: '<ruby>望<rt>のぞ</rt></ruby>む',
+            kana: 'のぞむ',
+            pitch: 0,
+            pos: '他動詞',
+            level: 'N2',
+            group: 'godan-ma',
+            example: '試験に合格することを望んでいる。',
+            exampleZh: '希望考试能合格。',
+            collocation: 'ことを望んでいる',
+            tip: '望む的对象用「を」；名词「望み」就是"愿望"。',
+            wordAudioUrl: 'assets-ja/nozomu.mp3',
+            exampleAudioUrl: 'assets-ja/nozomu-ex.mp3'
+          }
         }
       ];
 
-      const ALL_WORDS = [...EN_WORDS, ...JA_WORDS];
-      const WORD_MAP = Object.fromEntries(ALL_WORDS.map(w => [w.id, w]));
+      const CARD_MAP = Object.fromEntries(CARDS.map(c => [c.id, c]));
 
       const PHONEME_DATA = {
         "egg": {
           "stressIndex": null,
           "segments": [
-            {
-              "ipa": "e",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/e.mp3",
-              "tip": "「诶」的短促版，嘴巴放松，一下就完，别拖长"
-            },
-            {
-              "ipa": "ɡ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/g.mp3",
-              "tip": "舌后部堵住再放开，声带振动，像「哥」的开头但更靠喉咙"
-            }
+            { "ipa": "e", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/e.mp3", "tip": "「诶」的短促版，嘴巴放松，一下就完，别拖长" },
+            { "ipa": "ɡ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/g.mp3", "tip": "舌后部堵住再放开，声带振动，像「哥」的开头但更靠喉咙" }
           ]
         },
         "tomato": {
           "stressIndex": 3,
           "segments": [
-            {
-              "ipa": "t",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
-              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
-            },
-            {
-              "ipa": "ə",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
-              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
-            },
-            {
-              "ipa": "m",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/m.mp3",
-              "tip": "双唇闭紧，鼻子出气"
-            },
-            {
-              "ipa": "eɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ei.mp3",
-              "tip": "从「诶」滑向「伊」，一口气滑完，是一个音（录音念的是字母 A）"
-            },
-            {
-              "ipa": "t",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
-              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
-            },
-            {
-              "ipa": "oʊ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ou.mp3",
-              "tip": "从「呕」滑向「乌」，嘴唇慢慢收圆（录音念的是字母 O）"
-            }
+            { "ipa": "t", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3", "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」" },
+            { "ipa": "ə", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3", "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置" },
+            { "ipa": "m", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/m.mp3", "tip": "双唇闭紧，鼻子出气" },
+            { "ipa": "eɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ei.mp3", "tip": "从「诶」滑向「伊」，一口气滑完，是一个音（录音念的是字母 A）" },
+            { "ipa": "t", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3", "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」" },
+            { "ipa": "oʊ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ou.mp3", "tip": "从「呕」滑向「乌」，嘴唇慢慢收圆（录音念的是字母 O）" }
           ]
         },
         "carrot": {
           "stressIndex": 0,
           "segments": [
-            {
-              "ipa": "k",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3",
-              "tip": "舌后部堵住再放开，送气，像「科」的开头"
-            },
-            {
-              "ipa": "æ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ae.mp3",
-              "tip": "嘴巴张大，在「啊」和「诶」之间，下巴明显往下掉"
-            },
-            {
-              "ipa": "r",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3",
-              "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行"
-            },
-            {
-              "ipa": "ə",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
-              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
-            },
-            {
-              "ipa": "t",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
-              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
-            }
+            { "ipa": "k", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3", "tip": "舌后部堵住再放开，送气，像「科」的开头" },
+            { "ipa": "æ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ae.mp3", "tip": "嘴巴张大，在「啊」和「诶」之间，下巴明显往下掉" },
+            { "ipa": "r", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3", "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行" },
+            { "ipa": "ə", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3", "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置" },
+            { "ipa": "t", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3", "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」" }
           ]
         },
         "onion": {
           "stressIndex": 0,
           "segments": [
-            {
-              "ipa": "ʌ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ah.mp3",
-              "tip": "短促的「啊」，喉咙放松，一触即收"
-            },
-            {
-              "ipa": "n",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3",
-              "tip": "舌尖顶上齿龈，走鼻音"
-            },
-            {
-              "ipa": "j",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/j.mp3",
-              "tip": "就是快速版的「伊」，如 yes 的开头"
-            },
-            {
-              "ipa": "ə",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
-              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
-            },
-            {
-              "ipa": "n",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3",
-              "tip": "舌尖顶上齿龈，走鼻音"
-            }
+            { "ipa": "ʌ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ah.mp3", "tip": "短促的「啊」，喉咙放松，一触即收" },
+            { "ipa": "n", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3", "tip": "舌尖顶上齿龈，走鼻音" },
+            { "ipa": "j", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/j.mp3", "tip": "就是快速版的「伊」，如 yes 的开头" },
+            { "ipa": "ə", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3", "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置" },
+            { "ipa": "n", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3", "tip": "舌尖顶上齿龈，走鼻音" }
           ]
         },
         "potato": {
           "stressIndex": 3,
           "segments": [
-            {
-              "ipa": "p",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/p.mp3",
-              "tip": "双唇爆破，送气很明显，像「坡」"
-            },
-            {
-              "ipa": "ə",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3",
-              "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置"
-            },
-            {
-              "ipa": "t",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
-              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
-            },
-            {
-              "ipa": "eɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ei.mp3",
-              "tip": "从「诶」滑向「伊」，一口气滑完，是一个音（录音念的是字母 A）"
-            },
-            {
-              "ipa": "t",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3",
-              "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」"
-            },
-            {
-              "ipa": "oʊ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ou.mp3",
-              "tip": "从「呕」滑向「乌」，嘴唇慢慢收圆（录音念的是字母 O）"
-            }
+            { "ipa": "p", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/p.mp3", "tip": "双唇爆破，送气很明显，像「坡」" },
+            { "ipa": "ə", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/schwa.mp3", "tip": "最省力的「呃」，嘴巴几乎不动，只出现在不重读的位置" },
+            { "ipa": "t", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3", "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」" },
+            { "ipa": "eɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ei.mp3", "tip": "从「诶」滑向「伊」，一口气滑完，是一个音（录音念的是字母 A）" },
+            { "ipa": "t", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/t.mp3", "tip": "舌尖顶住上齿龈，爆破送气，别读成「托」" },
+            { "ipa": "oʊ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ou.mp3", "tip": "从「呕」滑向「乌」，嘴唇慢慢收圆（录音念的是字母 O）" }
           ]
         },
         "chicken": {
           "stressIndex": 0,
           "segments": [
-            {
-              "ipa": "tʃ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ch.mp3",
-              "tip": "像「吃」但更短、舌面放平，别拖成两个音"
-            },
-            {
-              "ipa": "ɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
-              "tip": "短而松的「伊」，不是拉长的「衣——」"
-            },
-            {
-              "ipa": "k",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3",
-              "tip": "舌后部堵住再放开，送气，像「科」的开头"
-            },
-            {
-              "ipa": "ɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
-              "tip": "短而松的「伊」，不是拉长的「衣——」"
-            },
-            {
-              "ipa": "n",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3",
-              "tip": "舌尖顶上齿龈，走鼻音"
-            }
+            { "ipa": "tʃ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ch.mp3", "tip": "像「吃」但更短、舌面放平，别拖成两个音" },
+            { "ipa": "ɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3", "tip": "短而松的「伊」，不是拉长的「衣——」" },
+            { "ipa": "k", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3", "tip": "舌后部堵住再放开，送气，像「科」的开头" },
+            { "ipa": "ɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3", "tip": "短而松的「伊」，不是拉长的「衣——」" },
+            { "ipa": "n", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/n.mp3", "tip": "舌尖顶上齿龈，走鼻音" }
           ]
         },
         "fish": {
           "stressIndex": null,
           "segments": [
-            {
-              "ipa": "f",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/f.mp3",
-              "tip": "上牙轻咬下唇，吹气"
-            },
-            {
-              "ipa": "ɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
-              "tip": "短而松的「伊」，不是拉长的「衣——」"
-            },
-            {
-              "ipa": "ʃ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/sh.mp3",
-              "tip": "发「嘘——」的音，嘴唇微微撅起"
-            }
+            { "ipa": "f", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/f.mp3", "tip": "上牙轻咬下唇，吹气" },
+            { "ipa": "ɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3", "tip": "短而松的「伊」，不是拉长的「衣——」" },
+            { "ipa": "ʃ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/sh.mp3", "tip": "发「嘘——」的音，嘴唇微微撅起" }
           ]
         },
         "rice": {
           "stressIndex": null,
           "segments": [
-            {
-              "ipa": "r",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3",
-              "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行"
-            },
-            {
-              "ipa": "aɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ai.mp3",
-              "tip": "从「啊」滑向「伊」（录音念的是 eye）"
-            },
-            {
-              "ipa": "s",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/s.mp3",
-              "tip": "牙齿合拢吹气，就是「丝」"
-            }
+            { "ipa": "r", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3", "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行" },
+            { "ipa": "aɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ai.mp3", "tip": "从「啊」滑向「伊」（录音念的是 eye）" },
+            { "ipa": "s", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/s.mp3", "tip": "牙齿合拢吹气，就是「丝」" }
           ]
         },
         "bread": {
           "stressIndex": null,
           "segments": [
-            {
-              "ipa": "b",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/b.mp3",
-              "tip": "双唇爆破，声带振动，不送气"
-            },
-            {
-              "ipa": "r",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3",
-              "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行"
-            },
-            {
-              "ipa": "e",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/e.mp3",
-              "tip": "「诶」的短促版，嘴巴放松，一下就完，别拖长"
-            },
-            {
-              "ipa": "d",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/d.mp3",
-              "tip": "舌尖顶上齿龈，声带振动"
-            }
+            { "ipa": "b", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/b.mp3", "tip": "双唇爆破，声带振动，不送气" },
+            { "ipa": "r", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/r.mp3", "tip": "舌尖悬空卷起，不碰任何地方；千万别弹舌头，那是日语ラ行" },
+            { "ipa": "e", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/e.mp3", "tip": "「诶」的短促版，嘴巴放松，一下就完，别拖长" },
+            { "ipa": "d", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/d.mp3", "tip": "舌尖顶上齿龈，声带振动" }
           ]
         },
         "milk": {
           "stressIndex": null,
           "segments": [
-            {
-              "ipa": "m",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/m.mp3",
-              "tip": "双唇闭紧，鼻子出气"
-            },
-            {
-              "ipa": "ɪ",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3",
-              "tip": "短而松的「伊」，不是拉长的「衣——」"
-            },
-            {
-              "ipa": "l",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/l.mp3",
-              "tip": "舌尖顶住上齿龈，气从舌头两侧流出；词尾别加「乌」的尾巴"
-            },
-            {
-              "ipa": "k",
-              "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3",
-              "tip": "舌后部堵住再放开，送气，像「科」的开头"
-            }
+            { "ipa": "m", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/m.mp3", "tip": "双唇闭紧，鼻子出气" },
+            { "ipa": "ɪ", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/ih.mp3", "tip": "短而松的「伊」，不是拉长的「衣——」" },
+            { "ipa": "l", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/l.mp3", "tip": "舌尖顶住上齿龈，气从舌头两侧流出；词尾别加「乌」的尾巴" },
+            { "ipa": "k", "audio": "https://522027002yyf-spec.github.io/notes-2026/en-cards/phonemes/k.mp3", "tip": "舌后部堵住再放开，送气，像「科」的开头" }
           ]
         }
       };
 
-      const STORAGE_KEY = 'english_pic_cards_srs_v1'; // Preserved for 100% backward compatibility
+      const STORAGE_KEY = 'english_pic_cards_srs_v1';
       const PREFS_KEY = 'bilingual_cards_prefs_v1';
       const GOOD_INTERVALS = [1, 3, 7, 14, 30];
       const DAILY_NEW_LIMIT = 10;
       const DAY_MS = 24 * 60 * 60 * 1000;
 
-      function getThumbUrl(url) {
-        return url;
-      }
-
-      // ===== 2. Storage, Preferences & Bilingual SRS =====
+      // ===== 2. Storage & Unified SRS (Daily New Cap = 10 for entire deck) =====
       function getTodayStart() {
         const now = new Date();
         return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -2613,10 +2702,7 @@
 
       function getTodayKey() {
         const d = new Date();
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
       function loadProgress() {
@@ -2630,9 +2716,9 @@
         }
       }
 
-      function saveProgress(progressObj) {
+      function saveProgress(obj) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(progressObj));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
         } catch (e) {}
       }
 
@@ -2696,7 +2782,7 @@
           firstLearnedDate: st.firstLearnedDate || (isFirstReview ? todayKey : null)
         };
         saveProgress(progress);
-        updateDailyCounters();
+        updateDailyCounter();
       }
 
       function applySkipEasy(id) {
@@ -2710,50 +2796,26 @@
           firstLearnedDate: st.firstLearnedDate || null
         };
         saveProgress(progress);
-        updateDailyCounters();
+        updateDailyCounter();
       }
 
-      function getLangWords(lang) {
-        return lang === 'ja' ? JA_WORDS : EN_WORDS;
-      }
-
-      function getScopeWords(scope) {
-        if (scope === 'en') return EN_WORDS;
-        if (scope === 'ja') return JA_WORDS;
-        return ALL_WORDS;
-      }
-
-      function getDailyStatsForLang(lang) {
-        const list = getLangWords(lang);
+      function getDeckDailyStats() {
         const today = getTodayStart();
         const todayKey = getTodayKey();
         let newLearnedToday = 0;
         let dueCount = 0;
-        let newAvailable = 0;
 
-        list.forEach(w => {
-          const st = getCardState(w.id);
+        CARDS.forEach(c => {
+          const st = getCardState(c.id);
           if (st.skipped) return;
-          if (st.firstLearnedDate === todayKey) {
-            newLearnedToday++;
-          }
-          if (!st.reviews) {
-            newAvailable++;
-          } else if (st.dueAt <= today) {
-            dueCount++;
-          }
+          if (st.firstLearnedDate === todayKey) newLearnedToday++;
+          if (st.reviews > 0 && st.dueAt <= today) dueCount++;
         });
 
-        const remainingQuota = Math.max(0, DAILY_NEW_LIMIT - newLearnedToday);
-        return {
-          newLearnedToday,
-          dueCount,
-          newAvailable: Math.min(newAvailable, remainingQuota)
-        };
+        return { newLearnedToday, dueCount };
       }
 
-      function buildQueueForLang(lang) {
-        const list = getLangWords(lang);
+      function buildStudyOrder() {
         const today = getTodayStart();
         const todayKey = getTodayKey();
         let newLearnedToday = 0;
@@ -2761,86 +2823,47 @@
         const newCards = [];
         const upcomingCards = [];
 
-        list.forEach((w, idx) => {
-          const st = getCardState(w.id);
+        CARDS.forEach((c, idx) => {
+          const st = getCardState(c.id);
           if (st.skipped) return;
           if (st.firstLearnedDate === todayKey) newLearnedToday++;
           if (!st.reviews) {
-            newCards.push({ id: w.id, order: idx });
+            newCards.push({ id: c.id, order: idx });
           } else if (st.dueAt <= today) {
-            dueCards.push({ id: w.id, dueAt: st.dueAt, order: idx });
+            dueCards.push({ id: c.id, dueAt: st.dueAt, order: idx });
           } else {
-            upcomingCards.push({ id: w.id, dueAt: st.dueAt, order: idx });
+            upcomingCards.push({ id: c.id, dueAt: st.dueAt, order: idx });
           }
         });
 
         dueCards.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
         upcomingCards.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
 
-        const newQuota = Math.max(0, DAILY_NEW_LIMIT - newLearnedToday);
-        const allowedNew = newCards.slice(0, newQuota);
+        const remainingNew = Math.max(0, DAILY_NEW_LIMIT - newLearnedToday);
+        const allowedNew = newCards.slice(0, remainingNew);
+        const combined = [...dueCards, ...allowedNew];
 
-        return { dueCards, newCards: allowedNew, upcomingCards };
-      }
-
-      function buildStudyOrder(scope) {
-        if (scope === 'en' || scope === 'ja') {
-          const { dueCards, newCards, upcomingCards } = buildQueueForLang(scope);
-          const combined = [...dueCards, ...newCards];
-          if (combined.length > 0) {
-            return combined.map(item => ({ id: item.id, isRetry: false }));
-          }
-          if (upcomingCards.length > 0) {
-            return upcomingCards.map(item => ({ id: item.id, isRetry: false }));
-          }
-          // If all words were skipped, fall back to full list so screen is never empty
-          return getLangWords(scope).map(w => ({ id: w.id, isRetry: false }));
-        }
-
-        // 'today': mixed EN + JA (due reviews from both languages first, then new cards up to daily cap)
-        const en = buildQueueForLang('en');
-        const ja = buildQueueForLang('ja');
-
-        const allDue = [...en.dueCards, ...ja.dueCards].sort((a, b) => a.dueAt - b.dueAt);
-        // Interleave new cards from EN and JA for a lively mixed session
-        const mixedNew = [];
-        const maxNew = Math.max(en.newCards.length, ja.newCards.length);
-        for (let i = 0; i < maxNew; i++) {
-          if (en.newCards[i]) mixedNew.push(en.newCards[i]);
-          if (ja.newCards[i]) mixedNew.push(ja.newCards[i]);
-        }
-
-        const combined = [...allDue, ...mixedNew];
         if (combined.length > 0) {
           return combined.map(item => ({ id: item.id, isRetry: false }));
         }
-        const allUpcoming = [...en.upcomingCards, ...ja.upcomingCards].sort((a, b) => a.dueAt - b.dueAt);
-        if (allUpcoming.length > 0) {
-          return allUpcoming.map(item => ({ id: item.id, isRetry: false }));
+        if (upcomingCards.length > 0) {
+          return upcomingCards.map(item => ({ id: item.id, isRetry: false }));
         }
-        return ALL_WORDS.map(w => ({ id: w.id, isRetry: false }));
+        return CARDS.map(c => ({ id: c.id, isRetry: false }));
       }
 
       function getLevelBadgeInfo(id) {
         const st = getCardState(id);
-        if (st.skipped) {
-          return { text: '已跳过', cls: 'skipped' };
-        }
+        if (st.skipped) return { text: '已跳过', cls: 'skipped' };
         const today = getTodayStart();
-        if (!st.reviews) {
-          return { text: '新词', cls: '' };
-        }
+        if (!st.reviews) return { text: '新词', cls: '' };
         const daysLeft = Math.round((st.dueAt - today) / DAY_MS);
-        if (daysLeft <= 0) {
-          return { text: `Lv.${st.level} · 待复习`, cls: 'due' };
-        }
-        if (st.level >= 4) {
-          return { text: `Lv.${st.level} · ${daysLeft}天后`, cls: 'mastered' };
-        }
+        if (daysLeft <= 0) return { text: `Lv.${st.level} · 待复习`, cls: 'due' };
+        if (st.level >= 4) return { text: `Lv.${st.level} · ${daysLeft}天后`, cls: 'mastered' };
         return { text: `Lv.${st.level} · ${daysLeft}天后`, cls: 'learning' };
       }
 
-      // ===== 3. Japanese Linguistic Helpers (Mora, Pitch SVG, Conjugation, Collocation) =====
+      // ===== 3. Japanese Linguistic Helpers =====
       const SMALL_YOON = new Set(['ゃ', 'ゅ', 'ょ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ャ', 'ュ', 'ョ', 'ァ', 'ィ', 'ゥ', 'ェ', 'ォ']);
 
       function splitKanaTiles(kana) {
@@ -2853,7 +2876,6 @@
             tiles.push(ch + next);
             i++;
           } else {
-            // Note: 'ー' and 'っ' naturally become independent tiles
             tiles.push(ch);
           }
         }
@@ -2861,30 +2883,28 @@
       }
 
       function buildPitchSvgHtml(kana, pitch) {
+        if (pitch === null || pitch === undefined) {
+          return `<span class="plain-kana-text">${escapeHtml(kana)}</span>`;
+        }
         const morae = splitKanaTiles(kana);
         const n = morae.length;
         if (n === 0) return '';
 
-        // Compute pitch height (1 = High, 0 = Low) for each mora + trailing particle indicator
         const heights = [];
         for (let i = 0; i < n; i++) {
           const moraNum = i + 1;
-          if (pitch === 0) {
-            heights.push(moraNum === 1 ? 0 : 1);
-          } else if (pitch === 1) {
-            heights.push(moraNum === 1 ? 1 : 0);
-          } else {
-            heights.push(moraNum === 1 ? 0 : (moraNum <= pitch ? 1 : 0));
-          }
+          if (pitch === 0) heights.push(moraNum === 1 ? 0 : 1);
+          else if (pitch === 1) heights.push(moraNum === 1 ? 1 : 0);
+          else heights.push(moraNum === 1 ? 0 : (moraNum <= pitch ? 1 : 0));
         }
         const particleHigh = pitch === 0 ? 1 : 0;
 
-        const cellW = 28;
-        const padX = 12;
+        const cellW = 26;
+        const padX = 10;
         const yHigh = 8;
-        const yLow = 22;
+        const yLow = 21;
         const svgW = padX * 2 + n * cellW + 14;
-        const svgH = 48;
+        const svgH = 44;
 
         let pathD = '';
         let pointsSvg = '';
@@ -2895,23 +2915,22 @@
           const y = heights[i] ? yHigh : yLow;
           pathD += (i === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
           const isDrop = pitch > 0 && (i + 1) === pitch;
-          pointsSvg += `<circle cx="${x}" cy="${y}" r="${isDrop ? 4 : 2.6}" fill="${isDrop ? 'var(--ja-accent)' : 'var(--primary)'}" />`;
-          textSvg += `<text x="${x}" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">${morae[i]}</text>`;
+          pointsSvg += `<circle cx="${x}" cy="${y}" r="${isDrop ? 3.8 : 2.4}" fill="${isDrop ? 'var(--ja-accent)' : 'var(--primary)'}" />`;
+          textSvg += `<text x="${x}" y="39" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)">${morae[i]}</text>`;
         }
 
-        // Trailing drop/continuation tail for pitch clarity
         const lastX = padX + (n - 1) * cellW + cellW / 2;
-        const tailX = lastX + 16;
+        const tailX = lastX + 14;
         const tailY = particleHigh ? yHigh : yLow;
         pathD += ` L ${tailX} ${tailY}`;
-        pointsSvg += `<circle cx="${tailX}" cy="${tailY}" r="2.2" fill="none" stroke="var(--text-muted)" stroke-width="1.4" />`;
+        pointsSvg += `<circle cx="${tailX}" cy="${tailY}" r="2" fill="none" stroke="var(--text-muted)" stroke-width="1.3" />`;
 
         const circledNums = ['⓪', '①', '②', '③', '④', '⑤', '⑥'];
         const badgeLabel = pitch === 0 ? '⓪ 平板' : `${circledNums[pitch] || pitch} 核`;
 
         return `
           <svg class="pitch-svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" aria-label="假名 ${kana}，声调 ${pitch}">
-            <path d="${pathD}" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="${pathD}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             ${pointsSvg}
             ${textSvg}
           </svg>
@@ -2948,7 +2967,7 @@
             { k: 'ない', v: stem + 'まない' }
           ];
         }
-        return [{ k: '辞书', v: word }];
+        return [];
       }
 
       function escapeHtml(str) {
@@ -2963,18 +2982,15 @@
           return escapeHtml(sentence);
         }
         const idx = sentence.indexOf(collocation);
-        const before = escapeHtml(sentence.slice(0, idx));
-        const match = escapeHtml(collocation);
-        const after = escapeHtml(sentence.slice(idx + collocation.length));
-        return `${before}<span class="colloc-hl">${match}</span>${after}`;
+        return `${escapeHtml(sentence.slice(0, idx))}<span class="colloc-hl">${escapeHtml(collocation)}</span>${escapeHtml(sentence.slice(idx + collocation.length))}`;
       }
 
-      // ===== 4. Audio Engine (EN untouched + JA local assets-ja/*.mp3 preloaded) =====
+      // ===== 4. Audio Engine (EN parallel-race + JA local neural MP3 preloaded, zero Google TTS) =====
       const dictAudioCache = new Map();
       const dictPendingFetch = new Map();
-      const wordAudioCache = new Map(); // key -> { audio: HTMLAudioElement, url: string }
-      const wordPreloadInFlight = new Map();
-      const localAudioCache = new Map(); // url -> HTMLAudioElement
+      const enWordAudioCache = new Map();
+      const enPreloadInFlight = new Map();
+      const localAudioCache = new Map();
       const phonemeAudioCache = new Map();
       let slowHighlightTimers = [];
       let currentAudioEl = null;
@@ -3020,11 +3036,8 @@
         if (currentAudioEl) {
           try {
             currentAudioEl.pause();
-            if (currentAudioIsCached) {
-              currentAudioEl.currentTime = 0;
-            } else {
-              currentAudioEl.src = '';
-            }
+            if (currentAudioIsCached) currentAudioEl.currentTime = 0;
+            else currentAudioEl.src = '';
           } catch (e) {}
           currentAudioEl = null;
           currentAudioIsCached = false;
@@ -3167,8 +3180,7 @@
       }
 
       function preloadLocalAudio(url) {
-        if (!url) return;
-        if (localAudioCache.has(url)) return;
+        if (!url || localAudioCache.has(url)) return;
         const audio = new Audio();
         audio.preload = 'auto';
         audio.src = url;
@@ -3178,33 +3190,38 @@
         localAudioCache.set(url, audio);
       }
 
-      function preloadWordAudio(wordObj) {
-        if (!wordObj) return Promise.resolve(null);
-        if (wordObj.lang === 'ja') {
-          preloadLocalAudio(wordObj.wordAudioUrl);
-          preloadLocalAudio(wordObj.exampleAudioUrl);
-          return Promise.resolve(null);
-        }
-
-        const key = wordObj.word.toLowerCase();
-        if (wordAudioCache.has(key)) return Promise.resolve(wordAudioCache.get(key));
-        if (wordPreloadInFlight.has(key)) return wordPreloadInFlight.get(key);
+      function preloadEnglishWordAudio(word) {
+        if (!word) return Promise.resolve(null);
+        const key = word.toLowerCase();
+        if (enWordAudioCache.has(key)) return Promise.resolve(enWordAudioCache.get(key));
+        if (enPreloadInFlight.has(key)) return enPreloadInFlight.get(key);
 
         const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(key)}&type=2`;
-        const dictTrack = fetchDictionaryAudioUrl(key).then(url => {
-          if (!url) throw new Error('No dict audio');
-          return loadAudioElement(url);
-        });
-        const youdaoTrack = loadAudioElement(youdaoUrl);
+        const tracks = [loadAudioElement(youdaoUrl)];
+        if (!key.includes(' ')) {
+          tracks.unshift(
+            fetchDictionaryAudioUrl(key).then(url => {
+              if (!url) throw new Error('No dict audio');
+              return loadAudioElement(url);
+            })
+          );
+        }
 
-        const racePromise = raceFirstSuccess([dictTrack, youdaoTrack]).then(winner => {
-          if (winner) wordAudioCache.set(key, winner);
-          wordPreloadInFlight.delete(key);
+        const racePromise = raceFirstSuccess(tracks).then(winner => {
+          if (winner) enWordAudioCache.set(key, winner);
+          enPreloadInFlight.delete(key);
           return winner;
         });
 
-        wordPreloadInFlight.set(key, racePromise);
+        enPreloadInFlight.set(key, racePromise);
         return racePromise;
+      }
+
+      function preloadCardAudio(card) {
+        if (!card) return;
+        preloadEnglishWordAudio(card.en.word);
+        preloadLocalAudio(card.ja.wordAudioUrl);
+        preloadLocalAudio(card.ja.exampleAudioUrl);
       }
 
       function playCachedAudio(audio, token, btnEl) {
@@ -3283,73 +3300,6 @@
         });
       }
 
-      function playHtmlAudio(url, token, btnEl) {
-        return new Promise((resolve, reject) => {
-          if (token !== playToken) return resolve();
-
-          const audio = new Audio();
-          audio.preload = 'auto';
-          currentAudioEl = audio;
-          currentAudioIsCached = false;
-
-          let settled = false;
-          const timeoutId = setTimeout(() => {
-            if (!settled) {
-              settled = true;
-              cleanup();
-              reject(new Error('Audio timeout'));
-            }
-          }, 5500);
-
-          function cleanup() {
-            clearTimeout(timeoutId);
-            audio.onplaying = null;
-            audio.onended = null;
-            audio.onerror = null;
-            audio.onabort = null;
-          }
-
-          audio.onplaying = () => {
-            clearTimeout(timeoutId);
-            if (token === playToken && btnEl) {
-              btnEl.classList.remove('is-loading');
-              btnEl.classList.add('is-playing');
-            }
-          };
-
-          audio.onended = () => {
-            if (!settled) {
-              settled = true;
-              cleanup();
-              if (currentAudioEl === audio) currentAudioEl = null;
-              resolve();
-            }
-          };
-
-          audio.onerror = () => {
-            if (!settled) {
-              settled = true;
-              cleanup();
-              if (currentAudioEl === audio) currentAudioEl = null;
-              reject(new Error('Audio load/play error'));
-            }
-          };
-
-          audio.src = url;
-          const p = audio.play();
-          if (p && typeof p.catch === 'function') {
-            p.catch(err => {
-              if (!settled) {
-                settled = true;
-                cleanup();
-                if (currentAudioEl === audio) currentAudioEl = null;
-                reject(err);
-              }
-            });
-          }
-        });
-      }
-
       function playSpeechSynthesis(text, token, btnEl, langCode = 'en-US', rate = 0.92) {
         return new Promise(resolve => {
           if (!('speechSynthesis' in window) || token !== playToken) return resolve();
@@ -3410,9 +3360,8 @@
             await playCachedAudio(audio, myToken, btnEl);
             finish();
             return;
-          } catch (e) {
-            // Fallback to speechSynthesis only if local MP3 fails
-          }
+          } catch (e) {}
+
           if (myToken !== playToken) return;
           if (fallbackText) {
             await playSpeechSynthesis(fallbackText, myToken, btnEl, fallbackLang || 'ja-JP', 0.92);
@@ -3422,13 +3371,8 @@
         }
       }
 
-      async function speakWordCard(wordObj, btnEl) {
-        if (!wordObj) return;
-        if (wordObj.lang === 'ja') {
-          return playLocalMp3(wordObj.wordAudioUrl, btnEl, wordObj.kana, 'ja-JP');
-        }
-
-        const word = wordObj.word;
+      async function speakEnglishWord(word, btnEl) {
+        if (!word) return;
         stopAllAudio();
         const myToken = playToken;
         const key = word.toLowerCase();
@@ -3445,19 +3389,19 @@
         };
 
         try {
-          let cached = wordAudioCache.get(key);
+          let cached = enWordAudioCache.get(key);
           if (cached) {
             try {
               await playCachedAudio(cached.audio, myToken, btnEl);
               finish();
               return;
             } catch (e) {
-              wordAudioCache.delete(key);
+              enWordAudioCache.delete(key);
             }
           }
 
           if (myToken !== playToken) return;
-          const winner = await preloadWordAudio(wordObj);
+          const winner = await preloadEnglishWordAudio(word);
           if (myToken !== playToken) return;
           if (winner) {
             try {
@@ -3465,7 +3409,7 @@
               finish();
               return;
             } catch (e) {
-              wordAudioCache.delete(key);
+              enWordAudioCache.delete(key);
             }
           }
 
@@ -3476,13 +3420,7 @@
         }
       }
 
-      async function speakExampleCard(wordObj, btnEl) {
-        if (!wordObj) return;
-        if (wordObj.lang === 'ja') {
-          return playLocalMp3(wordObj.exampleAudioUrl, btnEl, wordObj.exampleEn, 'ja-JP');
-        }
-
-        const sentence = wordObj.exampleEn;
+      async function speakEnglishExample(sentence, btnEl) {
         if (!sentence) return;
         stopAllAudio();
         const myToken = playToken;
@@ -3490,26 +3428,13 @@
           btnEl.classList.add('is-loading');
           activeAudioBtn = btnEl;
         }
-
-        const finish = () => {
+        try {
+          await playSpeechSynthesis(sentence, myToken, btnEl, 'en-US', 0.92);
+        } finally {
           if (myToken === playToken && btnEl) {
             clearBtnState(btnEl);
             if (activeAudioBtn === btnEl) activeAudioBtn = null;
           }
-        };
-
-        try {
-          const googleTtsUrl = `https://translate.google.com/translate_tts?ie=UTF-8&tl=en-US&q=${encodeURIComponent(sentence)}&client=tw-ob`;
-          try {
-            await playHtmlAudio(googleTtsUrl, myToken, btnEl);
-            finish();
-            return;
-          } catch (e) {}
-
-          if (myToken !== playToken) return;
-          await playSpeechSynthesis(sentence, myToken, btnEl, 'en-US', 0.92);
-        } finally {
-          finish();
         }
       }
 
@@ -3561,8 +3486,8 @@
       }
 
       function speakWordSlow(wordId, btnEl) {
-        const wordObj = WORD_MAP[wordId];
-        if (!wordObj || !('speechSynthesis' in window)) return;
+        const card = CARD_MAP[wordId];
+        if (!card || !('speechSynthesis' in window)) return;
         stopAllAudio();
         const myToken = playToken;
 
@@ -3582,7 +3507,7 @@
           }
         };
 
-        const utter = new SpeechSynthesisUtterance(wordObj.word);
+        const utter = new SpeechSynthesisUtterance(card.en.word);
         utter.lang = 'en-US';
         utter.rate = 0.5;
         if (!cachedEnVoice) cachedEnVoice = pickEnUSVoice();
@@ -3627,8 +3552,7 @@
       }
 
       // ===== 5. App State =====
-      let currentScope = 'en'; // 'en' | 'ja' | 'today'
-      let currentMode = 'recognize'; // 'recognize' | 'spell' | 'list'
+      let currentMode = 'recognize';
       let lastStudyMode = 'recognize';
 
       let recQueue = [];
@@ -3638,31 +3562,22 @@
 
       let spellQueue = [];
       let spellIndex = 0;
+      let spellLang = 'en'; // 'en' | 'ja' for current card
       let spellTiles = [];
       let spellSlots = [];
+      let spellGapAfter = new Set(); // slot indices that have a word-space after them
       let spellLocked = false;
       let spellCurrentHadError = false;
       let spellStats = { perfect: 0, retried: 0 };
       let spellAutoTimer = null;
 
       // ===== 6. DOM References =====
-      const scopeBtns = {
-        en: document.getElementById('scope-en'),
-        ja: document.getElementById('scope-ja'),
-        today: document.getElementById('scope-today')
-      };
-
-      const dailyEnPill = document.getElementById('daily-en-pill');
-      const dailyJaPill = document.getElementById('daily-ja-pill');
-      const dailyEnText = document.getElementById('daily-en-text');
-      const dailyJaText = document.getElementById('daily-ja-text');
-
+      const dailySummaryText = document.getElementById('daily-summary-text');
       const tabs = {
         recognize: document.getElementById('tab-recognize'),
         spell: document.getElementById('tab-spell'),
         list: document.getElementById('tab-list')
       };
-
       const views = {
         recognize: document.getElementById('view-recognize'),
         spell: document.getElementById('view-spell'),
@@ -3677,29 +3592,35 @@
       const flashcard = document.getElementById('flashcard');
       const frontPhotoBox = document.getElementById('front-photo-box');
       const frontImg = document.getElementById('front-img');
-      const frontLangBadge = document.getElementById('front-lang-badge');
       const retryBadge = document.getElementById('retry-badge');
-      const jaFrontPanel = document.getElementById('ja-front-panel');
-      const jaFrontWord = document.getElementById('ja-front-word');
-      const furiBtns = Array.from(document.querySelectorAll('.furi-btn'));
-      const frontSpeakBtn = document.getElementById('front-speak-btn');
 
-      const backWord = document.getElementById('back-word');
-      const backSpeakBtn = document.getElementById('back-speak-btn');
-      const backPhonetic = document.getElementById('back-phonetic');
-      const jaPitchWrap = document.getElementById('ja-pitch-wrap');
+      const backMiniImg = document.getElementById('back-mini-img');
       const backMeaning = document.getElementById('back-meaning');
-      const jaTagsRow = document.getElementById('ja-tags-row');
+      const backHeroSub = document.getElementById('back-hero-sub');
+
+      const enWordEl = document.getElementById('en-word');
+      const enPhoneticEl = document.getElementById('en-phonetic');
+      const enWordSpeakBtn = document.getElementById('en-word-speak-btn');
       const phonemeBox = document.getElementById('phoneme-box');
       const phonemeChipsEl = document.getElementById('phoneme-chips');
       const phonemeTipEl = document.getElementById('phoneme-tip');
       const slowReadBtn = document.getElementById('slow-read-btn');
-      const backExampleEn = document.getElementById('back-example-en');
-      const backExampleZh = document.getElementById('back-example-zh');
-      const exampleSpeakBtn = document.getElementById('example-speak-btn');
-      const conjBox = document.getElementById('conj-box');
-      const conjRow = document.getElementById('conj-row');
-      const backTip = document.getElementById('back-tip');
+      const enExampleEl = document.getElementById('en-example');
+      const enExampleZhEl = document.getElementById('en-example-zh');
+      const enExSpeakBtn = document.getElementById('en-ex-speak-btn');
+      const enTipEl = document.getElementById('en-tip');
+
+      const jaWordEl = document.getElementById('ja-word');
+      const furiBtns = Array.from(document.querySelectorAll('.furi-btn'));
+      const jaWordSpeakBtn = document.getElementById('ja-word-speak-btn');
+      const jaPitchWrap = document.getElementById('ja-pitch-wrap');
+      const jaTagsRow = document.getElementById('ja-tags-row');
+      const jaExampleEl = document.getElementById('ja-example');
+      const jaExampleZhEl = document.getElementById('ja-example-zh');
+      const jaExSpeakBtn = document.getElementById('ja-ex-speak-btn');
+      const jaConjBox = document.getElementById('ja-conj-box');
+      const jaConjRow = document.getElementById('ja-conj-row');
+      const jaTipEl = document.getElementById('ja-tip');
 
       const flipBtn = document.getElementById('flip-btn');
       const ratingWrap = document.getElementById('rating-wrap');
@@ -3713,6 +3634,7 @@
       const spellImg = document.getElementById('spell-img');
       const spellSpeakBtn = document.getElementById('spell-speak-btn');
       const spellHintEl = document.getElementById('spell-hint');
+      const spellLangBtns = Array.from(document.querySelectorAll('.spell-lang-btn'));
       const spellSlotsEl = document.getElementById('spell-slots');
       const spellFeedbackEl = document.getElementById('spell-feedback');
       const tileBankEl = document.getElementById('tile-bank');
@@ -3726,7 +3648,6 @@
       const restartRoundBtn = document.getElementById('restart-round-btn');
       const summarySwitchBtn = document.getElementById('summary-switch-btn');
 
-      const wordlistTitle = document.getElementById('wordlist-title');
       const wordlistContainer = document.getElementById('wordlist-container');
       const wordlistDueSummary = document.getElementById('wordlist-due-summary');
 
@@ -3740,17 +3661,12 @@
       const skippedCountLabel = document.getElementById('skipped-count-label');
       const restoreSkippedBtn = document.getElementById('restore-skipped-btn');
 
-      // ===== 7. Daily Counters & Asset Preloading =====
+      // ===== 7. Counters & Asset Preloading =====
       const preloadedImageUrls = new Set();
 
-      function updateDailyCounters() {
-        const en = getDailyStatsForLang('en');
-        const ja = getDailyStatsForLang('ja');
-        dailyEnText.innerHTML = `新词 <strong>${en.newLearnedToday}/${DAILY_NEW_LIMIT}</strong> · 复习 <strong>${en.dueCount}</strong>`;
-        dailyJaText.innerHTML = `新词 <strong>${ja.newLearnedToday}/${DAILY_NEW_LIMIT}</strong> · 复习 <strong>${ja.dueCount}</strong>`;
-
-        dailyEnPill.classList.toggle('is-focus', currentScope === 'en' || currentScope === 'today');
-        dailyJaPill.classList.toggle('is-focus', currentScope === 'ja' || currentScope === 'today');
+      function updateDailyCounter() {
+        const { newLearnedToday, dueCount } = getDeckDailyStats();
+        dailySummaryText.innerHTML = `今日新卡 <strong>${newLearnedToday}/${DAILY_NEW_LIMIT}</strong> · 待复习 <strong>${dueCount}</strong>`;
       }
 
       function loadPhoto(imgEl, boxEl, url, altText) {
@@ -3764,19 +3680,19 @@
         }
       }
 
-      function preloadWordAssets(wordId) {
-        const w = WORD_MAP[wordId];
-        if (!w) return;
-        if (!preloadedImageUrls.has(w.imageUrl)) {
-          preloadedImageUrls.add(w.imageUrl);
+      function preloadCardAssets(cardId) {
+        const card = CARD_MAP[cardId];
+        if (!card) return;
+        if (!preloadedImageUrls.has(card.imageUrl)) {
+          preloadedImageUrls.add(card.imageUrl);
           const img = new Image();
           img.decoding = 'async';
-          img.src = w.imageUrl;
+          img.src = card.imageUrl;
         }
-        preloadWordAudio(w);
+        preloadCardAudio(card);
       }
 
-      // ===== 8. View, Scope & Furigana Switching =====
+      // ===== 8. View & Furigana Helpers =====
       function showView(viewName) {
         Object.entries(views).forEach(([name, el]) => {
           el.classList.toggle('active', name === viewName);
@@ -3790,38 +3706,14 @@
         });
       }
 
-      function renderJaFrontWord(wordObj) {
-        if (!wordObj || wordObj.lang !== 'ja') return;
+      function renderJaBackWord(card) {
+        if (!card) return;
         if (prefs.furiganaMode === 'ruby') {
-          jaFrontWord.innerHTML = wordObj.rubyHtml;
+          jaWordEl.innerHTML = card.ja.rubyHtml;
         } else if (prefs.furiganaMode === 'kanji') {
-          jaFrontWord.textContent = wordObj.word;
+          jaWordEl.textContent = card.ja.word;
         } else {
-          jaFrontWord.textContent = wordObj.kana;
-        }
-      }
-
-      function switchScope(scope) {
-        stopAllAudio();
-        if (spellAutoTimer) {
-          clearTimeout(spellAutoTimer);
-          spellAutoTimer = null;
-        }
-        currentScope = scope;
-        Object.entries(scopeBtns).forEach(([name, el]) => {
-          const isActive = name === scope;
-          el.classList.toggle('active', isActive);
-          el.setAttribute('aria-selected', String(isActive));
-        });
-        updateDailyCounters();
-
-        if (currentMode === 'recognize') {
-          startRecognizeRound();
-        } else if (currentMode === 'spell') {
-          startSpellRound();
-        } else if (currentMode === 'list') {
-          renderWordList();
-          showView('list');
+          jaWordEl.textContent = card.ja.kana;
         }
       }
 
@@ -3852,7 +3744,7 @@
             startSpellRound();
           } else {
             showView('spell');
-            renderSpellCard();
+            renderSpellCard(false);
           }
         } else if (mode === 'list') {
           renderWordList();
@@ -3868,16 +3760,16 @@
         progressCount.textContent = `${clamped} / ${safeTotal}`;
       }
 
-      function startRecognizeRound(startWordId = null) {
+      function startRecognizeRound(startCardId = null) {
         stopAllAudio();
-        recQueue = buildStudyOrder(currentScope);
-        if (startWordId) {
-          const idx = recQueue.findIndex(item => item.id === startWordId);
+        recQueue = buildStudyOrder();
+        if (startCardId) {
+          const idx = recQueue.findIndex(item => item.id === startCardId);
           if (idx > 0) {
             const [picked] = recQueue.splice(idx, 1);
             recQueue.unshift(picked);
           } else if (idx === -1) {
-            recQueue.unshift({ id: startWordId, isRetry: false });
+            recQueue.unshift({ id: startCardId, isRetry: false });
           }
         }
         recIndex = 0;
@@ -3887,12 +3779,16 @@
         renderRecognizeCard(true);
       }
 
-      function renderPhonemeBreakdown(wordId) {
-        const info = PHONEME_DATA[wordId];
+      function renderPhonemeBreakdown(cardId) {
+        const info = PHONEME_DATA[cardId];
+        if (!info || !Array.isArray(info.segments)) {
+          phonemeBox.style.display = 'none';
+          return;
+        }
+        phonemeBox.style.display = 'flex';
         phonemeChipsEl.innerHTML = '';
         phonemeTipEl.className = 'phoneme-tip is-placeholder';
         phonemeTipEl.textContent = '点击上方音素块，听单音和发音要点';
-        if (!info || !Array.isArray(info.segments)) return;
 
         info.segments.forEach((seg, idx) => {
           const isStressed = info.stressIndex !== null && idx === info.stressIndex;
@@ -3926,8 +3822,7 @@
         }
 
         const entry = recQueue[recIndex];
-        const wordObj = WORD_MAP[entry.id];
-        const isJa = wordObj.lang === 'ja';
+        const card = CARD_MAP[entry.id];
 
         recFlipped = false;
         flashcard.classList.remove('is-flipped');
@@ -3937,75 +3832,66 @@
           flashcard.classList.add('card-enter');
         }
 
-        loadPhoto(frontImg, frontPhotoBox, wordObj.imageUrl, wordObj.meaning);
-        frontLangBadge.textContent = isJa ? `日语 · ${wordObj.level}` : '英语';
+        // Front: Pure image only
+        loadPhoto(frontImg, frontPhotoBox, card.imageUrl, card.meaning);
         retryBadge.classList.toggle('visible', Boolean(entry.isRetry));
 
-        // Front Japanese word + furigana toggle
-        jaFrontPanel.classList.toggle('visible', isJa);
-        if (isJa) {
-          syncFuriganaButtons();
-          renderJaFrontWord(wordObj);
-        }
+        // Back ①: Mini photo + Chinese meaning (once)
+        backMiniImg.src = card.imageUrl;
+        backMiniImg.alt = card.meaning;
+        backMeaning.textContent = card.meaning;
+        backHeroSub.textContent = card.primaryLang === 'en' ? '日常食物 · 英日对照' : '高频动词 · 英日对照';
 
-        // Back content
-        backWord.textContent = wordObj.word;
-        backMeaning.textContent = wordObj.meaning;
-        backTip.textContent = wordObj.tip;
+        // Back ②: English Section
+        enWordEl.textContent = card.en.word;
+        enPhoneticEl.textContent = card.en.phonetic;
+        renderPhonemeBreakdown(card.id);
+        enExampleEl.textContent = card.en.example;
+        enExampleZhEl.textContent = card.en.exampleZh;
+        enTipEl.textContent = card.en.tip;
 
-        if (isJa) {
-          backPhonetic.style.display = 'none';
-          phonemeBox.style.display = 'none';
+        // Back ③: Japanese Section
+        syncFuriganaButtons();
+        renderJaBackWord(card);
+        jaPitchWrap.innerHTML = buildPitchSvgHtml(card.ja.kana, card.ja.pitch);
 
-          jaPitchWrap.classList.add('visible');
-          jaPitchWrap.innerHTML = buildPitchSvgHtml(wordObj.kana, wordObj.pitch);
+        const groupLabel = card.ja.group === 'ichidan'
+          ? '一段动词'
+          : (card.ja.group && card.ja.group.startsWith('godan') ? '五段动词' : null);
 
-          const groupLabel = wordObj.group === 'ichidan' ? '一段动词' : '五段动词';
-          jaTagsRow.classList.add('visible');
-          jaTagsRow.innerHTML = `
-            <span class="meta-tag jlpt">${wordObj.level}</span>
-            <span class="meta-tag">${wordObj.pos}</span>
-            <span class="meta-tag">${groupLabel}</span>
-          `;
+        jaTagsRow.innerHTML = `
+          <span class="meta-tag jlpt">${card.ja.level}</span>
+          <span class="meta-tag">${card.ja.pos}</span>
+          ${groupLabel ? `<span class="meta-tag">${groupLabel}</span>` : ''}
+        `;
 
-          backExampleEn.innerHTML = formatExampleWithCollocation(wordObj.exampleEn, wordObj.collocation);
-          backExampleZh.textContent = wordObj.exampleZh;
+        jaExampleEl.innerHTML = formatExampleWithCollocation(card.ja.example, card.ja.collocation);
+        jaExampleZhEl.textContent = card.ja.exampleZh;
+        jaTipEl.textContent = card.ja.tip;
 
-          const forms = conjugateJapaneseVerb(wordObj.word, wordObj.group);
-          conjBox.classList.add('visible');
-          conjRow.innerHTML = forms
+        if (card.ja.group) {
+          const forms = conjugateJapaneseVerb(card.ja.word, card.ja.group);
+          jaConjBox.classList.add('visible');
+          jaConjRow.innerHTML = forms
             .map(f => `<span class="conj-item"><span class="conj-k">${f.k}</span><span class="conj-v">${f.v}</span></span>`)
             .join('');
         } else {
-          backPhonetic.style.display = 'block';
-          backPhonetic.textContent = wordObj.phonetic;
-
-          jaPitchWrap.classList.remove('visible');
-          jaPitchWrap.innerHTML = '';
-          jaTagsRow.classList.remove('visible');
-          jaTagsRow.innerHTML = '';
-          conjBox.classList.remove('visible');
-          conjRow.innerHTML = '';
-
-          phonemeBox.style.display = 'flex';
-          renderPhonemeBreakdown(wordObj.id);
-
-          backExampleEn.textContent = wordObj.exampleEn;
-          backExampleZh.textContent = wordObj.exampleZh;
+          jaConjBox.classList.remove('visible');
+          jaConjRow.innerHTML = '';
         }
 
-        goodIntervalLabel.textContent = `${getNextGoodDays(wordObj.id)} 天后`;
+        // Back ④: Rating intervals
+        goodIntervalLabel.textContent = `${getNextGoodDays(card.id)} 天后`;
 
         flipBtn.style.display = 'inline-flex';
         ratingWrap.style.display = 'none';
 
-        // Always update top progress bar & counter
         updateProgress(recIndex + 1, recQueue.length);
 
-        // Preload current word audio + next 2 cards' photos & audio
-        preloadWordAudio(wordObj);
-        if (recIndex + 1 < recQueue.length) preloadWordAssets(recQueue[recIndex + 1].id);
-        if (recIndex + 2 < recQueue.length) preloadWordAssets(recQueue[recIndex + 2].id);
+        // Preload current card audio + next 2 cards' images & audio
+        preloadCardAudio(card);
+        if (recIndex + 1 < recQueue.length) preloadCardAssets(recQueue[recIndex + 1].id);
+        if (recIndex + 2 < recQueue.length) preloadCardAssets(recQueue[recIndex + 2].id);
       }
 
       function flipToBack() {
@@ -4017,11 +3903,16 @@
 
         const entry = recQueue[recIndex];
         if (entry) {
-          const wordObj = WORD_MAP[entry.id];
-          if (wordObj.lang === 'en') {
-            preloadPhonemesForWord(entry.id);
+          const card = CARD_MAP[entry.id];
+          if (PHONEME_DATA[card.id]) {
+            preloadPhonemesForWord(card.id);
           }
-          speakWordCard(wordObj, backSpeakBtn);
+          // Auto-play the card's primary language audio on flip
+          if (card.primaryLang === 'ja') {
+            playLocalMp3(card.ja.wordAudioUrl, jaWordSpeakBtn, card.ja.kana, 'ja-JP');
+          } else {
+            speakEnglishWord(card.en.word, enWordSpeakBtn);
+          }
         }
       }
 
@@ -4031,9 +3922,7 @@
         const entry = recQueue[recIndex];
         const id = entry.id;
 
-        if (!recFirstRatings[id]) {
-          recFirstRatings[id] = rating;
-        }
+        if (!recFirstRatings[id]) recFirstRatings[id] = rating;
 
         if (rating === 'skip') {
           applySkipEasy(id);
@@ -4066,42 +3955,44 @@
         const totalDone = good + hard + again + skipped;
         summaryTitle.textContent = '本轮认词完成！';
         summarySub.textContent = skipped > 0
-          ? `共学习 ${totalDone} 个词（含跳过 ${skipped} 个熟词），进度已自动保存`
-          : `共复习 ${totalDone} 个单词，进度已自动保存`;
+          ? `共学习 ${totalDone} 张双语卡（含跳过 ${skipped} 个熟词），进度已保存`
+          : `共复习 ${totalDone} 张双语卡，进度已自动保存`;
         summaryStats.className = 'stat-grid';
         summaryStats.innerHTML = `
-          <div class="stat-pill good">
-            <span class="stat-num">${good}</span>
-            <span class="stat-label">认识</span>
-          </div>
-          <div class="stat-pill hard">
-            <span class="stat-num">${hard}</span>
-            <span class="stat-label">模糊</span>
-          </div>
-          <div class="stat-pill again">
-            <span class="stat-num">${again}</span>
-            <span class="stat-label">不认识</span>
-          </div>
+          <div class="stat-pill good"><span class="stat-num">${good}</span><span class="stat-label">认识</span></div>
+          <div class="stat-pill hard"><span class="stat-num">${hard}</span><span class="stat-label">模糊</span></div>
+          <div class="stat-pill again"><span class="stat-num">${again}</span><span class="stat-label">不认识</span></div>
         `;
         summarySwitchBtn.textContent = '去拼写模式巩固';
         summarySwitchBtn.dataset.target = 'spell';
         showView('summary');
       }
 
-      // ===== 10. Spelling Mode (EN letters + JA kana tiles) =====
-      function getSpellUnits(wordObj) {
-        if (wordObj.lang === 'ja') {
-          return splitKanaTiles(wordObj.kana);
+      // ===== 10. Spelling Mode (Switchable EN letters / JA kana per card) =====
+      function parseEnglishSpellUnits(enWord) {
+        const clean = enWord.toLowerCase();
+        const units = [];
+        const gaps = new Set();
+        for (let i = 0; i < clean.length; i++) {
+          const ch = clean[i];
+          if (ch === ' ') {
+            if (units.length > 0) gaps.add(units.length - 1);
+          } else {
+            units.push(ch);
+          }
         }
-        return wordObj.word.split('');
+        return { units, gaps, target: units.join('') };
       }
 
-      function getSpellTargetString(wordObj) {
-        return wordObj.lang === 'ja' ? wordObj.kana : wordObj.word;
+      function getSpellSpec(card, lang) {
+        if (lang === 'ja') {
+          const units = splitKanaTiles(card.ja.kana);
+          return { units, gaps: new Set(), target: units.join('') };
+        }
+        return parseEnglishSpellUnits(card.en.word);
       }
 
-      function shuffleUnits(units) {
-        const target = units.join('');
+      function shuffleUnits(units, target) {
         const arr = units.map((unit, idx) => ({
           id: `${idx}-${unit}-${Math.random().toString(36).slice(2, 6)}`,
           char: unit,
@@ -4118,46 +4009,57 @@
         return arr;
       }
 
-      function startSpellRound(startWordId = null) {
+      function syncSpellLangButtons() {
+        spellLangBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.slang === spellLang);
+        });
+      }
+
+      function startSpellRound(startCardId = null) {
         stopAllAudio();
         if (spellAutoTimer) {
           clearTimeout(spellAutoTimer);
           spellAutoTimer = null;
         }
-        spellQueue = buildStudyOrder(currentScope).map(item => item.id);
-        if (startWordId) {
-          const idx = spellQueue.indexOf(startWordId);
+        spellQueue = buildStudyOrder().map(item => item.id);
+        if (startCardId) {
+          const idx = spellQueue.indexOf(startCardId);
           if (idx > 0) {
             spellQueue.splice(idx, 1);
-            spellQueue.unshift(startWordId);
+            spellQueue.unshift(startCardId);
           } else if (idx === -1) {
-            spellQueue.unshift(startWordId);
+            spellQueue.unshift(startCardId);
           }
         }
         spellIndex = 0;
         spellStats = { perfect: 0, retried: 0 };
         showView('spell');
-        renderSpellCard();
+        renderSpellCard(true);
       }
 
-      function renderSpellCard() {
+      function renderSpellCard(resetToPrimaryLang = true) {
         if (spellIndex >= spellQueue.length) {
           showSpellSummary();
           return;
         }
-        const wordObj = WORD_MAP[spellQueue[spellIndex]];
-        const units = getSpellUnits(wordObj);
+        const card = CARD_MAP[spellQueue[spellIndex]];
+        if (resetToPrimaryLang) {
+          spellLang = card.primaryLang;
+        }
+        syncSpellLangButtons();
 
+        const spec = getSpellSpec(card, spellLang);
         spellLocked = false;
         spellCurrentHadError = false;
-        spellTiles = shuffleUnits(units);
-        spellSlots = new Array(units.length).fill(null);
+        spellGapAfter = spec.gaps;
+        spellTiles = shuffleUnits(spec.units, spec.target);
+        spellSlots = new Array(spec.units.length).fill(null);
 
-        spellHintEl.textContent = wordObj.lang === 'ja'
-          ? '点击假名块，拼出图片里的日语读音'
+        spellHintEl.textContent = spellLang === 'ja'
+          ? '点击假名块，拼出图片里的日语'
           : '点击字母，拼出图片里的单词';
 
-        loadPhoto(spellImg, spellPhotoBox, wordObj.imageUrl, '看图拼写');
+        loadPhoto(spellImg, spellPhotoBox, card.imageUrl, '看图拼写');
         spellFeedbackEl.className = 'spell-feedback';
         spellFeedbackEl.innerHTML = '';
         confettiLayer.innerHTML = '';
@@ -4165,9 +4067,9 @@
         renderSpellSlotsAndBank();
         updateProgress(spellIndex + 1, spellQueue.length);
 
-        preloadWordAudio(wordObj);
-        if (spellIndex + 1 < spellQueue.length) preloadWordAssets(spellQueue[spellIndex + 1]);
-        if (spellIndex + 2 < spellQueue.length) preloadWordAssets(spellQueue[spellIndex + 2]);
+        preloadCardAudio(card);
+        if (spellIndex + 1 < spellQueue.length) preloadCardAssets(spellQueue[spellIndex + 1]);
+        if (spellIndex + 2 < spellQueue.length) preloadCardAssets(spellQueue[spellIndex + 2]);
       }
 
       function renderSpellSlotsAndBank(slotState = '') {
@@ -4190,6 +4092,13 @@
             btn.setAttribute('aria-label', `第 ${idx + 1} 个空位`);
           }
           spellSlotsEl.appendChild(btn);
+
+          if (spellGapAfter.has(idx)) {
+            const gap = document.createElement('span');
+            gap.className = 'slot-word-gap';
+            gap.setAttribute('aria-hidden', 'true');
+            spellSlotsEl.appendChild(gap);
+          }
         });
 
         tileBankEl.innerHTML = '';
@@ -4235,13 +4144,24 @@
       function resetCurrentSpelling() {
         if (spellLocked && spellFeedbackEl.classList.contains('show-success')) return;
         spellLocked = false;
-        const wordObj = WORD_MAP[spellQueue[spellIndex]];
-        const units = getSpellUnits(wordObj);
-        spellTiles = shuffleUnits(units);
-        spellSlots = new Array(units.length).fill(null);
+        const card = CARD_MAP[spellQueue[spellIndex]];
+        const spec = getSpellSpec(card, spellLang);
+        spellGapAfter = spec.gaps;
+        spellTiles = shuffleUnits(spec.units, spec.target);
+        spellSlots = new Array(spec.units.length).fill(null);
         spellFeedbackEl.className = 'spell-feedback';
         spellFeedbackEl.innerHTML = '';
         renderSpellSlotsAndBank();
+      }
+
+      function playCurrentSpellAudio() {
+        const card = CARD_MAP[spellQueue[spellIndex]];
+        if (!card) return;
+        if (spellLang === 'ja') {
+          playLocalMp3(card.ja.wordAudioUrl, spellSpeakBtn, card.ja.kana, 'ja-JP');
+        } else {
+          speakEnglishWord(card.en.word, spellSpeakBtn);
+        }
       }
 
       function triggerConfetti() {
@@ -4261,8 +4181,8 @@
       }
 
       function checkSpelling() {
-        const wordObj = WORD_MAP[spellQueue[spellIndex]];
-        const targetStr = getSpellTargetString(wordObj);
+        const card = CARD_MAP[spellQueue[spellIndex]];
+        const spec = getSpellSpec(card, spellLang);
         const attempt = spellSlots
           .map(id => {
             const t = spellTiles.find(tile => tile.id === id);
@@ -4272,22 +4192,22 @@
 
         spellLocked = true;
 
-        if (attempt === targetStr) {
+        if (attempt === spec.target) {
           if (spellCurrentHadError) spellStats.retried++;
           else spellStats.perfect++;
 
           renderSpellSlotsAndBank('correct');
           triggerConfetti();
           spellFeedbackEl.className = 'spell-feedback show-success';
-          const label = wordObj.lang === 'ja'
-            ? `${wordObj.word}（${wordObj.kana} · ${wordObj.meaning}）`
-            : `${wordObj.word}（${wordObj.meaning}）`;
+          const label = spellLang === 'ja'
+            ? `${card.ja.word}（${card.ja.kana} · ${card.meaning}）`
+            : `${card.en.word}（${card.meaning}）`;
           spellFeedbackEl.innerHTML = `<span>太棒了！${label}</span>`;
-          speakWordCard(wordObj, spellSpeakBtn);
+          playCurrentSpellAudio();
 
           spellAutoTimer = setTimeout(() => {
             spellIndex += 1;
-            renderSpellCard();
+            renderSpellCard(true);
           }, 1250);
         } else {
           spellCurrentHadError = true;
@@ -4297,7 +4217,7 @@
           spellSlotsEl.classList.add('shake');
 
           spellFeedbackEl.className = 'spell-feedback show-error';
-          const correctText = wordObj.lang === 'ja' ? `${wordObj.kana}（${wordObj.word}）` : wordObj.word;
+          const correctText = spellLang === 'ja' ? `${card.ja.kana}（${card.ja.word}）` : card.en.word;
           spellFeedbackEl.innerHTML = `
             <div>
               <span>正确拼写：</span>
@@ -4305,7 +4225,7 @@
             </div>
             <button class="retry-pill-btn" id="spell-retry-now" type="button">再试一次</button>
           `;
-          speakWordCard(wordObj, spellSpeakBtn);
+          playCurrentSpellAudio();
 
           const retryBtn = document.getElementById('spell-retry-now');
           if (retryBtn) {
@@ -4317,67 +4237,52 @@
       function showSpellSummary() {
         updateProgress(spellQueue.length, spellQueue.length);
         summaryTitle.textContent = '本轮拼写完成！';
-        summarySub.textContent = `已完成 ${spellQueue.length} 个单词的拼写练习`;
+        summarySub.textContent = `已完成 ${spellQueue.length} 张双语卡的拼写练习`;
         summaryStats.className = 'stat-grid two-col';
         summaryStats.innerHTML = `
-          <div class="stat-pill good">
-            <span class="stat-num">${spellStats.perfect}</span>
-            <span class="stat-label">一次拼对</span>
-          </div>
-          <div class="stat-pill hard">
-            <span class="stat-num">${spellStats.retried}</span>
-            <span class="stat-label">重试后拼对</span>
-          </div>
+          <div class="stat-pill good"><span class="stat-num">${spellStats.perfect}</span><span class="stat-label">一次拼对</span></div>
+          <div class="stat-pill hard"><span class="stat-num">${spellStats.retried}</span><span class="stat-label">重试后拼对</span></div>
         `;
         summarySwitchBtn.textContent = '回认词模式复习';
         summarySwitchBtn.dataset.target = 'recognize';
         showView('summary');
       }
 
-      // ===== 11. Word List View =====
+      // ===== 11. Word List View (All 20 Bilingual Cards) =====
       function renderWordList() {
-        const list = getScopeWords(currentScope);
         const today = getTodayStart();
         let dueCount = 0;
         let newCount = 0;
 
-        wordlistTitle.textContent = currentScope === 'en'
-          ? `全部 ${list.length} 个英语词`
-          : currentScope === 'ja'
-            ? `全部 ${list.length} 个日语 N2 动词`
-            : `全部 ${list.length} 个英日双语词`;
-
         wordlistContainer.innerHTML = '';
 
-        list.forEach(w => {
-          const st = getCardState(w.id);
+        CARDS.forEach(c => {
+          const st = getCardState(c.id);
           if (!st.skipped) {
             if (!st.reviews) newCount++;
             else if (st.dueAt <= today) dueCount++;
           }
 
-          const badge = getLevelBadgeInfo(w.id);
+          const badge = getLevelBadgeInfo(c.id);
           const row = document.createElement('div');
           row.className = 'word-row';
           row.setAttribute('role', 'button');
           row.setAttribute('tabindex', '0');
-          row.setAttribute('aria-label', `跳转到词卡 ${w.word} ${w.meaning}`);
-
-          const subPron = w.lang === 'ja' ? `${w.kana} · ${w.level}` : w.phonetic;
+          row.setAttribute('aria-label', `跳转到词卡 ${c.en.word} ${c.ja.word} ${c.meaning}`);
 
           row.innerHTML = `
-            <img class="word-thumb" src="${getThumbUrl(w.imageUrl)}" alt="${w.meaning}" loading="lazy" decoding="async" />
+            <img class="word-thumb" src="${c.imageUrl}" alt="${c.meaning}" loading="lazy" decoding="async" />
             <div class="word-row-main">
               <div class="word-row-top">
-                <span class="word-row-en">${w.word}</span>
-                <span class="word-row-ph">${subPron}</span>
+                <span class="word-row-en">${c.en.word}</span>
+                <span class="word-row-ja">${c.ja.word}</span>
               </div>
               <div class="word-row-bottom">
-                <span class="word-row-zh">${w.meaning}</span>
+                <span class="word-row-zh">${c.meaning}</span>
                 <span class="level-tag ${badge.cls}">${badge.text}</span>
               </div>
             </div>
-            <button class="icon-audio-btn" type="button" aria-label="播放 ${w.word} 发音">
+            <button class="icon-audio-btn ${c.primaryLang === 'ja' ? 'ja-btn' : ''}" type="button" aria-label="播放发音">
               <svg class="audio-icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
               <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
             </button>
@@ -4386,10 +4291,13 @@
           const audioBtn = row.querySelector('.icon-audio-btn');
           audioBtn.addEventListener('click', e => {
             e.stopPropagation();
-            speakWordCard(w, audioBtn);
+            if (c.primaryLang === 'ja') {
+              playLocalMp3(c.ja.wordAudioUrl, audioBtn, c.ja.kana, 'ja-JP');
+            } else {
+              speakEnglishWord(c.en.word, audioBtn);
+            }
           });
 
-          // Fix #2: Jumping from word list to a card always updates progress bar & count accurately
           const openCard = () => {
             currentMode = 'recognize';
             lastStudyMode = 'recognize';
@@ -4398,7 +4306,7 @@
               el.classList.toggle('active', isActive);
               el.setAttribute('aria-selected', String(isActive));
             });
-            startRecognizeRound(w.id);
+            startRecognizeRound(c.id);
             updateProgress(recIndex + 1, recQueue.length);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           };
@@ -4417,9 +4325,9 @@
         wordlistDueSummary.textContent = `待复习 ${dueCount} · 新词 ${newCount}`;
       }
 
-      // ===== 12. Settings Modal (Export / Import JSON & Skipped Words) =====
+      // ===== 12. Settings Modal =====
       function updateSkippedSummary() {
-        const skippedIds = ALL_WORDS.filter(w => getCardState(w.id).skipped).map(w => w.id);
+        const skippedIds = CARDS.filter(c => getCardState(c.id).skipped).map(c => c.id);
         skippedCountLabel.textContent = `已跳过熟词：${skippedIds.length} 个`;
         restoreSkippedBtn.disabled = skippedIds.length === 0;
         restoreSkippedBtn.style.opacity = skippedIds.length === 0 ? '0.5' : '1';
@@ -4438,7 +4346,7 @@
 
       function exportProgressJson() {
         const payload = {
-          version: 2,
+          version: 3,
           exportedAt: new Date().toISOString(),
           progress,
           prefs
@@ -4475,15 +4383,11 @@
               savePrefs(prefs);
             }
 
-            updateDailyCounters();
+            updateDailyCounter();
             updateSkippedSummary();
-            if (currentMode === 'list') {
-              renderWordList();
-            } else if (currentMode === 'spell') {
-              startSpellRound();
-            } else {
-              startRecognizeRound();
-            }
+            if (currentMode === 'list') renderWordList();
+            else if (currentMode === 'spell') startSpellRound();
+            else startRecognizeRound();
 
             settingsStatus.className = 'modal-status';
             settingsStatus.textContent = '导入成功！学习进度已恢复。';
@@ -4496,13 +4400,6 @@
       }
 
       // ===== 13. Event Listeners =====
-      Object.values(scopeBtns).forEach(btn => {
-        btn.addEventListener('click', () => switchScope(btn.dataset.scope));
-      });
-
-      dailyEnPill.addEventListener('click', () => switchScope('en'));
-      dailyJaPill.addEventListener('click', () => switchScope('ja'));
-
       Object.values(tabs).forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.mode));
       });
@@ -4513,28 +4410,39 @@
           savePrefs(prefs);
           syncFuriganaButtons();
           const entry = recQueue[recIndex];
-          if (entry) renderJaFrontWord(WORD_MAP[entry.id]);
+          if (entry) renderJaBackWord(CARD_MAP[entry.id]);
         });
       });
 
-      frontSpeakBtn.addEventListener('click', () => {
+      enWordSpeakBtn.addEventListener('click', () => {
         const entry = recQueue[recIndex];
-        if (entry) speakWordCard(WORD_MAP[entry.id], frontSpeakBtn);
+        if (entry) speakEnglishWord(CARD_MAP[entry.id].en.word, enWordSpeakBtn);
       });
 
-      backSpeakBtn.addEventListener('click', () => {
+      enExSpeakBtn.addEventListener('click', () => {
         const entry = recQueue[recIndex];
-        if (entry) speakWordCard(WORD_MAP[entry.id], backSpeakBtn);
-      });
-
-      exampleSpeakBtn.addEventListener('click', () => {
-        const entry = recQueue[recIndex];
-        if (entry) speakExampleCard(WORD_MAP[entry.id], exampleSpeakBtn);
+        if (entry) speakEnglishExample(CARD_MAP[entry.id].en.example, enExSpeakBtn);
       });
 
       slowReadBtn.addEventListener('click', () => {
         const entry = recQueue[recIndex];
         if (entry) speakWordSlow(entry.id, slowReadBtn);
+      });
+
+      jaWordSpeakBtn.addEventListener('click', () => {
+        const entry = recQueue[recIndex];
+        if (entry) {
+          const card = CARD_MAP[entry.id];
+          playLocalMp3(card.ja.wordAudioUrl, jaWordSpeakBtn, card.ja.kana, 'ja-JP');
+        }
+      });
+
+      jaExSpeakBtn.addEventListener('click', () => {
+        const entry = recQueue[recIndex];
+        if (entry) {
+          const card = CARD_MAP[entry.id];
+          playLocalMp3(card.ja.exampleAudioUrl, jaExSpeakBtn, card.ja.example, 'ja-JP');
+        }
       });
 
       flipBtn.addEventListener('click', flipToBack);
@@ -4544,10 +4452,19 @@
       btnGood.addEventListener('click', () => handleRate('good'));
       btnSkip.addEventListener('click', () => handleRate('skip'));
 
-      spellSpeakBtn.addEventListener('click', () => {
-        const id = spellQueue[spellIndex];
-        if (id) speakWordCard(WORD_MAP[id], spellSpeakBtn);
+      spellLangBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (spellAutoTimer) {
+            clearTimeout(spellAutoTimer);
+            spellAutoTimer = null;
+          }
+          stopAllAudio();
+          spellLang = btn.dataset.slang;
+          renderSpellCard(false);
+        });
       });
+
+      spellSpeakBtn.addEventListener('click', playCurrentSpellAudio);
 
       spellBackspaceBtn.addEventListener('click', () => {
         if (spellLocked) return;
@@ -4592,16 +4509,16 @@
 
       restoreSkippedBtn.addEventListener('click', () => {
         let changed = 0;
-        ALL_WORDS.forEach(w => {
-          if (progress[w.id] && progress[w.id].skipped) {
-            progress[w.id].skipped = false;
-            progress[w.id].dueAt = getTodayStart();
+        CARDS.forEach(c => {
+          if (progress[c.id] && progress[c.id].skipped) {
+            progress[c.id].skipped = false;
+            progress[c.id].dueAt = getTodayStart();
             changed++;
           }
         });
         if (changed > 0) {
           saveProgress(progress);
-          updateDailyCounters();
+          updateDailyCounter();
           updateSkippedSummary();
           settingsStatus.className = 'modal-status';
           settingsStatus.textContent = `已恢复 ${changed} 个熟词，回到复习队列。`;
@@ -4613,14 +4530,14 @@
 
       // ===== 14. Boot =====
       syncFuriganaButtons();
-      updateDailyCounters();
+      updateDailyCounter();
       startRecognizeRound();
 
       setTimeout(() => {
-        ALL_WORDS.forEach(w => {
+        CARDS.forEach(c => {
           const thumb = new Image();
           thumb.decoding = 'async';
-          thumb.src = getThumbUrl(w.imageUrl);
+          thumb.src = c.imageUrl;
         });
       }, 1200);
     })();
