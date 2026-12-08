@@ -6747,6 +6747,7 @@
       const SENTENCES = [
         {
           id: 's1',
+          grammar: "〜をください",
           enNote: "I'll take this one 是「我就要这个」：take 在这里不是「拿」，是「买下、要了」；please 放句尾表礼貌。",
           title: '就要这个',
           zh: '就要这个，麻烦了。',
@@ -6768,6 +6769,7 @@
         },
         {
           id: 's2',
+          grammar: "いくらですか",
           enNote: "How much is it? 是问价固定句：How much 问价格，后面跟 is it，不要逐字翻成「是多少它」。",
           title: '多少钱',
           zh: '这个多少钱？',
@@ -6788,6 +6790,7 @@
         },
         {
           id: 's3',
+          grammar: "〜を探しています",
           enNote: "I'm looking for…＝我在找…：look for 是「寻找」这个动作，正在找就用 I'm looking；别漏了 for。",
           title: '找车站',
           zh: '我在找车站。',
@@ -6808,6 +6811,7 @@
         },
         {
           id: 's4',
+          grammar: "〜てください",
           enNote: "Please speak more slowly：please＋动词原形是礼貌请求；more slowly＝更慢一点，slowly 是副词「慢慢地」。",
           title: '请说慢一点',
           zh: '请说慢一点。',
@@ -6830,6 +6834,7 @@
         },
         {
           id: 's5',
+          grammar: "〜で払えますか",
           enNote: "Can I pay by card?：Can I…?＝我可以…吗；by card＝用卡付，by 表方式，card 前不加 the。",
           title: '可以刷卡吗',
           zh: '可以刷卡吗？',
@@ -6850,6 +6855,7 @@
         },
         {
           id: 's6',
+          grammar: "すみません、Vました",
           enNote: "Sorry, I'm late：late 是「迟到」，be late 是固定搭配；道歉先说 Sorry，再说迟到的事。",
           title: '迟到了',
           zh: '不好意思，我迟到了。',
@@ -6870,6 +6876,7 @@
         },
         {
           id: 's7',
+          grammar: "〜ですね",
           enNote: "The weather is nice today：谈天气用 The weather 当主语；nice 在这里是「天气好、晴朗」。",
           title: '天气真好',
           zh: '今天天气真好。',
@@ -6892,6 +6899,7 @@
         },
         {
           id: 's8',
+          grammar: "〜に行きますか",
           enNote: "Does this train go to…?：提问用 does 开头，后面的动词要回原形 go；go to＋地点。",
           title: '这趟车去中野吗',
           zh: '请问，这趟电车去中野吗？',
@@ -6915,6 +6923,7 @@
         },
         {
           id: 's9',
+          grammar: "〜は休みです",
           enNote: "I'm off tomorrow：off 在这里是「休班、不上班」，不是「关掉」；说自己休息就用 I'm off。",
           title: '明天休息',
           zh: '我明天休息。',
@@ -6935,6 +6944,7 @@
         },
         {
           id: 's10',
+          grammar: "〜を見せてください",
           enNote: "Could I see the menu?：Could I…? 比 Can I…? 更客气；see 在这里是「让我看一下」。",
           title: '看一下菜单',
           zh: '请给我看一下菜单。',
@@ -7469,7 +7479,7 @@
             const grammarChain = dlg.turns
               .map(t => {
                 const s = SENT_MAP[t.id];
-                return s ? (s.formula || s.title) : '';
+                return s ? (s.formula || s.grammar || s.title) : '';
               })
               .filter(Boolean)
               .join(' · ');
@@ -7522,7 +7532,7 @@
           const isMe = t.speaker === 'me';
           const speakerLabel = isMe ? '我' : '对方';
           const imgUrl = getSentImgUrl(s);
-          const tagText = s.formula || s.title;
+          const tagText = s.formula || s.grammar || s.title;
           const info = getSentStatusInfo(s.id);
           return `
             <div class="chat-msg ${isMe ? 'is-me' : 'is-other'}">
@@ -7719,8 +7729,8 @@
         loadPhoto(sentFrontImg, sentFrontPhotoBox, imgUrl, s.zh);
         sentRetryBadge.classList.toggle('visible', Boolean(entry.isRetry));
         sentFrontMeaning.textContent = s.zh;
-        if (s.formula) {
-          sentFrontFormulaText.textContent = s.formula;
+        if (s.formula || s.grammar) {
+          sentFrontFormulaText.textContent = s.formula || s.grammar;
           sentFrontFormula.hidden = false;
         } else {
           sentFrontFormulaText.textContent = '';
