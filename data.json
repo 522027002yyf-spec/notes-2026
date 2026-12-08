@@ -1029,6 +1029,15 @@
    "category": "食材买菜",
    "note": "无添加糀美人味噌 ¥348、分摊税 ¥27、信用卡",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-08",
+   "item": "买菜（蚂蚁邦中野3丁目店）",
+   "amount": 169,
+   "currency": "JPY",
+   "category": "食材买菜",
+   "note": "嫩豆腐 ¥59、分摊税 ¥5、油豆腐 ¥98、分摊税 ¥7、WeChat Pay",
+   "type": "expense"
   }
  ],
  "updatedAt": "2026-12-07T21:26:17+09:00"
