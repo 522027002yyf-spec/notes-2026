@@ -3430,7 +3430,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">52</span>
+          <span>句子卡</span><span class="deck-count-pill">57</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -3731,7 +3731,7 @@
             <div class="slist-progress-track" aria-hidden="true">
               <div class="slist-progress-fill" id="slist-mastered-fill"></div>
             </div>
-            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/52</span>
+            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/57</span>
           </div>
         </section>
 
@@ -7387,6 +7387,125 @@
           subTargets: [],
           tip: '店员的敬语说法：ご利用いただけます＝您可以用；听懂关键词「利用」就行。',
           enNote: 'We accept cards.＝我们这里能刷卡，accept＝接受（这种付款方式）。'
+        },
+        // ---- Pack 3: Restaurant Ordering Dialogue (k8–k12) ----
+        {
+          id: 'k8',
+          pack: 3,
+          title: '欢迎光临几位',
+          grammar: '何名様ですか',
+          zhTag: '店员问几位',
+          zh: '欢迎光临，几位？',
+          en: 'Welcome! How many in your party?',
+          ja: 'いらっしゃいませ。何名様ですか。',
+          enChunks: [
+            { text: 'Welcome', zh: '欢迎光临' },
+            { text: 'How many in your party', zh: '你们几位' }
+          ],
+          jaChunks: [
+            { text: 'いらっしゃいませ', ruby: 'いらっしゃいませ', zh: '欢迎光临' },
+            { text: '何名様ですか', ruby: '<ruby>何名様<rt>なんめいさま</rt></ruby>ですか', zh: '请问几位' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '餐厅进门店员必问「何名様ですか」；回答人数直接说「2人です」。',
+          enNote: 'How many in your party?＝你们一共几位？party 在这里指「一行人」。'
+        },
+        {
+          id: 'k9',
+          pack: 3,
+          title: '两位',
+          grammar: '人数说法',
+          zhTag: '说人数',
+          zh: '两位。',
+          en: 'Two, please.',
+          ja: '2人です。',
+          enChunks: [
+            { text: 'Two', zh: '两位' },
+            { text: 'please', zh: '请' }
+          ],
+          jaChunks: [
+            { text: '2人', ruby: '<ruby>2人<rt>ふたり</rt></ruby>', zh: '两位' },
+            { text: 'です', ruby: 'です', zh: '是' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '说人数用「数字＋人です」；2人读ふたり，1人是ひとり，别读ににん。',
+          enNote: 'Two, please.＝两位，谢谢；please 在这里让语气更客气。'
+        },
+        {
+          id: 'k10',
+          pack: 3,
+          title: '辣一点点没关系',
+          grammar: '〜だけなら大丈夫',
+          zhTag: '对方回答能吃一点辣',
+          zh: '嗯，辣一点点没关系。',
+          en: 'Yeah, a little is OK.',
+          ja: 'うん、ちょっとだけなら大丈夫。',
+          enChunks: [
+            { text: 'Yeah', zh: '嗯' },
+            { text: 'a little', zh: '一点点' },
+            { text: 'is OK', zh: '没关系' }
+          ],
+          jaChunks: [
+            { text: 'うん', ruby: 'うん', zh: '嗯' },
+            { text: 'ちょっとだけなら', ruby: 'ちょっとだけなら', zh: '只是一点点的话' },
+            { text: '大丈夫', ruby: '<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>', zh: '没关系' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「〜だけなら大丈夫」＝只是一点点的话没关系；なら＝如果…的话。',
+          enNote: 'a little is OK＝一点点没关系；Yeah 是口语的 Yes。'
+        },
+        {
+          id: 'k11',
+          pack: 3,
+          title: '就要这份定食',
+          grammar: '〜にします（决定）',
+          zhTag: '点菜：就要这份定食',
+          zh: '那就要这份定食。',
+          en: "I'll go with this set meal.",
+          ja: 'じゃあ、こちらの定食にします。',
+          enChunks: [
+            { text: "I'll go with", zh: '我就要' },
+            { text: 'this set meal', zh: '这份定食' }
+          ],
+          jaChunks: [
+            { text: 'じゃあ', ruby: 'じゃあ', zh: '那' },
+            { text: 'こちらの定食', ruby: 'こちらの<ruby>定食<rt>ていしょく</rt></ruby>', zh: '这份定食' },
+            { text: 'にします', ruby: 'にします', zh: '就要这个（决定）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '餐厅点菜说「〜にします」＝决定要这个，比「ください」更像点菜；定食＝套餐。',
+          enNote: "I'll go with…＝我就要…，点菜时的自然说法。"
+        },
+        {
+          id: 'k12',
+          pack: 3,
+          title: '好的请稍等',
+          grammar: 'かしこまりました',
+          zhTag: '店员接单',
+          zh: '好的，请稍等。',
+          en: 'Certainly. One moment, please.',
+          ja: 'かしこまりました。少々お待ちください。',
+          enChunks: [
+            { text: 'Certainly', zh: '好的' },
+            { text: 'One moment, please', zh: '请稍等一下' }
+          ],
+          jaChunks: [
+            { text: 'かしこまりました', ruby: 'かしこまりました', zh: '好的，明白了（敬语）' },
+            { text: '少々お待ちください', ruby: '<ruby>少々<rt>しょうしょう</rt></ruby>お<ruby>待<rt>ま</rt></ruby>ちください', zh: '请稍等一下' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'かしこまりました是店员的敬语「明白了」；少々＝一点点、稍等。',
+          enNote: 'Certainly.＝好的、没问题；One moment, please.＝请稍等一下。'
         }
       ];
 
@@ -7540,6 +7659,20 @@
             { id: 'k6', speaker: 'other' },
             { id: 's5', speaker: 'me' },
             { id: 'k7', speaker: 'other' }
+          ]
+        },
+        {
+          id: 'D14', category: '在餐厅', title: '在餐厅点单', cover: 'k11',
+          turns: [
+            { id: 'k8', speaker: 'other', role: '店员' },
+            { id: 'k9', speaker: 'me', role: '我' },
+            { id: 's10', speaker: 'me', role: '我' },
+            { id: 'f22', speaker: 'me', role: '我' },
+            { id: 'k10', speaker: 'other', role: '同伴' },
+            { id: 'k11', speaker: 'me', role: '我' },
+            { id: 'k12', speaker: 'other', role: '店员' },
+            { id: 'f14', speaker: 'me', role: '我' },
+            { id: 'f31', speaker: 'me', role: '我' }
           ]
         }
       ];
@@ -7938,7 +8071,7 @@
           const s = SENT_MAP[t.id];
           if (!s) return '';
           const isMe = t.speaker === 'me';
-          const speakerLabel = isMe ? '我' : (dlg.otherRole || '对方');
+          const speakerLabel = t.role || (isMe ? '我' : (dlg.otherRole || '对方'));
           const imgUrl = getSentImgUrl(s);
           const tagText = s.zhTag || '';
           const info = getSentStatusInfo(s.id);
