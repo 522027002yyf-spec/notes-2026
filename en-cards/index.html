@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
+  <meta name="app-version" content="4.0" />
   <title>英日双语图片词卡</title>
   <style>
     :root {
@@ -2129,6 +2130,53 @@
       padding: 12px 14px;
     }
 
+    .sent-formula-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-width: 100%;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: var(--ja-tip-bg);
+      border: 1px solid var(--ja-tip-border);
+      color: var(--ja-tip-text);
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .sent-formula-bar[hidden] {
+      display: none;
+    }
+
+    .sent-formula-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--ja-soft);
+      color: var(--ja-accent);
+      flex-shrink: 0;
+    }
+
+    .sent-back-meta {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      word-break: break-word;
+    }
+
+    .sent-back-meta[hidden] {
+      display: none;
+    }
+
     .sent-sub-box.visible {
       display: flex;
     }
@@ -2510,7 +2558,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">10</span>
+          <span>句子卡</span><span class="deck-count-pill">45</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -2809,6 +2857,10 @@
 
               <div class="front-cue-block">
                 <div class="front-meaning" id="sent-front-meaning">就要这个，麻烦了。</div>
+                <div class="sent-formula-bar" id="sent-front-formula" hidden>
+                  <span class="sent-formula-badge">公式</span>
+                  <span id="sent-front-formula-text"></span>
+                </div>
                 <div class="front-task-prompt">
                   <span class="prompt-dots" aria-hidden="true">
                     <span class="prompt-dot en"></span>
@@ -2834,6 +2886,7 @@
 
             <!-- Sentence Back: Learn-by-Sentence Layout -->
             <section class="card-face card-back" aria-label="句子卡背面">
+              <div class="sent-back-meta" id="sent-back-meta" hidden></div>
               <div class="back-hero">
                 <img class="back-mini-img" id="sent-back-mini-img" alt="" decoding="async" />
                 <div class="back-hero-text">
@@ -5471,7 +5524,7 @@
 
       function exportProgressJson() {
         const payload = {
-          version: 3,
+          version: 4,
           exportedAt: new Date().toISOString(),
           progress,
           prefs
@@ -5836,6 +5889,19 @@
       const SENT_IMG_BASE = 'sentence-assets/img/';
       const SENT_AUDIO_EN_BASE = 'sentence-assets/audio-en/';
       const SENT_AUDIO_JA_BASE = 'sentence-assets/audio-ja/';
+      const SENT2_IMG_BASE = 'sentence2-assets/img/';
+      const SENT2_AUDIO_EN_BASE = 'sentence2-assets/audio-en/';
+      const SENT2_AUDIO_JA_BASE = 'sentence2-assets/audio-ja/';
+
+      function getSentImgUrl(s) {
+        return `${s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE}${s.id}.jpg`;
+      }
+      function getSentEnAudioUrl(s) {
+        return `${s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE}${s.id}-en.mp3`;
+      }
+      function getSentJaAudioUrl(s) {
+        return `${s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE}${s.id}-ja.mp3`;
+      }
 
       const SENTENCES = [
         {
@@ -6037,7 +6103,43 @@
           subSource: 'メニュー',
           subTargets: ['ワインリスト'],
           tip: '「見せて」是"让我看"，比「見て」（你看）多一层请求的意思。'
-        }
+        },
+        // ---- Pack 2: 35 Japanese Spoken Formula Sentences (f1–f35) ----
+        {"id": "f1", "pack": 2, "group": "G1 铺垫话题与委婉开口", "formula": "普通形 + んですけど", "title": "んですけど（铺垫）", "zh": "有件事想问一下……", "en": "There's something I'd like to ask...", "ja": "ちょっと聞きたいことがあるんですけど。", "enChunks": [{"text": "There's something", "zh": "有件事"}, {"text": "I'd like to ask", "zh": "我想问"}], "jaChunks": [{"text": "ちょっと", "ruby": "ちょっと", "zh": "有点儿"}, {"text": "聞きたいことが", "ruby": "<ruby>聞<rt>き</rt></ruby>きたいことが", "zh": "想问的事"}, {"text": "あるんですけど", "ruby": "あるんですけど", "zh": "是有……（先铺垫）"}], "subRule": "聞きたいこと → 言いたいこと（想说的事）", "subSource": "聞きたいこと", "subTargets": ["言いたいこと"], "subExamples": ["ちょっと言いたいことがあるんですけど。"], "tip": "开口求人先甩这句铺垫，是日本人开口第一高频句。"},
+        {"id": "f2", "pack": 2, "group": "G1 铺垫话题与委婉开口", "formula": "〜って（いうのは）…", "title": "〜って（提话题）", "zh": "这个，是什么意思？", "en": "What does this mean?", "ja": "これって、どういう意味？", "enChunks": [{"text": "What does this mean", "zh": "这个是什么意思"}], "jaChunks": [{"text": "これって", "ruby": "これって", "zh": "这个（提话题）"}, {"text": "どういう", "ruby": "どういう", "zh": "怎样的"}, {"text": "意味", "ruby": "<ruby>意味<rt>いみ</rt></ruby>", "zh": "意思"}], "subRule": "これ → この言葉（这个词）", "subSource": "これ", "subTargets": ["この言葉"], "subExamples": ["この言葉って、どういう意味？"], "tip": "〜って是口语里提话题的说法，代替书面的〜は。"},
+        {"id": "f3", "pack": 2, "group": "G1 铺垫话题与委婉开口", "formula": "〜かなと思って", "title": "〜かなと思って（柔和打算）", "zh": "我在想差不多该走了。", "en": "I was thinking it's about time we headed out.", "ja": "そろそろ行こうかなと思って。", "enChunks": [{"text": "I was thinking", "zh": "我在想"}, {"text": "it's about time", "zh": "差不多该…了"}, {"text": "we headed out", "zh": "我们出发"}], "jaChunks": [{"text": "そろそろ", "ruby": "そろそろ", "zh": "差不多到时候"}, {"text": "行こうかな", "ruby": "<ruby>行<rt>い</rt></ruby>こうかな", "zh": "走吧（自言自语式）"}, {"text": "と思って", "ruby": "と<ruby>思<rt>おも</rt></ruby>って", "zh": "在想"}], "subRule": "行こう → 帰ろう（回去吧）", "subSource": "行こう", "subTargets": ["帰ろう"], "subExamples": ["そろそろ帰ろうかなと思って。"], "tip": "把自己的打算说得柔和不生硬，就用「〜かなと思って」。"},
+        {"id": "f4", "pack": 2, "group": "G1 铺垫话题与委婉开口", "formula": "〜というか、…", "title": "〜というか（换个说法）", "zh": "与其说忙，不如说有点累。", "en": "It's not that I'm busy — I'm just a bit tired.", "ja": "忙しいというか、ちょっと疲れてて。", "enChunks": [{"text": "It's not that", "zh": "不是说"}, {"text": "I'm busy", "zh": "我忙"}, {"text": "I'm just a bit tired", "zh": "我就是有点累"}], "jaChunks": [{"text": "忙しい", "ruby": "<ruby>忙<rt>いそが</rt></ruby>しい", "zh": "忙"}, {"text": "というか", "ruby": "というか", "zh": "与其说…不如说"}, {"text": "ちょっと疲れてて", "ruby": "ちょっと<ruby>疲<rt>つか</rt></ruby>れてて", "zh": "有点累着"}], "subRule": "忙しい → 眠い（困）", "subSource": "忙しい", "subTargets": ["眠い"], "subExamples": ["眠いというか、ちょっと疲れてて。"], "tip": "想换个更贴切的说法、纠正自己上一句时用。"},
+        {"id": "f5", "pack": 2, "group": "G1 铺垫话题与委婉开口", "formula": "〜みたい（だよ）", "title": "〜みたい（好像）", "zh": "明天好像会下雨。", "en": "It looks like it'll rain tomorrow.", "ja": "明日は雨が降るみたいだよ。", "enChunks": [{"text": "It looks like", "zh": "看起来好像"}, {"text": "it'll rain", "zh": "要下雨"}, {"text": "tomorrow", "zh": "明天"}], "jaChunks": [{"text": "明日は", "ruby": "<ruby>明日<rt>あした</rt></ruby>は", "zh": "明天"}, {"text": "雨が降る", "ruby": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る", "zh": "下雨"}, {"text": "みたいだよ", "ruby": "みたいだよ", "zh": "好像哦"}], "subRule": "雨 → 雪（雪）", "subSource": "雨", "subTargets": ["雪"], "subExamples": ["明日は雪が降るみたいだよ。"], "tip": "〜みたい是凭直觉的\"好像\"；听别人说的消息用〜らしい。"},
+        {"id": "f6", "pack": 2, "group": "G2 商量、提议与做决定", "formula": "V辞書形 / Vない + つもり", "title": "つもり（打算）", "zh": "周末打算在家好好歇着。", "en": "I'm planning to take it easy at home this weekend.", "ja": "週末は家でゆっくりするつもり。", "enChunks": [{"text": "I'm planning to", "zh": "我打算"}, {"text": "take it easy", "zh": "放松歇着"}, {"text": "at home", "zh": "在家"}, {"text": "this weekend", "zh": "这周末"}], "jaChunks": [{"text": "週末は", "ruby": "<ruby>週末<rt>しゅうまつ</rt></ruby>は", "zh": "周末"}, {"text": "家で", "ruby": "<ruby>家<rt>いえ</rt></ruby>で", "zh": "在家"}, {"text": "ゆっくりする", "ruby": "ゆっくりする", "zh": "慢慢歇着"}, {"text": "つもり", "ruby": "つもり", "zh": "打算"}], "subRule": "家 → 公園（公园）", "subSource": "家", "subTargets": ["公園"], "subExamples": ["週末は公園でゆっくりするつもり。"], "tip": "つもり是已经定下来的打算；还没定下来用「〜と思ってる」。"},
+        {"id": "f7", "pack": 2, "group": "G2 商量、提议与做决定", "formula": "V意向形 + と思ってる", "title": "意向形+と思ってる（在考虑）", "zh": "下次想去那家新店试试。", "en": "I'm thinking of trying that new place next time.", "ja": "今度、新しい店に行ってみようと思ってる。", "enChunks": [{"text": "I'm thinking of", "zh": "我在考虑"}, {"text": "trying", "zh": "试试"}, {"text": "that new place", "zh": "那家新店"}, {"text": "next time", "zh": "下次"}], "jaChunks": [{"text": "今度", "ruby": "<ruby>今度<rt>こんど</rt></ruby>", "zh": "下次"}, {"text": "新しい店に", "ruby": "<ruby>新<rt>あたら</rt></ruby>しい<ruby>店<rt>みせ</rt></ruby>に", "zh": "去新店"}, {"text": "行ってみよう", "ruby": "<ruby>行<rt>い</rt></ruby>ってみよう", "zh": "去试试看"}, {"text": "と思ってる", "ruby": "と<ruby>思<rt>おも</rt></ruby>ってる", "zh": "正想着"}], "subRule": "店 → 映画（电影）", "subSource": "店", "subTargets": ["映画"], "subExamples": ["今度、新しい映画を見に行ってみようと思ってる。"], "tip": "意向形（行こう）＋てみる＋と思ってる，三层叠起来最随和。"},
+        {"id": "f8", "pack": 2, "group": "G2 商量、提议与做决定", "formula": "Vて + みる", "title": "Vてみる（试试看）", "zh": "我先试着做一下吧。", "en": "I'll give it a try for now.", "ja": "とりあえずやってみるね。", "enChunks": [{"text": "I'll give it a try", "zh": "我试试"}, {"text": "for now", "zh": "先这样"}], "jaChunks": [{"text": "とりあえず", "ruby": "とりあえず", "zh": "先不管怎样"}, {"text": "やってみる", "ruby": "やってみる", "zh": "试着做"}, {"text": "ね", "ruby": "ね", "zh": "哦"}], "subRule": "やって → 聞いて（问问看）", "subSource": "やって", "subTargets": ["聞いて"], "subExamples": ["とりあえず聞いてみるね。"], "tip": "不确定行不行时，「〜てみる」是万能缓冲句。"},
+        {"id": "f9", "pack": 2, "group": "G2 商量、提议与做决定", "formula": "Vない？ / Vませんか？", "title": "Vない？（邀请）", "zh": "待会儿要不要去吃点东西？", "en": "Wanna grab something to eat after this?", "ja": "このあと、何か食べに行かない？", "enChunks": [{"text": "Wanna grab", "zh": "想去吃点"}, {"text": "something to eat", "zh": "吃的东西"}, {"text": "after this", "zh": "之后"}], "jaChunks": [{"text": "このあと", "ruby": "このあと", "zh": "这之后"}, {"text": "何か", "ruby": "<ruby>何<rt>なに</rt></ruby>か", "zh": "什么东西"}, {"text": "食べに", "ruby": "<ruby>食<rt>た</rt></ruby>べに", "zh": "去吃"}, {"text": "行かない", "ruby": "<ruby>行<rt>い</rt></ruby>かない", "zh": "不去（吗）"}], "subRule": "食べ → 飲み（喝一杯）", "subSource": "食べ", "subTargets": ["飲み"], "subExamples": ["このあと、何か飲みに行かない？"], "tip": "用否定问句邀请对方，是日语最自然的约人方式。"},
+        {"id": "f10", "pack": 2, "group": "G2 商量、提议与做决定", "formula": "Vた + ほうがいいよ", "title": "Vたほうがいい（建议）", "zh": "天冷，最好穿上外套。", "en": "It's cold, so you should wear a coat.", "ja": "寒いから、コート着たほうがいいよ。", "enChunks": [{"text": "It's cold", "zh": "天冷"}, {"text": "you should wear", "zh": "你该穿上"}, {"text": "a coat", "zh": "外套"}], "jaChunks": [{"text": "寒いから", "ruby": "<ruby>寒<rt>さむ</rt></ruby>いから", "zh": "因为冷"}, {"text": "コート", "ruby": "コート", "zh": "大衣"}, {"text": "着たほうがいい", "ruby": "<ruby>着<rt>き</rt></ruby>たほうがいい", "zh": "穿了比较好"}], "subRule": "コート → 傘（伞，改用「持ったほうがいい」）", "subSource": "コート", "subTargets": ["傘"], "subExamples": ["寒いから、傘持ったほうがいいよ。"], "tip": "给建议用「Vたほうがいい」；劝对方别做用「ないほうがいい」。"},
+        {"id": "f11", "pack": 2, "group": "G2 商量、提议与做决定", "formula": "〜にしよう / 〜にします", "title": "〜にしよう（拍板）", "zh": "咱们定1点碰头吧。", "en": "Let's meet at 1.", "ja": "待ち合わせ、1時にしよう。", "enChunks": [{"text": "Let's meet", "zh": "咱们见面"}, {"text": "at 1", "zh": "在1点"}], "jaChunks": [{"text": "待ち合わせ", "ruby": "<ruby>待<rt>ま</rt></ruby>ち<ruby>合<rt>あ</rt></ruby>わせ", "zh": "碰头"}, {"text": "1時に", "ruby": "1<ruby>時<rt>じ</rt></ruby>に", "zh": "1点"}, {"text": "しよう", "ruby": "しよう", "zh": "就这么定"}], "subRule": "1時 → 2時（2点）", "subSource": "1時", "subTargets": ["2時"], "subExamples": ["待ち合わせ、2時にしよう。"], "tip": "点菜、定时间地点，最后拍板就用「〜にしよう」。"},
+        {"id": "f12", "pack": 2, "group": "G3 礼貌求助、征求许可与委婉拒绝", "formula": "Vて + もらえますか？", "title": "Vてもらえますか（请人帮忙）", "zh": "能帮我拍张照吗？", "en": "Could you take a picture for me?", "ja": "写真、撮ってもらえますか？", "enChunks": [{"text": "Could you", "zh": "能请你…吗"}, {"text": "take a picture", "zh": "拍张照"}, {"text": "for me", "zh": "帮我"}], "jaChunks": [{"text": "写真", "ruby": "<ruby>写真<rt>しゃしん</rt></ruby>", "zh": "照片"}, {"text": "撮って", "ruby": "<ruby>撮<rt>と</rt></ruby>って", "zh": "拍"}, {"text": "もらえますか", "ruby": "もらえますか", "zh": "能请你…吗"}], "subRule": "写真 → これ（这个，改用「持ってもらえますか」）", "subSource": "写真", "subTargets": ["これ"], "subExamples": ["これ、持ってもらえますか？"], "tip": "求人帮忙，「〜てもらえますか」比「〜てください」客气一档。"},
+        {"id": "f13", "pack": 2, "group": "G3 礼貌求助、征求许可与委婉拒绝", "formula": "Vて + もいいですか？", "title": "Vてもいいですか（求许可）", "zh": "我可以坐这儿吗？", "en": "Can I sit here?", "ja": "ここに座ってもいいですか？", "enChunks": [{"text": "Can I", "zh": "我可以…吗"}, {"text": "sit here", "zh": "坐这儿"}], "jaChunks": [{"text": "ここに", "ruby": "ここに", "zh": "在这儿"}, {"text": "座っても", "ruby": "<ruby>座<rt>すわ</rt></ruby>っても", "zh": "坐也"}, {"text": "いいですか", "ruby": "いいですか", "zh": "可以吗"}], "subRule": "ここ → 窓側（靠窗那边）", "subSource": "ここ", "subTargets": ["窓側"], "subExamples": ["窓側に座ってもいいですか？"], "tip": "问\"我可以…吗\"的万能句：Vて＋もいいですか。"},
+        {"id": "f14", "pack": 2, "group": "G3 礼貌求助、征求许可与委婉拒绝", "formula": "Vて + くれる？", "title": "Vてくれる？（随口拜托）", "zh": "能帮我递一下那个吗？", "en": "Can you pass me that?", "ja": "ちょっとそれ取ってくれる？", "enChunks": [{"text": "Can you", "zh": "你能…吗"}, {"text": "pass me", "zh": "递给我"}, {"text": "that", "zh": "那个"}], "jaChunks": [{"text": "ちょっと", "ruby": "ちょっと", "zh": "稍稍"}, {"text": "それ", "ruby": "それ", "zh": "那个"}, {"text": "取って", "ruby": "<ruby>取<rt>と</rt></ruby>って", "zh": "拿"}, {"text": "くれる", "ruby": "くれる", "zh": "帮我…（吗）"}], "subRule": "それ → 塩（盐）", "subSource": "それ", "subTargets": ["塩"], "subExamples": ["ちょっと塩取ってくれる？"], "tip": "熟人之间随口拜托用「〜てくれる？」，比 f12 随便。"},
+        {"id": "f15", "pack": 2, "group": "G3 礼貌求助、征求许可与委婉拒绝", "formula": "〜はちょっと…", "title": "〜はちょっと…（委婉拒绝）", "zh": "明天有点安排，不太方便……", "en": "Tomorrow's a bit tricky — I've got plans.", "ja": "明日はちょっと予定があって…", "enChunks": [{"text": "Tomorrow's a bit tricky", "zh": "明天有点难办"}, {"text": "I've got plans", "zh": "我有安排了"}], "jaChunks": [{"text": "明日は", "ruby": "<ruby>明日<rt>あした</rt></ruby>は", "zh": "明天"}, {"text": "ちょっと", "ruby": "ちょっと", "zh": "有点儿…"}, {"text": "予定があって", "ruby": "<ruby>予定<rt>よてい</rt></ruby>があって", "zh": "有安排"}], "subRule": "明日 → 今日（今天）", "subSource": "明日", "subTargets": ["今日"], "subExamples": ["今日はちょっと予定があって…"], "tip": "日式拒绝只说到「ちょっと…」就够了，不用把理由说完。"},
+        {"id": "f16", "pack": 2, "group": "G3 礼貌求助、征求许可与委婉拒绝", "formula": "Vなくてもいい / なくても大丈夫", "title": "Vなくてもいい（不用勉强）", "zh": "不用勉强过来也没关系。", "en": "You don't have to force yourself to come.", "ja": "無理して来なくても大丈夫だよ。", "enChunks": [{"text": "You don't have to", "zh": "你不必"}, {"text": "force yourself", "zh": "勉强自己"}, {"text": "to come", "zh": "过来"}], "jaChunks": [{"text": "無理して", "ruby": "<ruby>無理<rt>むり</rt></ruby>して", "zh": "勉强着"}, {"text": "来なくても", "ruby": "<ruby>来<rt>こ</rt></ruby>なくても", "zh": "不来也"}, {"text": "大丈夫だよ", "ruby": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>だよ", "zh": "没事哦"}], "subRule": "来なくても → やらなくても（不做也）", "subSource": "来なくても", "subTargets": ["やらなくても"], "subExamples": ["無理してやらなくても大丈夫だよ。"], "tip": "体谅对方时用：Vなくても大丈夫。"},
+        {"id": "f17", "pack": 2, "group": "G4 把短句连成长句", "formula": "普通形 + から", "title": "から（原因）", "zh": "路上堵车，所以迟到了。", "en": "The traffic was bad, so I was late.", "ja": "道が混んでたから、遅れちゃった。", "enChunks": [{"text": "The traffic was bad", "zh": "路上很堵"}, {"text": "so", "zh": "所以"}, {"text": "I was late", "zh": "我迟到了"}], "jaChunks": [{"text": "道が混んでた", "ruby": "<ruby>道<rt>みち</rt></ruby>が<ruby>混<rt>こ</rt></ruby>んでた", "zh": "路堵着"}, {"text": "から", "ruby": "から", "zh": "因为"}, {"text": "遅れちゃった", "ruby": "<ruby>遅<rt>おく</rt></ruby>れちゃった", "zh": "迟到了（ちゃった）"}], "subRule": "道 → 電車（电车）", "subSource": "道", "subTargets": ["電車"], "subExamples": ["電車が混んでたから、遅れちゃった。"], "tip": "日常解释原因用から；正式场合换ので更客气。"},
+        {"id": "f18", "pack": 2, "group": "G4 把短句连成长句", "formula": "〜のに", "title": "のに（白费劲）", "zh": "好不容易来了，结果店休。", "en": "I came all this way, but they were closed.", "ja": "せっかく来たのに、休みだった。", "enChunks": [{"text": "I came all this way", "zh": "我大老远来了"}, {"text": "but", "zh": "结果"}, {"text": "they were closed", "zh": "店关着"}], "jaChunks": [{"text": "せっかく", "ruby": "せっかく", "zh": "特意、好不容易"}, {"text": "来たのに", "ruby": "<ruby>来<rt>き</rt></ruby>たのに", "zh": "来了却"}, {"text": "休みだった", "ruby": "<ruby>休<rt>やす</rt></ruby>みだった", "zh": "是休息日"}], "subRule": "来た → 作った（做了）", "subSource": "来た", "subTargets": ["作った"], "subExamples": ["せっかく作ったのに、誰も食べなかった。"], "tip": "のに自带\"白费劲\"的遗憾和吐槽味。"},
+        {"id": "f19", "pack": 2, "group": "G4 把短句连成长句", "formula": "Vたら、…", "title": "Vたら（如果/之后）", "zh": "到了联系我哦。", "en": "Let me know when you get there.", "ja": "着いたら連絡してね。", "enChunks": [{"text": "Let me know", "zh": "告诉我一声"}, {"text": "when you get there", "zh": "你到了时"}], "jaChunks": [{"text": "着いたら", "ruby": "<ruby>着<rt>つ</rt></ruby>いたら", "zh": "到了之后"}, {"text": "連絡して", "ruby": "<ruby>連絡<rt>れんらく</rt></ruby>して", "zh": "联系（我）"}, {"text": "ね", "ruby": "ね", "zh": "哦"}], "subRule": "着いたら → 終わったら（结束后）", "subSource": "着いたら", "subTargets": ["終わったら"], "subExamples": ["終わったら連絡してね。"], "tip": "たら既表\"如果\"也表\"……之后\"，是口语最万能的条件句。"},
+        {"id": "f20", "pack": 2, "group": "G4 把短句连成长句", "formula": "〜ても、…", "title": "〜ても（即使）", "zh": "听了好几遍还是不太明白。", "en": "No matter how many times I listen, I still don't get it.", "ja": "何度聞いても、よくわからない。", "enChunks": [{"text": "No matter how many times", "zh": "不管多少次"}, {"text": "I listen", "zh": "我听"}, {"text": "I still don't get it", "zh": "我还是不懂"}], "jaChunks": [{"text": "何度", "ruby": "<ruby>何度<rt>なんど</rt></ruby>", "zh": "多少次"}, {"text": "聞いても", "ruby": "<ruby>聞<rt>き</rt></ruby>いても", "zh": "听也"}, {"text": "よくわからない", "ruby": "よくわからない", "zh": "不太懂"}], "subRule": "聞いて → 読んで（读）", "subSource": "聞いて", "subTargets": ["読んで"], "subExamples": ["何度読んでも、よくわからない。"], "tip": "「疑问词＋Vても」＝不管怎么…都…。"},
+        {"id": "f21", "pack": 2, "group": "G4 把短句连成长句", "formula": "〜せいで / 〜おかげで", "title": "せいで（甩锅）", "zh": "都怪没睡好，头疼。", "en": "I have a headache from not sleeping enough.", "ja": "寝不足のせいで、頭が痛い。", "enChunks": [{"text": "I have a headache", "zh": "我头疼"}, {"text": "from not sleeping enough", "zh": "因为没睡够"}], "jaChunks": [{"text": "寝不足", "ruby": "<ruby>寝不足<rt>ねぶそく</rt></ruby>", "zh": "睡眠不足"}, {"text": "のせいで", "ruby": "のせいで", "zh": "都怪…"}, {"text": "頭が痛い", "ruby": "<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い", "zh": "头疼"}], "subRule": "寝不足 → 雨（下雨）", "subSource": "寝不足", "subTargets": ["雨"], "subExamples": ["雨のせいで、頭が痛い。"], "tip": "坏结果用せいで甩锅，好结果用おかげで道谢，正好相反。"},
+        {"id": "f22", "pack": 2, "group": "G5 聊经历、变化与日常习惯", "formula": "V可能形 / Nができる", "title": "可能形（能/会）", "zh": "你能吃辣吗？", "en": "Can you eat spicy food?", "ja": "辛いもの、食べられる？", "enChunks": [{"text": "Can you eat", "zh": "你能吃…吗"}, {"text": "spicy food", "zh": "辣的食物"}], "jaChunks": [{"text": "辛いもの", "ruby": "<ruby>辛<rt>から</rt></ruby>いもの", "zh": "辣的东西"}, {"text": "食べられる", "ruby": "<ruby>食<rt>た</rt></ruby>べられる", "zh": "能吃"}], "subRule": "辛いもの → 納豆（纳豆）", "subSource": "辛いもの", "subTargets": ["納豆"], "subExamples": ["納豆、食べられる？"], "tip": "口语问能力直接用可能形，没人说「〜ことができる」。"},
+        {"id": "f23", "pack": 2, "group": "G5 聊经历、变化与日常习惯", "formula": "Vた + ことがある", "title": "ことがある（经历）", "zh": "以前只去过一次。", "en": "I've been there once before.", "ja": "前に一度だけ行ったことがある。", "enChunks": [{"text": "I've been there", "zh": "我去过那儿"}, {"text": "once", "zh": "一次"}, {"text": "before", "zh": "以前"}], "jaChunks": [{"text": "前に", "ruby": "<ruby>前<rt>まえ</rt></ruby>に", "zh": "以前"}, {"text": "一度だけ", "ruby": "<ruby>一度<rt>いちど</rt></ruby>だけ", "zh": "只有一次"}, {"text": "行ったことがある", "ruby": "<ruby>行<rt>い</rt></ruby>ったことがある", "zh": "去过"}], "subRule": "行った → 食べた（吃过）", "subSource": "行った", "subTargets": ["食べた"], "subExamples": ["前に一度だけ食べたことがある。"], "tip": "聊经历用「Vたことがある」；一度だけ强调\"就一次\"。"},
+        {"id": "f24", "pack": 2, "group": "G5 聊经历、变化与日常习惯", "formula": "V辞書形 / Vない + ようになる", "title": "ようになる（变得能）", "zh": "比以前稍微能说一点了。", "en": "I've gotten a bit better at speaking than before.", "ja": "前より少し話せるようになった。", "enChunks": [{"text": "I've gotten a bit better", "zh": "我进步了一点"}, {"text": "at speaking", "zh": "在开口说上"}, {"text": "than before", "zh": "比以前"}], "jaChunks": [{"text": "前より", "ruby": "<ruby>前<rt>まえ</rt></ruby>より", "zh": "比以前"}, {"text": "少し", "ruby": "<ruby>少<rt>すこ</rt></ruby>し", "zh": "稍微"}, {"text": "話せる", "ruby": "<ruby>話<rt>はな</rt></ruby>せる", "zh": "能说"}, {"text": "ようになった", "ruby": "ようになった", "zh": "变得"}], "subRule": "話せる → 読める（能读）", "subSource": "話せる", "subTargets": ["読める"], "subExamples": ["前より少し読めるようになった。"], "tip": "从不能到能、从不会到会，变化就用ようになる。"},
+        {"id": "f25", "pack": 2, "group": "G5 聊经历、变化与日常习惯", "formula": "V辞書形 / Vない + ようにしてる", "title": "ようにしてる（坚持习惯）", "zh": "我平时尽量每天多走路。", "en": "I try to walk as much as I can every day.", "ja": "毎日なるべく歩くようにしてる。", "enChunks": [{"text": "I try to", "zh": "我尽量"}, {"text": "walk", "zh": "走路"}, {"text": "as much as I can", "zh": "尽可能多"}, {"text": "every day", "zh": "每天"}], "jaChunks": [{"text": "毎日", "ruby": "<ruby>毎日<rt>まいにち</rt></ruby>", "zh": "每天"}, {"text": "なるべく", "ruby": "なるべく", "zh": "尽量"}, {"text": "歩く", "ruby": "<ruby>歩<rt>ある</rt></ruby>く", "zh": "走路"}, {"text": "ようにしてる", "ruby": "ようにしてる", "zh": "有意坚持"}], "subRule": "歩く → 早く寝る（早睡）", "subSource": "歩く", "subTargets": ["早く寝る"], "subExamples": ["毎日なるべく早く寝るようにしてる。"], "tip": "\"有意坚持\"的习惯用ようにしてる；自然而然的习惯用〜ている。"},
+        {"id": "f26", "pack": 2, "group": "G5 聊经历、变化与日常习惯", "formula": "Vて + おく → Vとく", "title": "Vておく→とく（提前备好）", "zh": "我先把座位订好哦。", "en": "I'll book the seats ahead of time.", "ja": "先に席を予約しとくね。", "enChunks": [{"text": "I'll book", "zh": "我来订"}, {"text": "the seats", "zh": "座位"}, {"text": "ahead of time", "zh": "提前"}], "jaChunks": [{"text": "先に", "ruby": "<ruby>先<rt>さき</rt></ruby>に", "zh": "先"}, {"text": "席を", "ruby": "<ruby>席<rt>せき</rt></ruby>を", "zh": "座位"}, {"text": "予約しとく", "ruby": "<ruby>予約<rt>よやく</rt></ruby>しとく", "zh": "先订好（しとく）"}], "subRule": "席 → チケット（票）", "subSource": "席", "subTargets": ["チケット"], "subExamples": ["先にチケットを予約しとくね。"], "tip": "ておく在口语里缩成とく：しとく、買っとく，天天用。"},
+        {"id": "f27", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "Vて + しまう → Vちゃう / Vじゃう", "title": "ちゃう（不小心/遗憾）", "zh": "啊，忘带手机了！", "en": "Oh no, I forgot my phone!", "ja": "あ、スマホ忘れちゃった！", "enChunks": [{"text": "Oh no", "zh": "哎呀"}, {"text": "I forgot", "zh": "我忘了"}, {"text": "my phone", "zh": "我的手机"}], "jaChunks": [{"text": "あ", "ruby": "あ", "zh": "啊"}, {"text": "スマホ", "ruby": "スマホ", "zh": "手机"}, {"text": "忘れちゃった", "ruby": "<ruby>忘<rt>わす</rt></ruby>れちゃった", "zh": "忘掉了（ちゃった）"}], "subRule": "スマホ → 財布（钱包）", "subSource": "スマホ", "subTargets": ["財布"], "subExamples": ["あ、財布忘れちゃった！"], "tip": "〜てしまう口语变ちゃう：不小心、遗憾时最常用。"},
+        {"id": "f28", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "Vなければいけない → Vなきゃ", "title": "なきゃ（必须）", "zh": "我得回去了。", "en": "I gotta head home now.", "ja": "もう帰らなきゃ。", "enChunks": [{"text": "I gotta", "zh": "我得"}, {"text": "head home", "zh": "回家"}, {"text": "now", "zh": "现在"}], "jaChunks": [{"text": "もう", "ruby": "もう", "zh": "已经"}, {"text": "帰らなきゃ", "ruby": "<ruby>帰<rt>かえ</rt></ruby>らなきゃ", "zh": "得回去了（なきゃ）"}], "subRule": "帰ら → 寝（寝なきゃ＝得睡了）", "subSource": "帰ら", "subTargets": ["寝"], "subExamples": ["もう寝なきゃ。"], "tip": "なければいけない缩成なきゃ，口语里没人不缩。"},
+        {"id": "f29", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "Vている → Vてる", "title": "てる（正在）", "zh": "你现在在干嘛呢？", "en": "What are you doing right now?", "ja": "今、何してるの？", "enChunks": [{"text": "What are you doing", "zh": "你在干什么"}, {"text": "right now", "zh": "现在"}], "jaChunks": [{"text": "今", "ruby": "<ruby>今<rt>いま</rt></ruby>", "zh": "现在"}, {"text": "何", "ruby": "<ruby>何<rt>なに</rt></ruby>", "zh": "什么"}, {"text": "してるの", "ruby": "してるの", "zh": "在做（てる）"}], "subRule": "何してるの → 何食べてるの（在吃什么）", "subSource": "何してるの", "subTargets": ["何食べてるの"], "subExamples": ["今、何食べてるの？"], "tip": "ている口语省成てる；问句尾加の，语气更亲切。"},
+        {"id": "f30", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "Vばよかった", "title": "ばよかった（后悔）", "zh": "早知道早点出门就好了。", "en": "I should have left earlier.", "ja": "もっと早く出ればよかった。", "enChunks": [{"text": "I should have left", "zh": "我本该出发"}, {"text": "earlier", "zh": "更早"}], "jaChunks": [{"text": "もっと早く", "ruby": "もっと<ruby>早<rt>はや</rt></ruby>く", "zh": "更早"}, {"text": "出れば", "ruby": "<ruby>出<rt>で</rt></ruby>れば", "zh": "出门的话"}, {"text": "よかった", "ruby": "よかった", "zh": "就好了"}], "subRule": "出れば → 買えば（买了的话）", "subSource": "出れば", "subTargets": ["買えば"], "subExamples": ["もっと早く買えばよかった。"], "tip": "后悔专用句：Vばよかった＝要是…就好了。"},
+        {"id": "f31", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜すぎる", "title": "すぎる（过头）", "zh": "今天吃太多了。", "en": "I ate way too much today.", "ja": "今日、食べすぎちゃった。", "enChunks": [{"text": "I ate", "zh": "我吃了"}, {"text": "way too much", "zh": "太多太多"}, {"text": "today", "zh": "今天"}], "jaChunks": [{"text": "今日", "ruby": "<ruby>今日<rt>きょう</rt></ruby>", "zh": "今天"}, {"text": "食べ", "ruby": "<ruby>食<rt>た</rt></ruby>べ", "zh": "吃"}, {"text": "すぎちゃった", "ruby": "すぎちゃった", "zh": "过头了"}], "subRule": "食べ → 飲み（喝）", "subSource": "食べ", "subTargets": ["飲み"], "subExamples": ["今日、飲みすぎちゃった。"], "tip": "动词接すぎる＝做过头；形容词也能接（高すぎる＝太贵）。"},
+        {"id": "f32", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜そう", "title": "そう（看起来）", "zh": "这个看起来超好吃！", "en": "This looks so good!", "ja": "これ、めっちゃ美味しそう！", "enChunks": [{"text": "This looks", "zh": "这个看起来"}, {"text": "so good", "zh": "超棒"}], "jaChunks": [{"text": "これ", "ruby": "これ", "zh": "这个"}, {"text": "めっちゃ", "ruby": "めっちゃ", "zh": "超"}, {"text": "美味しそう", "ruby": "<ruby>美味<rt>おい</rt></ruby>しそう", "zh": "看起来好吃"}], "subRule": "美味しそう → 楽しそう（看起来很开心）", "subSource": "美味しそう", "subTargets": ["楽しそう"], "subExamples": ["これ、めっちゃ楽しそう！"], "tip": "凭第一眼判断用〜そう（美味しい→美味しそう，去掉词尾い）。"},
+        {"id": "f33", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜かも（しれない）", "title": "かも（说不定）", "zh": "我可能会晚一点。", "en": "I might be a bit late.", "ja": "ちょっと遅れるかも。", "enChunks": [{"text": "I might be", "zh": "我可能会"}, {"text": "a bit late", "zh": "晚一点"}], "jaChunks": [{"text": "ちょっと", "ruby": "ちょっと", "zh": "一点"}, {"text": "遅れる", "ruby": "<ruby>遅<rt>おく</rt></ruby>れる", "zh": "会晚"}, {"text": "かも", "ruby": "かも", "zh": "说不定"}], "subRule": "遅れる → 行けない（去不了）", "subSource": "遅れる", "subTargets": ["行けない"], "subExamples": ["ちょっと行けないかも。"], "tip": "不确定的事用〜かも收尾，比「かもしれない」轻快口语。"},
+        {"id": "f34", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜はず（だ）", "title": "はず（按理说）", "zh": "我明明放包里了呀。", "en": "I'm pretty sure I put it in my bag...", "ja": "カバンに入れたはずなんだけどな。", "enChunks": [{"text": "I'm pretty sure", "zh": "我基本肯定"}, {"text": "I put it in my bag", "zh": "我放包里了"}], "jaChunks": [{"text": "カバンに", "ruby": "カバンに", "zh": "在包里"}, {"text": "入れた", "ruby": "<ruby>入<rt>い</rt></ruby>れた", "zh": "放了"}, {"text": "はず", "ruby": "はず", "zh": "按理说"}, {"text": "なんだけどな", "ruby": "なんだけどな", "zh": "可是呢"}], "subRule": "カバン → 机（桌子上）", "subSource": "カバン", "subTargets": ["机"], "subExamples": ["机に入れたはずなんだけどな。"], "tip": "はず是\"我确信按理应该\"，跟现实对不上时最常用。"},
+        {"id": "f35", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜わけじゃない", "title": "わけじゃない（并不是）", "zh": "倒不是讨厌，就是现在先不用了。", "en": "It's not that I don't like it — just not right now.", "ja": "嫌いなわけじゃないけど、今はいいや。", "enChunks": [{"text": "It's not that I don't like it", "zh": "不是我不喜欢"}, {"text": "just not right now", "zh": "只是现在不要"}], "jaChunks": [{"text": "嫌いな", "ruby": "<ruby>嫌<rt>きら</rt></ruby>いな", "zh": "讨厌的"}, {"text": "わけじゃない", "ruby": "わけじゃない", "zh": "并不是"}, {"text": "けど", "ruby": "けど", "zh": "但是"}, {"text": "今はいいや", "ruby": "<ruby>今<rt>いま</rt></ruby>はいいや", "zh": "现在算了"}], "subRule": "嫌い → 忙しい（忙しいわけじゃない＝倒不是忙）", "subSource": "嫌い", "subTargets": ["忙しい"], "subExamples": ["忙しいわけじゃないけど、今はいいや。"], "tip": "澄清误会、软拒绝的缓冲句：〜わけじゃないけど…。"}
       ];
 
       const SENT_MAP = Object.fromEntries(SENTENCES.map(s => [s.id, s]));
@@ -6081,6 +6183,9 @@
       const sentFrontImg = document.getElementById('sent-front-img');
       const sentRetryBadge = document.getElementById('sent-retry-badge');
       const sentFrontMeaning = document.getElementById('sent-front-meaning');
+      const sentFrontFormula = document.getElementById('sent-front-formula');
+      const sentFrontFormulaText = document.getElementById('sent-front-formula-text');
+      const sentBackMeta = document.getElementById('sent-back-meta');
       const sentFrontHintBox = document.getElementById('sent-front-hint-box');
       const sentHintBtn = document.getElementById('sent-hint-btn');
       const sentHintBtnLabel = document.getElementById('sent-hint-btn-label');
@@ -6212,15 +6317,15 @@
       function preloadSentenceAssets(id) {
         const s = SENT_MAP[id];
         if (!s) return;
-        const imgUrl = `${SENT_IMG_BASE}${s.id}.jpg`;
+        const imgUrl = getSentImgUrl(s);
         if (!preloadedImageUrls.has(imgUrl)) {
           preloadedImageUrls.add(imgUrl);
           const img = new Image();
           img.decoding = 'async';
           img.src = imgUrl;
         }
-        preloadLocalAudio(`${SENT_AUDIO_EN_BASE}${s.id}-en.mp3`);
-        preloadLocalAudio(`${SENT_AUDIO_JA_BASE}${s.id}-ja.mp3`);
+        preloadLocalAudio(getSentEnAudioUrl(s));
+        preloadLocalAudio(getSentJaAudioUrl(s));
       }
 
       // Strictly local MP3 playback with playbackRate (NO speechSynthesis!)
@@ -6278,7 +6383,9 @@
         const enShow = Math.min(sentHintStep, Math.max(1, s.enChunks.length - 1));
         const jaShow = Math.min(sentHintStep, Math.max(1, s.jaChunks.length - 1));
 
-        const enPart = s.enChunks.slice(0, enShow).map(c => escapeHtml(c.text)).join(' ');
+        const enPart = s.enChunks.length === 1
+          ? escapeHtml(s.enChunks[0].text.split(/\s+/).slice(0, Math.max(1, Math.floor(s.enChunks[0].text.split(/\s+/).length / 2))).join(' '))
+          : s.enChunks.slice(0, enShow).map(c => escapeHtml(c.text)).join(' ');
         const jaPart = s.jaChunks.slice(0, jaShow).map(c => escapeHtml(c.text)).join('');
 
         sentFrontHintBox.innerHTML = `
@@ -6327,7 +6434,7 @@
         }
         const entry = sentQueue[sentIndex];
         const s = SENT_MAP[entry.id];
-        const imgUrl = `${SENT_IMG_BASE}${s.id}.jpg`;
+        const imgUrl = getSentImgUrl(s);
 
         sentFlipped = false;
         sentHintStep = 0;
@@ -6342,6 +6449,13 @@
         loadPhoto(sentFrontImg, sentFrontPhotoBox, imgUrl, s.zh);
         sentRetryBadge.classList.toggle('visible', Boolean(entry.isRetry));
         sentFrontMeaning.textContent = s.zh;
+        if (s.formula) {
+          sentFrontFormulaText.textContent = s.formula;
+          sentFrontFormula.hidden = false;
+        } else {
+          sentFrontFormulaText.textContent = '';
+          sentFrontFormula.hidden = true;
+        }
         renderSentFrontHint(s);
 
         // Back
@@ -6350,7 +6464,15 @@
         sentBackMiniImg.onerror = () => { sentBackMiniImg.style.visibility = 'hidden'; };
         sentBackMiniImg.onload = () => { sentBackMiniImg.style.visibility = 'visible'; };
         sentBackZh.textContent = s.zh;
-        sentBackTitle.textContent = `日常常用句 · ${s.title}`;
+        if (s.formula) {
+          sentBackMeta.textContent = `公式 ${s.formula} · ${s.group}`;
+          sentBackMeta.hidden = false;
+          sentBackTitle.textContent = `口语公式 · ${s.title}`;
+        } else {
+          sentBackMeta.textContent = '';
+          sentBackMeta.hidden = true;
+          sentBackTitle.textContent = `日常常用句 · ${s.title}`;
+        }
 
         sentEnChunksEl.innerHTML = s.enChunks
           .map((c, idx) => `
@@ -6370,11 +6492,14 @@
           `)
           .join('');
 
-        if (s.subRule && s.subSource && s.subTargets.length > 0) {
+        if (s.subRule && ((s.subExamples && s.subExamples.length > 0) || (s.subSource && s.subTargets.length > 0))) {
           sentSubBox.classList.add('visible');
           sentSubRule.textContent = s.subRule;
-          sentSubExamples.innerHTML = s.subTargets
-            .map(target => `<div>→ ${escapeHtml(s.ja.replace(s.subSource, target))}</div>`)
+          const examples = s.subExamples && s.subExamples.length > 0
+            ? s.subExamples
+            : s.subTargets.map(target => s.ja.replace(s.subSource, target));
+          sentSubExamples.innerHTML = examples
+            .map(ex => `<div>→ ${escapeHtml(ex)}</div>`)
             .join('');
         } else {
           sentSubBox.classList.remove('visible');
@@ -6776,19 +6901,19 @@
 
       sentEnPlayBtn.addEventListener('click', () => {
         const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(`${SENT_AUDIO_EN_BASE}${entry.id}-en.mp3`, sentEnPlayBtn, 1.0);
+        if (entry) playSentenceMp3(getSentEnAudioUrl(SENT_MAP[entry.id]), sentEnPlayBtn, 1.0);
       });
       sentEnSlowBtn.addEventListener('click', () => {
         const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(`${SENT_AUDIO_EN_BASE}${entry.id}-en.mp3`, sentEnSlowBtn, 0.72);
+        if (entry) playSentenceMp3(getSentEnAudioUrl(SENT_MAP[entry.id]), sentEnSlowBtn, 0.72);
       });
       sentJaPlayBtn.addEventListener('click', () => {
         const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(`${SENT_AUDIO_JA_BASE}${entry.id}-ja.mp3`, sentJaPlayBtn, 1.0);
+        if (entry) playSentenceMp3(getSentJaAudioUrl(SENT_MAP[entry.id]), sentJaPlayBtn, 1.0);
       });
       sentJaSlowBtn.addEventListener('click', () => {
         const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(`${SENT_AUDIO_JA_BASE}${entry.id}-ja.mp3`, sentJaSlowBtn, 0.72);
+        if (entry) playSentenceMp3(getSentJaAudioUrl(SENT_MAP[entry.id]), sentJaSlowBtn, 0.72);
       });
 
       sentRestartBtn.addEventListener('click', startSentenceRound);
