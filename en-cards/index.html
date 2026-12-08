@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
-  <meta name="app-version" content="6.0" />
+  <meta name="app-version" content="7.0" />
   <title>英日双语图片词卡</title>
   <style>
     :root {
@@ -74,6 +74,31 @@
       --tile-depth: #CBD5E1;
       --shimmer-a: #E2E8F0;
       --shimmer-b: #F1F5F9;
+
+      /* Unified Sentence Dialogue Design System (v7) */
+      --ds-surface: var(--surface);
+      --ds-surface-subtle: var(--surface-2);
+      --ds-surface-me: #EDF3FF;
+      --ds-border: var(--border);
+      --ds-border-me: rgba(37, 99, 235, 0.18);
+      --ds-text: var(--text);
+      --ds-text-sub: var(--text-secondary);
+      --ds-text-muted: #52627A;
+      --ds-accent: var(--primary);
+      --ds-accent-soft: var(--primary-soft);
+      --ds-fs-xs: 12px;
+      --ds-fs-sm: 13px;
+      --ds-fs-base: 15px;
+      --ds-fs-lg: 18px;
+      --ds-sp-1: 4px;
+      --ds-sp-2: 8px;
+      --ds-sp-3: 12px;
+      --ds-sp-4: 16px;
+      --ds-sp-5: 20px;
+      --ds-r-sm: 10px;
+      --ds-r-md: 14px;
+      --ds-r-lg: 18px;
+      --ds-r-xl: 22px;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -136,6 +161,11 @@
         --tile-depth: #0F172A;
         --shimmer-a: #1E293B;
         --shimmer-b: #293852;
+
+        /* Unified Sentence Dialogue Design System Dark Mode (v7) */
+        --ds-surface-me: #1A2B4C;
+        --ds-border-me: rgba(96, 165, 250, 0.28);
+        --ds-text-muted: #9AA8BD;
       }
     }
 
@@ -2191,11 +2221,11 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 16px 16px 14px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, var(--surface) 0%, var(--en-tint) 100%);
-      border: 1px solid var(--border);
+      gap: var(--ds-sp-3);
+      padding: var(--ds-sp-4);
+      border-radius: var(--ds-r-xl);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
     }
@@ -2204,32 +2234,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--ds-sp-3);
     }
 
     .slist-hero-copy {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ds-sp-1);
       min-width: 0;
     }
 
     .slist-hero-title {
       font-size: 16px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--ds-text);
       letter-spacing: -0.01em;
     }
 
     .slist-hero-sub {
-      font-size: 12.5px;
+      font-size: var(--ds-fs-sm);
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ds-text-muted);
       line-height: 1.4;
     }
 
     .slist-hero-sub strong {
-      color: var(--text-secondary);
+      color: var(--ds-text);
       font-weight: 800;
     }
 
@@ -2238,7 +2268,7 @@
       min-height: 44px;
       padding: 0 16px;
       border-radius: var(--radius-pill);
-      background: var(--primary);
+      background: var(--ds-accent);
       color: #FFFFFF;
       font-size: 14px;
       font-weight: 800;
@@ -2278,175 +2308,98 @@
       height: 100%;
       width: 0%;
       border-radius: var(--radius-pill);
-      background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+      background: var(--ds-accent);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .slist-progress-label {
-      font-size: 11.5px;
+      font-size: var(--ds-fs-xs);
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--ds-text-muted);
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
 
-    .slist-filter-bar {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px;
-      padding: 4px;
-      border-radius: 15px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .slist-filter-btn {
-      min-height: 40px;
-      padding: 0 6px;
-      border-radius: 11px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      white-space: nowrap;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
-    }
-
-    .slist-filter-btn:active {
-      transform: scale(0.97);
-    }
-
-    .slist-filter-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 800;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .slist-filter-count {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-3);
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .slist-filter-btn.active .slist-filter-count {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-
-    .slist-groups {
+    /* ===== Dialogue Stories Home (v7) ===== */
+    .dlg-categories {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: var(--ds-sp-5);
     }
 
-    .slist-group {
+    .dlg-cat {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ds-sp-2);
     }
 
-    .slist-group-head {
+    .dlg-cat-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px;
+      gap: var(--ds-sp-2);
+      padding: 0 var(--ds-sp-1);
     }
 
-    .slist-group-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .slist-group-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .slist-group-dot.is-pack2 {
-      background: var(--ja-accent);
-    }
-
-    .slist-group-title {
+    .dlg-cat-title {
       margin: 0;
-      font-size: 15px;
+      font-size: var(--ds-fs-sm);
       font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.01em;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      color: var(--ds-text-muted);
+      letter-spacing: 0.02em;
     }
 
-    .slist-group-count {
-      font-size: 11.5px;
+    .dlg-cat-count {
+      font-size: var(--ds-fs-xs);
       font-weight: 700;
-      color: var(--text-muted);
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      color: var(--ds-text-muted);
       font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
     }
 
-    .slist-items {
+    .dlg-cards {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .slist-row {
+    .dlg-card {
       width: 100%;
-      min-height: 76px;
-      padding: 10px 12px 10px 10px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      min-height: 84px;
+      padding: var(--ds-sp-3);
+      border-radius: var(--ds-r-lg);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
       box-shadow: var(--shadow-sm);
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--ds-sp-3);
       text-align: left;
-      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .slist-row:active {
+    .dlg-card:active {
       transform: scale(0.985);
     }
 
     @media (hover: hover) {
-      .slist-row:hover {
+      .dlg-card:hover {
         border-color: var(--border-strong);
-        box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.12);
+        box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
       }
     }
 
-    .slist-thumb {
-      width: 56px;
-      height: 56px;
-      border-radius: 13px;
+    .dlg-cover {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--ds-r-md);
       object-fit: cover;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
       flex-shrink: 0;
       display: block;
     }
 
-    .slist-row-body {
+    .dlg-body {
       flex: 1;
       min-width: 0;
       display: flex;
@@ -2454,61 +2407,213 @@
       gap: 5px;
     }
 
-    .slist-row-zh {
-      font-size: 15px;
+    .dlg-title {
+      font-size: var(--ds-fs-base);
       font-weight: 800;
-      line-height: 1.35;
-      color: var(--text);
+      line-height: 1.3;
+      color: var(--ds-text);
       letter-spacing: -0.01em;
+    }
+
+    .dlg-grammar-chain {
+      font-size: var(--ds-fs-sm);
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--ds-text-muted);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .slist-row-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      max-width: 100%;
-    }
-
-    .slist-row-formula {
-      display: inline-block;
-      max-width: 100%;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.3;
-      padding: 2px 8px;
-      border-radius: 8px;
-      background: var(--ja-tip-bg);
-      border: 1px solid var(--ja-tip-border);
-      color: var(--ja-tip-text);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .slist-row-title-tag {
-      display: inline-block;
-      max-width: 100%;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.3;
-      padding: 2px 8px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      color: var(--text-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .slist-row-right {
+    .dlg-right {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    .dlg-count-pill {
+      font-size: var(--ds-fs-xs);
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
+      color: var(--ds-text-sub);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* ===== Dialogue Chat View (v7) ===== */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-sp-4);
+      padding-bottom: 28px;
+    }
+
+    .chat-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--ds-sp-2);
+    }
+
+    .chat-title-box {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chat-title {
+      font-size: var(--ds-fs-base);
+      font-weight: 800;
+      color: var(--ds-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-subtitle {
+      font-size: var(--ds-fs-xs);
+      font-weight: 600;
+      color: var(--ds-text-muted);
+    }
+
+    .chat-progress-pill {
+      flex-shrink: 0;
+      min-width: 44px;
+      text-align: center;
+      font-size: var(--ds-fs-xs);
+      font-weight: 800;
+      color: var(--ds-accent);
+      background: var(--ds-accent-soft);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-sp-4);
+      padding: var(--ds-sp-1) 0;
+    }
+
+    .chat-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 88%;
+    }
+
+    .chat-msg.is-me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .chat-msg.is-other {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .chat-bubble {
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chat-bubble:active {
+      transform: scale(0.98);
+    }
+
+    .chat-msg.is-me .chat-bubble {
+      background: var(--ds-surface-me);
+      border: 1px solid var(--ds-border-me);
+      border-radius: var(--ds-r-lg) var(--ds-r-lg) 5px var(--ds-r-lg);
+    }
+
+    .chat-msg.is-other .chat-bubble {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-lg) var(--ds-r-lg) var(--ds-r-lg) 5px;
+    }
+
+    .chat-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--ds-r-sm);
+      object-fit: cover;
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .chat-bubble-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chat-zh {
+      font-size: var(--ds-fs-base);
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ds-text);
+      word-break: break-word;
+    }
+
+    .chat-tag {
+      font-size: var(--ds-fs-xs);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ds-accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: var(--ds-fs-xs);
+      font-weight: 600;
+      color: var(--ds-text-muted);
+    }
+
+    .chat-state-dot {
+      font-weight: 700;
+    }
+
+    .chat-state-dot.is-mastered {
+      color: var(--success);
+    }
+
+    .chat-state-dot.is-learning {
+      color: var(--ds-accent);
+    }
+
+    .chat-footer-hint {
+      text-align: center;
+      font-size: var(--ds-fs-xs);
+      font-weight: 600;
+      color: var(--ds-text-muted);
+      padding: var(--ds-sp-2) 0;
     }
 
     .slist-status {
@@ -2560,15 +2665,15 @@
     }
 
     .sdetail-back-btn {
-      min-height: 40px;
-      padding: 0 13px 0 10px;
+      min-height: 44px;
+      padding: 0 14px 0 11px;
       border-radius: var(--radius-pill);
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
       box-shadow: var(--shadow-sm);
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--ds-text);
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -3375,8 +3480,8 @@
     </main>
 
     <!-- View 5: Sentence Card Mode -->
-    <!-- View 5A: Sentence List View (Default Entry for Sentence Deck) -->
-    <main class="view" id="view-sentence-list" aria-label="句子卡列表">
+    <!-- View 5A: Dialogue Stories Home (Default Entry for Sentence Deck) -->
+    <main class="view" id="view-sentence-list" aria-label="对话故事列表">
       <div class="slist-wrap">
         <!-- Today's Study Hero Entry -->
         <section class="slist-hero" aria-label="今日学习入口">
@@ -3398,33 +3503,40 @@
           </div>
         </section>
 
-        <!-- Category Filter Tabs -->
-        <div class="slist-filter-bar" id="slist-filter-bar" role="tablist" aria-label="句子分类筛选">
-          <button class="slist-filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">
-            <span>全部</span><span class="slist-filter-count">45</span>
-          </button>
-          <button class="slist-filter-btn" type="button" role="tab" aria-selected="false" data-filter="pack1">
-            <span>日常常用句</span><span class="slist-filter-count">10</span>
-          </button>
-          <button class="slist-filter-btn" type="button" role="tab" aria-selected="false" data-filter="pack2">
-            <span>口语公式</span><span class="slist-filter-count">35</span>
-          </button>
-        </div>
-
-        <!-- Grouped Sentence Rows (No EN/JA answer leaked) -->
-        <div class="slist-groups" id="slist-groups"></div>
+        <!-- 7 Categories × 12 Dialogue Story Cards -->
+        <div class="dlg-categories" id="dlg-categories"></div>
       </div>
     </main>
 
-    <!-- View 5B: Sentence Detail View -->
+    <!-- View 5B-Chat: Dialogue Chat Interface -->
+    <main class="view" id="view-sentence-chat" aria-label="对话聊天界面">
+      <div class="chat-wrap">
+        <div class="chat-topbar">
+          <button class="sdetail-back-btn" id="chat-back-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>对话列表</span>
+          </button>
+          <div class="chat-title-box">
+            <div class="chat-title" id="chat-title"></div>
+            <div class="chat-subtitle" id="chat-subtitle"></div>
+          </div>
+          <span class="chat-progress-pill" id="chat-progress-pill">0/4</span>
+        </div>
+
+        <div class="chat-stream" id="chat-stream"></div>
+        <div class="chat-footer-hint">轻点任意气泡查看日语、英语与发音</div>
+      </div>
+    </main>
+
+    <!-- View 5B: Sentence Detail View (JA Top, EN Bottom) -->
     <main class="view" id="view-sentence-detail" aria-label="句子详情">
       <div class="sdetail-wrap">
         <div class="sdetail-topbar">
           <button class="sdetail-back-btn" id="sdetail-back-btn" type="button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-            <span>返回列表</span>
+            <span>返回对话</span>
           </button>
-          <span class="sdetail-pos" id="sdetail-pos">1 / 45</span>
+          <span class="sdetail-pos" id="sdetail-pos">1 / 4</span>
           <span class="slist-status is-new" id="sdetail-status">新卡</span>
         </div>
 
@@ -3439,7 +3551,27 @@
             </div>
           </div>
 
-          <!-- English Sentence + Colored Chunks + Local MP3 (Normal / Slow) -->
+          <!-- Japanese Sentence + Ruby + Unified Chunks + Local MP3 (Top) -->
+          <div class="lang-section ja-sec" aria-label="日语整句">
+            <div class="sec-head">
+              <span class="lang-pill ja">JA 日语整句</span>
+              <div class="sent-audio-group">
+                <button class="sent-audio-btn ja-btn" id="sdetail-ja-play-btn" type="button" aria-label="播放日语整句">
+                  <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>播放</span>
+                </button>
+                <button class="sent-audio-btn ja-btn" id="sdetail-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
+                  <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>慢速</span>
+                </button>
+              </div>
+            </div>
+            <div class="sent-chunk-flow" id="sdetail-ja-chunks"></div>
+          </div>
+
+          <!-- English Sentence + Unified Chunks + Local MP3 (Bottom) -->
           <div class="lang-section en-sec" aria-label="英语整句">
             <div class="sec-head">
               <span class="lang-pill en">EN 英语整句</span>
@@ -3465,26 +3597,6 @@
               <span class="sent-en-note-badge">英语讲解</span>
             </div>
             <p class="sent-en-note-text" id="sdetail-en-note-text"></p>
-          </div>
-
-          <!-- Japanese Sentence + Ruby + Colored Chunks + Local MP3 (Normal / Slow) -->
-          <div class="lang-section ja-sec" aria-label="日语整句">
-            <div class="sec-head">
-              <span class="lang-pill ja">JA 日语整句</span>
-              <div class="sent-audio-group">
-                <button class="sent-audio-btn ja-btn" id="sdetail-ja-play-btn" type="button" aria-label="播放日语整句">
-                  <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>播放</span>
-                </button>
-                <button class="sent-audio-btn ja-btn" id="sdetail-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
-                  <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span>慢速</span>
-                </button>
-              </div>
-            </div>
-            <div class="sent-chunk-flow" id="sdetail-ja-chunks"></div>
           </div>
 
           <!-- Substitution Slot -->
@@ -3544,7 +3656,7 @@
       <div class="sstudy-back-row">
         <button class="sdetail-back-btn" id="sstudy-back-list-btn" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>返回句子列表</span>
+          <span>返回对话列表</span>
         </button>
       </div>
       <div class="study-stage">
@@ -3601,7 +3713,27 @@
                 </div>
               </div>
 
-              <!-- English Sentence + Colored Chunks + Local MP3 (Normal / Slow) -->
+              <!-- Japanese Sentence + Ruby + Unified Chunks + Local MP3 (Top) -->
+              <div class="lang-section ja-sec" aria-label="日语整句">
+                <div class="sec-head">
+                  <span class="lang-pill ja">JA 日语整句</span>
+                  <div class="sent-audio-group">
+                    <button class="sent-audio-btn ja-btn" id="sent-ja-play-btn" type="button" aria-label="播放日语整句">
+                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>播放</span>
+                    </button>
+                    <button class="sent-audio-btn ja-btn" id="sent-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
+                      <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>慢速</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="sent-chunk-flow" id="sent-ja-chunks"></div>
+              </div>
+
+              <!-- English Sentence + Unified Chunks + Local MP3 (Bottom) -->
               <div class="lang-section en-sec" aria-label="英语整句">
                 <div class="sec-head">
                   <span class="lang-pill en">EN 英语整句</span>
@@ -3627,26 +3759,6 @@
                   <span class="sent-en-note-badge">英语讲解</span>
                 </div>
                 <p class="sent-en-note-text" id="sent-en-note-text"></p>
-              </div>
-
-              <!-- Japanese Sentence + Ruby + Colored Chunks + Local MP3 (Normal / Slow) -->
-              <div class="lang-section ja-sec" aria-label="日语整句">
-                <div class="sec-head">
-                  <span class="lang-pill ja">JA 日语整句</span>
-                  <div class="sent-audio-group">
-                    <button class="sent-audio-btn ja-btn" id="sent-ja-play-btn" type="button" aria-label="播放日语整句">
-                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>播放</span>
-                    </button>
-                    <button class="sent-audio-btn ja-btn" id="sent-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
-                      <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>慢速</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="sent-chunk-flow" id="sent-ja-chunks"></div>
               </div>
 
               <!-- Substitution Slot -->
@@ -3707,7 +3819,7 @@
 
         <div class="summary-actions">
           <button class="primary-btn" id="sent-restart-btn" type="button">再来一轮</button>
-          <button class="ghost-btn" id="sent-summary-to-list-btn" type="button" style="width: 100%; min-height: 48px;">返回句子列表</button>
+          <button class="ghost-btn" id="sent-summary-to-list-btn" type="button" style="width: 100%; min-height: 48px;">返回对话列表</button>
           <button class="ghost-btn" id="sent-to-words-btn" type="button" style="width: 100%; min-height: 48px;">切回词卡继续学</button>
         </div>
       </div>
@@ -6239,7 +6351,7 @@
 
       function exportProgressJson() {
         const payload = {
-          version: 6,
+          version: 7,
           exportedAt: new Date().toISOString(),
           progress,
           prefs
@@ -6899,7 +7011,117 @@
       const deckSentencesBtn = document.getElementById('deck-sentences-btn');
       const wordModeTabs = document.getElementById('word-mode-tabs');
 
+      const DIALOGUE_STORIES = [
+        {
+          id: 'D1', category: '买东西', title: '在店里买东西', cover: 'f32',
+          turns: [
+            { id: 'f32', speaker: 'me' },
+            { id: 's2', speaker: 'me' },
+            { id: 's1', speaker: 'me' },
+            { id: 's5', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D2', category: '买东西', title: '想去的店没开门', cover: 'f23',
+          turns: [
+            { id: 'f23', speaker: 'me' },
+            { id: 'f18', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D3', category: '在餐厅', title: '在餐厅吃饭', cover: 's10',
+          turns: [
+            { id: 's10', speaker: 'me' },
+            { id: 'f22', speaker: 'me' },
+            { id: 'f14', speaker: 'me' },
+            { id: 'f31', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D4', category: '问路坐车', title: '在车站问路', cover: 's8',
+          turns: [
+            { id: 's3', speaker: 'me' },
+            { id: 's8', speaker: 'me' },
+            { id: 's4', speaker: 'me' },
+            { id: 'f19', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D5', category: '约朋友', title: '约朋友吃饭', cover: 'f9',
+          turns: [
+            { id: 'f9', speaker: 'me' },
+            { id: 'f7', speaker: 'other' },
+            { id: 'f11', speaker: 'me' },
+            { id: 'f26', speaker: 'other' }
+          ]
+        },
+        {
+          id: 'D6', category: '约朋友', title: '委婉拒绝邀请', cover: 'f15',
+          turns: [
+            { id: 'f15', speaker: 'other' },
+            { id: 'f35', speaker: 'other' },
+            { id: 'f16', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D7', category: '日常聊天', title: '和朋友聊天', cover: 'f29',
+          turns: [
+            { id: 'f29', speaker: 'me' },
+            { id: 'f4', speaker: 'other' },
+            { id: 'f1', speaker: 'me' },
+            { id: 'f2', speaker: 'me' },
+            { id: 'f24', speaker: 'other' },
+            { id: 'f3', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D8', category: '日常聊天', title: '聊天气和安排', cover: 's7',
+          turns: [
+            { id: 's7', speaker: 'me' },
+            { id: 'f5', speaker: 'other' },
+            { id: 's9', speaker: 'me' },
+            { id: 'f6', speaker: 'me' },
+            { id: 'f25', speaker: 'other' }
+          ]
+        },
+        {
+          id: 'D9', category: '迟到与忘东西', title: '堵车迟到了', cover: 'f17',
+          turns: [
+            { id: 'f33', speaker: 'me' },
+            { id: 'f17', speaker: 'me' },
+            { id: 's6', speaker: 'me' },
+            { id: 'f30', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D10', category: '迟到与忘东西', title: '忘带东西', cover: 'f27',
+          turns: [
+            { id: 'f27', speaker: 'me' },
+            { id: 'f34', speaker: 'me' },
+            { id: 'f28', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D11', category: '求助与商量', title: '请人帮忙', cover: 'f12',
+          turns: [
+            { id: 'f12', speaker: 'me' },
+            { id: 'f13', speaker: 'me' },
+            { id: 'f8', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D12', category: '求助与商量', title: '不舒服与听不懂', cover: 'f21',
+          turns: [
+            { id: 'f21', speaker: 'me' },
+            { id: 'f10', speaker: 'other' },
+            { id: 'f20', speaker: 'me' }
+          ]
+        }
+      ];
+      const DIALOGUE_MAP = Object.fromEntries(DIALOGUE_STORIES.map(d => [d.id, d]));
+
       const viewSentenceList = document.getElementById('view-sentence-list');
+      const viewSentenceChat = document.getElementById('view-sentence-chat');
       const viewSentenceDetail = document.getElementById('view-sentence-detail');
       const viewSentence = document.getElementById('view-sentence');
       const viewSentenceSummary = document.getElementById('view-sentence-summary');
@@ -6908,8 +7130,13 @@
       const slistStartStudyBtn = document.getElementById('slist-start-study-btn');
       const slistMasteredFill = document.getElementById('slist-mastered-fill');
       const slistMasteredLabel = document.getElementById('slist-mastered-label');
-      const slistFilterBar = document.getElementById('slist-filter-bar');
-      const slistGroupsEl = document.getElementById('slist-groups');
+      const dlgCategoriesEl = document.getElementById('dlg-categories');
+
+      const chatBackBtn = document.getElementById('chat-back-btn');
+      const chatTitle = document.getElementById('chat-title');
+      const chatSubtitle = document.getElementById('chat-subtitle');
+      const chatProgressPill = document.getElementById('chat-progress-pill');
+      const chatStream = document.getElementById('chat-stream');
 
       const sdetailBackBtn = document.getElementById('sdetail-back-btn');
       const sdetailPos = document.getElementById('sdetail-pos');
@@ -6940,10 +7167,11 @@
       const sstudyBackListBtn = document.getElementById('sstudy-back-list-btn');
       const sentSummaryToListBtn = document.getElementById('sent-summary-to-list-btn');
 
-      let sentListFilter = 'all';
-      let sentFilteredIds = SENTENCES.map(s => s.id);
+      let activeDialogueId = null;
+      let sentFilteredIds = [];
       let sentDetailId = null;
       let sentListScrollY = 0;
+      let sentChatScrollY = 0;
 
       const sentFlashcard = document.getElementById('sent-flashcard');
       const sentCardFront = document.getElementById('sent-card-front');
@@ -7190,27 +7418,13 @@
         return { key: 'new', label: '新卡', cls: 'is-new' };
       }
 
-      function getSentGroupedList(filter) {
-        const groups = [];
-        if (filter === 'all' || filter === 'pack1') {
-          groups.push({
-            title: '日常常用句',
-            isPack2: false,
-            items: SENTENCES.filter(s => s.pack !== 2)
-          });
-        }
-        if (filter === 'all' || filter === 'pack2') {
-          const map = new Map();
-          SENTENCES.filter(s => s.pack === 2).forEach(s => {
-            const g = s.group || '口语公式';
-            if (!map.has(g)) map.set(g, []);
-            map.get(g).push(s);
-          });
-          map.forEach((items, title) => {
-            groups.push({ title, isPack2: true, items });
-          });
-        }
-        return groups;
+      function getDialogueCategories() {
+        const map = new Map();
+        DIALOGUE_STORIES.forEach(d => {
+          if (!map.has(d.category)) map.set(d.category, []);
+          map.get(d.category).push(d);
+        });
+        return Array.from(map.entries()).map(([category, dialogues]) => ({ category, dialogues }));
       }
 
       function renderSentenceList() {
@@ -7233,31 +7447,27 @@
         slistMasteredFill.style.width = `${pct}%`;
         slistMasteredLabel.textContent = `已掌握 ${masteredCount}/${SENTENCES.length}`;
 
-        slistFilterBar.querySelectorAll('.slist-filter-btn').forEach(btn => {
-          const active = btn.dataset.filter === sentListFilter;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-selected', String(active));
-        });
-
-        const groups = getSentGroupedList(sentListFilter);
-        sentFilteredIds = groups.flatMap(g => g.items.map(s => s.id));
-
-        slistGroupsEl.innerHTML = groups.map(g => {
-          const rowsHtml = g.items.map(s => {
-            const info = getSentStatusInfo(s.id);
-            const imgUrl = getSentImgUrl(s);
-            const subTag = s.formula
-              ? `<span class="slist-row-formula">${escapeHtml(s.formula)}</span>`
-              : `<span class="slist-row-title-tag">${escapeHtml(s.title)}</span>`;
+        const categories = getDialogueCategories();
+        dlgCategoriesEl.innerHTML = categories.map(({ category, dialogues }) => {
+          const cardsHtml = dialogues.map(dlg => {
+            const coverSent = SENT_MAP[dlg.cover];
+            const coverUrl = coverSent ? getSentImgUrl(coverSent) : '';
+            const grammarChain = dlg.turns
+              .map(t => {
+                const s = SENT_MAP[t.id];
+                return s ? (s.formula || s.title) : '';
+              })
+              .filter(Boolean)
+              .join(' · ');
             return `
-              <button class="slist-row" type="button" data-sent-id="${escapeHtml(s.id)}">
-                <img class="slist-thumb" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" decoding="async" />
-                <span class="slist-row-body">
-                  <span class="slist-row-zh">${escapeHtml(s.zh)}</span>
-                  <span class="slist-row-sub">${subTag}</span>
+              <button class="dlg-card" type="button" data-dialogue-id="${escapeHtml(dlg.id)}">
+                <img class="dlg-cover" src="${escapeHtml(coverUrl)}" alt="" loading="lazy" decoding="async" />
+                <span class="dlg-body">
+                  <span class="dlg-title">${escapeHtml(dlg.title)}</span>
+                  <span class="dlg-grammar-chain">${escapeHtml(grammarChain)}</span>
                 </span>
-                <span class="slist-row-right">
-                  <span class="slist-status ${info.cls}">${info.label}</span>
+                <span class="dlg-right">
+                  <span class="dlg-count-pill">${dlg.turns.length} 句</span>
                   <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                 </span>
               </button>
@@ -7265,20 +7475,73 @@
           }).join('');
 
           return `
-            <section class="slist-group" aria-label="${escapeHtml(g.title)}">
-              <div class="slist-group-head">
-                <div class="slist-group-title-wrap">
-                  <span class="slist-group-dot ${g.isPack2 ? 'is-pack2' : ''}" aria-hidden="true"></span>
-                  <h2 class="slist-group-title">${escapeHtml(g.title)}</h2>
-                </div>
-                <span class="slist-group-count">${g.items.length} 句</span>
+            <section class="dlg-cat" aria-label="${escapeHtml(category)}">
+              <div class="dlg-cat-head">
+                <h2 class="dlg-cat-title">${escapeHtml(category)}</h2>
+                <span class="dlg-cat-count">${dialogues.length} 段</span>
               </div>
-              <div class="slist-items">
-                ${rowsHtml}
+              <div class="dlg-cards">
+                ${cardsHtml}
               </div>
             </section>
           `;
         }).join('');
+      }
+
+      function renderDialogueChat() {
+        const dlg = DIALOGUE_MAP[activeDialogueId];
+        if (!dlg) return;
+        sentFilteredIds = dlg.turns.map(t => t.id);
+
+        let learnedInDlg = 0;
+        dlg.turns.forEach(t => {
+          if (getSentStatusInfo(t.id).key !== 'new') learnedInDlg++;
+        });
+
+        chatTitle.textContent = dlg.title;
+        chatSubtitle.textContent = `${dlg.category} · ${dlg.turns.length} 句`;
+        chatProgressPill.textContent = `${learnedInDlg}/${dlg.turns.length}`;
+
+        chatStream.innerHTML = dlg.turns.map(t => {
+          const s = SENT_MAP[t.id];
+          if (!s) return '';
+          const isMe = t.speaker === 'me';
+          const speakerLabel = isMe ? '我' : '对方';
+          const imgUrl = getSentImgUrl(s);
+          const tagText = s.formula || s.title;
+          const info = getSentStatusInfo(s.id);
+          return `
+            <div class="chat-msg ${isMe ? 'is-me' : 'is-other'}">
+              <button class="chat-bubble" type="button" data-sent-id="${escapeHtml(s.id)}" aria-label="${speakerLabel}：${escapeHtml(s.zh)}，点击查看详情">
+                <img class="chat-thumb" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" decoding="async" />
+                <span class="chat-bubble-body">
+                  <span class="chat-zh">${escapeHtml(s.zh)}</span>
+                  <span class="chat-tag">${escapeHtml(tagText)}</span>
+                </span>
+              </button>
+              <div class="chat-meta">
+                <span>${speakerLabel}</span>
+                <span>·</span>
+                <span class="chat-state-dot ${info.cls}">${info.label}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openDialogueChat(dialogueId, restoreScroll = false) {
+        if (!DIALOGUE_MAP[dialogueId]) return;
+        if (!restoreScroll) sentListScrollY = window.scrollY || 0;
+        stopAllAudio();
+        activeDialogueId = dialogueId;
+        showSentenceView('chat');
+        renderDialogueChat();
+        if (restoreScroll) {
+          requestAnimationFrame(() => window.scrollTo({ top: sentChatScrollY, behavior: 'auto' }));
+        } else {
+          sentChatScrollY = 0;
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
       }
 
       function openSentenceList(restoreScroll = false) {
@@ -7380,7 +7643,7 @@
 
       function openSentenceDetail(id, saveScroll = false) {
         if (!SENT_MAP[id]) return;
-        if (saveScroll) sentListScrollY = window.scrollY || 0;
+        if (saveScroll) sentChatScrollY = window.scrollY || 0;
         stopAllAudio();
         sentDetailId = id;
         showSentenceView('detail');
@@ -7402,6 +7665,7 @@
       function showSentenceView(which) {
         Object.values(views).forEach(el => el.classList.remove('active'));
         viewSentenceList.classList.toggle('active', which === 'list');
+        viewSentenceChat.classList.toggle('active', which === 'chat');
         viewSentenceDetail.classList.toggle('active', which === 'detail');
         viewSentence.classList.toggle('active', which === 'card');
         viewSentenceSummary.classList.toggle('active', which === 'summary');
@@ -7600,6 +7864,7 @@
           progressRow.style.display = 'none';
           Object.values(views).forEach(el => el.classList.remove('active'));
           viewSentenceList.classList.remove('active');
+          viewSentenceChat.classList.remove('active');
           viewSentenceDetail.classList.remove('active');
           viewSentence.classList.remove('active');
           viewSentenceSummary.classList.remove('active');
@@ -7618,6 +7883,7 @@
           brandTitleEl.textContent = '英日双语词卡';
           wordModeTabs.style.display = 'grid';
           viewSentenceList.classList.remove('active');
+          viewSentenceChat.classList.remove('active');
           viewSentenceDetail.classList.remove('active');
           viewSentence.classList.remove('active');
           viewSentenceSummary.classList.remove('active');
@@ -7919,27 +8185,30 @@
       sentSummaryToListBtn.addEventListener('click', () => openSentenceList(false));
       sentToWordsBtn.addEventListener('click', () => switchDeck('words'));
 
-      // Sentence List & Detail Event Listeners
+      // Dialogue Stories, Chat & Detail Event Listeners
       slistStartStudyBtn.addEventListener('click', startSentenceRound);
       sstudyBackListBtn.addEventListener('click', () => openSentenceList(true));
 
-      slistFilterBar.addEventListener('click', e => {
-        const btn = e.target.closest('.slist-filter-btn');
-        if (!btn) return;
-        const filter = btn.dataset.filter;
-        if (!filter || filter === sentListFilter) return;
-        sentListFilter = filter;
-        renderSentenceList();
+      dlgCategoriesEl.addEventListener('click', e => {
+        const card = e.target.closest('.dlg-card');
+        if (!card) return;
+        const dlgId = card.dataset.dialogueId;
+        if (dlgId) openDialogueChat(dlgId, false);
       });
 
-      slistGroupsEl.addEventListener('click', e => {
-        const row = e.target.closest('.slist-row');
-        if (!row) return;
-        const id = row.dataset.sentId;
+      chatBackBtn.addEventListener('click', () => openSentenceList(true));
+
+      chatStream.addEventListener('click', e => {
+        const bubble = e.target.closest('.chat-bubble');
+        if (!bubble) return;
+        const id = bubble.dataset.sentId;
         if (id) openSentenceDetail(id, true);
       });
 
-      sdetailBackBtn.addEventListener('click', () => openSentenceList(true));
+      sdetailBackBtn.addEventListener('click', () => {
+        if (activeDialogueId) openDialogueChat(activeDialogueId, true);
+        else openSentenceList(true);
+      });
 
       sdetailEnPlayBtn.addEventListener('click', () => {
         const s = SENT_MAP[sentDetailId];
