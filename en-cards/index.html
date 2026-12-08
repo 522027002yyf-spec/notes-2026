@@ -3485,9 +3485,10 @@
         }
       }
 
-      function speakWordSlow(wordId, btnEl) {
+      async function speakWordSlow(wordId, btnEl) {
         const card = CARD_MAP[wordId];
-        if (!card || !('speechSynthesis' in window)) return;
+        const info = PHONEME_DATA[wordId];
+        if (!card || !info || !Array.isArray(info.segments) || info.segments.length === 0) return;
         stopAllAudio();
         const myToken = playToken;
 
@@ -3498,57 +3499,45 @@
 
         const chips = Array.from(phonemeChipsEl.querySelectorAll('.phoneme-chip'));
         chips.forEach(el => el.classList.remove('is-active', 'is-highlight'));
+        preloadPhonemesForWord(wordId);
 
-        const finish = () => {
+        try {
+          for (let i = 0; i < info.segments.length; i++) {
+            if (myToken !== playToken) return;
+            const seg = info.segments[i];
+            if (!seg || !seg.audio) continue;
+            let audio = phonemeAudioCache.get(seg.audio);
+            if (!audio) {
+              audio = new Audio();
+              audio.preload = 'auto';
+              audio.src = seg.audio;
+              phonemeAudioCache.set(seg.audio, audio);
+            }
+            chips.forEach(c => c.classList.remove('is-highlight'));
+            if (chips[i]) chips[i].classList.add('is-highlight');
+            try {
+              await playCachedAudio(audio, myToken, null);
+            } catch (e) {}
+            if (myToken !== playToken) return;
+            await new Promise(r => setTimeout(r, 130));
+          }
+
+          if (myToken !== playToken) return;
+          chips.forEach(c => c.classList.remove('is-highlight'));
+          const winner = await preloadEnglishWordAudio(card.en.word);
+          if (myToken === playToken && winner) {
+            try {
+              await playCachedAudio(winner.audio, myToken, btnEl);
+            } catch (e) {}
+          }
+        } finally {
           if (myToken === playToken) {
             clearSlowHighlights();
+            chips.forEach(c => c.classList.remove('is-highlight'));
             if (btnEl) clearBtnState(btnEl);
             if (activeAudioBtn === btnEl) activeAudioBtn = null;
           }
-        };
-
-        const utter = new SpeechSynthesisUtterance(card.en.word);
-        utter.lang = 'en-US';
-        utter.rate = 0.5;
-        if (!cachedEnVoice) cachedEnVoice = pickEnUSVoice();
-        if (cachedEnVoice) utter.voice = cachedEnVoice;
-
-        const startSequentialHighlight = () => {
-          if (myToken !== playToken || chips.length === 0) return;
-          clearSlowHighlights();
-          const stepMs = Math.max(180, Math.round(1050 / chips.length));
-          chips.forEach((chip, idx) => {
-            const tId = setTimeout(() => {
-              if (myToken !== playToken) return;
-              chips.forEach(c => c.classList.remove('is-highlight'));
-              chip.classList.add('is-highlight');
-            }, idx * stepMs);
-            slowHighlightTimers.push(tId);
-          });
-        };
-
-        let highlightStarted = false;
-        utter.onstart = () => {
-          if (!highlightStarted) {
-            highlightStarted = true;
-            startSequentialHighlight();
-          }
-        };
-        utter.onend = finish;
-        utter.onerror = finish;
-
-        try {
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-        window.speechSynthesis.speak(utter);
-
-        const fallbackStart = setTimeout(() => {
-          if (myToken === playToken && !highlightStarted) {
-            highlightStarted = true;
-            startSequentialHighlight();
-          }
-        }, 120);
-        slowHighlightTimers.push(fallbackStart);
+        }
       }
 
       // ===== 5. App State =====
