@@ -3430,7 +3430,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">57</span>
+          <span>句子卡</span><span class="deck-count-pill">63</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -3731,7 +3731,7 @@
             <div class="slist-progress-track" aria-hidden="true">
               <div class="slist-progress-fill" id="slist-mastered-fill"></div>
             </div>
-            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/57</span>
+            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/63</span>
           </div>
         </section>
 
@@ -7506,6 +7506,151 @@
           subTargets: [],
           tip: 'かしこまりました是店员的敬语「明白了」；少々＝一点点、稍等。',
           enNote: 'Certainly.＝好的、没问题；One moment, please.＝请稍等一下。'
+        },
+        // ---- Pack 3: Station Directions & Train Dialogue (k13–k18) ----
+        {
+          id: 'k13',
+          pack: 3,
+          title: '车站在右手边',
+          grammar: '〜と（条件）',
+          zhTag: '路人指路',
+          zh: '车站啊，沿这条路一直走，在右手边。',
+          en: "The station? Go straight down this street — it's on your right.",
+          ja: '駅ですか。この道をまっすぐ行くと、右側にありますよ。',
+          enChunks: [
+            { text: 'The station', zh: '车站' },
+            { text: 'Go straight down this street', zh: '沿这条街一直走' },
+            { text: "it's on your right", zh: '在你右手边' }
+          ],
+          jaChunks: [
+            { text: '駅ですか', ruby: '<ruby>駅<rt>えき</rt></ruby>ですか', zh: '车站吗' },
+            { text: 'この道をまっすぐ行くと', ruby: 'この<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>行<rt>い</rt></ruby>くと', zh: '沿这条路一直走的话' },
+            { text: '右側にありますよ', ruby: '<ruby>右側<rt>みぎがわ</rt></ruby>にありますよ', zh: '在右手边' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「〜と」＝一…就…/如果…，指路时说「まっすぐ行くと、〜にあります」最常用。',
+          enNote: 'on your right＝在你的右手边；指路万能尾巴。'
+        },
+        {
+          id: 'k14',
+          pack: 3,
+          title: '去中野的',
+          grammar: '行きますよ',
+          zhTag: '站员确认能到',
+          zh: '是的，去中野。',
+          en: 'Yes, it goes to Nakano.',
+          ja: 'はい、中野に行きますよ。',
+          enChunks: [
+            { text: 'Yes', zh: '是的' },
+            { text: 'it goes to Nakano', zh: '它开往中野' }
+          ],
+          jaChunks: [
+            { text: 'はい', ruby: 'はい', zh: '是的' },
+            { text: '中野に', ruby: '<ruby>中野<rt>なかの</rt></ruby>に', zh: '去中野' },
+            { text: '行きますよ', ruby: '<ruby>行<rt>い</rt></ruby>きますよ', zh: '能到（告诉你）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '句尾「よ」＝告诉对方一个他不知道的信息，站员回答时很自然。',
+          enNote: 'it goes to…＝这趟车开往…，问车次方向就用 goes to。'
+        },
+        {
+          id: 'k15',
+          pack: 3,
+          title: '要多久',
+          grammar: '何分ぐらい',
+          zhTag: '问要多久',
+          zh: '大概要多久？',
+          en: 'How long does it take?',
+          ja: '何分ぐらいかかりますか。',
+          enChunks: [
+            { text: 'How long', zh: '多久' },
+            { text: 'does it take', zh: '要花' }
+          ],
+          jaChunks: [
+            { text: '何分', ruby: '<ruby>何分<rt>なんぷん</rt></ruby>', zh: '多少分钟' },
+            { text: 'ぐらい', ruby: 'ぐらい', zh: '大概' },
+            { text: 'かかりますか', ruby: 'かかりますか', zh: '要花（时间）吗' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '问时间长短：「何分ぐらいかかりますか」一整句背下来，坐车问路都能用。',
+          enNote: 'How long does it take?＝要花多久？take 在这里是「花费（时间）」。'
+        },
+        {
+          id: 'k16',
+          pack: 3,
+          title: '大概15分钟',
+          grammar: 'だいたい〜ぐらい',
+          zhTag: '大概15分钟',
+          zh: '大概 15 分钟。',
+          en: 'About 15 minutes.',
+          ja: 'だいたい15分ぐらいです。',
+          enChunks: [
+            { text: 'About', zh: '大概' },
+            { text: '15 minutes', zh: '15分钟' }
+          ],
+          jaChunks: [
+            { text: 'だいたい', ruby: 'だいたい', zh: '大概' },
+            { text: '15分', ruby: '15<ruby>分<rt>ふん</rt></ruby>', zh: '15分钟' },
+            { text: 'ぐらいです', ruby: 'ぐらいです', zh: '左右' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'だいたい＋数字＋ぐらい＝双重保险的「大概」，日本人报时间路程常这样说。',
+          enNote: 'About 15 minutes.＝大概15分钟；About 放在数字前就是「大概」。'
+        },
+        {
+          id: 'k17',
+          pack: 3,
+          title: '车来了',
+          grammar: '来ました',
+          zhTag: '车来了',
+          zh: '啊，车来了。',
+          en: 'Oh, the train is here.',
+          ja: 'あ、電車が来ましたよ。',
+          enChunks: [
+            { text: 'Oh', zh: '啊' },
+            { text: 'the train is here', zh: '车到了' }
+          ],
+          jaChunks: [
+            { text: 'あ', ruby: 'あ', zh: '啊' },
+            { text: '電車が', ruby: '<ruby>電車<rt>でんしゃ</rt></ruby>が', zh: '电车' },
+            { text: '来ましたよ', ruby: '<ruby>来<rt>き</rt></ruby>ましたよ', zh: '来了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「来ました」是「来る」的礼貌过去式；车来了、朋友来了都用它。',
+          enNote: 'the train is here＝车到了；is here＝已经在这儿了。'
+        },
+        {
+          id: 'k18',
+          pack: 3,
+          title: '非常感谢',
+          grammar: 'ありがとうございました',
+          zhTag: '道谢收尾',
+          zh: '非常感谢。',
+          en: 'Thank you very much.',
+          ja: 'ありがとうございました。',
+          enChunks: [
+            { text: 'Thank you', zh: '谢谢' },
+            { text: 'very much', zh: '非常' }
+          ],
+          jaChunks: [
+            { text: 'ありがとう', ruby: 'ありがとう', zh: '谢谢' },
+            { text: 'ございました', ruby: 'ございました', zh: '（礼貌·事情已结束）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '帮完忙之后的道谢用过去式「ありがとうございました」，比现在式更郑重得体。',
+          enNote: 'Thank you very much. 里 very much＝非常，加在句尾加强感谢。'
         }
       ];
 
@@ -7673,6 +7818,20 @@
             { id: 'k12', speaker: 'other', role: '店员' },
             { id: 'f14', speaker: 'me', role: '我' },
             { id: 'f31', speaker: 'me', role: '我' }
+          ]
+        },
+        {
+          id: 'D15', category: '问路坐车', title: '在车站问路坐车', cover: 'k17',
+          turns: [
+            { id: 'f1', speaker: 'me', role: '我' },
+            { id: 's3', speaker: 'me', role: '我' },
+            { id: 'k13', speaker: 'other', role: '路人' },
+            { id: 's8', speaker: 'me', role: '我' },
+            { id: 'k14', speaker: 'other', role: '駅員' },
+            { id: 'k15', speaker: 'me', role: '我' },
+            { id: 'k16', speaker: 'other', role: '駅員' },
+            { id: 'k17', speaker: 'other', role: '駅員' },
+            { id: 'k18', speaker: 'me', role: '我' }
           ]
         }
       ];
