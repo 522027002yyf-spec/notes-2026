@@ -1880,6 +1880,232 @@
     .modal-status.error {
       color: var(--danger);
     }
+
+    /* ===== Top Deck Switcher (词卡 / 句子卡) ===== */
+    .deck-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .deck-btn {
+      min-height: 44px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .deck-btn:active {
+      transform: scale(0.97);
+    }
+
+    .deck-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .deck-count-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* ===== Sentence Card Back Layout ===== */
+    .sent-audio-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sent-audio-btn {
+      min-height: 40px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .sent-audio-btn:active {
+      transform: scale(0.95);
+    }
+
+    .sent-audio-btn.ja-btn {
+      background: var(--ja-soft);
+      color: var(--ja-accent);
+    }
+
+    .sent-audio-btn.is-loading,
+    .sent-audio-btn.is-playing {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .sent-audio-btn.ja-btn.is-loading,
+    .sent-audio-btn.ja-btn.is-playing {
+      background: var(--ja-accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.35);
+    }
+
+    .sent-chunk-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 8px 6px;
+      padding: 4px 0 2px;
+    }
+
+    .sent-chunk {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 8px 11px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      max-width: 100%;
+    }
+
+    .sent-chunk-text {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .sent-chunk-text ruby rt {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sent-chunk-zh {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      opacity: 0.92;
+    }
+
+    /* 4 soft chunk color accents (light + dark harmonious) */
+    .sent-chunk.c0 {
+      background: rgba(37, 99, 235, 0.08);
+      border-color: rgba(37, 99, 235, 0.16);
+    }
+    .sent-chunk.c0 .sent-chunk-zh { color: #1D4ED8; }
+
+    .sent-chunk.c1 {
+      background: rgba(5, 150, 105, 0.09);
+      border-color: rgba(5, 150, 105, 0.18);
+    }
+    .sent-chunk.c1 .sent-chunk-zh { color: #047857; }
+
+    .sent-chunk.c2 {
+      background: rgba(217, 119, 6, 0.09);
+      border-color: rgba(217, 119, 6, 0.18);
+    }
+    .sent-chunk.c2 .sent-chunk-zh { color: #B45309; }
+
+    .sent-chunk.c3 {
+      background: rgba(225, 29, 72, 0.08);
+      border-color: rgba(225, 29, 72, 0.16);
+    }
+    .sent-chunk.c3 .sent-chunk-zh { color: #BE123C; }
+
+    @media (prefers-color-scheme: dark) {
+      .sent-chunk.c0 { background: rgba(59, 130, 246, 0.15); border-color: rgba(96, 165, 250, 0.24); }
+      .sent-chunk.c0 .sent-chunk-zh { color: #93C5FD; }
+
+      .sent-chunk.c1 { background: rgba(16, 185, 129, 0.15); border-color: rgba(52, 211, 153, 0.24); }
+      .sent-chunk.c1 .sent-chunk-zh { color: #6EE7B7; }
+
+      .sent-chunk.c2 { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.24); }
+      .sent-chunk.c2 .sent-chunk-zh { color: #FCD34D; }
+
+      .sent-chunk.c3 { background: rgba(244, 63, 94, 0.15); border-color: rgba(251, 113, 133, 0.24); }
+      .sent-chunk.c3 .sent-chunk-zh { color: #FDA4AF; }
+    }
+
+    .sent-sub-box {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .sent-sub-box.visible {
+      display: flex;
+    }
+
+    .sent-sub-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sent-sub-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .sent-sub-rule {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sent-sub-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 2px;
+    }
+
+    .sent-hint-chunk {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .sent-hint-mask-tail {
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      margin-left: 4px;
+    }
   </style>
 </head>
 <body>
@@ -1888,7 +2114,7 @@
     <header class="topbar">
       <div class="brand-row">
         <div class="daily-summary-pill">
-          <span class="brand-title">英日双语词卡</span>
+          <span class="brand-title" id="brand-title">英日双语词卡</span>
           <span class="daily-meta" id="daily-summary-text">今日新卡 <strong>0/10</strong> · 待复习 <strong>0</strong></span>
         </div>
         <button class="settings-icon-btn" id="open-settings-btn" type="button" aria-label="设置与进度备份">
@@ -1896,7 +2122,17 @@
         </button>
       </div>
 
-      <nav class="segmented" role="tablist" aria-label="学习模式切换">
+      <!-- Deck Switcher: 词卡 / 句子卡 -->
+      <nav class="deck-switch" role="tablist" aria-label="卡组切换">
+        <button class="deck-btn active" id="deck-words-btn" role="tab" aria-selected="true" data-deck="words">
+          <span>词卡</span><span class="deck-count-pill">20</span>
+        </button>
+        <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
+          <span>句子卡</span><span class="deck-count-pill">10</span>
+        </button>
+      </nav>
+
+      <nav class="segmented" id="word-mode-tabs" role="tablist" aria-label="学习模式切换">
         <button class="seg-btn active" id="tab-recognize" role="tab" aria-selected="true" data-mode="recognize">认词</button>
         <button class="seg-btn" id="tab-spell" role="tab" aria-selected="false" data-mode="spell">拼写</button>
         <button class="seg-btn" id="tab-list" role="tab" aria-selected="false" data-mode="list">词表</button>
@@ -2164,6 +2400,160 @@
           <span id="wordlist-due-summary"></span>
         </div>
         <div id="wordlist-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </main>
+
+    <!-- View 5: Sentence Card Mode -->
+    <main class="view" id="view-sentence">
+      <div class="study-stage">
+        <div class="card-scene">
+          <div class="card-inner" id="sent-flashcard">
+            <!-- Sentence Front: Photo + Chinese + Task Prompt + Progressive Chunk Hint + Tap to Flip -->
+            <section class="card-face card-front" id="sent-card-front" role="button" tabindex="0" aria-label="句子卡正面，点击翻看答案">
+              <div class="photo-box" id="sent-front-photo-box">
+                <img id="sent-front-img" alt="句子场景图" decoding="async" />
+                <div class="photo-fallback">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                  <span>场景图待补充，可看下方中文意思回忆</span>
+                </div>
+                <span class="retry-badge" id="sent-retry-badge">本轮重现</span>
+              </div>
+
+              <div class="front-cue-block">
+                <div class="front-meaning" id="sent-front-meaning">就要这个，麻烦了。</div>
+                <div class="front-task-prompt">
+                  <span class="prompt-dots" aria-hidden="true">
+                    <span class="prompt-dot en"></span>
+                    <span class="prompt-dot ja"></span>
+                  </span>
+                  <span>说出这句的英语和日语</span>
+                </div>
+              </div>
+
+              <div class="front-hint-box" id="sent-front-hint-box" aria-live="polite"></div>
+
+              <div class="front-footer-row">
+                <button class="front-hint-btn" id="sent-hint-btn" type="button">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.26A7 7 0 0 0 12 2z"/></svg>
+                  <span id="sent-hint-btn-label">给点提示</span>
+                </button>
+                <span class="front-tap-cue" aria-hidden="true">
+                  <span>轻点卡片翻面</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </span>
+              </div>
+            </section>
+
+            <!-- Sentence Back: Learn-by-Sentence Layout -->
+            <section class="card-face card-back" aria-label="句子卡背面">
+              <div class="back-hero">
+                <img class="back-mini-img" id="sent-back-mini-img" alt="" decoding="async" />
+                <div class="back-hero-text">
+                  <div class="back-zh-meaning" id="sent-back-zh">就要这个，麻烦了。</div>
+                  <div class="back-hero-sub" id="sent-back-title">日常常用句 · 就要这个</div>
+                </div>
+              </div>
+
+              <!-- English Sentence + Colored Chunks + Local MP3 (Normal / Slow) -->
+              <div class="lang-section en-sec" aria-label="英语整句">
+                <div class="sec-head">
+                  <span class="lang-pill en">EN 英语整句</span>
+                  <div class="sent-audio-group">
+                    <button class="sent-audio-btn" id="sent-en-play-btn" type="button" aria-label="播放英语整句">
+                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>播放</span>
+                    </button>
+                    <button class="sent-audio-btn" id="sent-en-slow-btn" type="button" aria-label="慢速播放英语整句">
+                      <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>慢速</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="sent-chunk-flow" id="sent-en-chunks"></div>
+              </div>
+
+              <!-- Japanese Sentence + Ruby + Colored Chunks + Local MP3 (Normal / Slow) -->
+              <div class="lang-section ja-sec" aria-label="日语整句">
+                <div class="sec-head">
+                  <span class="lang-pill ja">JA 日语整句</span>
+                  <div class="sent-audio-group">
+                    <button class="sent-audio-btn ja-btn" id="sent-ja-play-btn" type="button" aria-label="播放日语整句">
+                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>播放</span>
+                    </button>
+                    <button class="sent-audio-btn ja-btn" id="sent-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
+                      <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span>慢速</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="sent-chunk-flow" id="sent-ja-chunks"></div>
+              </div>
+
+              <!-- Substitution Slot -->
+              <div class="sent-sub-box" id="sent-sub-box">
+                <div class="sent-sub-head">
+                  <span class="sent-sub-badge">替换槽</span>
+                  <span class="sent-sub-rule" id="sent-sub-rule"></span>
+                </div>
+                <div class="sent-sub-examples" id="sent-sub-examples"></div>
+              </div>
+
+              <!-- Sentence Tip -->
+              <div class="tip-bar">
+                <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <span id="sent-tip"></span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Sticky Bottom Action / Rating Bar for Sentences -->
+        <div class="action-area">
+          <button class="primary-btn" id="sent-flip-btn" type="button">看答案</button>
+          <div class="rating-wrap" id="sent-rating-wrap">
+            <div class="rating-grid">
+              <button class="rate-btn rate-again" id="sent-btn-again" type="button">
+                <span class="rate-label">不认识</span>
+                <span class="rate-sub">明天 · 重现</span>
+              </button>
+              <button class="rate-btn rate-hard" id="sent-btn-hard" type="button">
+                <span class="rate-label">模糊</span>
+                <span class="rate-sub">2 天后</span>
+              </button>
+              <button class="rate-btn rate-good" id="sent-btn-good" type="button">
+                <span class="rate-label">认识</span>
+                <span class="rate-sub" id="sent-good-interval-label">1 天后</span>
+              </button>
+            </div>
+            <button class="skip-easy-btn" id="sent-btn-skip" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>太简单，跳过（长期不再出现）</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- View 6: Sentence Summary View -->
+    <main class="view" id="view-sentence-summary">
+      <div class="summary-card">
+        <div class="summary-badge" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h1 class="summary-title">本轮句子卡完成！</h1>
+        <p class="summary-sub" id="sent-summary-sub">日常常用句进度已独立保存</p>
+
+        <div class="stat-grid" id="sent-summary-stats"></div>
+
+        <div class="summary-actions">
+          <button class="primary-btn" id="sent-restart-btn" type="button">再来一轮</button>
+          <button class="ghost-btn" id="sent-to-words-btn" type="button" style="width: 100%; min-height: 52px;">切回词卡继续学</button>
+        </div>
       </div>
     </main>
   </div>
@@ -4808,6 +5198,710 @@
           thumb.src = c.imageUrl;
         });
       }, 1200);
+
+      // ===== 15. Sentence Cards Module (Independent Deck, Storage & Local MP3 Audio Only) =====
+      const SENT_STORAGE_KEY = 'bilingual_sentences_srs_v1';
+      const SENT_IMG_BASE = 'sentence-assets/img/';
+      const SENT_AUDIO_EN_BASE = 'sentence-assets/audio-en/';
+      const SENT_AUDIO_JA_BASE = 'sentence-assets/audio-ja/';
+
+      const SENTENCES = [
+        {
+          id: 's1',
+          title: '就要这个',
+          zh: '就要这个，麻烦了。',
+          en: "I'll take this one, please.",
+          ja: 'これをください。',
+          enChunks: [
+            { text: "I'll take", zh: '我就要' },
+            { text: 'this one,', zh: '这个' },
+            { text: 'please.', zh: '麻烦了' }
+          ],
+          jaChunks: [
+            { text: 'これを', ruby: 'これを', zh: '这个' },
+            { text: 'ください。', ruby: 'ください。', zh: '请给我' }
+          ],
+          subRule: 'これ → それ / あれ（那个）',
+          subSource: 'これ',
+          subTargets: ['それ', 'あれ'],
+          tip: '「〜をください」是买东西万能句，把「これ」换成任何东西都成立。'
+        },
+        {
+          id: 's2',
+          title: '多少钱',
+          zh: '这个多少钱？',
+          en: 'How much is it?',
+          ja: 'いくらですか。',
+          enChunks: [
+            { text: 'How much', zh: '多少钱' },
+            { text: 'is it?', zh: '是它' }
+          ],
+          jaChunks: [
+            { text: 'いくら', ruby: 'いくら', zh: '多少钱' },
+            { text: 'ですか。', ruby: 'ですか。', zh: '是…吗' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '指着东西问价时配手势最自然；「これ、いくらですか」更完整。'
+        },
+        {
+          id: 's3',
+          title: '找车站',
+          zh: '我在找车站。',
+          en: "I'm looking for the station.",
+          ja: '駅を探しています。',
+          enChunks: [
+            { text: "I'm looking for", zh: '我在找' },
+            { text: 'the station.', zh: '车站' }
+          ],
+          jaChunks: [
+            { text: '駅を', ruby: '<ruby>駅<rt>えき</rt></ruby>を', zh: '车站' },
+            { text: '探しています。', ruby: '<ruby>探<rt>さが</rt></ruby>しています。', zh: '正在找' }
+          ],
+          subRule: '駅 → 病院（医院）/ 薬局（药店）',
+          subSource: '駅',
+          subTargets: ['病院', '薬局'],
+          tip: '「探しています」是"正在找"进行中；英语 looking for 同理。'
+        },
+        {
+          id: 's4',
+          title: '请说慢一点',
+          zh: '请说慢一点。',
+          en: 'Please speak more slowly.',
+          ja: 'ゆっくり話してください。',
+          enChunks: [
+            { text: 'Please', zh: '请' },
+            { text: 'speak', zh: '说' },
+            { text: 'more slowly.', zh: '慢一点' }
+          ],
+          jaChunks: [
+            { text: 'ゆっくり', ruby: 'ゆっくり', zh: '慢慢地' },
+            { text: '話して', ruby: '<ruby>話<rt>はな</rt></ruby>して', zh: '说' },
+            { text: 'ください。', ruby: 'ください。', zh: '请' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '听不懂时这句最救命；配「すみません、」开头更礼貌。'
+        },
+        {
+          id: 's5',
+          title: '可以刷卡吗',
+          zh: '可以刷卡吗？',
+          en: 'Can I pay by card?',
+          ja: 'カードで払えますか。',
+          enChunks: [
+            { text: 'Can I', zh: '我可以…吗' },
+            { text: 'pay by card?', zh: '刷卡付' }
+          ],
+          jaChunks: [
+            { text: 'カードで', ruby: 'カードで', zh: '用卡' },
+            { text: '払えますか。', ruby: '<ruby>払<rt>はら</rt></ruby>えますか。', zh: '可以付吗' }
+          ],
+          subRule: 'カード → スマホ（手机支付）',
+          subSource: 'カード',
+          subTargets: ['スマホ'],
+          tip: '「払えます」是「払う」的可能形，"能不能付"就用它。'
+        },
+        {
+          id: 's6',
+          title: '迟到了',
+          zh: '不好意思，我迟到了。',
+          en: "Sorry, I'm late.",
+          ja: 'すみません、遅れました。',
+          enChunks: [
+            { text: 'Sorry,', zh: '对不起' },
+            { text: "I'm late.", zh: '我迟到了' }
+          ],
+          jaChunks: [
+            { text: 'すみません、', ruby: 'すみません、', zh: '不好意思' },
+            { text: '遅れました。', ruby: '<ruby>遅<rt>おく</rt></ruby>れました。', zh: '迟到了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '遅れました是过去式——已经迟到了才用；快迟到时说「遅れます」。'
+        },
+        {
+          id: 's7',
+          title: '天气真好',
+          zh: '今天天气真好。',
+          en: 'The weather is nice today.',
+          ja: '今日はいい天気ですね。',
+          enChunks: [
+            { text: 'The weather', zh: '天气' },
+            { text: 'is nice', zh: '很好' },
+            { text: 'today.', zh: '今天' }
+          ],
+          jaChunks: [
+            { text: '今日は', ruby: '<ruby>今日<rt>きょう</rt></ruby>は', zh: '今天' },
+            { text: 'いい天気', ruby: 'いい<ruby>天気<rt>てんき</rt></ruby>', zh: '好天气' },
+            { text: 'ですね。', ruby: 'ですね。', zh: '…呢' }
+          ],
+          subRule: '今日 → 明日（明天）',
+          subSource: '今日',
+          subTargets: ['明日'],
+          tip: '句尾「ね」是拉近距离的闲聊神器，日本人寒暄常用。'
+        },
+        {
+          id: 's8',
+          title: '这趟车去中野吗',
+          zh: '请问，这趟电车去中野吗？',
+          en: 'Excuse me, does this train go to Nakano?',
+          ja: 'すみません、この電車は中野に行きますか。',
+          enChunks: [
+            { text: 'Excuse me,', zh: '打扰一下' },
+            { text: 'does this train go to', zh: '这趟车去…吗' },
+            { text: 'Nakano?', zh: '中野' }
+          ],
+          jaChunks: [
+            { text: 'すみません、', ruby: 'すみません、', zh: '打扰一下' },
+            { text: 'この電車は', ruby: 'この<ruby>電車<rt>でんしゃ</rt></ruby>は', zh: '这趟电车' },
+            { text: '中野に', ruby: '<ruby>中野<rt>なかの</rt></ruby>に', zh: '去中野' },
+            { text: '行きますか。', ruby: '<ruby>行<rt>い</rt></ruby>きますか。', zh: '去吗' }
+          ],
+          subRule: '中野 → 新宿 / 高円寺',
+          subSource: '中野',
+          subTargets: ['新宿', '高円寺'],
+          tip: '问路先「すみません、」再开口；地点后面用「に」。'
+        },
+        {
+          id: 's9',
+          title: '明天休息',
+          zh: '我明天休息。',
+          en: "I'm off tomorrow.",
+          ja: '明日は休みです。',
+          enChunks: [
+            { text: "I'm off", zh: '我休息' },
+            { text: 'tomorrow.', zh: '明天' }
+          ],
+          jaChunks: [
+            { text: '明日は', ruby: '<ruby>明日<rt>あした</rt></ruby>は', zh: '明天' },
+            { text: '休みです。', ruby: '<ruby>休<rt>やす</rt></ruby>みです。', zh: '是休息日' }
+          ],
+          subRule: '明日 → 今日（今天）',
+          subSource: '明日',
+          subTargets: ['今日'],
+          tip: '英语"休息不上班"是 off，不是 rest；I\'m off = 我休班。'
+        },
+        {
+          id: 's10',
+          title: '看一下菜单',
+          zh: '请给我看一下菜单。',
+          en: 'Could I see the menu, please?',
+          ja: 'メニューを見せてください。',
+          enChunks: [
+            { text: 'Could I see', zh: '能让我看…吗' },
+            { text: 'the menu,', zh: '菜单' },
+            { text: 'please?', zh: '麻烦了' }
+          ],
+          jaChunks: [
+            { text: 'メニューを', ruby: 'メニューを', zh: '菜单' },
+            { text: '見せて', ruby: '<ruby>見<rt>み</rt></ruby>せて', zh: '让我看' },
+            { text: 'ください。', ruby: 'ください。', zh: '请' }
+          ],
+          subRule: 'メニュー → ワインリスト（酒单）',
+          subSource: 'メニュー',
+          subTargets: ['ワインリスト'],
+          tip: '「見せて」是"让我看"，比「見て」（你看）多一层请求的意思。'
+        }
+      ];
+
+      const SENT_MAP = Object.fromEntries(SENTENCES.map(s => [s.id, s]));
+
+      function loadSentProgress() {
+        try {
+          const raw = localStorage.getItem(SENT_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveSentProgress(obj) {
+        try {
+          localStorage.setItem(SENT_STORAGE_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      let sentProgress = loadSentProgress();
+      let currentDeck = 'words'; // 'words' | 'sentences'
+      let sentQueue = [];
+      let sentIndex = 0;
+      let sentFlipped = false;
+      let sentHintStep = 0;
+      let sentFirstRatings = {};
+
+      const brandTitleEl = document.getElementById('brand-title');
+      const deckWordsBtn = document.getElementById('deck-words-btn');
+      const deckSentencesBtn = document.getElementById('deck-sentences-btn');
+      const wordModeTabs = document.getElementById('word-mode-tabs');
+
+      const viewSentence = document.getElementById('view-sentence');
+      const viewSentenceSummary = document.getElementById('view-sentence-summary');
+
+      const sentFlashcard = document.getElementById('sent-flashcard');
+      const sentCardFront = document.getElementById('sent-card-front');
+      const sentFrontPhotoBox = document.getElementById('sent-front-photo-box');
+      const sentFrontImg = document.getElementById('sent-front-img');
+      const sentRetryBadge = document.getElementById('sent-retry-badge');
+      const sentFrontMeaning = document.getElementById('sent-front-meaning');
+      const sentFrontHintBox = document.getElementById('sent-front-hint-box');
+      const sentHintBtn = document.getElementById('sent-hint-btn');
+      const sentHintBtnLabel = document.getElementById('sent-hint-btn-label');
+
+      const sentBackMiniImg = document.getElementById('sent-back-mini-img');
+      const sentBackZh = document.getElementById('sent-back-zh');
+      const sentBackTitle = document.getElementById('sent-back-title');
+      const sentEnPlayBtn = document.getElementById('sent-en-play-btn');
+      const sentEnSlowBtn = document.getElementById('sent-en-slow-btn');
+      const sentEnChunksEl = document.getElementById('sent-en-chunks');
+      const sentJaPlayBtn = document.getElementById('sent-ja-play-btn');
+      const sentJaSlowBtn = document.getElementById('sent-ja-slow-btn');
+      const sentJaChunksEl = document.getElementById('sent-ja-chunks');
+      const sentSubBox = document.getElementById('sent-sub-box');
+      const sentSubRule = document.getElementById('sent-sub-rule');
+      const sentSubExamples = document.getElementById('sent-sub-examples');
+      const sentTipEl = document.getElementById('sent-tip');
+
+      const sentFlipBtn = document.getElementById('sent-flip-btn');
+      const sentRatingWrap = document.getElementById('sent-rating-wrap');
+      const sentBtnAgain = document.getElementById('sent-btn-again');
+      const sentBtnHard = document.getElementById('sent-btn-hard');
+      const sentBtnGood = document.getElementById('sent-btn-good');
+      const sentBtnSkip = document.getElementById('sent-btn-skip');
+      const sentGoodIntervalLabel = document.getElementById('sent-good-interval-label');
+
+      const sentSummarySub = document.getElementById('sent-summary-sub');
+      const sentSummaryStats = document.getElementById('sent-summary-stats');
+      const sentRestartBtn = document.getElementById('sent-restart-btn');
+      const sentToWordsBtn = document.getElementById('sent-to-words-btn');
+
+      function getSentState(id) {
+        return sentProgress[id] || { level: 0, dueAt: 0, reviews: 0, lastRating: null, skipped: false, firstLearnedDate: null };
+      }
+
+      function getSentNextGoodDays(id) {
+        const st = getSentState(id);
+        const nextLevel = Math.min(GOOD_INTERVALS.length, (st.level || 0) + 1);
+        return GOOD_INTERVALS[nextLevel - 1];
+      }
+
+      function applySentRating(id, rating) {
+        const st = getSentState(id);
+        const today = getTodayStart();
+        const todayKey = getTodayKey();
+        let nextLevel = st.level || 0;
+        let days = 1;
+
+        if (rating === 'again') {
+          nextLevel = 0;
+          days = 1;
+        } else if (rating === 'hard') {
+          nextLevel = Math.max(1, nextLevel);
+          days = 2;
+        } else if (rating === 'good') {
+          nextLevel = Math.min(GOOD_INTERVALS.length, nextLevel + 1);
+          days = GOOD_INTERVALS[nextLevel - 1];
+        }
+
+        const isFirstReview = !st.reviews;
+        sentProgress[id] = {
+          level: nextLevel,
+          dueAt: today + days * DAY_MS,
+          reviews: (st.reviews || 0) + 1,
+          lastRating: rating,
+          skipped: false,
+          firstLearnedDate: st.firstLearnedDate || (isFirstReview ? todayKey : null)
+        };
+        saveSentProgress(sentProgress);
+        updateSentDailyCounter();
+      }
+
+      function applySentSkip(id) {
+        const st = getSentState(id);
+        sentProgress[id] = {
+          level: GOOD_INTERVALS.length,
+          dueAt: getTodayStart() + 3650 * DAY_MS,
+          reviews: (st.reviews || 0) + 1,
+          lastRating: 'skip',
+          skipped: true,
+          firstLearnedDate: st.firstLearnedDate || null
+        };
+        saveSentProgress(sentProgress);
+        updateSentDailyCounter();
+      }
+
+      function updateSentDailyCounter() {
+        if (currentDeck !== 'sentences') return;
+        const today = getTodayStart();
+        const todayKey = getTodayKey();
+        let newToday = 0;
+        let dueCount = 0;
+        SENTENCES.forEach(s => {
+          const st = getSentState(s.id);
+          if (st.skipped) return;
+          if (st.firstLearnedDate === todayKey) newToday++;
+          if (st.reviews > 0 && st.dueAt <= today) dueCount++;
+        });
+        dailySummaryText.innerHTML = `今日新句 <strong>${newToday}/${DAILY_NEW_LIMIT}</strong> · 待复习 <strong>${dueCount}</strong>`;
+      }
+
+      function buildSentStudyOrder() {
+        const today = getTodayStart();
+        const todayKey = getTodayKey();
+        let newToday = 0;
+        const due = [];
+        const fresh = [];
+        const upcoming = [];
+
+        SENTENCES.forEach((s, idx) => {
+          const st = getSentState(s.id);
+          if (st.skipped) return;
+          if (st.firstLearnedDate === todayKey) newToday++;
+          if (!st.reviews) fresh.push({ id: s.id, order: idx });
+          else if (st.dueAt <= today) due.push({ id: s.id, dueAt: st.dueAt, order: idx });
+          else upcoming.push({ id: s.id, dueAt: st.dueAt, order: idx });
+        });
+
+        due.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
+        upcoming.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
+
+        const remainingNew = Math.max(0, DAILY_NEW_LIMIT - newToday);
+        const combined = [...due, ...fresh.slice(0, remainingNew)];
+        if (combined.length > 0) return combined.map(x => ({ id: x.id, isRetry: false }));
+        if (upcoming.length > 0) return upcoming.map(x => ({ id: x.id, isRetry: false }));
+        return SENTENCES.map(s => ({ id: s.id, isRetry: false }));
+      }
+
+      function preloadSentenceAssets(id) {
+        const s = SENT_MAP[id];
+        if (!s) return;
+        const imgUrl = `${SENT_IMG_BASE}${s.id}.jpg`;
+        if (!preloadedImageUrls.has(imgUrl)) {
+          preloadedImageUrls.add(imgUrl);
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = imgUrl;
+        }
+        preloadLocalAudio(`${SENT_AUDIO_EN_BASE}${s.id}-en.mp3`);
+        preloadLocalAudio(`${SENT_AUDIO_JA_BASE}${s.id}-ja.mp3`);
+      }
+
+      // Strictly local MP3 playback with playbackRate (NO speechSynthesis!)
+      async function playSentenceMp3(url, btnEl, rate = 1.0) {
+        if (!url) return;
+        stopAllAudio();
+        const myToken = playToken;
+        if (btnEl) {
+          btnEl.classList.add('is-loading');
+          activeAudioBtn = btnEl;
+        }
+        const finish = () => {
+          if (myToken === playToken && btnEl) {
+            clearBtnState(btnEl);
+            if (activeAudioBtn === btnEl) activeAudioBtn = null;
+          }
+        };
+        try {
+          let audio = localAudioCache.get(url);
+          if (!audio) {
+            audio = new Audio();
+            audio.preload = 'auto';
+            audio.src = url;
+            localAudioCache.set(url, audio);
+          }
+          try {
+            audio.preservesPitch = true;
+            audio.webkitPreservesPitch = true;
+            audio.playbackRate = rate;
+          } catch (e) {}
+          await playCachedAudio(audio, myToken, btnEl);
+        } catch (e) {
+          // Strictly no speechSynthesis fallback for sentence cards
+        } finally {
+          finish();
+        }
+      }
+
+      function getSentMaxHintSteps(s) {
+        // Reveal chunk-by-chunk, always leaving at least the final chunk hidden so full sentence never leaks
+        const maxChunks = Math.max(s.enChunks.length, s.jaChunks.length);
+        return Math.max(1, maxChunks - 1);
+      }
+
+      function renderSentFrontHint(s) {
+        if (!s || sentHintStep === 0) {
+          sentFrontHintBox.classList.remove('visible');
+          sentFrontHintBox.innerHTML = '';
+          sentHintBtn.disabled = false;
+          sentHintBtnLabel.textContent = '给点提示';
+          return;
+        }
+
+        const maxSteps = getSentMaxHintSteps(s);
+        const enShow = Math.min(sentHintStep, Math.max(1, s.enChunks.length - 1));
+        const jaShow = Math.min(sentHintStep, Math.max(1, s.jaChunks.length - 1));
+
+        const enPart = s.enChunks.slice(0, enShow).map(c => escapeHtml(c.text)).join(' ');
+        const jaPart = s.jaChunks.slice(0, jaShow).map(c => escapeHtml(c.text)).join('');
+
+        sentFrontHintBox.innerHTML = `
+          <div class="front-hint-row">
+            <span class="front-hint-tag en">EN</span>
+            <span class="sent-hint-chunk">${enPart}<span class="sent-hint-mask-tail">···</span></span>
+          </div>
+          <div class="front-hint-row">
+            <span class="front-hint-tag ja">JA</span>
+            <span class="sent-hint-chunk">${jaPart}<span class="sent-hint-mask-tail">···</span></span>
+          </div>
+        `;
+        sentFrontHintBox.classList.add('visible');
+
+        if (sentHintStep < maxSteps) {
+          sentHintBtn.disabled = false;
+          sentHintBtnLabel.textContent = `再露一块 (${sentHintStep}/${maxSteps})`;
+        } else {
+          sentHintBtn.disabled = true;
+          sentHintBtnLabel.textContent = `提示已展开 (${maxSteps}/${maxSteps})`;
+        }
+      }
+
+      function showSentenceView(which) {
+        Object.values(views).forEach(el => el.classList.remove('active'));
+        viewSentence.classList.toggle('active', which === 'card');
+        viewSentenceSummary.classList.toggle('active', which === 'summary');
+        progressRow.style.display = 'flex';
+      }
+
+      function startSentenceRound() {
+        stopAllAudio();
+        sentQueue = buildSentStudyOrder();
+        sentIndex = 0;
+        sentFlipped = false;
+        sentHintStep = 0;
+        sentFirstRatings = {};
+        showSentenceView('card');
+        renderSentenceCard(true);
+      }
+
+      function renderSentenceCard(animate) {
+        if (sentIndex >= sentQueue.length) {
+          showSentenceSummary();
+          return;
+        }
+        const entry = sentQueue[sentIndex];
+        const s = SENT_MAP[entry.id];
+        const imgUrl = `${SENT_IMG_BASE}${s.id}.jpg`;
+
+        sentFlipped = false;
+        sentHintStep = 0;
+        sentFlashcard.classList.remove('is-flipped');
+        if (animate) {
+          sentFlashcard.classList.remove('card-enter');
+          void sentFlashcard.offsetWidth;
+          sentFlashcard.classList.add('card-enter');
+        }
+
+        // Front
+        loadPhoto(sentFrontImg, sentFrontPhotoBox, imgUrl, s.zh);
+        sentRetryBadge.classList.toggle('visible', Boolean(entry.isRetry));
+        sentFrontMeaning.textContent = s.zh;
+        renderSentFrontHint(s);
+
+        // Back
+        sentBackMiniImg.src = imgUrl;
+        sentBackMiniImg.alt = s.zh;
+        sentBackMiniImg.onerror = () => { sentBackMiniImg.style.visibility = 'hidden'; };
+        sentBackMiniImg.onload = () => { sentBackMiniImg.style.visibility = 'visible'; };
+        sentBackZh.textContent = s.zh;
+        sentBackTitle.textContent = `日常常用句 · ${s.title}`;
+
+        sentEnChunksEl.innerHTML = s.enChunks
+          .map((c, idx) => `
+            <div class="sent-chunk c${idx % 4}">
+              <span class="sent-chunk-text">${escapeHtml(c.text)}</span>
+              <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
+            </div>
+          `)
+          .join('');
+
+        sentJaChunksEl.innerHTML = s.jaChunks
+          .map((c, idx) => `
+            <div class="sent-chunk c${idx % 4}">
+              <span class="sent-chunk-text">${c.ruby}</span>
+              <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
+            </div>
+          `)
+          .join('');
+
+        if (s.subRule && s.subSource && s.subTargets.length > 0) {
+          sentSubBox.classList.add('visible');
+          sentSubRule.textContent = s.subRule;
+          sentSubExamples.innerHTML = s.subTargets
+            .map(target => `<div>→ ${escapeHtml(s.ja.replace(s.subSource, target))}</div>`)
+            .join('');
+        } else {
+          sentSubBox.classList.remove('visible');
+          sentSubRule.textContent = '';
+          sentSubExamples.innerHTML = '';
+        }
+
+        sentTipEl.textContent = s.tip;
+        sentGoodIntervalLabel.textContent = `${getSentNextGoodDays(s.id)} 天后`;
+
+        sentFlipBtn.style.display = 'inline-flex';
+        sentRatingWrap.style.display = 'none';
+
+        updateProgress(sentIndex + 1, sentQueue.length);
+        updateSentDailyCounter();
+
+        // Preload current + next 2 sentences' MP3s and images
+        preloadSentenceAssets(s.id);
+        if (sentIndex + 1 < sentQueue.length) preloadSentenceAssets(sentQueue[sentIndex + 1].id);
+        if (sentIndex + 2 < sentQueue.length) preloadSentenceAssets(sentQueue[sentIndex + 2].id);
+      }
+
+      function flipSentenceToBack() {
+        if (sentFlipped) return;
+        sentFlipped = true;
+        sentFlashcard.classList.add('is-flipped');
+        sentFlipBtn.style.display = 'none';
+        sentRatingWrap.style.display = 'flex';
+      }
+
+      function handleSentRate(rating) {
+        if (!sentFlipped || sentIndex >= sentQueue.length) return;
+        stopAllAudio();
+        const entry = sentQueue[sentIndex];
+        const id = entry.id;
+
+        if (!sentFirstRatings[id]) sentFirstRatings[id] = rating;
+
+        if (rating === 'skip') {
+          applySentSkip(id);
+        } else {
+          applySentRating(id, rating);
+          if (rating === 'again') {
+            sentQueue.push({ id, isRetry: true });
+          }
+        }
+
+        sentIndex += 1;
+        if (sentIndex >= sentQueue.length) {
+          showSentenceSummary();
+        } else {
+          renderSentenceCard(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function showSentenceSummary() {
+        updateProgress(sentQueue.length, sentQueue.length);
+        let good = 0, hard = 0, again = 0, skipped = 0;
+        Object.values(sentFirstRatings).forEach(r => {
+          if (r === 'good') good++;
+          else if (r === 'hard') hard++;
+          else if (r === 'again') again++;
+          else if (r === 'skip') skipped++;
+        });
+        const totalDone = good + hard + again + skipped;
+        sentSummarySub.textContent = skipped > 0
+          ? `共学习 ${totalDone} 张句子卡（含跳过 ${skipped} 句），进度已独立保存`
+          : `共复习 ${totalDone} 张句子卡，进度已独立保存`;
+        sentSummaryStats.innerHTML = `
+          <div class="stat-pill good"><span class="stat-num">${good}</span><span class="stat-label">认识</span></div>
+          <div class="stat-pill hard"><span class="stat-num">${hard}</span><span class="stat-label">模糊</span></div>
+          <div class="stat-pill again"><span class="stat-num">${again}</span><span class="stat-label">不认识</span></div>
+        `;
+        showSentenceView('summary');
+      }
+
+      function switchDeck(deck) {
+        if (deck === currentDeck) return;
+        stopAllAudio();
+        if (spellAutoTimer) {
+          clearTimeout(spellAutoTimer);
+          spellAutoTimer = null;
+        }
+        currentDeck = deck;
+
+        deckWordsBtn.classList.toggle('active', deck === 'words');
+        deckWordsBtn.setAttribute('aria-selected', String(deck === 'words'));
+        deckSentencesBtn.classList.toggle('active', deck === 'sentences');
+        deckSentencesBtn.setAttribute('aria-selected', String(deck === 'sentences'));
+
+        if (deck === 'sentences') {
+          brandTitleEl.textContent = '英日双语句子卡';
+          wordModeTabs.style.display = 'none';
+          if (sentQueue.length === 0 || sentIndex >= sentQueue.length) {
+            startSentenceRound();
+          } else {
+            showSentenceView('card');
+            renderSentenceCard(false);
+          }
+        } else {
+          brandTitleEl.textContent = '英日双语词卡';
+          wordModeTabs.style.display = 'grid';
+          viewSentence.classList.remove('active');
+          viewSentenceSummary.classList.remove('active');
+          updateDailyCounter();
+          switchTab(currentMode);
+        }
+      }
+
+      // Sentence Deck Event Listeners
+      deckWordsBtn.addEventListener('click', () => switchDeck('words'));
+      deckSentencesBtn.addEventListener('click', () => switchDeck('sentences'));
+
+      sentCardFront.addEventListener('click', () => {
+        if (!sentFlipped) flipSentenceToBack();
+      });
+      sentCardFront.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && !sentFlipped) {
+          e.preventDefault();
+          flipSentenceToBack();
+        }
+      });
+
+      sentHintBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        const entry = sentQueue[sentIndex];
+        if (!entry || sentFlipped) return;
+        const s = SENT_MAP[entry.id];
+        if (sentHintStep >= getSentMaxHintSteps(s)) return;
+        sentHintStep += 1;
+        renderSentFrontHint(s);
+      });
+
+      sentFlipBtn.addEventListener('click', flipSentenceToBack);
+      sentBtnAgain.addEventListener('click', () => handleSentRate('again'));
+      sentBtnHard.addEventListener('click', () => handleSentRate('hard'));
+      sentBtnGood.addEventListener('click', () => handleSentRate('good'));
+      sentBtnSkip.addEventListener('click', () => handleSentRate('skip'));
+
+      sentEnPlayBtn.addEventListener('click', () => {
+        const entry = sentQueue[sentIndex];
+        if (entry) playSentenceMp3(`${SENT_AUDIO_EN_BASE}${entry.id}-en.mp3`, sentEnPlayBtn, 1.0);
+      });
+      sentEnSlowBtn.addEventListener('click', () => {
+        const entry = sentQueue[sentIndex];
+        if (entry) playSentenceMp3(`${SENT_AUDIO_EN_BASE}${entry.id}-en.mp3`, sentEnSlowBtn, 0.72);
+      });
+      sentJaPlayBtn.addEventListener('click', () => {
+        const entry = sentQueue[sentIndex];
+        if (entry) playSentenceMp3(`${SENT_AUDIO_JA_BASE}${entry.id}-ja.mp3`, sentJaPlayBtn, 1.0);
+      });
+      sentJaSlowBtn.addEventListener('click', () => {
+        const entry = sentQueue[sentIndex];
+        if (entry) playSentenceMp3(`${SENT_AUDIO_JA_BASE}${entry.id}-ja.mp3`, sentJaSlowBtn, 0.72);
+      });
+
+      sentRestartBtn.addEventListener('click', startSentenceRound);
+      sentToWordsBtn.addEventListener('click', () => switchDeck('words'));
     })();
   </script>
 </body>
