@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
-  <meta name="app-version" content="5.0" />
+  <meta name="app-version" content="6.0" />
   <title>英日双语图片词卡</title>
   <style>
     :root {
@@ -2043,81 +2043,83 @@
 
     .sent-chunk-flow {
       display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      gap: 8px 6px;
+      flex-direction: column;
+      gap: 8px;
       padding: 4px 0 2px;
     }
 
     .sent-chunk {
-      display: inline-flex;
+      display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
-      padding: 8px 11px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      max-width: 100%;
+      width: 100%;
+      gap: 3px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: left;
     }
 
     .sent-chunk-text {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 18px;
+      font-weight: 700;
       line-height: 1.45;
       color: var(--text);
       letter-spacing: -0.01em;
+      width: 100%;
     }
 
     .sent-chunk-text ruby rt {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
     }
 
     .sent-chunk-zh {
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.25;
-      opacity: 0.92;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-muted);
+      width: 100%;
     }
 
-    /* 4 soft chunk color accents (light + dark harmonious) */
-    .sent-chunk.c0 {
-      background: rgba(37, 99, 235, 0.08);
-      border-color: rgba(37, 99, 235, 0.16);
+    .sent-en-note {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-radius: 15px;
+      padding: 11px 13px;
     }
-    .sent-chunk.c0 .sent-chunk-zh { color: #1D4ED8; }
 
-    .sent-chunk.c1 {
-      background: rgba(5, 150, 105, 0.09);
-      border-color: rgba(5, 150, 105, 0.18);
+    .sent-en-note[hidden] {
+      display: none;
     }
-    .sent-chunk.c1 .sent-chunk-zh { color: #047857; }
 
-    .sent-chunk.c2 {
-      background: rgba(217, 119, 6, 0.09);
-      border-color: rgba(217, 119, 6, 0.18);
+    .sent-en-note-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .sent-chunk.c2 .sent-chunk-zh { color: #B45309; }
 
-    .sent-chunk.c3 {
-      background: rgba(225, 29, 72, 0.08);
-      border-color: rgba(225, 29, 72, 0.16);
+    .sent-en-note-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--primary-soft);
+      color: var(--tip-title);
     }
-    .sent-chunk.c3 .sent-chunk-zh { color: #BE123C; }
 
-    @media (prefers-color-scheme: dark) {
-      .sent-chunk.c0 { background: rgba(59, 130, 246, 0.15); border-color: rgba(96, 165, 250, 0.24); }
-      .sent-chunk.c0 .sent-chunk-zh { color: #93C5FD; }
-
-      .sent-chunk.c1 { background: rgba(16, 185, 129, 0.15); border-color: rgba(52, 211, 153, 0.24); }
-      .sent-chunk.c1 .sent-chunk-zh { color: #6EE7B7; }
-
-      .sent-chunk.c2 { background: rgba(245, 158, 11, 0.15); border-color: rgba(251, 191, 36, 0.24); }
-      .sent-chunk.c2 .sent-chunk-zh { color: #FCD34D; }
-
-      .sent-chunk.c3 { background: rgba(244, 63, 94, 0.15); border-color: rgba(251, 113, 133, 0.24); }
-      .sent-chunk.c3 .sent-chunk-zh { color: #FDA4AF; }
+    .sent-en-note-text {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--tip-text);
+      word-break: break-word;
     }
 
     .sent-sub-box {
@@ -3457,6 +3459,14 @@
             <div class="sent-chunk-flow" id="sdetail-en-chunks"></div>
           </div>
 
+          <!-- English Grammar Note -->
+          <div class="sent-en-note" id="sdetail-en-note" hidden>
+            <div class="sent-en-note-head">
+              <span class="sent-en-note-badge">英语讲解</span>
+            </div>
+            <p class="sent-en-note-text" id="sdetail-en-note-text"></p>
+          </div>
+
           <!-- Japanese Sentence + Ruby + Colored Chunks + Local MP3 (Normal / Slow) -->
           <div class="lang-section ja-sec" aria-label="日语整句">
             <div class="sec-head">
@@ -3609,6 +3619,14 @@
                   </div>
                 </div>
                 <div class="sent-chunk-flow" id="sent-en-chunks"></div>
+              </div>
+
+              <!-- English Grammar Note -->
+              <div class="sent-en-note" id="sent-en-note" hidden>
+                <div class="sent-en-note-head">
+                  <span class="sent-en-note-badge">英语讲解</span>
+                </div>
+                <p class="sent-en-note-text" id="sent-en-note-text"></p>
               </div>
 
               <!-- Japanese Sentence + Ruby + Colored Chunks + Local MP3 (Normal / Slow) -->
@@ -6221,7 +6239,7 @@
 
       function exportProgressJson() {
         const payload = {
-          version: 5,
+          version: 6,
           exportedAt: new Date().toISOString(),
           progress,
           prefs
@@ -6903,6 +6921,8 @@
       const sdetailEnPlayBtn = document.getElementById('sdetail-en-play-btn');
       const sdetailEnSlowBtn = document.getElementById('sdetail-en-slow-btn');
       const sdetailEnChunks = document.getElementById('sdetail-en-chunks');
+      const sdetailEnNote = document.getElementById('sdetail-en-note');
+      const sdetailEnNoteText = document.getElementById('sdetail-en-note-text');
       const sdetailJaPlayBtn = document.getElementById('sdetail-ja-play-btn');
       const sdetailJaSlowBtn = document.getElementById('sdetail-ja-slow-btn');
       const sdetailJaChunks = document.getElementById('sdetail-ja-chunks');
@@ -6944,6 +6964,8 @@
       const sentEnPlayBtn = document.getElementById('sent-en-play-btn');
       const sentEnSlowBtn = document.getElementById('sent-en-slow-btn');
       const sentEnChunksEl = document.getElementById('sent-en-chunks');
+      const sentEnNote = document.getElementById('sent-en-note');
+      const sentEnNoteText = document.getElementById('sent-en-note-text');
       const sentJaPlayBtn = document.getElementById('sent-ja-play-btn');
       const sentJaSlowBtn = document.getElementById('sent-ja-slow-btn');
       const sentJaChunksEl = document.getElementById('sent-ja-chunks');
@@ -7301,17 +7323,25 @@
         sdetailZh.textContent = s.zh;
 
         sdetailEnChunks.innerHTML = s.enChunks
-          .map((c, cIdx) => `
-            <div class="sent-chunk c${cIdx % 4}">
+          .map(c => `
+            <div class="sent-chunk">
               <span class="sent-chunk-text">${escapeHtml(c.text)}</span>
               <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
             </div>
           `)
           .join('');
 
+        if (s.enNote && s.enNote.trim()) {
+          sdetailEnNoteText.textContent = s.enNote;
+          sdetailEnNote.hidden = false;
+        } else {
+          sdetailEnNoteText.textContent = '';
+          sdetailEnNote.hidden = true;
+        }
+
         sdetailJaChunks.innerHTML = s.jaChunks
-          .map((c, cIdx) => `
-            <div class="sent-chunk c${cIdx % 4}">
+          .map(c => `
+            <div class="sent-chunk">
               <span class="sent-chunk-text">${c.ruby}</span>
               <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
             </div>
@@ -7437,17 +7467,25 @@
         }
 
         sentEnChunksEl.innerHTML = s.enChunks
-          .map((c, idx) => `
-            <div class="sent-chunk c${idx % 4}">
+          .map(c => `
+            <div class="sent-chunk">
               <span class="sent-chunk-text">${escapeHtml(c.text)}</span>
               <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
             </div>
           `)
           .join('');
 
+        if (s.enNote && s.enNote.trim()) {
+          sentEnNoteText.textContent = s.enNote;
+          sentEnNote.hidden = false;
+        } else {
+          sentEnNoteText.textContent = '';
+          sentEnNote.hidden = true;
+        }
+
         sentJaChunksEl.innerHTML = s.jaChunks
-          .map((c, idx) => `
-            <div class="sent-chunk c${idx % 4}">
+          .map(c => `
+            <div class="sent-chunk">
               <span class="sent-chunk-text">${c.ruby}</span>
               <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
             </div>
