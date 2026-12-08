@@ -2322,6 +2322,72 @@
         background: var(--en-tint);
       }
     }
+
+    /* ===== Phoneme Tips Section (发音技巧 · 口型图 + 一句话讲解) ===== */
+    .ptips-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 16px;
+      padding-bottom: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .ptips-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .ptips-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .ptips-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #FFFDF8;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ptips-text {
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .ptips-card.is-text-only {
+      justify-content: center;
+      background: var(--tip-bg);
+      border-color: var(--tip-border);
+    }
+
+    .ptips-card.is-text-only .ptips-text {
+      padding: 14px 16px;
+      color: var(--tip-text);
+    }
+
+    @media (min-width: 640px) {
+      .ptips-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .ptips-card.is-wide {
+        grid-column: 1 / -1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2782,6 +2848,43 @@
     <!-- View 7: Phoneme Chart View (纯查阅板块，无 SRS / 无 localStorage) -->
     <main class="view" id="view-phonemes" aria-label="英语音标图">
       <div class="pchart-wrap" id="phoneme-chart-container"></div>
+      <section class="ptips-section" id="phoneme-tips-section" aria-label="发音技巧">
+        <div class="pchart-sec-head">
+          <div class="pchart-sec-title-wrap">
+            <h2 class="pchart-sec-title">发音技巧</h2>
+            <span class="pchart-sec-note">口型图 · 区分易混音</span>
+          </div>
+          <span class="pchart-sec-count">7</span>
+        </div>
+        <div class="ptips-grid">
+          <article class="ptips-card">
+            <img class="ptips-img" src="phoneme-tips/tip-lips-vowels.png" alt="iː / ɪ 与 uː / ʊ 唇形对比示意图" loading="lazy" />
+            <p class="ptips-text">咧开绷紧＝iː；放松一点＝ɪ。圆孔小而突＝uː；圆孔大而松＝ʊ。</p>
+          </article>
+          <article class="ptips-card">
+            <img class="ptips-img" src="phoneme-tips/tip-jaw.png" alt="æ 与 e 下巴开口度对比示意图" loading="lazy" />
+            <p class="ptips-text">æ 下巴掉得低、嘴张得大；e 只张一半。</p>
+          </article>
+          <article class="ptips-card">
+            <img class="ptips-img" src="phoneme-tips/tip-th.png" alt="θ 与 ð 舌尖咬齿发音示意图" loading="lazy" />
+            <p class="ptips-text">θ / ð：舌尖伸到上下牙之间，轻轻咬住再送气（θ），或带着声带震动发（ð）。</p>
+          </article>
+          <article class="ptips-card">
+            <img class="ptips-img" src="phoneme-tips/tip-lips-cons.png" alt="s / ʃ 与 v / w 唇齿口型对比示意图" loading="lazy" />
+            <p class="ptips-text">s 咧嘴平着送气；ʃ 撅嘴收圆。v 上牙咬住下唇；w 双唇收圆、不咬。</p>
+          </article>
+          <article class="ptips-card is-wide">
+            <img class="ptips-img" src="phoneme-tips/tip-tongue.png" alt="n、ŋ、r 舌位对比示意图" loading="lazy" />
+            <p class="ptips-text">n 舌尖顶住上牙龈、气从鼻子走；ŋ 舌尖放下、舌根抬起来顶住后面；r 舌头在嘴里团起来，舌尖不碰任何地方。</p>
+          </article>
+          <article class="ptips-card is-text-only">
+            <p class="ptips-text">清浊成对：p/b、t/d、k/ɡ、f/v、s/z、ʃ/ʒ、tʃ/dʒ、θ/ð 口型相同，区别只在声带震不震——手指摸喉咙，有震动的是浊音。</p>
+          </article>
+          <article class="ptips-card is-text-only">
+            <p class="ptips-text">双元音是从一个音滑到另一个音，前重后轻：eɪ / aɪ / ɔɪ 滑向 ɪ，əʊ / aʊ 滑向 ʊ，ɪə / eə / ʊə 滑向 ə。</p>
+          </article>
+        </div>
+      </section>
     </main>
   </div>
 
