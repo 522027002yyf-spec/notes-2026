@@ -1881,10 +1881,10 @@
       color: var(--danger);
     }
 
-    /* ===== Top Deck Switcher (词卡 / 句子卡) ===== */
+    /* ===== Top Deck Switcher (词卡 / 句子卡 / 音标图) ===== */
     .deck-switch {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface-2);
       padding: 4px;
       border-radius: 15px;
@@ -1894,14 +1894,16 @@
 
     .deck-btn {
       min-height: 44px;
+      padding: 0 4px;
       border-radius: 11px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
+      white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
     }
 
@@ -1918,7 +1920,7 @@
     .deck-count-pill {
       font-size: 11px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: var(--radius-pill);
       background: var(--primary-soft);
       color: var(--primary);
@@ -2106,6 +2108,151 @@
       letter-spacing: 0.12em;
       margin-left: 4px;
     }
+
+    /* ===== Phoneme Chart View (英语音标图 · 五十音图式查阅) ===== */
+    .pchart-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 12px;
+    }
+
+    .pchart-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pchart-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .pchart-sec-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pchart-sec-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .pchart-sec-note {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pchart-sec-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .pchart-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pchart-row-divider {
+      grid-column: 1 / -1;
+      height: 1px;
+      background: var(--border);
+      margin: 2px 2px;
+    }
+
+    .pchart-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 82px;
+      padding: 8px 4px 7px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pchart-cell:active {
+      transform: scale(0.95);
+    }
+
+    .pchart-ipa {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Noto Sans", sans-serif;
+    }
+
+    .pchart-word {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-secondary);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 2px;
+    }
+
+    .pchart-zh {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pchart-cell.is-loading,
+    .pchart-cell.is-playing {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-btn);
+      transform: scale(0.98);
+    }
+
+    .pchart-cell.is-loading .pchart-ipa,
+    .pchart-cell.is-playing .pchart-ipa,
+    .pchart-cell.is-loading .pchart-word,
+    .pchart-cell.is-playing .pchart-word {
+      color: #FFFFFF;
+    }
+
+    .pchart-cell.is-loading .pchart-zh,
+    .pchart-cell.is-playing .pchart-zh {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    @media (hover: hover) {
+      .pchart-cell:hover:not(.is-loading):not(.is-playing) {
+        border-color: var(--primary);
+        background: var(--en-tint);
+      }
+    }
   </style>
 </head>
 <body>
@@ -2122,13 +2269,16 @@
         </button>
       </div>
 
-      <!-- Deck Switcher: 词卡 / 句子卡 -->
-      <nav class="deck-switch" role="tablist" aria-label="卡组切换">
+      <!-- Deck Switcher: 词卡 / 句子卡 / 音标图 -->
+      <nav class="deck-switch" role="tablist" aria-label="板块切换">
         <button class="deck-btn active" id="deck-words-btn" role="tab" aria-selected="true" data-deck="words">
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
           <span>句子卡</span><span class="deck-count-pill">10</span>
+        </button>
+        <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
+          <span>音标图</span><span class="deck-count-pill">44</span>
         </button>
       </nav>
 
@@ -2555,6 +2705,11 @@
           <button class="ghost-btn" id="sent-to-words-btn" type="button" style="width: 100%; min-height: 52px;">切回词卡继续学</button>
         </div>
       </div>
+    </main>
+
+    <!-- View 7: Phoneme Chart View (纯查阅板块，无 SRS / 无 localStorage) -->
+    <main class="view" id="view-phonemes" aria-label="英语音标图">
+      <div class="pchart-wrap" id="phoneme-chart-container"></div>
     </main>
   </div>
 
@@ -5833,8 +5988,22 @@
         deckWordsBtn.setAttribute('aria-selected', String(deck === 'words'));
         deckSentencesBtn.classList.toggle('active', deck === 'sentences');
         deckSentencesBtn.setAttribute('aria-selected', String(deck === 'sentences'));
+        deckPhonemesBtn.classList.toggle('active', deck === 'phonemes');
+        deckPhonemesBtn.setAttribute('aria-selected', String(deck === 'phonemes'));
 
-        if (deck === 'sentences') {
+        if (deck === 'phonemes') {
+          brandTitleEl.textContent = '英语音标图';
+          dailySummaryText.innerHTML = '英式 RP · <strong>44</strong> 音 · 点击发音';
+          wordModeTabs.style.display = 'none';
+          progressRow.style.display = 'none';
+          Object.values(views).forEach(el => el.classList.remove('active'));
+          viewSentence.classList.remove('active');
+          viewSentenceSummary.classList.remove('active');
+          renderPhonemeChartOnce();
+          viewPhonemes.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else if (deck === 'sentences') {
+          viewPhonemes.classList.remove('active');
           brandTitleEl.textContent = '英日双语句子卡';
           wordModeTabs.style.display = 'none';
           if (sentQueue.length === 0 || sentIndex >= sentQueue.length) {
@@ -5844,6 +6013,7 @@
             renderSentenceCard(false);
           }
         } else {
+          viewPhonemes.classList.remove('active');
           brandTitleEl.textContent = '英日双语词卡';
           wordModeTabs.style.display = 'grid';
           viewSentence.classList.remove('active');
@@ -5853,9 +6023,156 @@
         }
       }
 
-      // Sentence Deck Event Listeners
+      // ===== 14. Phoneme Chart Module (英语音标图 · 纯查阅板块，无 SRS / 无 localStorage) =====
+      const PHONEME_CHART_AUDIO_BASE = 'phonemes-chart/';
+      const PHONEME_CHART_SECTIONS = [
+        {
+          id: 'monophthongs',
+          title: '单元音',
+          note: '按口型顺序',
+          count: 12,
+          rows: [
+            [
+              { ipa: 'iː', word: 'sheep', zh: '绵羊', file: 'ee.mp3' },
+              { ipa: 'ɪ', word: 'ship', zh: '船', file: 'ih.mp3' },
+              { ipa: 'ʊ', word: 'good', zh: '好的', file: 'oo.mp3' },
+              { ipa: 'uː', word: 'shoot', zh: '射击', file: 'uu.mp3' }
+            ],
+            [
+              { ipa: 'e', word: 'bed', zh: '床', file: 'e.mp3' },
+              { ipa: 'ə', word: 'teacher', zh: '老师', file: 'schwa.mp3' },
+              { ipa: 'ɜː', word: 'bird', zh: '鸟', file: 'er.mp3' },
+              { ipa: 'ɔː', word: 'door', zh: '门', file: 'or.mp3' }
+            ],
+            [
+              { ipa: 'æ', word: 'cat', zh: '猫', file: 'ae.mp3' },
+              { ipa: 'ʌ', word: 'up', zh: '上面', file: 'ah.mp3' },
+              { ipa: 'ɑː', word: 'far', zh: '远', file: 'ar.mp3' },
+              { ipa: 'ɒ', word: 'on', zh: '在上面', file: 'o.mp3' }
+            ]
+          ]
+        },
+        {
+          id: 'diphthongs',
+          title: '双元音',
+          note: '',
+          count: 8,
+          rows: [
+            [
+              { ipa: 'ɪə', word: 'here', zh: '这里', file: 'ie.mp3' },
+              { ipa: 'eɪ', word: 'wait', zh: '等待', file: 'ei.mp3' },
+              { ipa: 'ʊə', word: 'tourist', zh: '游客', file: 'ue.mp3' },
+              { ipa: 'ɔɪ', word: 'boy', zh: '男孩', file: 'oi.mp3' },
+              { ipa: 'əʊ', word: 'show', zh: '展示', file: 'ou.mp3' },
+              { ipa: 'eə', word: 'hair', zh: '头发', file: 'ea.mp3' },
+              { ipa: 'aɪ', word: 'my', zh: '我的', file: 'ai.mp3' },
+              { ipa: 'aʊ', word: 'cow', zh: '奶牛', file: 'au.mp3' }
+            ]
+          ]
+        },
+        {
+          id: 'consonants',
+          title: '辅音',
+          note: '前两行清浊成对',
+          count: 24,
+          divideBeforeRow: 2,
+          rows: [
+            [
+              { ipa: 'p', word: 'pea', zh: '豌豆', file: 'p.mp3' },
+              { ipa: 'b', word: 'boat', zh: '小船', file: 'b.mp3' },
+              { ipa: 't', word: 'tea', zh: '茶', file: 't.mp3' },
+              { ipa: 'd', word: 'dog', zh: '狗', file: 'd.mp3' },
+              { ipa: 'tʃ', word: 'cheese', zh: '奶酪', file: 'ch.mp3' },
+              { ipa: 'dʒ', word: 'June', zh: '六月', file: 'j.mp3' },
+              { ipa: 'k', word: 'car', zh: '汽车', file: 'k.mp3' },
+              { ipa: 'ɡ', word: 'go', zh: '去', file: 'g.mp3' }
+            ],
+            [
+              { ipa: 'f', word: 'fly', zh: '飞', file: 'f.mp3' },
+              { ipa: 'v', word: 'video', zh: '视频', file: 'v.mp3' },
+              { ipa: 'θ', word: 'think', zh: '想', file: 'th.mp3' },
+              { ipa: 'ð', word: 'this', zh: '这个', file: 'dh.mp3' },
+              { ipa: 's', word: 'see', zh: '看见', file: 's.mp3' },
+              { ipa: 'z', word: 'zoo', zh: '动物园', file: 'z.mp3' },
+              { ipa: 'ʃ', word: 'shall', zh: '将要', file: 'sh.mp3' },
+              { ipa: 'ʒ', word: 'television', zh: '电视', file: 'zh.mp3' }
+            ],
+            [
+              { ipa: 'm', word: 'man', zh: '男人', file: 'm.mp3' },
+              { ipa: 'n', word: 'now', zh: '现在', file: 'n.mp3' },
+              { ipa: 'ŋ', word: 'singer', zh: '歌手', file: 'ng.mp3' },
+              { ipa: 'h', word: 'hat', zh: '帽子', file: 'h.mp3' },
+              { ipa: 'l', word: 'love', zh: '爱', file: 'l.mp3' },
+              { ipa: 'r', word: 'red', zh: '红色', file: 'r.mp3' },
+              { ipa: 'w', word: 'wet', zh: '湿的', file: 'w.mp3' },
+              { ipa: 'j', word: 'yes', zh: '是的', file: 'y.mp3' }
+            ]
+          ]
+        }
+      ];
+
+      const deckPhonemesBtn = document.getElementById('deck-phonemes-btn');
+      const viewPhonemes = document.getElementById('view-phonemes');
+      const phonemeChartContainer = document.getElementById('phoneme-chart-container');
+      let phonemeChartRendered = false;
+
+      function renderPhonemeChartOnce() {
+        if (phonemeChartRendered) return;
+        phonemeChartRendered = true;
+
+        phonemeChartContainer.innerHTML = PHONEME_CHART_SECTIONS.map(sec => {
+          const cellsHtml = sec.rows.map((row, rowIdx) => {
+            const divider = sec.divideBeforeRow === rowIdx
+              ? '<div class="pchart-row-divider" aria-hidden="true"></div>'
+              : '';
+            const items = row.map(item => `
+              <button
+                class="pchart-cell"
+                type="button"
+                data-file="${escapeHtml(item.file)}"
+                aria-label="播放音标 ${escapeHtml(item.ipa)}，例词 ${escapeHtml(item.word)} ${escapeHtml(item.zh)}"
+              >
+                <span class="pchart-ipa">${escapeHtml(item.ipa)}</span>
+                <span class="pchart-word">${escapeHtml(item.word)}</span>
+                <span class="pchart-zh">${escapeHtml(item.zh)}</span>
+              </button>
+            `).join('');
+            return divider + items;
+          }).join('');
+
+          const noteHtml = sec.note
+            ? `<span class="pchart-sec-note">${escapeHtml(sec.note)}</span>`
+            : '';
+
+          return `
+            <section class="pchart-section" aria-label="${escapeHtml(sec.title)}">
+              <div class="pchart-sec-head">
+                <div class="pchart-sec-title-wrap">
+                  <h2 class="pchart-sec-title">${escapeHtml(sec.title)}</h2>
+                  ${noteHtml}
+                </div>
+                <span class="pchart-sec-count">${sec.count}</span>
+              </div>
+              <div class="pchart-grid">
+                ${cellsHtml}
+              </div>
+            </section>
+          `;
+        }).join('');
+      }
+
+      phonemeChartContainer.addEventListener('click', e => {
+        const cell = e.target.closest('.pchart-cell');
+        if (!cell) return;
+        const file = cell.dataset.file;
+        if (!file) return;
+        playSentenceMp3(`${PHONEME_CHART_AUDIO_BASE}${file}`, cell, 1.0);
+      });
+
+      // Deck Switch & Sentence Deck Event Listeners
       deckWordsBtn.addEventListener('click', () => switchDeck('words'));
       deckSentencesBtn.addEventListener('click', () => switchDeck('sentences'));
+      deckPhonemesBtn.addEventListener('click', () => switchDeck('phonemes'));
 
       sentCardFront.addEventListener('click', () => {
         if (!sentFlipped) flipSentenceToBack();
