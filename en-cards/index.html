@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B1120" media="(prefers-color-scheme: dark)" />
-  <meta name="app-version" content="4.0" />
+  <meta name="app-version" content="5.0" />
   <title>英日双语图片词卡</title>
   <style>
     :root {
@@ -2177,6 +2177,539 @@
       display: none;
     }
 
+    /* ===== Sentence List & Detail Redesign (v5) ===== */
+    .slist-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 24px;
+    }
+
+    .slist-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 16px 14px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--en-tint) 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .slist-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slist-hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .slist-hero-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .slist-hero-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .slist-hero-sub strong {
+      color: var(--text-secondary);
+      font-weight: 800;
+    }
+
+    .slist-study-btn {
+      flex-shrink: 0;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+
+    .slist-study-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (hover: hover) {
+      .slist-study-btn:hover {
+        background: var(--primary-hover);
+      }
+    }
+
+    .slist-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slist-progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .slist-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slist-progress-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .slist-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .slist-filter-btn {
+      min-height: 40px;
+      padding: 0 6px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .slist-filter-btn:active {
+      transform: scale(0.97);
+    }
+
+    .slist-filter-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slist-filter-count {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-3);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slist-filter-btn.active .slist-filter-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .slist-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .slist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slist-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px;
+    }
+
+    .slist-group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .slist-group-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .slist-group-dot.is-pack2 {
+      background: var(--ja-accent);
+    }
+
+    .slist-group-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .slist-group-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .slist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .slist-row {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px 10px 10px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .slist-row:active {
+      transform: scale(0.985);
+    }
+
+    @media (hover: hover) {
+      .slist-row:hover {
+        border-color: var(--border-strong);
+        box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    .slist-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .slist-row-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slist-row-zh {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .slist-row-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+    }
+
+    .slist-row-formula {
+      display: inline-block;
+      max-width: 100%;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--ja-tip-bg);
+      border: 1px solid var(--ja-tip-border);
+      color: var(--ja-tip-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .slist-row-title-tag {
+      display: inline-block;
+      max-width: 100%;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .slist-row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .slist-status {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .slist-status.is-new {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .slist-status.is-learning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .slist-status.is-mastered {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .slist-chevron {
+      color: var(--text-muted);
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+
+    /* ===== Sentence Detail View (v5) ===== */
+    .sdetail-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 24px;
+    }
+
+    .sdetail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sdetail-back-btn {
+      min-height: 40px;
+      padding: 0 13px 0 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+
+    .sdetail-back-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sdetail-pos {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sdetail-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sdetail-hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .sdetail-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      object-fit: cover;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .sdetail-hero-text {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sdetail-zh {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .sdetail-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sdetail-rate-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sdetail-rate-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .sdetail-rate-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+    }
+
+    .sdetail-rate-feedback {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--success);
+      min-height: 16px;
+    }
+
+    .sdetail-rate-panel .rate-btn.is-selected {
+      box-shadow: 0 0 0 2px currentColor;
+      transform: scale(0.98);
+    }
+
+    .sdetail-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sdetail-nav-btn {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sdetail-nav-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .sdetail-nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .sstudy-back-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 2px;
+    }
+
     .sent-sub-box.visible {
       display: flex;
     }
@@ -2840,7 +3373,170 @@
     </main>
 
     <!-- View 5: Sentence Card Mode -->
+    <!-- View 5A: Sentence List View (Default Entry for Sentence Deck) -->
+    <main class="view" id="view-sentence-list" aria-label="句子卡列表">
+      <div class="slist-wrap">
+        <!-- Today's Study Hero Entry -->
+        <section class="slist-hero" aria-label="今日学习入口">
+          <div class="slist-hero-top">
+            <div class="slist-hero-copy">
+              <div class="slist-hero-title">今日学习</div>
+              <div class="slist-hero-sub" id="slist-hero-sub">新句 <strong>0/10</strong> · 待复习 <strong>0</strong></div>
+            </div>
+            <button class="slist-study-btn" id="slist-start-study-btn" type="button">
+              <span>开始学习</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <div class="slist-progress-row">
+            <div class="slist-progress-track" aria-hidden="true">
+              <div class="slist-progress-fill" id="slist-mastered-fill"></div>
+            </div>
+            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/45</span>
+          </div>
+        </section>
+
+        <!-- Category Filter Tabs -->
+        <div class="slist-filter-bar" id="slist-filter-bar" role="tablist" aria-label="句子分类筛选">
+          <button class="slist-filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">
+            <span>全部</span><span class="slist-filter-count">45</span>
+          </button>
+          <button class="slist-filter-btn" type="button" role="tab" aria-selected="false" data-filter="pack1">
+            <span>日常常用句</span><span class="slist-filter-count">10</span>
+          </button>
+          <button class="slist-filter-btn" type="button" role="tab" aria-selected="false" data-filter="pack2">
+            <span>口语公式</span><span class="slist-filter-count">35</span>
+          </button>
+        </div>
+
+        <!-- Grouped Sentence Rows (No EN/JA answer leaked) -->
+        <div class="slist-groups" id="slist-groups"></div>
+      </div>
+    </main>
+
+    <!-- View 5B: Sentence Detail View -->
+    <main class="view" id="view-sentence-detail" aria-label="句子详情">
+      <div class="sdetail-wrap">
+        <div class="sdetail-topbar">
+          <button class="sdetail-back-btn" id="sdetail-back-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>返回列表</span>
+          </button>
+          <span class="sdetail-pos" id="sdetail-pos">1 / 45</span>
+          <span class="slist-status is-new" id="sdetail-status">新卡</span>
+        </div>
+
+        <article class="sdetail-card">
+          <div class="sent-back-meta" id="sdetail-meta" hidden></div>
+
+          <div class="sdetail-hero">
+            <img class="sdetail-img" id="sdetail-img" alt="" decoding="async" />
+            <div class="sdetail-hero-text">
+              <div class="sdetail-zh" id="sdetail-zh"></div>
+              <div class="sdetail-sub" id="sdetail-sub"></div>
+            </div>
+          </div>
+
+          <!-- English Sentence + Colored Chunks + Local MP3 (Normal / Slow) -->
+          <div class="lang-section en-sec" aria-label="英语整句">
+            <div class="sec-head">
+              <span class="lang-pill en">EN 英语整句</span>
+              <div class="sent-audio-group">
+                <button class="sent-audio-btn" id="sdetail-en-play-btn" type="button" aria-label="播放英语整句">
+                  <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>播放</span>
+                </button>
+                <button class="sent-audio-btn" id="sdetail-en-slow-btn" type="button" aria-label="慢速播放英语整句">
+                  <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>慢速</span>
+                </button>
+              </div>
+            </div>
+            <div class="sent-chunk-flow" id="sdetail-en-chunks"></div>
+          </div>
+
+          <!-- Japanese Sentence + Ruby + Colored Chunks + Local MP3 (Normal / Slow) -->
+          <div class="lang-section ja-sec" aria-label="日语整句">
+            <div class="sec-head">
+              <span class="lang-pill ja">JA 日语整句</span>
+              <div class="sent-audio-group">
+                <button class="sent-audio-btn ja-btn" id="sdetail-ja-play-btn" type="button" aria-label="播放日语整句">
+                  <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>播放</span>
+                </button>
+                <button class="sent-audio-btn ja-btn" id="sdetail-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
+                  <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span>慢速</span>
+                </button>
+              </div>
+            </div>
+            <div class="sent-chunk-flow" id="sdetail-ja-chunks"></div>
+          </div>
+
+          <!-- Substitution Slot -->
+          <div class="sent-sub-box" id="sdetail-sub-box">
+            <div class="sent-sub-head">
+              <span class="sent-sub-badge">替换槽</span>
+              <span class="sent-sub-rule" id="sdetail-sub-rule"></span>
+            </div>
+            <div class="sent-sub-examples" id="sdetail-sub-examples"></div>
+          </div>
+
+          <!-- Sentence Tip -->
+          <div class="tip-bar">
+            <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span id="sdetail-tip"></span>
+          </div>
+        </article>
+
+        <!-- SRS 3-tier Rating Panel -->
+        <section class="sdetail-rate-panel" aria-label="掌握程度评分">
+          <div class="sdetail-rate-head">
+            <span class="sdetail-rate-title">标记掌握程度（同步学习进度）</span>
+            <span class="sdetail-rate-feedback" id="sdetail-rate-feedback" aria-live="polite"></span>
+          </div>
+          <div class="rating-grid">
+            <button class="rate-btn rate-again" id="sdetail-btn-again" type="button">
+              <span class="rate-label">不认识</span>
+              <span class="rate-sub">明天复习</span>
+            </button>
+            <button class="rate-btn rate-hard" id="sdetail-btn-hard" type="button">
+              <span class="rate-label">模糊</span>
+              <span class="rate-sub">2 天后</span>
+            </button>
+            <button class="rate-btn rate-good" id="sdetail-btn-good" type="button">
+              <span class="rate-label">认识</span>
+              <span class="rate-sub" id="sdetail-good-interval-label">1 天后</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Prev / Next Navigation along current filtered list -->
+        <div class="sdetail-nav">
+          <button class="sdetail-nav-btn" id="sdetail-prev-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>上一句</span>
+          </button>
+          <button class="sdetail-nav-btn" id="sdetail-next-btn" type="button">
+            <span>下一句</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- View 5C: Sentence Flashcard View (Today's Study SRS Flow) -->
     <main class="view" id="view-sentence">
+      <div class="sstudy-back-row">
+        <button class="sdetail-back-btn" id="sstudy-back-list-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>返回句子列表</span>
+        </button>
+      </div>
       <div class="study-stage">
         <div class="card-scene">
           <div class="card-inner" id="sent-flashcard">
@@ -2993,7 +3689,8 @@
 
         <div class="summary-actions">
           <button class="primary-btn" id="sent-restart-btn" type="button">再来一轮</button>
-          <button class="ghost-btn" id="sent-to-words-btn" type="button" style="width: 100%; min-height: 52px;">切回词卡继续学</button>
+          <button class="ghost-btn" id="sent-summary-to-list-btn" type="button" style="width: 100%; min-height: 48px;">返回句子列表</button>
+          <button class="ghost-btn" id="sent-to-words-btn" type="button" style="width: 100%; min-height: 48px;">切回词卡继续学</button>
         </div>
       </div>
     </main>
@@ -5524,7 +6221,7 @@
 
       function exportProgressJson() {
         const payload = {
-          version: 4,
+          version: 5,
           exportedAt: new Date().toISOString(),
           progress,
           prefs
@@ -6174,8 +6871,49 @@
       const deckSentencesBtn = document.getElementById('deck-sentences-btn');
       const wordModeTabs = document.getElementById('word-mode-tabs');
 
+      const viewSentenceList = document.getElementById('view-sentence-list');
+      const viewSentenceDetail = document.getElementById('view-sentence-detail');
       const viewSentence = document.getElementById('view-sentence');
       const viewSentenceSummary = document.getElementById('view-sentence-summary');
+
+      const slistHeroSub = document.getElementById('slist-hero-sub');
+      const slistStartStudyBtn = document.getElementById('slist-start-study-btn');
+      const slistMasteredFill = document.getElementById('slist-mastered-fill');
+      const slistMasteredLabel = document.getElementById('slist-mastered-label');
+      const slistFilterBar = document.getElementById('slist-filter-bar');
+      const slistGroupsEl = document.getElementById('slist-groups');
+
+      const sdetailBackBtn = document.getElementById('sdetail-back-btn');
+      const sdetailPos = document.getElementById('sdetail-pos');
+      const sdetailStatus = document.getElementById('sdetail-status');
+      const sdetailMeta = document.getElementById('sdetail-meta');
+      const sdetailImg = document.getElementById('sdetail-img');
+      const sdetailZh = document.getElementById('sdetail-zh');
+      const sdetailSub = document.getElementById('sdetail-sub');
+      const sdetailEnPlayBtn = document.getElementById('sdetail-en-play-btn');
+      const sdetailEnSlowBtn = document.getElementById('sdetail-en-slow-btn');
+      const sdetailEnChunks = document.getElementById('sdetail-en-chunks');
+      const sdetailJaPlayBtn = document.getElementById('sdetail-ja-play-btn');
+      const sdetailJaSlowBtn = document.getElementById('sdetail-ja-slow-btn');
+      const sdetailJaChunks = document.getElementById('sdetail-ja-chunks');
+      const sdetailSubBox = document.getElementById('sdetail-sub-box');
+      const sdetailSubRule = document.getElementById('sdetail-sub-rule');
+      const sdetailSubExamples = document.getElementById('sdetail-sub-examples');
+      const sdetailTip = document.getElementById('sdetail-tip');
+      const sdetailRateFeedback = document.getElementById('sdetail-rate-feedback');
+      const sdetailBtnAgain = document.getElementById('sdetail-btn-again');
+      const sdetailBtnHard = document.getElementById('sdetail-btn-hard');
+      const sdetailBtnGood = document.getElementById('sdetail-btn-good');
+      const sdetailGoodIntervalLabel = document.getElementById('sdetail-good-interval-label');
+      const sdetailPrevBtn = document.getElementById('sdetail-prev-btn');
+      const sdetailNextBtn = document.getElementById('sdetail-next-btn');
+      const sstudyBackListBtn = document.getElementById('sstudy-back-list-btn');
+      const sentSummaryToListBtn = document.getElementById('sent-summary-to-list-btn');
+
+      let sentListFilter = 'all';
+      let sentFilteredIds = SENTENCES.map(s => s.id);
+      let sentDetailId = null;
+      let sentListScrollY = 0;
 
       const sentFlashcard = document.getElementById('sent-flashcard');
       const sentCardFront = document.getElementById('sent-card-front');
@@ -6409,11 +7147,225 @@
         }
       }
 
+      function getSentStatusInfo(id) {
+        const st = getSentState(id);
+        if (st.skipped || (st.level || 0) >= 3) {
+          return { key: 'mastered', label: '已掌握', cls: 'is-mastered' };
+        }
+        if (st.reviews > 0) {
+          return { key: 'learning', label: '学习中', cls: 'is-learning' };
+        }
+        return { key: 'new', label: '新卡', cls: 'is-new' };
+      }
+
+      function getSentGroupedList(filter) {
+        const groups = [];
+        if (filter === 'all' || filter === 'pack1') {
+          groups.push({
+            title: '日常常用句',
+            isPack2: false,
+            items: SENTENCES.filter(s => s.pack !== 2)
+          });
+        }
+        if (filter === 'all' || filter === 'pack2') {
+          const map = new Map();
+          SENTENCES.filter(s => s.pack === 2).forEach(s => {
+            const g = s.group || '口语公式';
+            if (!map.has(g)) map.set(g, []);
+            map.get(g).push(s);
+          });
+          map.forEach((items, title) => {
+            groups.push({ title, isPack2: true, items });
+          });
+        }
+        return groups;
+      }
+
+      function renderSentenceList() {
+        const today = getTodayStart();
+        const todayKey = getTodayKey();
+        let newToday = 0;
+        let dueCount = 0;
+        let masteredCount = 0;
+        SENTENCES.forEach(s => {
+          const st = getSentState(s.id);
+          const info = getSentStatusInfo(s.id);
+          if (info.key === 'mastered') masteredCount++;
+          if (st.skipped) return;
+          if (st.firstLearnedDate === todayKey) newToday++;
+          if (st.reviews > 0 && st.dueAt <= today) dueCount++;
+        });
+
+        slistHeroSub.innerHTML = `新句 <strong>${newToday}/${DAILY_NEW_LIMIT}</strong> · 待复习 <strong>${dueCount}</strong>`;
+        const pct = Math.round((masteredCount / SENTENCES.length) * 100);
+        slistMasteredFill.style.width = `${pct}%`;
+        slistMasteredLabel.textContent = `已掌握 ${masteredCount}/${SENTENCES.length}`;
+
+        slistFilterBar.querySelectorAll('.slist-filter-btn').forEach(btn => {
+          const active = btn.dataset.filter === sentListFilter;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+
+        const groups = getSentGroupedList(sentListFilter);
+        sentFilteredIds = groups.flatMap(g => g.items.map(s => s.id));
+
+        slistGroupsEl.innerHTML = groups.map(g => {
+          const rowsHtml = g.items.map(s => {
+            const info = getSentStatusInfo(s.id);
+            const imgUrl = getSentImgUrl(s);
+            const subTag = s.formula
+              ? `<span class="slist-row-formula">${escapeHtml(s.formula)}</span>`
+              : `<span class="slist-row-title-tag">${escapeHtml(s.title)}</span>`;
+            return `
+              <button class="slist-row" type="button" data-sent-id="${escapeHtml(s.id)}">
+                <img class="slist-thumb" src="${escapeHtml(imgUrl)}" alt="" loading="lazy" decoding="async" />
+                <span class="slist-row-body">
+                  <span class="slist-row-zh">${escapeHtml(s.zh)}</span>
+                  <span class="slist-row-sub">${subTag}</span>
+                </span>
+                <span class="slist-row-right">
+                  <span class="slist-status ${info.cls}">${info.label}</span>
+                  <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <section class="slist-group" aria-label="${escapeHtml(g.title)}">
+              <div class="slist-group-head">
+                <div class="slist-group-title-wrap">
+                  <span class="slist-group-dot ${g.isPack2 ? 'is-pack2' : ''}" aria-hidden="true"></span>
+                  <h2 class="slist-group-title">${escapeHtml(g.title)}</h2>
+                </div>
+                <span class="slist-group-count">${g.items.length} 句</span>
+              </div>
+              <div class="slist-items">
+                ${rowsHtml}
+              </div>
+            </section>
+          `;
+        }).join('');
+      }
+
+      function openSentenceList(restoreScroll = false) {
+        stopAllAudio();
+        showSentenceView('list');
+        updateSentDailyCounter();
+        renderSentenceList();
+        if (restoreScroll) {
+          requestAnimationFrame(() => window.scrollTo({ top: sentListScrollY, behavior: 'auto' }));
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      function renderSentenceDetail(feedbackText = '') {
+        const s = SENT_MAP[sentDetailId];
+        if (!s) return;
+        const idx = sentFilteredIds.indexOf(s.id);
+        const total = sentFilteredIds.length;
+        const imgUrl = getSentImgUrl(s);
+        const info = getSentStatusInfo(s.id);
+        const st = getSentState(s.id);
+
+        sdetailPos.textContent = idx >= 0 ? `${idx + 1} / ${total}` : '';
+        sdetailStatus.className = `slist-status ${info.cls}`;
+        sdetailStatus.textContent = info.label;
+
+        if (s.formula) {
+          sdetailMeta.textContent = `公式 ${s.formula} · ${s.group}`;
+          sdetailMeta.hidden = false;
+          sdetailSub.textContent = `口语公式 · ${s.title}`;
+        } else {
+          sdetailMeta.textContent = '';
+          sdetailMeta.hidden = true;
+          sdetailSub.textContent = `日常常用句 · ${s.title}`;
+        }
+
+        sdetailImg.src = imgUrl;
+        sdetailImg.alt = s.zh;
+        sdetailImg.onerror = () => { sdetailImg.style.visibility = 'hidden'; };
+        sdetailImg.onload = () => { sdetailImg.style.visibility = 'visible'; };
+        sdetailZh.textContent = s.zh;
+
+        sdetailEnChunks.innerHTML = s.enChunks
+          .map((c, cIdx) => `
+            <div class="sent-chunk c${cIdx % 4}">
+              <span class="sent-chunk-text">${escapeHtml(c.text)}</span>
+              <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
+            </div>
+          `)
+          .join('');
+
+        sdetailJaChunks.innerHTML = s.jaChunks
+          .map((c, cIdx) => `
+            <div class="sent-chunk c${cIdx % 4}">
+              <span class="sent-chunk-text">${c.ruby}</span>
+              <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
+            </div>
+          `)
+          .join('');
+
+        if (s.subRule && ((s.subExamples && s.subExamples.length > 0) || (s.subSource && s.subTargets.length > 0))) {
+          sdetailSubBox.classList.add('visible');
+          sdetailSubRule.textContent = s.subRule;
+          const examples = s.subExamples && s.subExamples.length > 0
+            ? s.subExamples
+            : s.subTargets.map(target => s.ja.replace(s.subSource, target));
+          sdetailSubExamples.innerHTML = examples
+            .map(ex => `<div>→ ${escapeHtml(ex)}</div>`)
+            .join('');
+        } else {
+          sdetailSubBox.classList.remove('visible');
+          sdetailSubRule.textContent = '';
+          sdetailSubExamples.innerHTML = '';
+        }
+
+        sdetailTip.textContent = s.tip;
+        sdetailGoodIntervalLabel.textContent = `${getSentNextGoodDays(s.id)} 天后`;
+
+        sdetailBtnAgain.classList.toggle('is-selected', st.lastRating === 'again');
+        sdetailBtnHard.classList.toggle('is-selected', st.lastRating === 'hard');
+        sdetailBtnGood.classList.toggle('is-selected', st.lastRating === 'good');
+        sdetailRateFeedback.textContent = feedbackText;
+
+        sdetailPrevBtn.disabled = idx <= 0;
+        sdetailNextBtn.disabled = idx < 0 || idx >= total - 1;
+
+        preloadSentenceAssets(s.id);
+        if (idx >= 0 && idx + 1 < total) preloadSentenceAssets(sentFilteredIds[idx + 1]);
+      }
+
+      function openSentenceDetail(id, saveScroll = false) {
+        if (!SENT_MAP[id]) return;
+        if (saveScroll) sentListScrollY = window.scrollY || 0;
+        stopAllAudio();
+        sentDetailId = id;
+        showSentenceView('detail');
+        renderSentenceDetail();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function handleDetailRate(rating) {
+        const s = SENT_MAP[sentDetailId];
+        if (!s) return;
+        const expectedDays = rating === 'again'
+          ? 1
+          : (rating === 'hard' ? 2 : getSentNextGoodDays(s.id));
+        applySentRating(s.id, rating);
+        const label = rating === 'again' ? '不认识' : (rating === 'hard' ? '模糊' : '认识');
+        renderSentenceDetail(`已标记「${label}」· ${expectedDays} 天后复习`);
+      }
+
       function showSentenceView(which) {
         Object.values(views).forEach(el => el.classList.remove('active'));
+        viewSentenceList.classList.toggle('active', which === 'list');
+        viewSentenceDetail.classList.toggle('active', which === 'detail');
         viewSentence.classList.toggle('active', which === 'card');
         viewSentenceSummary.classList.toggle('active', which === 'summary');
-        progressRow.style.display = 'flex';
+        progressRow.style.display = (which === 'card' || which === 'summary') ? 'flex' : 'none';
       }
 
       function startSentenceRound() {
@@ -6599,6 +7551,8 @@
           wordModeTabs.style.display = 'none';
           progressRow.style.display = 'none';
           Object.values(views).forEach(el => el.classList.remove('active'));
+          viewSentenceList.classList.remove('active');
+          viewSentenceDetail.classList.remove('active');
           viewSentence.classList.remove('active');
           viewSentenceSummary.classList.remove('active');
           renderPhonemeChartOnce();
@@ -6609,17 +7563,14 @@
           viewPhonemes.classList.remove('active');
           brandTitleEl.textContent = '英日双语句子卡';
           wordModeTabs.style.display = 'none';
-          if (sentQueue.length === 0 || sentIndex >= sentQueue.length) {
-            startSentenceRound();
-          } else {
-            showSentenceView('card');
-            renderSentenceCard(false);
-          }
+          openSentenceList(false);
         } else {
           closePhonemeVideo();
           viewPhonemes.classList.remove('active');
           brandTitleEl.textContent = '英日双语词卡';
           wordModeTabs.style.display = 'grid';
+          viewSentenceList.classList.remove('active');
+          viewSentenceDetail.classList.remove('active');
           viewSentence.classList.remove('active');
           viewSentenceSummary.classList.remove('active');
           updateDailyCounter();
@@ -6917,7 +7868,60 @@
       });
 
       sentRestartBtn.addEventListener('click', startSentenceRound);
+      sentSummaryToListBtn.addEventListener('click', () => openSentenceList(false));
       sentToWordsBtn.addEventListener('click', () => switchDeck('words'));
+
+      // Sentence List & Detail Event Listeners
+      slistStartStudyBtn.addEventListener('click', startSentenceRound);
+      sstudyBackListBtn.addEventListener('click', () => openSentenceList(true));
+
+      slistFilterBar.addEventListener('click', e => {
+        const btn = e.target.closest('.slist-filter-btn');
+        if (!btn) return;
+        const filter = btn.dataset.filter;
+        if (!filter || filter === sentListFilter) return;
+        sentListFilter = filter;
+        renderSentenceList();
+      });
+
+      slistGroupsEl.addEventListener('click', e => {
+        const row = e.target.closest('.slist-row');
+        if (!row) return;
+        const id = row.dataset.sentId;
+        if (id) openSentenceDetail(id, true);
+      });
+
+      sdetailBackBtn.addEventListener('click', () => openSentenceList(true));
+
+      sdetailEnPlayBtn.addEventListener('click', () => {
+        const s = SENT_MAP[sentDetailId];
+        if (s) playSentenceMp3(getSentEnAudioUrl(s), sdetailEnPlayBtn, 1.0);
+      });
+      sdetailEnSlowBtn.addEventListener('click', () => {
+        const s = SENT_MAP[sentDetailId];
+        if (s) playSentenceMp3(getSentEnAudioUrl(s), sdetailEnSlowBtn, 0.72);
+      });
+      sdetailJaPlayBtn.addEventListener('click', () => {
+        const s = SENT_MAP[sentDetailId];
+        if (s) playSentenceMp3(getSentJaAudioUrl(s), sdetailJaPlayBtn, 1.0);
+      });
+      sdetailJaSlowBtn.addEventListener('click', () => {
+        const s = SENT_MAP[sentDetailId];
+        if (s) playSentenceMp3(getSentJaAudioUrl(s), sdetailJaSlowBtn, 0.72);
+      });
+
+      sdetailBtnAgain.addEventListener('click', () => handleDetailRate('again'));
+      sdetailBtnHard.addEventListener('click', () => handleDetailRate('hard'));
+      sdetailBtnGood.addEventListener('click', () => handleDetailRate('good'));
+
+      sdetailPrevBtn.addEventListener('click', () => {
+        const idx = sentFilteredIds.indexOf(sentDetailId);
+        if (idx > 0) openSentenceDetail(sentFilteredIds[idx - 1], false);
+      });
+      sdetailNextBtn.addEventListener('click', () => {
+        const idx = sentFilteredIds.indexOf(sentDetailId);
+        if (idx >= 0 && idx < sentFilteredIds.length - 1) openSentenceDetail(sentFilteredIds[idx + 1], false);
+      });
     })();
   </script>
 </body>
