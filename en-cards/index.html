@@ -2172,6 +2172,10 @@
       word-break: break-word;
     }
 
+    .lang-section .sent-sub-box {
+      margin-top: 10px;
+    }
+
     .sent-sub-box {
       display: none;
       flex-direction: column;
@@ -3593,6 +3597,13 @@
             <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             <span id="sdetail-tip"></span>
           </div>
+            <div class="sent-sub-box" id="sdetail-sub-box">
+            <div class="sent-sub-head">
+              <span class="sent-sub-badge">替换槽</span>
+              <span class="sent-sub-rule" id="sdetail-sub-rule"></span>
+            </div>
+            <div class="sent-sub-examples" id="sdetail-sub-examples"></div>
+          </div>
           </div>
 
           <!-- English Sentence + Unified Chunks + Local MP3 (Bottom) -->
@@ -3620,14 +3631,6 @@
             <p class="sent-en-note-text" id="sdetail-en-note-text"></p>
           </div>
 
-          <!-- Substitution Slot -->
-          <div class="sent-sub-box" id="sdetail-sub-box">
-            <div class="sent-sub-head">
-              <span class="sent-sub-badge">替换槽</span>
-              <span class="sent-sub-rule" id="sdetail-sub-rule"></span>
-            </div>
-            <div class="sent-sub-examples" id="sdetail-sub-examples"></div>
-          </div>
           </div>
 
         </article>
@@ -3752,6 +3755,13 @@
                 <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
                 <span id="sent-tip"></span>
               </div>
+            <div class="sent-sub-box" id="sent-sub-box">
+                <div class="sent-sub-head">
+                  <span class="sent-sub-badge">替换槽</span>
+                  <span class="sent-sub-rule" id="sent-sub-rule"></span>
+                </div>
+                <div class="sent-sub-examples" id="sent-sub-examples"></div>
+              </div>
               </div>
 
               <!-- English Sentence + Unified Chunks + Local MP3 (Bottom) -->
@@ -3779,14 +3789,6 @@
                 <p class="sent-en-note-text" id="sent-en-note-text"></p>
               </div>
 
-              <!-- Substitution Slot -->
-              <div class="sent-sub-box" id="sent-sub-box">
-                <div class="sent-sub-head">
-                  <span class="sent-sub-badge">替换槽</span>
-                  <span class="sent-sub-rule" id="sent-sub-rule"></span>
-                </div>
-                <div class="sent-sub-examples" id="sent-sub-examples"></div>
-              </div>
               </div>
 
             </section>
