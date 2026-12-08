@@ -75,17 +75,42 @@
       --shimmer-a: #E2E8F0;
       --shimmer-b: #F1F5F9;
 
-      /* Unified Sentence Dialogue Design System (v7) */
-      --ds-surface: var(--surface);
-      --ds-surface-subtle: var(--surface-2);
-      --ds-surface-me: #EDF3FF;
-      --ds-border: var(--border);
-      --ds-border-me: rgba(37, 99, 235, 0.18);
-      --ds-text: var(--text);
-      --ds-text-sub: var(--text-secondary);
-      --ds-text-muted: #52627A;
-      --ds-accent: var(--primary);
-      --ds-accent-soft: var(--primary-soft);
+      /* Unified Sentence Dialogue Design System (v8) */
+      --ds-bg: var(--bg);
+      --ds-surface: #FFFFFF;
+      --ds-surface-subtle: #F1F5F9;
+      --ds-border: rgba(15, 23, 42, 0.09);
+      --ds-border-strong: rgba(15, 23, 42, 0.16);
+      --ds-text: #0F172A;
+      --ds-text-sub: #334155;
+      --ds-text-muted: #475569;
+      --ds-accent: #2563EB;
+      --ds-accent-hover: #1D4ED8;
+      --ds-accent-ink: #1D4ED8;
+      --ds-accent-soft: #EFF6FF;
+      --ds-accent-border: rgba(37, 99, 235, 0.22);
+      --ds-status-mastered: #047857;
+      --ds-status-mastered-bg: #ECFDF5;
+      --ds-status-mastered-border: rgba(4, 120, 87, 0.22);
+      --ds-status-learning: #92400E;
+      --ds-status-learning-bg: #FFFBEB;
+      --ds-status-learning-border: rgba(146, 64, 14, 0.22);
+      --ds-bubble-me-bg: #1D4ED8;
+      --ds-bubble-me-border: #1E40AF;
+      --ds-bubble-me-text: #FFFFFF;
+      --ds-bubble-me-tag: #FFFFFF;
+      --ds-bubble-me-tag-bg: rgba(255, 255, 255, 0.18);
+      --ds-bubble-me-thumb-border: rgba(255, 255, 255, 0.28);
+      --ds-bubble-other-bg: #FFFFFF;
+      --ds-bubble-other-border: rgba(15, 23, 42, 0.11);
+      --ds-bubble-other-text: #0F172A;
+      --ds-bubble-other-tag: #1D4ED8;
+      --ds-bubble-other-tag-bg: #EFF6FF;
+      --ds-bubble-other-thumb-border: rgba(15, 23, 42, 0.08);
+      --ds-chunk-1: rgba(37, 99, 235, 0.11);
+      --ds-chunk-2: rgba(5, 150, 105, 0.12);
+      --ds-chunk-3: rgba(217, 119, 6, 0.15);
+      --ds-chunk-4: rgba(225, 29, 72, 0.10);
       --ds-fs-xs: 12px;
       --ds-fs-sm: 13px;
       --ds-fs-base: 15px;
@@ -162,10 +187,42 @@
         --shimmer-a: #1E293B;
         --shimmer-b: #293852;
 
-        /* Unified Sentence Dialogue Design System Dark Mode (v7) */
-        --ds-surface-me: #1A2B4C;
-        --ds-border-me: rgba(96, 165, 250, 0.28);
-        --ds-text-muted: #9AA8BD;
+        /* Unified Sentence Dialogue Design System Dark Mode (v8) */
+        --ds-bg: var(--bg);
+        --ds-surface: #151E32;
+        --ds-surface-subtle: #1C2740;
+        --ds-border: rgba(148, 163, 184, 0.16);
+        --ds-border-strong: rgba(148, 163, 184, 0.28);
+        --ds-text: #F8FAFC;
+        --ds-text-sub: #E2E8F0;
+        --ds-text-muted: #A3B1C6;
+        --ds-accent: #3B82F6;
+        --ds-accent-hover: #60A5FA;
+        --ds-accent-ink: #93C5FD;
+        --ds-accent-soft: rgba(59, 130, 246, 0.18);
+        --ds-accent-border: rgba(96, 165, 250, 0.30);
+        --ds-status-mastered: #34D399;
+        --ds-status-mastered-bg: rgba(52, 211, 153, 0.15);
+        --ds-status-mastered-border: rgba(52, 211, 153, 0.30);
+        --ds-status-learning: #FCD34D;
+        --ds-status-learning-bg: rgba(251, 191, 36, 0.15);
+        --ds-status-learning-border: rgba(251, 191, 36, 0.30);
+        --ds-bubble-me-bg: #1E40AF;
+        --ds-bubble-me-border: rgba(147, 197, 253, 0.34);
+        --ds-bubble-me-text: #F8FAFC;
+        --ds-bubble-me-tag: #F8FAFC;
+        --ds-bubble-me-tag-bg: rgba(255, 255, 255, 0.16);
+        --ds-bubble-me-thumb-border: rgba(255, 255, 255, 0.24);
+        --ds-bubble-other-bg: #182235;
+        --ds-bubble-other-border: rgba(148, 163, 184, 0.22);
+        --ds-bubble-other-text: #F8FAFC;
+        --ds-bubble-other-tag: #93C5FD;
+        --ds-bubble-other-tag-bg: rgba(59, 130, 246, 0.18);
+        --ds-bubble-other-thumb-border: rgba(148, 163, 184, 0.20);
+        --ds-chunk-1: rgba(59, 130, 246, 0.22);
+        --ds-chunk-2: rgba(16, 185, 129, 0.20);
+        --ds-chunk-3: rgba(245, 158, 11, 0.22);
+        --ds-chunk-4: rgba(244, 63, 94, 0.20);
       }
     }
 
@@ -2030,26 +2087,28 @@
       color: var(--primary);
     }
 
-    /* ===== Sentence Card Back Layout ===== */
+    /* ===== Sentence Card Back Layout (Unified DS v8) ===== */
     .sent-audio-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .sent-audio-btn {
-      min-height: 40px;
-      padding: 0 13px;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 14px;
       border-radius: var(--radius-pill);
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--ds-accent-soft);
+      border: 1px solid var(--ds-accent-border);
+      color: var(--ds-accent-ink);
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+      gap: 6px;
+      transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
     .sent-audio-btn:active {
@@ -2057,22 +2116,19 @@
     }
 
     .sent-audio-btn.ja-btn {
-      background: var(--ja-soft);
-      color: var(--ja-accent);
+      background: var(--ds-accent-soft);
+      border-color: var(--ds-accent-border);
+      color: var(--ds-accent-ink);
     }
 
     .sent-audio-btn.is-loading,
-    .sent-audio-btn.is-playing {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: var(--shadow-btn);
-    }
-
+    .sent-audio-btn.is-playing,
     .sent-audio-btn.ja-btn.is-loading,
     .sent-audio-btn.ja-btn.is-playing {
-      background: var(--ja-accent);
+      background: var(--ds-accent);
+      border-color: var(--ds-accent);
       color: #FFFFFF;
-      box-shadow: 0 8px 20px -6px rgba(225, 29, 72, 0.35);
+      box-shadow: var(--shadow-btn);
     }
 
     .sent-chunk-flow {
@@ -2087,31 +2143,31 @@
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 2px;
-      padding: 8px 12px;
+      gap: 3px;
+      padding: 9px 12px;
       border-radius: 12px;
-      background: rgba(66, 133, 244, 0.13);
-      border: none;
+      background: var(--ds-chunk-1);
+      border: 1px solid var(--ds-border);
       text-align: left;
     }
 
     .sent-chunk-flow .sent-chunk:nth-child(4n+2) {
-      background: rgba(52, 168, 83, 0.15);
+      background: var(--ds-chunk-2);
     }
 
     .sent-chunk-flow .sent-chunk:nth-child(4n+3) {
-      background: rgba(251, 188, 4, 0.20);
+      background: var(--ds-chunk-3);
     }
 
     .sent-chunk-flow .sent-chunk:nth-child(4n+4) {
-      background: rgba(234, 67, 53, 0.12);
+      background: var(--ds-chunk-4);
     }
 
     .sent-chunk-text {
       font-size: 17px;
       font-weight: 700;
       line-height: 1.45;
-      color: var(--text);
+      color: var(--ds-text);
       letter-spacing: -0.01em;
       width: 100%;
     }
@@ -2119,14 +2175,14 @@
     .sent-chunk-text ruby rt {
       font-size: 10.5px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ds-text-muted);
     }
 
     .sent-chunk-zh {
       font-size: 13px;
       font-weight: 600;
       line-height: 1.35;
-      color: var(--text-muted);
+      color: var(--ds-text-muted);
       width: 100%;
     }
 
@@ -2138,9 +2194,10 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: var(--tip-bg);
-      border: 1px solid var(--tip-border);
-      border-radius: 15px;
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-left: 3px solid var(--ds-accent);
+      border-radius: var(--ds-r-md);
       padding: 11px 13px;
     }
 
@@ -2155,20 +2212,20 @@
     }
 
     .sent-en-note-badge {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: var(--radius-pill);
-      background: var(--primary-soft);
-      color: var(--tip-title);
+      background: var(--ds-accent-soft);
+      color: var(--ds-accent-ink);
     }
 
     .sent-en-note-text {
       margin: 0;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       line-height: 1.55;
-      color: var(--tip-text);
+      color: var(--ds-text-sub);
       word-break: break-word;
     }
 
@@ -2180,9 +2237,9 @@
       display: none;
       flex-direction: column;
       gap: 7px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-md);
       padding: 12px 14px;
     }
 
@@ -2195,9 +2252,9 @@
       max-width: 100%;
       padding: 6px 12px;
       border-radius: 12px;
-      background: var(--ja-tip-bg);
-      border: 1px solid var(--ja-tip-border);
-      color: var(--ja-tip-text);
+      background: var(--ds-accent-soft);
+      border: 1px solid var(--ds-accent-border);
+      color: var(--ds-accent-ink);
       font-size: 13.5px;
       font-weight: 700;
       line-height: 1.4;
@@ -2208,29 +2265,79 @@
     }
 
     .sent-formula-badge {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
-      background: var(--ja-soft);
-      color: var(--ja-accent);
+      background: var(--ds-accent);
+      color: #FFFFFF;
       flex-shrink: 0;
     }
 
     .sent-back-meta {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       line-height: 1.45;
-      color: var(--text-muted);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      color: var(--ds-text-muted);
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
       border-radius: 12px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       word-break: break-word;
     }
 
     .sent-back-meta[hidden] {
       display: none;
+    }
+
+    /* Scoped single-accent refinement for Sentence Detail & Today's Study views */
+    #view-sentence-detail .lang-section,
+    #view-sentence .lang-section {
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-lg);
+      padding: 14px;
+    }
+
+    #view-sentence-detail .lang-pill.ja,
+    #view-sentence .lang-pill.ja {
+      background: var(--ds-accent-soft);
+      color: var(--ds-accent-ink);
+      border: 1px solid var(--ds-accent-border);
+    }
+
+    #view-sentence-detail .lang-pill.en,
+    #view-sentence .lang-pill.en {
+      background: var(--ds-surface);
+      color: var(--ds-text-sub);
+      border: 1px solid var(--ds-border-strong);
+    }
+
+    #view-sentence-detail .tip-bar,
+    #view-sentence .tip-bar {
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-left: 3px solid var(--ds-accent);
+      border-radius: var(--ds-r-md);
+      color: var(--ds-text-sub);
+      padding: 11px 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    #view-sentence-detail .tip-bar .tip-icon,
+    #view-sentence .tip-bar .tip-icon {
+      color: var(--ds-accent-ink);
+    }
+
+    #view-sentence .front-hint-btn {
+      min-height: 44px;
+      padding: 0 14px;
+    }
+
+    #view-sentence .prompt-dot.ja,
+    #view-sentence .prompt-dot.en {
+      background: var(--ds-accent);
     }
 
     /* ===== Sentence List & Detail Redesign (v5) ===== */
@@ -2310,7 +2417,7 @@
 
     @media (hover: hover) {
       .slist-study-btn:hover {
-        background: var(--primary-hover);
+        background: var(--ds-accent-hover);
       }
     }
 
@@ -2407,7 +2514,7 @@
 
     @media (hover: hover) {
       .dlg-card:hover {
-        border-color: var(--border-strong);
+        border-color: var(--ds-border-strong);
         box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
       }
     }
@@ -2469,12 +2576,12 @@
       white-space: nowrap;
     }
 
-    /* ===== Dialogue Chat View (v7) ===== */
+    /* ===== Dialogue Chat View (v8 Two-Tone Bubbles) ===== */
     .chat-wrap {
       display: flex;
       flex-direction: column;
       gap: var(--ds-sp-4);
-      padding-bottom: 28px;
+      padding-bottom: 32px;
     }
 
     .chat-topbar {
@@ -2494,9 +2601,10 @@
     }
 
     .chat-title {
-      font-size: var(--ds-fs-base);
+      font-size: 16px;
       font-weight: 800;
       color: var(--ds-text);
+      letter-spacing: -0.01em;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -2514,8 +2622,9 @@
       text-align: center;
       font-size: var(--ds-fs-xs);
       font-weight: 800;
-      color: var(--ds-accent);
+      color: var(--ds-accent-ink);
       background: var(--ds-accent-soft);
+      border: 1px solid var(--ds-accent-border);
       padding: 5px 10px;
       border-radius: var(--radius-pill);
       font-variant-numeric: tabular-nums;
@@ -2524,14 +2633,14 @@
     .chat-stream {
       display: flex;
       flex-direction: column;
-      gap: var(--ds-sp-4);
+      gap: 14px;
       padding: var(--ds-sp-1) 0;
     }
 
     .chat-msg {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
       max-width: 88%;
     }
 
@@ -2547,11 +2656,11 @@
 
     .chat-bubble {
       width: 100%;
-      min-height: 68px;
-      padding: 10px 12px;
+      min-height: 70px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       text-align: left;
       box-shadow: var(--shadow-sm);
       transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
@@ -2561,27 +2670,42 @@
       transform: scale(0.98);
     }
 
+    @media (hover: hover) {
+      .chat-msg.is-other .chat-bubble:hover {
+        border-color: var(--ds-border-strong);
+        box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+      }
+      .chat-msg.is-me .chat-bubble:hover {
+        box-shadow: 0 10px 22px -8px rgba(29, 78, 216, 0.38);
+      }
+    }
+
     .chat-msg.is-me .chat-bubble {
-      background: var(--ds-surface-me);
-      border: 1px solid var(--ds-border-me);
+      background: var(--ds-bubble-me-bg);
+      border: 1px solid var(--ds-bubble-me-border);
       border-radius: var(--ds-r-lg) var(--ds-r-lg) 5px var(--ds-r-lg);
+      box-shadow: 0 6px 16px -6px rgba(29, 78, 216, 0.28);
     }
 
     .chat-msg.is-other .chat-bubble {
-      background: var(--ds-surface);
-      border: 1px solid var(--ds-border);
+      background: var(--ds-bubble-other-bg);
+      border: 1px solid var(--ds-bubble-other-border);
       border-radius: var(--ds-r-lg) var(--ds-r-lg) var(--ds-r-lg) 5px;
     }
 
     .chat-thumb {
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: var(--ds-r-sm);
       object-fit: cover;
       background: var(--ds-surface-subtle);
-      border: 1px solid var(--ds-border);
+      border: 1px solid var(--ds-bubble-other-thumb-border);
       flex-shrink: 0;
       display: block;
+    }
+
+    .chat-msg.is-me .chat-thumb {
+      border-color: var(--ds-bubble-me-thumb-border);
     }
 
     .chat-bubble-body {
@@ -2589,34 +2713,49 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      align-items: flex-start;
+      gap: 6px;
     }
 
     .chat-zh {
       font-size: var(--ds-fs-base);
       font-weight: 700;
       line-height: 1.38;
-      color: var(--ds-text);
+      color: var(--ds-bubble-other-text);
       word-break: break-word;
     }
 
+    .chat-msg.is-me .chat-zh {
+      color: var(--ds-bubble-me-text);
+    }
+
     .chat-tag {
+      display: inline-block;
+      max-width: 100%;
       font-size: var(--ds-fs-xs);
       font-weight: 700;
       line-height: 1.3;
-      color: var(--ds-accent);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      color: var(--ds-bubble-other-tag);
+      background: var(--ds-bubble-other-tag-bg);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
+    .chat-msg.is-me .chat-tag {
+      color: var(--ds-bubble-me-tag);
+      background: var(--ds-bubble-me-tag-bg);
+    }
+
     .chat-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 0 4px;
       font-size: var(--ds-fs-xs);
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ds-text-muted);
     }
 
@@ -2625,11 +2764,11 @@
     }
 
     .chat-state-dot.is-mastered {
-      color: var(--success);
+      color: var(--ds-status-mastered);
     }
 
     .chat-state-dot.is-learning {
-      color: var(--ds-accent);
+      color: var(--ds-status-learning);
     }
 
     .chat-footer-hint {
@@ -2641,44 +2780,44 @@
     }
 
     .slist-status {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 4px 8px;
+      padding: 4px 9px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
       border: 1px solid transparent;
     }
 
     .slist-status.is-new {
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border-color: var(--border);
+      background: var(--ds-surface-subtle);
+      color: var(--ds-text-muted);
+      border-color: var(--ds-border);
     }
 
     .slist-status.is-learning {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border-color: var(--warning-border);
+      background: var(--ds-status-learning-bg);
+      color: var(--ds-status-learning);
+      border-color: var(--ds-status-learning-border);
     }
 
     .slist-status.is-mastered {
-      background: var(--success-soft);
-      color: var(--success);
-      border-color: var(--success-border);
+      background: var(--ds-status-mastered-bg);
+      color: var(--ds-status-mastered);
+      border-color: var(--ds-status-mastered-border);
     }
 
     .slist-chevron {
-      color: var(--text-muted);
-      opacity: 0.65;
+      color: var(--ds-text-muted);
+      opacity: 0.72;
       flex-shrink: 0;
     }
 
-    /* ===== Sentence Detail View (v5) ===== */
+    /* ===== Sentence Detail View (v8) ===== */
     .sdetail-wrap {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding-bottom: 24px;
+      gap: 14px;
+      padding-bottom: 28px;
     }
 
     .sdetail-topbar {
@@ -2690,7 +2829,7 @@
 
     .sdetail-back-btn {
       min-height: 44px;
-      padding: 0 14px 0 11px;
+      padding: 0 15px 0 11px;
       border-radius: var(--radius-pill);
       background: var(--ds-surface);
       border: 1px solid var(--ds-border);
@@ -2701,7 +2840,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: transform 0.12s ease, background 0.16s ease;
+      transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
     .sdetail-back-btn:active {
@@ -2709,18 +2848,18 @@
     }
 
     .sdetail-pos {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: var(--ds-text-muted);
       font-variant-numeric: tabular-nums;
     }
 
     .sdetail-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -2729,7 +2868,7 @@
     .sdetail-hero {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 14px;
     }
 
     .sdetail-img {
@@ -2737,8 +2876,8 @@
       height: 68px;
       border-radius: 16px;
       object-fit: cover;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      background: var(--ds-surface-subtle);
+      border: 1px solid var(--ds-border);
       flex-shrink: 0;
       display: block;
     }
@@ -2754,23 +2893,23 @@
     .sdetail-zh {
       font-size: 19px;
       font-weight: 800;
-      line-height: 1.3;
-      color: var(--text);
+      line-height: 1.32;
+      color: var(--ds-text);
       letter-spacing: -0.015em;
     }
 
     .sdetail-sub {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--ds-text-muted);
     }
 
     .sdetail-rate-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
+      border-radius: var(--ds-r-xl);
       box-shadow: var(--shadow-sm);
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -2781,19 +2920,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 0 4px;
+      padding: 0 2px;
     }
 
     .sdetail-rate-title {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--text-secondary);
+      color: var(--ds-text-sub);
     }
 
     .sdetail-rate-feedback {
       font-size: 12px;
       font-weight: 700;
-      color: var(--success);
+      color: var(--ds-status-mastered);
       min-height: 16px;
     }
 
@@ -2809,15 +2948,15 @@
     }
 
     .sdetail-nav-btn {
-      min-height: 46px;
+      min-height: 48px;
       padding: 0 14px;
       border-radius: 15px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--ds-surface);
+      border: 1px solid var(--ds-border);
       box-shadow: var(--shadow-sm);
       font-size: 14px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--ds-text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -3222,7 +3361,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">45</span>
+          <span>句子卡</span><span class="deck-count-pill">52</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -3523,7 +3662,7 @@
             <div class="slist-progress-track" aria-hidden="true">
               <div class="slist-progress-fill" id="slist-mastered-fill"></div>
             </div>
-            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/45</span>
+            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/52</span>
           </div>
         </section>
 
@@ -6735,15 +6874,21 @@
       const SENT2_IMG_BASE = 'sentence2-assets/img/';
       const SENT2_AUDIO_EN_BASE = 'sentence2-assets/audio-en/';
       const SENT2_AUDIO_JA_BASE = 'sentence2-assets/audio-ja/';
+      const SENT3_IMG_BASE = 'sentence3-assets/img/';
+      const SENT3_AUDIO_EN_BASE = 'sentence3-assets/audio-en/';
+      const SENT3_AUDIO_JA_BASE = 'sentence3-assets/audio-ja/';
 
       function getSentImgUrl(s) {
-        return `${s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE}${s.id}.jpg`;
+        const base = s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE);
+        return `${base}${s.id}.jpg`;
       }
       function getSentEnAudioUrl(s) {
-        return `${s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE}${s.id}-en.mp3`;
+        const base = s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE);
+        return `${base}${s.id}-en.mp3`;
       }
       function getSentJaAudioUrl(s) {
-        return `${s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE}${s.id}-ja.mp3`;
+        const base = s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE);
+        return `${base}${s.id}-ja.mp3`;
       }
 
       const SENTENCES = [
@@ -7012,7 +7157,168 @@
         {"id": "f32", "zhTag": "看起来（凭第一眼）", "enNote": "This looks so good!：look＋形容词＝看起来…，look 在这里是系动词不是「看」；so＝这么、非常。", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜そう", "title": "そう（看起来）", "zh": "这个看起来超好吃！", "en": "This looks so good!", "ja": "これ、めっちゃ美味しそう！", "enChunks": [{"text": "This looks", "zh": "这个看起来"}, {"text": "so good", "zh": "超棒"}], "jaChunks": [{"text": "これ", "ruby": "これ", "zh": "这个"}, {"text": "めっちゃ", "ruby": "めっちゃ", "zh": "超"}, {"text": "美味しそう", "ruby": "<ruby>美味<rt>おい</rt></ruby>しそう", "zh": "看起来好吃"}], "subRule": "美味しそう → 高そう（看起来很贵）", "subSource": "美味しそう", "subTargets": ["高そう"], "subExamples": ["これ、めっちゃ高そう！"], "tip": "凭第一眼判断用〜そう（美味しい→美味しそう，去掉词尾い）。"},
         {"id": "f33", "zhTag": "说不定、可能", "enNote": "I might be a bit late：might＝可能会，把握不大时用；a bit late＝晚一点点。", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜かも（しれない）", "title": "かも（说不定）", "zh": "我可能会晚一点。", "en": "I might be a bit late.", "ja": "ちょっと遅れるかも。", "enChunks": [{"text": "I might be", "zh": "我可能会"}, {"text": "a bit late", "zh": "晚一点"}], "jaChunks": [{"text": "ちょっと", "ruby": "ちょっと", "zh": "一点"}, {"text": "遅れる", "ruby": "<ruby>遅<rt>おく</rt></ruby>れる", "zh": "会晚"}, {"text": "かも", "ruby": "かも", "zh": "说不定"}], "subRule": "遅れる → 行けない（去不了）", "subSource": "遅れる", "subTargets": ["行けない"], "subExamples": ["ちょっと行けないかも。"], "tip": "不确定的事用〜かも收尾，比「かもしれない」轻快口语。"},
         {"id": "f34", "zhTag": "按理说应该…", "enNote": "I'm pretty sure I put it in my bag：pretty sure＝相当确定，pretty 在这里是「相当」不是「漂亮」；put 的过去式还是 put，所以 put it 是「放了」。", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜はず（だ）", "title": "はず（按理说）", "zh": "我明明放包里了呀。", "en": "I'm pretty sure I put it in my bag...", "ja": "カバンに入れたはずなんだけどな。", "enChunks": [{"text": "I'm pretty sure", "zh": "我基本肯定"}, {"text": "I put it in my bag", "zh": "我放包里了"}], "jaChunks": [{"text": "カバンに", "ruby": "カバンに", "zh": "在包里"}, {"text": "入れた", "ruby": "<ruby>入<rt>い</rt></ruby>れた", "zh": "放了"}, {"text": "はず", "ruby": "はず", "zh": "按理说"}, {"text": "なんだけどな", "ruby": "なんだけどな", "zh": "可是呢"}], "subRule": "カバン → ポケット（口袋）", "subSource": "カバン", "subTargets": ["ポケット"], "subExamples": ["ポケットに入れたはずなんだけどな。"], "tip": "はず是\"我确信按理应该\"，跟现实对不上时最常用。"},
-        {"id": "f35", "zhTag": "并不是…", "enNote": "It's not that I don't like it — just not right now：It's not that…＝不是说…，用来澄清；not right now＝只是现在不要/不行。", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜わけじゃない", "title": "わけじゃない（并不是）", "zh": "倒不是讨厌，就是现在先不用了。", "en": "It's not that I don't like it — just not right now.", "ja": "嫌いなわけじゃないけど、今はいいや。", "enChunks": [{"text": "It's not that I don't like it", "zh": "不是我不喜欢"}, {"text": "just not right now", "zh": "只是现在不要"}], "jaChunks": [{"text": "嫌いな", "ruby": "<ruby>嫌<rt>きら</rt></ruby>いな", "zh": "讨厌的"}, {"text": "わけじゃない", "ruby": "わけじゃない", "zh": "并不是"}, {"text": "けど", "ruby": "けど", "zh": "但是"}, {"text": "今はいいや", "ruby": "<ruby>今<rt>いま</rt></ruby>はいいや", "zh": "现在算了"}], "subRule": "嫌い → 忙しい（忙しいわけじゃない＝倒不是忙）", "subSource": "嫌い", "subTargets": ["忙しい"], "subExamples": ["忙しいわけじゃないけど、今はいいや。"], "tip": "澄清误会、软拒绝的缓冲句：〜わけじゃないけど…。"}
+        {"id": "f35", "zhTag": "并不是…", "enNote": "It's not that I don't like it — just not right now：It's not that…＝不是说…，用来澄清；not right now＝只是现在不要/不行。", "pack": 2, "group": "G6 口语高频缩略与情绪表达", "formula": "〜わけじゃない", "title": "わけじゃない（并不是）", "zh": "倒不是讨厌，就是现在先不用了。", "en": "It's not that I don't like it — just not right now.", "ja": "嫌いなわけじゃないけど、今はいいや。", "enChunks": [{"text": "It's not that I don't like it", "zh": "不是我不喜欢"}, {"text": "just not right now", "zh": "只是现在不要"}], "jaChunks": [{"text": "嫌いな", "ruby": "<ruby>嫌<rt>きら</rt></ruby>いな", "zh": "讨厌的"}, {"text": "わけじゃない", "ruby": "わけじゃない", "zh": "并不是"}, {"text": "けど", "ruby": "けど", "zh": "但是"}, {"text": "今はいいや", "ruby": "<ruby>今<rt>いま</rt></ruby>はいいや", "zh": "现在算了"}], "subRule": "嫌い → 忙しい（忙しいわけじゃない＝倒不是忙）", "subSource": "嫌い", "subTargets": ["忙しい"], "subExamples": ["忙しいわけじゃないけど、今はいいや。"], "tip": "澄清误会、软拒绝的缓冲句：〜わけじゃないけど…。"},
+        // ---- Pack 3: Convenience Store Dialogue Sample (k1–k7) ----
+        {
+          id: 'k1',
+          pack: 3,
+          title: '欢迎光临',
+          grammar: '店员招呼语',
+          zhTag: '店员招呼',
+          zh: '欢迎光临。',
+          en: 'Welcome!',
+          ja: 'いらっしゃいませ。',
+          enChunks: [
+            { text: 'Welcome', zh: '欢迎光临' }
+          ],
+          jaChunks: [
+            { text: 'いらっしゃいませ', ruby: 'いらっしゃいませ', zh: '欢迎光临' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '店员的固定招呼，不用回答，点个头就行。',
+          enNote: 'Welcome!：商店招呼语，相当于「欢迎光临」，听懂即可，不用回话。'
+        },
+        {
+          id: 'k2',
+          pack: 3,
+          title: '要加热吗',
+          grammar: '〜ますか',
+          zhTag: '便利店必问：要不要加热',
+          zh: '需要加热吗？',
+          en: 'Shall I warm it up?',
+          ja: '温めますか。',
+          enChunks: [
+            { text: 'Shall I warm it up', zh: '要我帮你加热吗' }
+          ],
+          jaChunks: [
+            { text: '温めますか', ruby: '<ruby>温<rt>あたた</rt></ruby>めますか', zh: '需要加热吗' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '买便当、饭团时店员必问；答应说「はい、お願いします」，不要就说「大丈夫です」。',
+          enNote: 'Shall I…? 是店员客气地问「要不要我帮您…」，warm up＝加热。'
+        },
+        {
+          id: 'k3',
+          pack: 3,
+          title: '好的麻烦了',
+          grammar: 'お願いします',
+          zhTag: '接受并拜托',
+          zh: '好的，麻烦了。',
+          en: 'Yes, please.',
+          ja: 'はい、お願いします。',
+          enChunks: [
+            { text: 'Yes', zh: '好的' },
+            { text: 'please', zh: '麻烦了' }
+          ],
+          jaChunks: [
+            { text: 'はい', ruby: 'はい', zh: '好的' },
+            { text: 'お願いします', ruby: 'お<ruby>願<rt>ねが</rt></ruby>いします', zh: '麻烦你了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「答应＋拜托」的万能组合，便利店、餐厅到处能用。',
+          enNote: 'Yes, please. 是英语里接受好意的固定说法，想更礼貌可以句尾加 thanks。'
+        },
+        {
+          id: 'k4',
+          pack: 3,
+          title: '要筷子吗',
+          grammar: 'お〜しますか',
+          zhTag: '店员问要不要筷子',
+          zh: '需要给您放筷子吗？',
+          en: 'Would you like chopsticks with that?',
+          ja: 'お箸はお付けしますか。',
+          enChunks: [
+            { text: 'Would you like', zh: '您想要' },
+            { text: 'chopsticks', zh: '筷子' },
+            { text: 'with that', zh: '连同这份一起' }
+          ],
+          jaChunks: [
+            { text: 'お箸は', ruby: 'お<ruby>箸<rt>はし</rt></ruby>は', zh: '筷子（礼貌说法）' },
+            { text: 'お付けしますか', ruby: 'お<ruby>付<rt>つ</rt></ruby>けしますか', zh: '给您加上吗' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'お箸是筷子的礼貌说法；お付けする＝给您附上，是店员敬语。',
+          enNote: 'Would you like…? 是客气版的「您要…吗」，比 Do you want…? 礼貌。'
+        },
+        {
+          id: 'k5',
+          pack: 3,
+          title: '要一双筷子',
+          grammar: '〜ください',
+          zhTag: '要一双筷子',
+          zh: '要一双。',
+          en: 'Yes, one pair, please.',
+          ja: 'はい、一膳ください。',
+          enChunks: [
+            { text: 'Yes', zh: '好的' },
+            { text: 'one pair', zh: '一双' },
+            { text: 'please', zh: '麻烦了' }
+          ],
+          jaChunks: [
+            { text: 'はい', ruby: 'はい', zh: '好的' },
+            { text: '一膳', ruby: '<ruby>一膳<rt>いちぜん</rt></ruby>', zh: '一双（筷子的量词）' },
+            { text: 'ください', ruby: 'ください', zh: '请给我' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '筷子的量词是「膳」：一双＝一膳、两双＝二膳，别说「一个」。',
+          enNote: 'one pair：一双筷子在英语里说 a pair of chopsticks，pair＝一双、一对。'
+        },
+        {
+          id: 'k6',
+          pack: 3,
+          title: '一共780',
+          grammar: '〜円です',
+          zhTag: '店员报价',
+          zh: '一共780日元。',
+          en: "That's 780 yen.",
+          ja: '780円です。',
+          enChunks: [
+            { text: "That's", zh: '一共是' },
+            { text: '780 yen', zh: '780日元' }
+          ],
+          jaChunks: [
+            { text: '780円', ruby: '780<ruby>円<rt>えん</rt></ruby>', zh: '780日元' },
+            { text: 'です', ruby: 'です', zh: '一共是' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '结账先听懂金额：〜円です。数字听不清时可以指着显示屏确认。',
+          enNote: "That's… 是报价的固定开头，That's 780 yen.＝一共780日元。"
+        },
+        {
+          id: 'k7',
+          pack: 3,
+          title: '可以用卡',
+          grammar: 'ご利用いただけます',
+          zhTag: '店员回答能用',
+          zh: '可以，能用卡。',
+          en: 'Yes, we accept cards.',
+          ja: 'はい、ご利用いただけます。',
+          enChunks: [
+            { text: 'Yes', zh: '可以' },
+            { text: 'we accept cards', zh: '我们接受刷卡' }
+          ],
+          jaChunks: [
+            { text: 'はい', ruby: 'はい', zh: '可以的' },
+            { text: 'ご利用いただけます', ruby: 'ご<ruby>利用<rt>りよう</rt></ruby>いただけます', zh: '您可以使用（敬语）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '店员的敬语说法：ご利用いただけます＝您可以用；听懂关键词「利用」就行。',
+          enNote: 'We accept cards.＝我们这里能刷卡，accept＝接受（这种付款方式）。'
+        }
       ];
 
       const SENT_MAP = Object.fromEntries(SENTENCES.map(s => [s.id, s]));
@@ -7151,6 +7457,20 @@
             { id: 'f21', speaker: 'me' },
             { id: 'f10', speaker: 'other' },
             { id: 'f20', speaker: 'me' }
+          ]
+        },
+        {
+          id: 'D13', category: '买东西', title: '在便利店买午饭', cover: 'k2', otherRole: '店员',
+          turns: [
+            { id: 'k1', speaker: 'other' },
+            { id: 's1', speaker: 'me' },
+            { id: 'k2', speaker: 'other' },
+            { id: 'k3', speaker: 'me' },
+            { id: 'k4', speaker: 'other' },
+            { id: 'k5', speaker: 'me' },
+            { id: 'k6', speaker: 'other' },
+            { id: 's5', speaker: 'me' },
+            { id: 'k7', speaker: 'other' }
           ]
         }
       ];
@@ -7417,10 +7737,17 @@
         const enShow = Math.min(sentHintStep, Math.max(1, s.enChunks.length - 1));
         const jaShow = Math.min(sentHintStep, Math.max(1, s.jaChunks.length - 1));
 
+        const enSingleWords = s.enChunks[0].text.split(/\s+/);
         const enPart = s.enChunks.length === 1
-          ? escapeHtml(s.enChunks[0].text.split(/\s+/).slice(0, Math.max(1, Math.floor(s.enChunks[0].text.split(/\s+/).length / 2))).join(' '))
+          ? escapeHtml(
+              enSingleWords.length > 1
+                ? enSingleWords.slice(0, Math.max(1, Math.floor(enSingleWords.length / 2))).join(' ')
+                : s.enChunks[0].text.slice(0, Math.max(1, Math.floor(s.enChunks[0].text.length / 2)))
+            )
           : s.enChunks.slice(0, enShow).map(c => escapeHtml(c.text)).join(' ');
-        const jaPart = s.jaChunks.slice(0, jaShow).map(c => escapeHtml(c.text)).join('');
+        const jaPart = s.jaChunks.length === 1
+          ? escapeHtml(s.jaChunks[0].text.slice(0, Math.max(1, Math.floor(s.jaChunks[0].text.length / 2))))
+          : s.jaChunks.slice(0, jaShow).map(c => escapeHtml(c.text)).join('');
 
         sentFrontHintBox.innerHTML = `
           <div class="front-hint-row">
@@ -7542,7 +7869,7 @@
           const s = SENT_MAP[t.id];
           if (!s) return '';
           const isMe = t.speaker === 'me';
-          const speakerLabel = isMe ? '我' : '对方';
+          const speakerLabel = isMe ? '我' : (dlg.otherRole || '对方');
           const imgUrl = getSentImgUrl(s);
           const tagText = s.zhTag || '';
           const info = getSentStatusInfo(s.id);
