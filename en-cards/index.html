@@ -107,10 +107,27 @@
       --ds-bubble-other-tag: #1D4ED8;
       --ds-bubble-other-tag-bg: #EFF6FF;
       --ds-bubble-other-thumb-border: rgba(15, 23, 42, 0.08);
-      --ds-chunk-1: rgba(37, 99, 235, 0.11);
-      --ds-chunk-2: rgba(5, 150, 105, 0.12);
+      --ds-chunk-1: rgba(37, 99, 235, 0.12);
+      --ds-chunk-2: rgba(5, 150, 105, 0.13);
       --ds-chunk-3: rgba(217, 119, 6, 0.15);
-      --ds-chunk-4: rgba(225, 29, 72, 0.10);
+      --ds-chunk-4: rgba(225, 29, 72, 0.11);
+      --ds-ja-sec-bg: #FBF6EE;
+      --ds-ja-sec-border: #EADBC8;
+      --ds-ja-pill-bg: #F3E5D0;
+      --ds-ja-pill-text: #7C4A15;
+      --ds-ja-pill-border: rgba(124, 74, 21, 0.20);
+      --ds-ja-note-bg: #FFFFFF;
+      --ds-ja-note-border: #EADBC8;
+      --ds-ja-note-accent: #B45309;
+      --ds-en-sec-bg: #EEF4FC;
+      --ds-en-sec-border: #D2E1F5;
+      --ds-en-pill-bg: #DCEAFF;
+      --ds-en-pill-text: #1E40AF;
+      --ds-en-pill-border: rgba(30, 64, 175, 0.20);
+      --ds-en-note-bg: #FFFFFF;
+      --ds-en-note-border: #D2E1F5;
+      --ds-en-note-accent: #2563EB;
+      --ds-audio-btn-bg: #FFFFFF;
       --ds-fs-xs: 12px;
       --ds-fs-sm: 13px;
       --ds-fs-base: 15px;
@@ -223,6 +240,23 @@
         --ds-chunk-2: rgba(16, 185, 129, 0.20);
         --ds-chunk-3: rgba(245, 158, 11, 0.22);
         --ds-chunk-4: rgba(244, 63, 94, 0.20);
+        --ds-ja-sec-bg: #241D18;
+        --ds-ja-sec-border: rgba(245, 198, 138, 0.24);
+        --ds-ja-pill-bg: rgba(245, 198, 138, 0.16);
+        --ds-ja-pill-text: #FCD9A4;
+        --ds-ja-pill-border: rgba(245, 198, 138, 0.30);
+        --ds-ja-note-bg: rgba(12, 10, 8, 0.45);
+        --ds-ja-note-border: rgba(245, 198, 138, 0.20);
+        --ds-ja-note-accent: #E5A95C;
+        --ds-en-sec-bg: #13223B;
+        --ds-en-sec-border: rgba(147, 197, 253, 0.24);
+        --ds-en-pill-bg: rgba(59, 130, 246, 0.22);
+        --ds-en-pill-text: #93C5FD;
+        --ds-en-pill-border: rgba(147, 197, 253, 0.32);
+        --ds-en-note-bg: rgba(11, 17, 32, 0.48);
+        --ds-en-note-border: rgba(147, 197, 253, 0.20);
+        --ds-en-note-accent: #3B82F6;
+        --ds-audio-btn-bg: rgba(59, 130, 246, 0.18);
       }
     }
 
@@ -2099,7 +2133,7 @@
       min-width: 44px;
       padding: 0 14px;
       border-radius: var(--radius-pill);
-      background: var(--ds-accent-soft);
+      background: var(--ds-audio-btn-bg);
       border: 1px solid var(--ds-accent-border);
       color: var(--ds-accent-ink);
       font-size: 13px;
@@ -2116,7 +2150,7 @@
     }
 
     .sent-audio-btn.ja-btn {
-      background: var(--ds-accent-soft);
+      background: var(--ds-audio-btn-bg);
       border-color: var(--ds-accent-border);
       color: var(--ds-accent-ink);
     }
@@ -2135,19 +2169,24 @@
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 7px 4px;
       padding: 4px 0 2px;
+    }
+
+    .en-sec .sent-chunk-flow {
+      gap: 7px 5px;
     }
 
     .sent-chunk {
       display: inline-flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 3px;
-      padding: 9px 12px;
-      border-radius: 12px;
+      gap: 2px;
+      padding: 4px 7px 5px;
+      border-radius: 7px;
       background: var(--ds-chunk-1);
-      border: 1px solid var(--ds-border);
+      border: none;
       text-align: left;
     }
 
@@ -2166,24 +2205,38 @@
     .sent-chunk-text {
       font-size: 17px;
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.35;
       color: var(--ds-text);
-      letter-spacing: -0.01em;
-      width: 100%;
+      letter-spacing: 0;
+    }
+
+    .sent-chunk-text ruby {
+      ruby-position: over;
+      ruby-align: center;
     }
 
     .sent-chunk-text ruby rt {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
+      line-height: 1.1;
       color: var(--ds-text-muted);
     }
 
+    .sent-chunk-text .ruby-strut {
+      display: inline-block;
+      width: 0;
+      overflow: hidden;
+      visibility: hidden;
+      vertical-align: baseline;
+      user-select: none;
+      pointer-events: none;
+    }
+
     .sent-chunk-zh {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 600;
-      line-height: 1.35;
+      line-height: 1.3;
       color: var(--ds-text-muted);
-      width: 100%;
     }
 
     .lang-section .sent-en-note {
@@ -2194,9 +2247,9 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: var(--ds-surface);
-      border: 1px solid var(--ds-border);
-      border-left: 3px solid var(--ds-accent);
+      background: var(--ds-en-note-bg);
+      border: 1px solid var(--ds-en-note-border);
+      border-left: 3px solid var(--ds-en-note-accent);
       border-radius: var(--ds-r-md);
       padding: 11px 13px;
     }
@@ -2290,34 +2343,44 @@
       display: none;
     }
 
-    /* Scoped single-accent refinement for Sentence Detail & Today's Study views */
+    /* Scoped warm-JA vs cool-EN section distinction for Sentence Detail & Today's Study views */
     #view-sentence-detail .lang-section,
     #view-sentence .lang-section {
-      background: var(--ds-surface-subtle);
-      border: 1px solid var(--ds-border);
       border-radius: var(--ds-r-lg);
       padding: 14px;
     }
 
+    #view-sentence-detail .lang-section.ja-sec,
+    #view-sentence .lang-section.ja-sec {
+      background: var(--ds-ja-sec-bg);
+      border: 1px solid var(--ds-ja-sec-border);
+    }
+
+    #view-sentence-detail .lang-section.en-sec,
+    #view-sentence .lang-section.en-sec {
+      background: var(--ds-en-sec-bg);
+      border: 1px solid var(--ds-en-sec-border);
+    }
+
     #view-sentence-detail .lang-pill.ja,
     #view-sentence .lang-pill.ja {
-      background: var(--ds-accent-soft);
-      color: var(--ds-accent-ink);
-      border: 1px solid var(--ds-accent-border);
+      background: var(--ds-ja-pill-bg);
+      color: var(--ds-ja-pill-text);
+      border: 1px solid var(--ds-ja-pill-border);
     }
 
     #view-sentence-detail .lang-pill.en,
     #view-sentence .lang-pill.en {
-      background: var(--ds-surface);
-      color: var(--ds-text-sub);
-      border: 1px solid var(--ds-border-strong);
+      background: var(--ds-en-pill-bg);
+      color: var(--ds-en-pill-text);
+      border: 1px solid var(--ds-en-pill-border);
     }
 
     #view-sentence-detail .tip-bar,
     #view-sentence .tip-bar {
-      background: var(--ds-surface);
-      border: 1px solid var(--ds-border);
-      border-left: 3px solid var(--ds-accent);
+      background: var(--ds-ja-note-bg);
+      border: 1px solid var(--ds-ja-note-border);
+      border-left: 3px solid var(--ds-ja-note-accent);
       border-radius: var(--ds-r-md);
       color: var(--ds-text-sub);
       padding: 11px 13px;
@@ -2327,7 +2390,13 @@
 
     #view-sentence-detail .tip-bar .tip-icon,
     #view-sentence .tip-bar .tip-icon {
-      color: var(--ds-accent-ink);
+      color: var(--ds-ja-note-accent);
+    }
+
+    #view-sentence-detail .sent-sub-box,
+    #view-sentence .sent-sub-box {
+      background: var(--ds-ja-note-bg);
+      border: 1px solid var(--ds-ja-note-border);
     }
 
     #view-sentence .front-hint-btn {
@@ -7968,7 +8037,7 @@
         sdetailJaChunks.innerHTML = s.jaChunks
           .map(c => `
             <div class="sent-chunk">
-              <span class="sent-chunk-text">${c.ruby}</span>
+              <span class="sent-chunk-text">${c.ruby}<span class="ruby-strut" aria-hidden="true"><ruby>あ<rt>あ</rt></ruby></span></span>
               <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
             </div>
           `)
@@ -8113,7 +8182,7 @@
         sentJaChunksEl.innerHTML = s.jaChunks
           .map(c => `
             <div class="sent-chunk">
-              <span class="sent-chunk-text">${c.ruby}</span>
+              <span class="sent-chunk-text">${c.ruby}<span class="ruby-strut" aria-hidden="true"><ruby>あ<rt>あ</rt></ruby></span></span>
               <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
             </div>
           `)
