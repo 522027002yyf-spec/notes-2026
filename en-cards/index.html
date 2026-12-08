@@ -6665,8 +6665,11 @@
           phonemeVideoFrameWrap.appendChild(phonemeVideoIframe);
         }
         phonemeVideoIframe.title = `${ipa} (${word}) 美式发音示范视频`;
-        phonemeVideoIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1&mute=0`;
+        phonemeVideoIframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1&mute=0&cc_load_policy=1&cc_lang_pref=zh-Hans`;
         phonemeVideoPanel.hidden = false;
+        requestAnimationFrame(() => {
+          phonemeVideoPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       }
 
       function closePhonemeVideo() {
