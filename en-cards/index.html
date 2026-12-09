@@ -3536,7 +3536,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">106</span>
+          <span>句子卡</span><span class="deck-count-pill">156</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -8410,6 +8410,1198 @@
           tip: '「寝なね」是亲近的人之间的叮嘱说法，带关心的语气。',
           enNote: 'get to bed＝上床睡觉；early＝早一点。'
         },
+        {
+          id: 'k54',
+          pack: 3,
+          title: '加热要等一分钟',
+          grammar: '〜ほど かかります',
+          zhTag: '加热要等多久',
+          zh: '加热要等1分钟左右。',
+          en: "It'll take about a minute to warm up.",
+          ja: '温めるのに、1分ほどかかります。',
+          enChunks: [
+            { text: "It'll take about a minute", zh: '要花一分钟左右' },
+            { text: 'to warm up', zh: '来加热' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>温<rt>あたた</rt></ruby>めるのに', text: '温めるのに', zh: '为了加热' },
+            { ruby: '1<ruby>分<rt>ふん</rt></ruby>ほど', text: '1分ほど', zh: '1分钟左右' },
+            { ruby: 'かかります', text: 'かかります', zh: '要花（时间）' }
+          ],
+          subRule: '1分ほど → 3分ほど（3分钟左右）',
+          subSource: '1分ほど',
+          subTargets: ['3分ほど'],
+          tip: '「ほど」放在数量后面表示大概，かかります是花时间、花钱的固定动词。',
+          enNote: "It'll take about… 是英语说「要花…时间」的固定句式，about 表示大概。",
+          subExamples: ['温めるのに、3分ほどかかります。']
+        },
+        {
+          id: 'k55',
+          pack: 3,
+          title: '有积分卡吗',
+          grammar: 'お持ちですか',
+          zhTag: '结账必问：积分卡',
+          zh: '您有积分卡吗？',
+          en: 'Do you have a point card?',
+          ja: 'ポイントカードはお持ちですか。',
+          enChunks: [
+            { text: 'Do you have', zh: '你有…吗' },
+            { text: 'a point card', zh: '积分卡' }
+          ],
+          jaChunks: [
+            { ruby: 'ポイントカードは', text: 'ポイントカードは', zh: '积分卡' },
+            { ruby: 'お<ruby>持<rt>も</rt></ruby>ちですか', text: 'お持ちですか', zh: '您有吗（敬语）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'お持ちですか是「持っていますか」的敬语版，店员问你有没有会员卡、积分卡都用它。',
+          enNote: 'point card 是日本积分卡的常用说法；Do you have…? 是最普通的「你有…吗」。'
+        },
+        {
+          id: 'k56',
+          pack: 3,
+          title: '我没有',
+          grammar: '持ってないです',
+          zhTag: '回答：没有',
+          zh: '没有。',
+          en: "No, I don't.",
+          ja: 'いいえ、持ってないです。',
+          enChunks: [
+            { text: 'No', zh: '不' },
+            { text: "I don't", zh: '我没有' }
+          ],
+          jaChunks: [
+            { ruby: 'いいえ', text: 'いいえ', zh: '不，没有' },
+            { ruby: '<ruby>持<rt>も</rt></ruby>ってないです', text: '持ってないです', zh: '没带着' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '持ってない是「持っていない」的口语缩略，日常都这么说。',
+          enNote: "No, I don't. 是对 Do you have…? 的标准简短回答，别说成 No, I haven't。"
+        },
+        {
+          id: 'k57',
+          pack: 3,
+          title: '要袋子吗',
+          grammar: 'ご利用ですか',
+          zhTag: '结账必问：要袋子吗',
+          zh: '需要购物袋吗？',
+          en: 'Would you like a bag?',
+          ja: 'レジ袋はご利用ですか。',
+          enChunks: [
+            { text: 'Would you like', zh: '您想要…吗' },
+            { text: 'a bag', zh: '一个袋子' }
+          ],
+          jaChunks: [
+            { ruby: 'レジ<ruby>袋<rt>ぶくろ</rt></ruby>は', text: 'レジ袋は', zh: '购物袋' },
+            { ruby: 'ご<ruby>利用<rt>りよう</rt></ruby>ですか', text: 'ご利用ですか', zh: '您需要吗（敬语）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '日本塑料袋收费后，这句成了结账必问；レジ袋就是收银台的购物袋。',
+          enNote: 'Would you like…? 比 Do you want…? 礼貌一档，店员都这么问。'
+        },
+        {
+          id: 'k58',
+          pack: 3,
+          title: '要一个袋子',
+          grammar: '一枚 お願いします',
+          zhTag: '要一个，麻烦了',
+          zh: '要一个，麻烦了。',
+          en: 'Yes, one, please.',
+          ja: 'はい、一枚お願いします。',
+          enChunks: [
+            { text: 'Yes', zh: '好的' },
+            { text: 'one, please', zh: '一个，麻烦了' }
+          ],
+          jaChunks: [
+            { ruby: 'はい', text: 'はい', zh: '好的' },
+            { ruby: '<ruby>一枚<rt>いちまい</rt></ruby>', text: '一枚', zh: '一张／一个（薄平物）' },
+            { ruby: 'お<ruby>願<rt>ねが</rt></ruby>いします', text: 'お願いします', zh: '麻烦你了' }
+          ],
+          subRule: '一枚 → 二枚（两个）',
+          subSource: '一枚',
+          subTargets: ['二枚'],
+          tip: '袋子、纸这类薄平的东西用「枚」数：一枚、二枚，别用量词「個」。',
+          enNote: 'Yes, one, please. 名词省略的简短回答，英语口语里很常见。',
+          subExamples: ['はい、二枚お願いします。']
+        },
+        {
+          id: 'k59',
+          pack: 3,
+          title: '上菜了',
+          grammar: 'お待たせしました',
+          zhTag: '上菜时的固定语',
+          zh: '让您久等了，这是您点的定食。',
+          en: "Sorry for the wait. Here's the set meal you ordered.",
+          ja: 'お待たせしました。ご注文の定食です。',
+          enChunks: [
+            { text: 'Sorry for the wait', zh: '让您久等了' },
+            { text: "Here's the set meal", zh: '这是定食' },
+            { text: 'you ordered', zh: '您点的' }
+          ],
+          jaChunks: [
+            { ruby: 'お<ruby>待<rt>ま</rt></ruby>たせしました', text: 'お待たせしました', zh: '让您久等了' },
+            { ruby: 'ご<ruby>注文<rt>ちゅうもん</rt></ruby>の', text: 'ご注文の', zh: '您所点的' },
+            { ruby: '<ruby>定食<rt>ていしょく</rt></ruby>です', text: '定食です', zh: '是定食' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'お待たせしました是上菜、排队轮到你时店员必说的客气话，先背整句。',
+          enNote: 'Sorry for the wait. 是英语上菜、办事窗口的万能开场；set meal 就是定食。'
+        },
+        {
+          id: 'k60',
+          pack: 3,
+          title: '我开动了',
+          grammar: 'いただきます',
+          zhTag: '吃饭前必说',
+          zh: '我开动了。',
+          en: "Let's eat.",
+          ja: 'いただきます。',
+          enChunks: [
+            { text: "Let's eat", zh: '开动吧' }
+          ],
+          jaChunks: [
+            { ruby: 'いただきます', text: 'いただきます', zh: '我开动了（感恩地享用）' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '吃饭前双手合十说一句，是对食物和做饭人的感谢，吃完说「ごちそうさまでした」。',
+          enNote: "英语没有完全对应的饭前语，Let's eat. 最接近；直译是「我感恩地领受了」。"
+        },
+        {
+          id: 'k61',
+          pack: 3,
+          title: '买单',
+          grammar: 'お会計 お願いします',
+          zhTag: '结账：买单',
+          zh: '不好意思，买单。',
+          en: 'Excuse me, the check, please.',
+          ja: 'すみません、お会計お願いします。',
+          enChunks: [
+            { text: 'Excuse me', zh: '不好意思' },
+            { text: 'the check, please', zh: '请结账' }
+          ],
+          jaChunks: [
+            { ruby: 'すみません', text: 'すみません', zh: '不好意思' },
+            { ruby: 'お<ruby>会計<rt>かいけい</rt></ruby>', text: 'お会計', zh: '结账' },
+            { ruby: 'お<ruby>願<rt>ねが</rt></ruby>いします', text: 'お願いします', zh: '麻烦了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '招手加这句就能买单；日本很多店是拿着账单去收银台结账。',
+          enNote: '美国说 the check，英国说 the bill，都是账单的意思。'
+        },
+        {
+          id: 'k62',
+          pack: 3,
+          title: '一共1850',
+          grammar: '合わせて〜円です',
+          zhTag: '合计金额',
+          zh: '好的，一共1,850日元。',
+          en: "Sure. That'll be 1,850 yen in total.",
+          ja: 'はい。合わせて1,850円です。',
+          enChunks: [
+            { text: 'Sure', zh: '好的' },
+            { text: "That'll be 1,850 yen", zh: '一共1850日元' },
+            { text: 'in total', zh: '总计' }
+          ],
+          jaChunks: [
+            { ruby: 'はい', text: 'はい', zh: '好的' },
+            { ruby: '<ruby>合<rt>あ</rt></ruby>わせて', text: '合わせて', zh: '合计' },
+            { ruby: '1,850<ruby>円<rt>えん</rt></ruby>です', text: '1,850円です', zh: '是1850日元' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '合わせて是「总共」的意思，多人多份一起结账时店员都用这个词报总数。',
+          enNote: "That'll be… 是英语结账报总价的固定说法，in total＝总计。"
+        },
+        {
+          id: 'k63',
+          pack: 3,
+          title: '几号站台',
+          grammar: '何番線',
+          zhTag: '问站台',
+          zh: '几号站台？',
+          en: 'Which platform?',
+          ja: '何番線ですか。',
+          enChunks: [
+            { text: 'Which platform', zh: '哪个站台' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>何番線<rt>なんばんせん</rt></ruby>ですか', text: '何番線ですか', zh: '是几号站台' }
+          ],
+          subRule: '何番線 → 何時（几点）',
+          subSource: '何番線',
+          subTargets: ['何時'],
+          tip: '番線是站台的计数单位；问路时补上这一句，才不会上错站台。',
+          enNote: 'Which platform? 短短两个词就够，英语问路也是越短越自然。',
+          subExamples: ['電車は、何時ですか。']
+        },
+        {
+          id: 'k64',
+          pack: 3,
+          title: '各站停靠',
+          grammar: '各駅停車',
+          zhTag: '2号站台，各站停',
+          zh: '2号站台，各站都停的那趟。',
+          en: 'Platform 2, the local train.',
+          ja: '2番線の各駅停車です。',
+          enChunks: [
+            { text: 'Platform 2', zh: '2号站台' },
+            { text: 'the local train', zh: '各站停靠的慢车' }
+          ],
+          jaChunks: [
+            { ruby: '2<ruby>番線<rt>ばんせん</rt></ruby>の', text: '2番線の', zh: '2号站台的' },
+            { ruby: '<ruby>各駅停車<rt>かくえきていしゃ</rt></ruby>です', text: '各駅停車です', zh: '是各站停靠的车' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '各駅停車＝每站都停的慢车；别和快速、急行搞混，坐错可能过站。',
+          enNote: 'local train 就是各站停靠的慢车，相对的是 express（快车）。'
+        },
+        {
+          id: 'k65',
+          pack: 3,
+          title: '在中野下就行吗',
+          grammar: '〜ば いいですか',
+          zhTag: '确认做法对不对',
+          zh: '在中野下车就行吗？',
+          en: 'I just get off at Nakano, right?',
+          ja: '中野で降りればいいですか。',
+          enChunks: [
+            { text: 'I just get off', zh: '我下车就行' },
+            { text: 'at Nakano, right', zh: '在中野，对吧' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>中野<rt>なかの</rt></ruby>で', text: '中野で', zh: '在中野' },
+            { ruby: '<ruby>降<rt>お</rt></ruby>りれば', text: '降りれば', zh: '如果下车' },
+            { ruby: 'いいですか', text: 'いいですか', zh: '可以吗' }
+          ],
+          subRule: '降りれば → 乗れば（上车的话）',
+          subSource: '降りれば',
+          subTargets: ['乗れば'],
+          tip: '「〜ばいいですか」是确认「这样做行不行」的万能句，坐车、办事都能用。',
+          enNote: '句尾的 right? 是英语确认信息的口头禅，等于「对吧」。',
+          subExamples: ['この電車に乗ればいいですか。']
+        },
+        {
+          id: 'k66',
+          pack: 3,
+          title: '第五站',
+          grammar: '〜つ目',
+          zhTag: '对，第5站',
+          zh: '对，第5站。',
+          en: "Yes, it's the fifth stop.",
+          ja: 'はい、5つ目の駅ですよ。',
+          enChunks: [
+            { text: 'Yes', zh: '对' },
+            { text: "it's the fifth stop", zh: '是第五站' }
+          ],
+          jaChunks: [
+            { ruby: 'はい', text: 'はい', zh: '对' },
+            { ruby: '5つ<ruby>目<rt>め</rt></ruby>の', text: '5つ目の', zh: '第五个的' },
+            { ruby: '<ruby>駅<rt>えき</rt></ruby>ですよ', text: '駅ですよ', zh: '就是那站哦' }
+          ],
+          subRule: '5つ目 → 3つ目（第三个）',
+          subSource: '5つ目',
+          subTargets: ['3つ目'],
+          tip: '数第几个用「〜つ目」：1つ目、2つ目、3つ目；数站数时特别常用。',
+          enNote: 'fifth 是「第五」的序数词，stop 在这里指停靠站。',
+          subExamples: ['はい、3つ目の駅ですよ。']
+        },
+        {
+          id: 'k67',
+          pack: 3,
+          title: '有M码吗',
+          grammar: 'サイズは ありますか',
+          zhTag: '问尺码',
+          zh: '有M码吗？',
+          en: 'Do you have this in a medium?',
+          ja: 'Mサイズはありますか。',
+          enChunks: [
+            { text: 'Do you have this', zh: '这个有…吗' },
+            { text: 'in a medium', zh: '中码的' }
+          ],
+          jaChunks: [
+            { ruby: 'Mサイズは', text: 'Mサイズは', zh: 'M码' },
+            { ruby: 'ありますか', text: 'ありますか', zh: '有吗' }
+          ],
+          subRule: 'Mサイズ → Lサイズ（L码）',
+          subSource: 'Mサイズ',
+          subTargets: ['Lサイズ'],
+          tip: '买衣服先问尺码再试穿；日本尺码常用 S・M・L 直接说字母加サイズ。',
+          enNote: 'in a medium 是「中码的」固定搭配，in 加尺码表示「…码的」。',
+          subExamples: ['Lサイズはありますか。']
+        },
+        {
+          id: 'k68',
+          pack: 3,
+          title: '黑白两色',
+          grammar: '色は〜と〜があります',
+          zhTag: '有黑白两色',
+          zh: '有。颜色有黑色和白色。',
+          en: 'Yes. It comes in black and white.',
+          ja: 'はい。色は黒と白があります。',
+          enChunks: [
+            { text: 'Yes', zh: '有' },
+            { text: 'It comes in', zh: '它有…款式' },
+            { text: 'black and white', zh: '黑色和白色' }
+          ],
+          jaChunks: [
+            { ruby: 'はい', text: 'はい', zh: '有' },
+            { ruby: '<ruby>色<rt>いろ</rt></ruby>は', text: '色は', zh: '颜色' },
+            { ruby: '<ruby>黒<rt>くろ</rt></ruby>と<ruby>白<rt>しろ</rt></ruby>が', text: '黒と白が', zh: '黑色和白色' },
+            { ruby: 'あります', text: 'あります', zh: '有' }
+          ],
+          subRule: '黒と白 → 青と赤（蓝和红）',
+          subSource: '黒と白',
+          subTargets: ['青と赤'],
+          tip: '颜色列举用「AとB」；先听清有没有你的尺码，再问颜色。',
+          enNote: 'It comes in… 是英语介绍商品颜色、款式的固定说法。',
+          subExamples: ['色は青と赤があります。']
+        },
+        {
+          id: 'k69',
+          pack: 3,
+          title: '有点小',
+          grammar: 'ちょっと 小さい',
+          zhTag: '试穿后：有点小',
+          zh: '有点小，有L码吗？',
+          en: "It's a bit small. Do you have a large?",
+          ja: 'ちょっと小さいです。Lサイズはありますか。',
+          enChunks: [
+            { text: "It's a bit small", zh: '有点小' },
+            { text: 'Do you have a large', zh: '有大码的吗' }
+          ],
+          jaChunks: [
+            { ruby: 'ちょっと', text: 'ちょっと', zh: '有点' },
+            { ruby: '<ruby>小<rt>ちい</rt></ruby>さいです', text: '小さいです', zh: '小' },
+            { ruby: 'Lサイズはありますか', text: 'Lサイズはありますか', zh: '有L码吗' }
+          ],
+          subRule: '小さい → 大きい（大）',
+          subSource: '小さい',
+          subTargets: ['大きい'],
+          tip: 'ちょっと在这里是「有点」，把不满意说得柔和，是日本人试穿后的常用说法。',
+          enNote: 'a bit small＝有点小，a bit 把语气放软，和日语ちょっと一个用法。',
+          subExamples: ['ちょっと大きいです。Mサイズはありますか。']
+        },
+        {
+          id: 'k70',
+          pack: 3,
+          title: '请试这件',
+          grammar: 'こちらを どうぞ',
+          zhTag: '有，请试这件',
+          zh: '有，请试这件。',
+          en: 'Yes, here you go.',
+          ja: 'はい、こちらをどうぞ。',
+          enChunks: [
+            { text: 'Yes', zh: '有' },
+            { text: 'here you go', zh: '给您' }
+          ],
+          jaChunks: [
+            { ruby: 'はい', text: 'はい', zh: '有' },
+            { ruby: 'こちらを', text: 'こちらを', zh: '这件（礼貌说法）' },
+            { ruby: 'どうぞ', text: 'どうぞ', zh: '请' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'こちら是「这个」的礼貌说法，店员递东西时配どうぞ一起说。',
+          enNote: 'Here you go. 是英语递东西时的固定语，等于「给您」。'
+        },
+        {
+          id: 'k71',
+          pack: 3,
+          title: '想吃什么',
+          grammar: '何が 食べたい',
+          zhTag: '想吃什么',
+          zh: '想吃什么？',
+          en: 'What do you feel like eating?',
+          ja: '何が食べたい？',
+          enChunks: [
+            { text: 'What do you feel like eating', zh: '你想吃什么' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>何<rt>なに</rt></ruby>が', text: '何が', zh: '什么' },
+            { ruby: '<ruby>食<rt>た</rt></ruby>べたい', text: '食べたい', zh: '想吃' }
+          ],
+          subRule: '食べたい → 飲みたい（想喝）',
+          subSource: '食べたい',
+          subTargets: ['飲みたい'],
+          tip: '约饭时先问这一句；〜たい是「想做…」，问对方愿望时尾巴常省略です。',
+          enNote: 'feel like eating＝有心情吃、想吃，比 want 更口语。',
+          subExamples: ['何が飲みたい？']
+        },
+        {
+          id: 'k72',
+          pack: 3,
+          title: '想吃烤肉',
+          grammar: '〜が 食べたいな',
+          zhTag: '我想吃烤肉',
+          zh: '想吃烤肉。',
+          en: 'I feel like having yakiniku.',
+          ja: '焼き肉が食べたいな。',
+          enChunks: [
+            { text: 'I feel like having', zh: '我想吃' },
+            { text: 'yakiniku', zh: '日式烤肉' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>焼<rt>や</rt></ruby>き<ruby>肉<rt>にく</rt></ruby>が', text: '焼き肉が', zh: '烤肉' },
+            { ruby: '<ruby>食<rt>た</rt></ruby>べたいな', text: '食べたいな', zh: '好想吃啊' }
+          ],
+          subRule: '焼き肉 → 寿司（寿司）',
+          subSource: '焼き肉',
+          subTargets: ['寿司'],
+          tip: '句尾的「な」是自言自语式的感叹，把愿望说得随意自然。',
+          enNote: 'have 在这里是「吃」的意思，I feel like having…＝我想吃…。',
+          subExamples: ['寿司が食べたいな。']
+        },
+        {
+          id: 'k73',
+          pack: 3,
+          title: '那家烤肉店怎么样',
+          grammar: '〜は どう？',
+          zhTag: '提议：那家店怎么样',
+          zh: '那车站前那家烤肉店怎么样？',
+          en: 'How about the yakiniku place in front of the station?',
+          ja: 'じゃあ、駅前の焼き肉屋はどう？',
+          enChunks: [
+            { text: 'How about', zh: '…怎么样' },
+            { text: 'the yakiniku place', zh: '那家烤肉店' },
+            { text: 'in front of the station', zh: '在车站前' }
+          ],
+          jaChunks: [
+            { ruby: 'じゃあ', text: 'じゃあ', zh: '那' },
+            { ruby: '<ruby>駅前<rt>えきまえ</rt></ruby>の', text: '駅前の', zh: '车站前的' },
+            { ruby: '<ruby>焼<rt>や</rt></ruby>き<ruby>肉屋<rt>にくや</rt></ruby>は', text: '焼き肉屋は', zh: '烤肉店' },
+            { ruby: 'どう', text: 'どう', zh: '怎么样' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「〜はどう？」是提议的万能句，把店名、时间、方案往里一套就行。',
+          enNote: 'How about…? 是英语提议的头号句式，后面接名词或动名词。'
+        },
+        {
+          id: 'k74',
+          pack: 3,
+          title: '定了当天联系',
+          grammar: '決まり / 連絡する',
+          zhTag: '定了，当天联系',
+          zh: '那就定了。当天我再联系你。',
+          en: "Deal. I'll text you that day.",
+          ja: '決まりだね。当日、また連絡するね。',
+          enChunks: [
+            { text: 'Deal', zh: '就这么定了' },
+            { text: "I'll text you", zh: '我会发消息给你' },
+            { text: 'that day', zh: '当天' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>決<rt>き</rt></ruby>まりだね', text: '決まりだね', zh: '就这么定了' },
+            { ruby: '<ruby>当日<rt>とうじつ</rt></ruby>', text: '当日', zh: '当天' },
+            { ruby: 'また<ruby>連絡<rt>れんらく</rt></ruby>するね', text: 'また連絡するね', zh: '再联系你' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '決まり是「定下来了」；当日就是约好的那一天，别和今日搞混。',
+          enNote: 'Deal. 一个词就是「成交、定了」；text 在这里是动词「发短信」。'
+        },
+        {
+          id: 'k75',
+          pack: 3,
+          title: '要打工',
+          grammar: 'バイトが 入ってて',
+          zhTag: '理由：要打工',
+          zh: '要打工。',
+          en: 'I have a shift at my part-time job.',
+          ja: 'バイトが入ってて。',
+          enChunks: [
+            { text: 'I have a shift', zh: '我有个班' },
+            { text: 'at my part-time job', zh: '在我的兼职' }
+          ],
+          jaChunks: [
+            { ruby: 'バイトが', text: 'バイトが', zh: '兼职的班' },
+            { ruby: '<ruby>入<rt>はい</rt></ruby>ってて', text: '入ってて', zh: '已经排上了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「バイトが入る」是排上了班的意思；句子没说完（〜て）是日本人留余地的拒绝方式。',
+          enNote: 'shift 就是「班次」；have a shift＝要上一个班。'
+        },
+        {
+          id: 'k76',
+          pack: 3,
+          title: '下周六怎么样',
+          grammar: '来週の〜は どう？',
+          zhTag: '改期提议',
+          zh: '那下周六怎么样？',
+          en: 'How about next Saturday, then?',
+          ja: 'じゃあ、来週の土曜日はどう？',
+          enChunks: [
+            { text: 'How about', zh: '…怎么样' },
+            { text: 'next Saturday', zh: '下周六' },
+            { text: 'then', zh: '那（就）' }
+          ],
+          jaChunks: [
+            { ruby: 'じゃあ', text: 'じゃあ', zh: '那' },
+            { ruby: '<ruby>来週<rt>らいしゅう</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>は', text: '来週の土曜日は', zh: '下周六' },
+            { ruby: 'どう', text: 'どう', zh: '怎么样' }
+          ],
+          subRule: '土曜日 → 日曜日（周日）',
+          subSource: '土曜日',
+          subTargets: ['日曜日'],
+          tip: '被拒后别只说「残念」，给出新时间，对话才往前走——这就是改期的固定动作。',
+          enNote: 'next Saturday 指下周六；then 放在句尾表示「那就…吧」。',
+          subExamples: ['じゃあ、来週の日曜日はどう？']
+        },
+        {
+          id: 'k77',
+          pack: 3,
+          title: '下周可以',
+          grammar: '〜なら 大丈夫',
+          zhTag: '下周就行',
+          zh: '下周可以。',
+          en: 'Next week works for me.',
+          ja: '来週なら大丈夫だよ。',
+          enChunks: [
+            { text: 'Next week', zh: '下周' },
+            { text: 'works for me', zh: '对我来说可以' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>来週<rt>らいしゅう</rt></ruby>なら', text: '来週なら', zh: '如果是下周' },
+            { ruby: '<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>だよ', text: '大丈夫だよ', zh: '没问题哦' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「〜なら」是「如果…的话」，把条件一换，答应得又快又明确。',
+          enNote: 'works for me 是英语答应时间的口头禅，直译「对我行得通」。'
+        },
+        {
+          id: 'k78',
+          pack: 3,
+          title: '那就下周定了',
+          grammar: '〜に しよう',
+          zhTag: '那就定下周',
+          zh: '那就下周，定了哦。',
+          en: "Let's do next week, then. It's a plan.",
+          ja: 'じゃあ、来週にしよう。決まりね。',
+          enChunks: [
+            { text: "Let's do next week, then", zh: '那就下周吧' },
+            { text: "It's a plan", zh: '就这么定了' }
+          ],
+          jaChunks: [
+            { ruby: 'じゃあ', text: 'じゃあ', zh: '那' },
+            { ruby: '<ruby>来週<rt>らいしゅう</rt></ruby>にしよう', text: '来週にしよう', zh: '定在下周吧' },
+            { ruby: '<ruby>決<rt>き</rt></ruby>まりね', text: '決まりね', zh: '定了哦' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「〜にしよう」是把决定落锤的说法，时间和方案都能往上套。',
+          enNote: "It's a plan. 是英语敲定约定的说法，和 Deal. 一样干脆。"
+        },
+        {
+          id: 'k79',
+          pack: 3,
+          title: '说定了很期待',
+          grammar: '約束 / 楽しみにしてる',
+          zhTag: '说定了，期待',
+          zh: '嗯，说定了，期待。',
+          en: "Okay, it's a promise. Looking forward to it.",
+          ja: 'うん、約束。楽しみにしてる。',
+          enChunks: [
+            { text: "Okay, it's a promise", zh: '说定了' },
+            { text: 'Looking forward to it', zh: '我很期待' }
+          ],
+          jaChunks: [
+            { ruby: 'うん', text: 'うん', zh: '嗯' },
+            { ruby: '<ruby>約束<rt>やくそく</rt></ruby>', text: '約束', zh: '约定' },
+            { ruby: '<ruby>楽<rt>たの</rt></ruby>しみにしてる', text: '楽しみにしてる', zh: '很期待' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '楽しみにしてる是约好之后最暖的收尾，口语里する常缩成してる。',
+          enNote: 'Looking forward to it 是英语表达期待的固定说法，口语里常省略主语。'
+        },
+        {
+          id: 'k80',
+          pack: 3,
+          title: '好久不见',
+          grammar: '久しぶり / 元気だった？',
+          zhTag: '开场：好久不见',
+          zh: '好久不见，过得好吗？',
+          en: 'Long time no see. How have you been?',
+          ja: '久しぶり。元気だった？',
+          enChunks: [
+            { text: 'Long time no see', zh: '好久不见' },
+            { text: 'How have you been', zh: '你过得怎么样' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>久<rt>ひさ</rt></ruby>しぶり', text: '久しぶり', zh: '好久不见' },
+            { ruby: '<ruby>元気<rt>げんき</rt></ruby>だった', text: '元気だった', zh: '（这段时间）还好吗' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '元気だった用过去式，是问「这段时间过得好吗」；只问现在用元気？。',
+          enNote: 'Long time no see 是英语「好久不见」的固定说法；How have you been? 问的是这段时间的近况。'
+        },
+        {
+          id: 'k81',
+          pack: 3,
+          title: '凑合过着',
+          grammar: '何とか やってる',
+          zhTag: '回答：凑合过着',
+          zh: '嗯，凑合过着呢。',
+          en: "Yeah, I'm getting by.",
+          ja: 'うん、何とかやってるよ。',
+          enChunks: [
+            { text: 'Yeah', zh: '嗯' },
+            { text: "I'm getting by", zh: '我凑合过着' }
+          ],
+          jaChunks: [
+            { ruby: 'うん', text: 'うん', zh: '嗯' },
+            { ruby: '<ruby>何<rt>なん</rt></ruby>とか', text: '何とか', zh: '勉强、总算' },
+            { ruby: 'やってるよ', text: 'やってるよ', zh: '在过着呢' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '何とか是「想办法、勉强」的万能词，答近况时比「元気です」真实得多。',
+          enNote: 'get by 是英语「勉强过得去」的短语，语气和何とかやってる几乎一样。'
+        },
+        {
+          id: 'k82',
+          pack: 3,
+          title: '别忘带伞',
+          grammar: '〜なら 忘れないで',
+          zhTag: '提醒：别忘带伞',
+          zh: '明天出门的话别忘带伞哦。',
+          en: "If you go out tomorrow, don't forget your umbrella.",
+          ja: '明日、出かけるなら傘忘れないでね。',
+          enChunks: [
+            { text: 'If you go out tomorrow', zh: '如果明天出门' },
+            { text: "don't forget your umbrella", zh: '别忘带伞' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>明日<rt>あした</rt></ruby>', text: '明日', zh: '明天' },
+            { ruby: '<ruby>出<rt>で</rt></ruby>かけるなら', text: '出かけるなら', zh: '如果出门' },
+            { ruby: '<ruby>傘<rt>かさ</rt></ruby>', text: '傘', zh: '伞' },
+            { ruby: '<ruby>忘<rt>わす</rt></ruby>れないでね', text: '忘れないでね', zh: '别忘了哦' }
+          ],
+          subRule: '傘 → 財布（钱包）',
+          subSource: '傘',
+          subTargets: ['財布'],
+          tip: '「〜ないでね」是温和的提醒；对方替你操心天气时，这句最自然。',
+          enNote: "don't forget… 是英语提醒人的固定句式；umbrella 前记得加 your。",
+          subExamples: ['出かけるなら、財布忘れないでね。']
+        },
+        {
+          id: 'k83',
+          pack: 3,
+          title: '你喝什么',
+          grammar: '何 飲む？ / 〜に しよう',
+          zhTag: '点单：你喝什么',
+          zh: '你喝什么？我喝咖啡。',
+          en: "What are you having? I'll go with coffee.",
+          ja: '何飲む？私はコーヒーにしよう。',
+          enChunks: [
+            { text: 'What are you having', zh: '你喝（吃）什么' },
+            { text: "I'll go with coffee", zh: '我选咖啡' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>何<rt>なに</rt></ruby>', text: '何', zh: '什么' },
+            { ruby: '<ruby>飲<rt>の</rt></ruby>む', text: '飲む', zh: '喝' },
+            { ruby: '<ruby>私<rt>わたし</rt></ruby>はコーヒーにしよう', text: '私はコーヒーにしよう', zh: '我选咖啡吧' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '「〜にしよう」是当场做决定的说法，点单、选座、挑礼物都用得上。',
+          enNote: '点单时问 What are you having? 比 What do you drink? 自然；go with＝就选它了。'
+        },
+        {
+          id: 'k84',
+          pack: 3,
+          title: '我喝红茶',
+          grammar: '〜で（答点单）',
+          zhTag: '回答：我喝红茶',
+          zh: '我喝红茶。',
+          en: "I'll have tea.",
+          ja: '私は紅茶で。',
+          enChunks: [
+            { text: "I'll have tea", zh: '我喝红茶' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>私<rt>わたし</rt></ruby>は', text: '私は', zh: '我' },
+            { ruby: '<ruby>紅茶<rt>こうちゃ</rt></ruby>で', text: '紅茶で', zh: '（就）红茶' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '点单回答可以只说「〜で」就完事，省略了「お願いします」，朋友之间最常用。',
+          enNote: "I'll have… 是英语点单的头号句式，比 I want… 礼貌自然。"
+        },
+        {
+          id: 'k85',
+          pack: 3,
+          title: '差不多回去吧',
+          grammar: 'そろそろ 〜うか',
+          zhTag: '收尾：差不多回去吧',
+          zh: '差不多回去吧？',
+          en: 'Shall we head home soon?',
+          ja: 'そろそろ帰ろうか。',
+          enChunks: [
+            { text: 'Shall we head home', zh: '我们回家吧' },
+            { text: 'soon', zh: '差不多（时候）' }
+          ],
+          jaChunks: [
+            { ruby: 'そろそろ', text: 'そろそろ', zh: '差不多（到时候了）' },
+            { ruby: '<ruby>帰<rt>かえ</rt></ruby>ろうか', text: '帰ろうか', zh: '回去吧' }
+          ],
+          subRule: '帰ろう → 行こう（走吧）',
+          subSource: '帰ろう',
+          subTargets: ['行こう'],
+          tip: 'そろそろ是「差不多到时候了」的信号词，配上〜うか就是自然的收尾提议。',
+          enNote: 'head home 就是「往家走」；Shall we…? 是温和的提议句式。',
+          subExamples: ['そろそろ行こうか。']
+        },
+        {
+          id: 'k86',
+          pack: 3,
+          title: '今天很开心',
+          grammar: '楽しかった',
+          zhTag: '散场道谢',
+          zh: '嗯，今天很开心，谢谢你。',
+          en: 'Yeah. I had a great time today. Thanks.',
+          ja: 'うん。今日は楽しかった。ありがとう。',
+          enChunks: [
+            { text: 'Yeah', zh: '嗯' },
+            { text: 'I had a great time', zh: '我今天很开心' },
+            { text: 'today. Thanks', zh: '今天。谢谢' }
+          ],
+          jaChunks: [
+            { ruby: 'うん', text: 'うん', zh: '嗯' },
+            { ruby: '<ruby>今日<rt>きょう</rt></ruby>は', text: '今日は', zh: '今天' },
+            { ruby: '<ruby>楽<rt>たの</rt></ruby>しかった', text: '楽しかった', zh: '很开心' },
+            { ruby: 'ありがとう', text: 'ありがとう', zh: '谢谢' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '楽しかった是楽しい的过去式；散场时说一句，今天的相聚才算圆满收尾。',
+          enNote: 'I had a great time. 是英语聚会散场时的标准道谢，等于「今天很开心」。'
+        },
+        {
+          id: 'k87',
+          pack: 3,
+          title: '你现在在哪',
+          grammar: '今、どこ？',
+          zhTag: '问位置',
+          zh: '你现在在哪儿？',
+          en: 'Where are you now?',
+          ja: '今、どこ？',
+          enChunks: [
+            { text: 'Where are you now', zh: '你现在在哪儿' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>今<rt>いま</rt></ruby>', text: '今', zh: '现在' },
+            { ruby: 'どこ', text: 'どこ', zh: '哪儿' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '电话里问位置就这三个词；语气放平是关心，拉长音就成了催促。',
+          enNote: '等人时打电话，第一句永远是 Where are you? 加 now 更急切一点。'
+        },
+        {
+          id: 'k88',
+          pack: 3,
+          title: '十分钟到',
+          grammar: '〜ぐらいで 着く',
+          zhTag: '报时间：十分钟到',
+          zh: '大概还有10分钟到。',
+          en: "I think I'll be there in about ten minutes.",
+          ja: 'あと10分ぐらいで着くと思う。',
+          enChunks: [
+            { text: "I think I'll be there", zh: '我想我会到' },
+            { text: 'in about ten minutes', zh: '大概十分钟后' }
+          ],
+          jaChunks: [
+            { ruby: 'あと10<ruby>分<rt>ふん</rt></ruby>ぐらいで', text: 'あと10分ぐらいで', zh: '再过10分钟左右' },
+            { ruby: '<ruby>着<rt>つ</rt></ruby>く', text: '着く', zh: '到达' },
+            { ruby: 'と<ruby>思<rt>おも</rt></ruby>う', text: 'と思う', zh: '我觉得' }
+          ],
+          subRule: '10分 → 5分（5分钟）',
+          subSource: '10分',
+          subTargets: ['5分'],
+          tip: '「あと〜ぐらいで着く」是迟到报位置的标准句，思う把语气放软，不把话说死。',
+          enNote: 'in ten minutes 是「十分钟之后」；别和 for ten minutes（持续十分钟）搞混。',
+          subExamples: ['あと5分ぐらいで着くと思う。']
+        },
+        {
+          id: 'k89',
+          pack: 3,
+          title: '跑过来的吗',
+          grammar: '走って 来たの？',
+          zhTag: '跑过来的吗',
+          zh: '跑过来的？',
+          en: 'Did you run here?',
+          ja: '走って来たの？',
+          enChunks: [
+            { text: 'Did you run here', zh: '你跑过来的吗' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>走<rt>はし</rt></ruby>って', text: '走って', zh: '跑着' },
+            { ruby: '<ruby>来<rt>き</rt></ruby>たの', text: '来たの', zh: '来了吗' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '走る是「跑」，汉字写「走」但读音はしる；中国人最容易看错的一个词。',
+          enNote: 'Did you…? 是过去式疑问句，问刚刚发生的事正好用它。'
+        },
+        {
+          id: 'k90',
+          pack: 3,
+          title: '小跑了一段',
+          grammar: 'ちょっと 走った',
+          zhTag: '嗯，小跑了一段',
+          zh: '嗯，小跑了一段。',
+          en: 'Yeah, I ran a little.',
+          ja: 'うん、ちょっと走った。',
+          enChunks: [
+            { text: 'Yeah', zh: '嗯' },
+            { text: 'I ran a little', zh: '我小跑了一段' }
+          ],
+          jaChunks: [
+            { ruby: 'うん', text: 'うん', zh: '嗯' },
+            { ruby: 'ちょっと', text: 'ちょっと', zh: '一点点' },
+            { ruby: '<ruby>走<rt>はし</rt></ruby>った', text: '走った', zh: '跑了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '走った是走る的过去式，促音っ别漏；和歩いた（走了）正好是一对。',
+          enNote: 'a little 在这里是「一点点」，修饰跑的量，语气轻松。'
+        },
+        {
+          id: 'k91',
+          pack: 3,
+          title: '用我的手机打',
+          grammar: '〜から かけてみよう',
+          zhTag: '办法：打个电话试试',
+          zh: '用我的手机打一下试试。',
+          en: "Let's call it from my phone.",
+          ja: '私のスマホからかけてみよう。',
+          enChunks: [
+            { text: "Let's call it", zh: '我们打给它' },
+            { text: 'from my phone', zh: '用我的手机' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>私<rt>わたし</rt></ruby>のスマホから', text: '私のスマホから', zh: '用我的手机' },
+            { ruby: 'かけてみよう', text: 'かけてみよう', zh: '打一下试试吧' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '电话をかける是「打电话」；〜てみよう是「试着做做看」，找东西时最实用。',
+          enNote: 'call it 里的 it 指那部手机；from my phone 表示「用我的手机打」。'
+        },
+        {
+          id: 'k92',
+          pack: 3,
+          title: '在包底找到了',
+          grammar: '鳴ってる / 奥に あった',
+          zhTag: '找到了：在包底',
+          zh: '啊，在响！在包的最里面。',
+          en: "Oh, it's ringing! It was at the bottom of my bag.",
+          ja: 'あ、鳴ってる！カバンの奥にあった。',
+          enChunks: [
+            { text: "Oh, it's ringing", zh: '啊，在响' },
+            { text: 'It was at the bottom of my bag', zh: '它在我的包底' }
+          ],
+          jaChunks: [
+            { ruby: 'あ', text: 'あ', zh: '啊' },
+            { ruby: '<ruby>鳴<rt>な</rt></ruby>ってる', text: '鳴ってる', zh: '在响' },
+            { ruby: 'カバンの<ruby>奥<rt>おく</rt></ruby>にあった', text: 'カバンの奥にあった', zh: '在包的最里面' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '奥是「最里面、深处」；探手摸包底找到东西时，就用这个词。',
+          enNote: 'ring 在这里是「（电话）响」；at the bottom of…＝在…的最底部。'
+        },
+        {
+          id: 'k93',
+          pack: 3,
+          title: '找到了太好了',
+          grammar: 'よかったね、〜て',
+          zhTag: '太好了，找到了',
+          zh: '太好了，找到了。',
+          en: 'Good, glad you found it.',
+          ja: 'よかったね、見つかって。',
+          enChunks: [
+            { text: 'Good', zh: '太好了' },
+            { text: 'glad you found it', zh: '很高兴你找到了' }
+          ],
+          jaChunks: [
+            { ruby: 'よかったね', text: 'よかったね', zh: '太好了' },
+            { ruby: '<ruby>見<rt>み</rt></ruby>つかって', text: '見つかって', zh: '被找到了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '見つかる是「被找到」，东西自己出现用它；人主动找用見つける，别混。',
+          enNote: "glad you found it 前面省略了 I'm，口语里很常见。"
+        },
+        {
+          id: 'k94',
+          pack: 3,
+          title: '让你担心了',
+          grammar: '心配かけて ごめん',
+          zhTag: '道歉：让你担心了',
+          zh: '让你担心了，对不起。',
+          en: 'Sorry for worrying you.',
+          ja: '心配かけてごめん。',
+          enChunks: [
+            { text: 'Sorry for worrying you', zh: '对不起让你担心了' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>心配<rt>しんぱい</rt></ruby>かけて', text: '心配かけて', zh: '让你担心了' },
+            { ruby: 'ごめん', text: 'ごめん', zh: '对不起' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '心配をかける是「让别人替你担心」的固定搭配，闯祸后道歉常带这一句。',
+          enNote: 'Sorry for…ing 是英语「对不起，害你…了」的固定句式。'
+        },
+        {
+          id: 'k95',
+          pack: 3,
+          title: '我拍了',
+          grammar: '撮りますよ',
+          zhTag: '好，我拍了',
+          zh: '好，我拍了。',
+          en: 'Okay, here we go.',
+          ja: 'はい、撮りますよ。',
+          enChunks: [
+            { text: 'Okay', zh: '好的' },
+            { text: 'here we go', zh: '拍了' }
+          ],
+          jaChunks: [
+            { ruby: 'はい', text: 'はい', zh: '好' },
+            { ruby: '<ruby>撮<rt>と</rt></ruby>りますよ', text: '撮りますよ', zh: '我拍了哦' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '撮りますよ是按下快门前的提醒，让对方摆好表情；日语拍照不喊「チーズ」也完全可以。',
+          enNote: 'Here we go. 是英语按下快门、开始做某事时的口头语。'
+        },
+        {
+          id: 'k96',
+          pack: 3,
+          title: '拍得真好',
+          grammar: '上手ですね',
+          zhTag: '夸奖：拍得好',
+          zh: '你拍得真好。',
+          en: "You're good at this.",
+          ja: '上手ですね。',
+          enChunks: [
+            { text: "You're good at this", zh: '你很擅长这个' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>上手<rt>じょうず</rt></ruby>ですね', text: '上手ですね', zh: '你拍得真好' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '上手（じょうず）夸的是技术和手艺；注意别读成うわて，那是另一个词。',
+          enNote: 'be good at… 是英语夸人擅长的固定说法，at 后面接事情。'
+        },
+        {
+          id: 'k97',
+          pack: 3,
+          title: '离这儿远吗',
+          grammar: 'ここから 遠いですか',
+          zhTag: '问距离',
+          zh: '离这儿远吗？',
+          en: 'Is it far from here?',
+          ja: 'ここから遠いですか。',
+          enChunks: [
+            { text: 'Is it far', zh: '它远吗' },
+            { text: 'from here', zh: '离这儿' }
+          ],
+          jaChunks: [
+            { ruby: 'ここから', text: 'ここから', zh: '从这里' },
+            { ruby: '<ruby>遠<rt>とお</rt></ruby>いですか', text: '遠いですか', zh: '远吗' }
+          ],
+          subRule: '遠い → 近い（近）',
+          subSource: '遠い',
+          subTargets: ['近い'],
+          tip: '问完方向再补一句远不远，才知道是走过去还是坐车。',
+          enNote: 'far from here＝离这儿远；问距离时英语也喜欢这种短句。',
+          subExamples: ['ここから近いですか。']
+        },
+        {
+          id: 'k98',
+          pack: 3,
+          title: '走路五分钟',
+          grammar: '歩いて〜分ぐらい',
+          zhTag: '走路五分钟',
+          zh: '走路5分钟左右。',
+          en: 'About five minutes on foot.',
+          ja: '歩いて5分ぐらいです。',
+          enChunks: [
+            { text: 'About five minutes', zh: '五分钟左右' },
+            { text: 'on foot', zh: '步行' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>歩<rt>ある</rt></ruby>いて', text: '歩いて', zh: '步行' },
+            { ruby: '5<ruby>分<rt>ふん</rt></ruby>ぐらいです', text: '5分ぐらいです', zh: '5分钟左右' }
+          ],
+          subRule: '5分 → 10分（10分钟）',
+          subSource: '5分',
+          subTargets: ['10分'],
+          tip: '日本人报距离爱用步行时间：「歩いて〜分」比说多少米自然得多。',
+          enNote: 'on foot 是英语「步行」的固定说法，不能说 by foot。',
+          subExamples: ['歩いて10分ぐらいです。']
+        },
+        {
+          id: 'k99',
+          pack: 3,
+          title: '浑身没劲',
+          grammar: '熱は ないけど / だるい',
+          zhTag: '症状：浑身没劲',
+          zh: '不发烧，就是浑身没劲。',
+          en: "I don't have a fever, but my body feels heavy.",
+          ja: '熱はないけど、体がだるい。',
+          enChunks: [
+            { text: "I don't have a fever", zh: '我不发烧' },
+            { text: 'but my body feels heavy', zh: '但身体很沉' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>熱<rt>ねつ</rt></ruby>はないけど', text: '熱はないけど', zh: '不发烧，不过' },
+            { ruby: '<ruby>体<rt>からだ</rt></ruby>がだるい', text: '体がだるい', zh: '浑身没劲' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'だるい是浑身沉、提不起劲的感觉，感冒前兆和累过头时都用它。',
+          enNote: 'have a fever 是「发烧」；body feels heavy 把「だるい」说得很形象。'
+        },
+        {
+          id: 'k100',
+          pack: 3,
+          title: '给你熬粥',
+          grammar: '〜を 作ろうか',
+          zhTag: '照顾：熬粥',
+          zh: '那我给你熬点粥吧？',
+          en: 'Shall I make you some rice porridge?',
+          ja: 'じゃあ、お粥作ろうか。',
+          enChunks: [
+            { text: 'Shall I make you', zh: '我给你做…好吗' },
+            { text: 'some rice porridge', zh: '一点粥' }
+          ],
+          jaChunks: [
+            { ruby: 'じゃあ', text: 'じゃあ', zh: '那' },
+            { ruby: 'お<ruby>粥<rt>かゆ</rt></ruby>', text: 'お粥', zh: '粥' },
+            { ruby: '<ruby>作<rt>つく</rt></ruby>ろうか', text: '作ろうか', zh: '我来做吧' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'お粥是日本人生病时的头号 comfort food；〜うか是「我来做…吧」的体贴提议。',
+          enNote: 'rice porridge 就是粥；Shall I…? 是主动提出帮忙的温和句式。'
+        },
+        {
+          id: 'k101',
+          pack: 3,
+          title: '帮大忙了',
+          grammar: '助かる',
+          zhTag: '谢谢，帮大忙了',
+          zh: '谢谢，帮大忙了。',
+          en: 'Thanks, that helps a lot.',
+          ja: 'ありがとう。助かる。',
+          enChunks: [
+            { text: 'Thanks', zh: '谢谢' },
+            { text: 'that helps a lot', zh: '那帮大忙了' }
+          ],
+          jaChunks: [
+            { ruby: 'ありがとう', text: 'ありがとう', zh: '谢谢' },
+            { ruby: '<ruby>助<rt>たす</rt></ruby>かる', text: '助かる', zh: '帮大忙了' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '助かる直译是「得救了」，受人帮忙时说它，比光说谢谢多一层真心。',
+          enNote: 'That helps a lot. 是英语受人照顾时的暖心回答，比 Thank you 更具体。'
+        },
+        {
+          id: 'k102',
+          pack: 3,
+          title: '好好喝水',
+          grammar: '水分も 取ってね',
+          zhTag: '叮嘱：好好喝水',
+          zh: '也要好好喝水哦。',
+          en: 'Make sure you drink enough water, too.',
+          ja: '水分もちゃんと取ってね。',
+          enChunks: [
+            { text: 'Make sure you drink', zh: '一定要喝' },
+            { text: 'enough water, too', zh: '足够的水，也' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>水分<rt>すいぶん</rt></ruby>も', text: '水分も', zh: '水分也要' },
+            { ruby: 'ちゃんと', text: 'ちゃんと', zh: '好好地' },
+            { ruby: '<ruby>取<rt>と</rt></ruby>ってね', text: '取ってね', zh: '补充哦' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '水分を取る是「补充水分」的固定说法；ちゃんと是叮嘱时的小词，别漏。',
+          enNote: 'Make sure you… 是英语叮嘱人的固定开头，语气关心不强势。'
+        },
+        {
+          id: 'k103',
+          pack: 3,
+          title: '今天早点睡',
+          grammar: '今日は 早く 寝る',
+          zhTag: '今天早点睡',
+          zh: '嗯，今天早点睡。',
+          en: "Yeah, I'll go to bed early today.",
+          ja: 'うん、今日は早く寝る。',
+          enChunks: [
+            { text: 'Yeah', zh: '嗯' },
+            { text: "I'll go to bed early", zh: '我会早点睡' },
+            { text: 'today', zh: '今天' }
+          ],
+          jaChunks: [
+            { ruby: 'うん', text: 'うん', zh: '嗯' },
+            { ruby: '<ruby>今日<rt>きょう</rt></ruby>は', text: '今日は', zh: '今天' },
+            { ruby: '<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>る', text: '早く寝る', zh: '早点睡' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '早く寝る的早く是副词「早早地」；和速く（速度快）写法一样、意思不同，看语境。',
+          enNote: 'go to bed 是「上床睡觉」；early 是「早早地」，别用 fast。'
+        },
         // ---- Pack 4: Video Dialogue 土曜日の買い物 (v1–v8) ----
         {
           id: 'v1',
@@ -8639,11 +9831,16 @@
             { id: 's1', speaker: 'me' },
             { id: 'k2', speaker: 'other' },
             { id: 'k3', speaker: 'me' },
+            { id: 'k54', speaker: 'other' },
             { id: 'k4', speaker: 'other' },
             { id: 'k5', speaker: 'me' },
             { id: 'k6', speaker: 'other' },
+            { id: 'k55', speaker: 'other' },
+            { id: 'k56', speaker: 'me' },
             { id: 's5', speaker: 'me' },
-            { id: 'k7', speaker: 'other' }
+            { id: 'k7', speaker: 'other' },
+            { id: 'k57', speaker: 'other' },
+            { id: 'k58', speaker: 'me' }
           ]
         },
         {
@@ -8656,8 +9853,12 @@
             { id: 'k10', speaker: 'other', role: '同伴' },
             { id: 'k11', speaker: 'me', role: '我' },
             { id: 'k12', speaker: 'other', role: '店员' },
+            { id: 'k59', speaker: 'other', role: '店员' },
+            { id: 'k60', speaker: 'me', role: '我' },
             { id: 'f14', speaker: 'me', role: '我' },
-            { id: 'f31', speaker: 'me', role: '我' }
+            { id: 'f31', speaker: 'me', role: '我' },
+            { id: 'k61', speaker: 'me', role: '我' },
+            { id: 'k62', speaker: 'other', role: '店员' }
           ]
         },
         {
@@ -8668,8 +9869,12 @@
             { id: 'k13', speaker: 'other', role: '路人' },
             { id: 's8', speaker: 'me', role: '我' },
             { id: 'k14', speaker: 'other', role: '駅員' },
+            { id: 'k63', speaker: 'me', role: '我' },
+            { id: 'k64', speaker: 'other', role: '路人' },
             { id: 'k15', speaker: 'me', role: '我' },
             { id: 'k16', speaker: 'other', role: '駅員' },
+            { id: 'k65', speaker: 'me', role: '我' },
+            { id: 'k66', speaker: 'other', role: '路人' },
             { id: 'k17', speaker: 'other', role: '駅員' },
             { id: 'k18', speaker: 'me', role: '我' }
           ]
@@ -8682,8 +9887,12 @@
             { id: 'k20', speaker: 'other', role: '同伴' },
             { id: 's2', speaker: 'me', role: '我' },
             { id: 'k21', speaker: 'other', role: '店员' },
+            { id: 'k67', speaker: 'me', role: '我' },
+            { id: 'k68', speaker: 'other', role: '同伴' },
             { id: 'k22', speaker: 'me', role: '我' },
             { id: 'k23', speaker: 'other', role: '店员' },
+            { id: 'k69', speaker: 'me', role: '我' },
+            { id: 'k70', speaker: 'other', role: '同伴' },
             { id: 'k24', speaker: 'me', role: '我' },
             { id: 'k25', speaker: 'other', role: '店员' }
           ]
@@ -8694,9 +9903,13 @@
             { id: 'f9', speaker: 'me', role: '我' },
             { id: 'k26', speaker: 'other', role: '朋友' },
             { id: 'f7', speaker: 'me', role: '我' },
+            { id: 'k71', speaker: 'other', role: '朋友' },
+            { id: 'k72', speaker: 'me', role: '我' },
+            { id: 'k73', speaker: 'other', role: '朋友' },
             { id: 'k27', speaker: 'other', role: '朋友' },
             { id: 'f11', speaker: 'me', role: '我' },
             { id: 'k28', speaker: 'other', role: '朋友' },
+            { id: 'k74', speaker: 'me', role: '我' },
             { id: 'f26', speaker: 'me', role: '我' },
             { id: 'k29', speaker: 'other', role: '朋友' }
           ]
@@ -8706,8 +9919,13 @@
           turns: [
             { id: 'k30', speaker: 'me', role: '我' },
             { id: 'f15', speaker: 'other', role: '朋友' },
+            { id: 'k75', speaker: 'other', role: '朋友' },
             { id: 'f16', speaker: 'me', role: '我' },
             { id: 'k31', speaker: 'other', role: '朋友' },
+            { id: 'k76', speaker: 'me', role: '我' },
+            { id: 'k77', speaker: 'other', role: '朋友' },
+            { id: 'k78', speaker: 'me', role: '我' },
+            { id: 'k79', speaker: 'other', role: '朋友' },
             { id: 'f6', speaker: 'me', role: '我' },
             { id: 'k32', speaker: 'other', role: '朋友' }
           ]
@@ -8715,6 +9933,8 @@
         {
           id: 'D19', category: '日常聊天', title: '近况和天气', cover: 's7',
           turns: [
+            { id: 'k80', speaker: 'other', role: '朋友' },
+            { id: 'k81', speaker: 'me', role: '我' },
             { id: 'f29', speaker: 'other', role: '朋友' },
             { id: 'f4', speaker: 'me', role: '我' },
             { id: 'k34', speaker: 'other', role: '朋友' },
@@ -8723,12 +9943,15 @@
             { id: 'f25', speaker: 'me', role: '我' },
             { id: 's7', speaker: 'me', role: '我' },
             { id: 'f5', speaker: 'other', role: '朋友' },
-            { id: 'k33', speaker: 'me', role: '我' }
+            { id: 'k33', speaker: 'me', role: '我' },
+            { id: 'k82', speaker: 'other', role: '朋友' }
           ]
         },
         {
           id: 'D20', category: '日常聊天', title: '咖啡店聊天', cover: 'f32',
           turns: [
+            { id: 'k83', speaker: 'me', role: '我' },
+            { id: 'k84', speaker: 'other', role: '朋友' },
             { id: 'f2', speaker: 'me', role: '我' },
             { id: 'k36', speaker: 'other', role: '朋友' },
             { id: 'f20', speaker: 'me', role: '我' },
@@ -8738,16 +9961,22 @@
             { id: 'k39', speaker: 'other', role: '朋友' },
             { id: 'f35', speaker: 'me', role: '我' },
             { id: 'k40', speaker: 'other', role: '朋友' },
-            { id: 'f23', speaker: 'me', role: '我' }
+            { id: 'f23', speaker: 'me', role: '我' },
+            { id: 'k85', speaker: 'me', role: '我' },
+            { id: 'k86', speaker: 'other', role: '朋友' }
           ]
         },
         {
           id: 'D21', category: '迟到与忘东西', title: '迟到', cover: 'f17',
           turns: [
+            { id: 'k87', speaker: 'me', role: '我' },
             { id: 'f33', speaker: 'other', role: '朋友' },
+            { id: 'k88', speaker: 'other', role: '朋友' },
             { id: 'f19', speaker: 'me', role: '我' },
             { id: 'f17', speaker: 'other', role: '朋友' },
             { id: 'k41', speaker: 'me', role: '我' },
+            { id: 'k89', speaker: 'me', role: '我' },
+            { id: 'k90', speaker: 'other', role: '朋友' },
             { id: 's6', speaker: 'other', role: '朋友' },
             { id: 'f30', speaker: 'other', role: '朋友' },
             { id: 'k42', speaker: 'me', role: '我' }
@@ -8760,6 +9989,10 @@
             { id: 'k43', speaker: 'me', role: '我' },
             { id: 'f34', speaker: 'other', role: '朋友' },
             { id: 'k44', speaker: 'me', role: '我' },
+            { id: 'k91', speaker: 'me', role: '我' },
+            { id: 'k92', speaker: 'other', role: '朋友' },
+            { id: 'k93', speaker: 'me', role: '我' },
+            { id: 'k94', speaker: 'other', role: '朋友' },
             { id: 'f28', speaker: 'other', role: '朋友' },
             { id: 'f3', speaker: 'me', role: '我' },
             { id: 'k45', speaker: 'me', role: '我' }
@@ -8771,9 +10004,13 @@
             { id: 'f12', speaker: 'me', role: '我' },
             { id: 'k46', speaker: 'other', role: '路人' },
             { id: 'k47', speaker: 'me', role: '我' },
+            { id: 'k95', speaker: 'other', role: '路人' },
+            { id: 'k96', speaker: 'me', role: '我' },
             { id: 'k48', speaker: 'other', role: '路人' },
             { id: 's4', speaker: 'me', role: '我' },
             { id: 'k49', speaker: 'other', role: '路人' },
+            { id: 'k97', speaker: 'me', role: '我' },
+            { id: 'k98', speaker: 'other', role: '路人' },
             { id: 'f13', speaker: 'me', role: '我' },
             { id: 'k50', speaker: 'other', role: '路人' },
             { id: 'k51', speaker: 'me', role: '我' }
@@ -8783,10 +10020,15 @@
           id: 'D24', category: '求助与商量', title: '在家休息', cover: 'f21',
           turns: [
             { id: 'f21', speaker: 'me', role: '我' },
+            { id: 'k99', speaker: 'me', role: '我' },
             { id: 'k52', speaker: 'other', role: '妻子' },
+            { id: 'k100', speaker: 'other', role: '妻子' },
+            { id: 'k101', speaker: 'me', role: '我' },
+            { id: 'k102', speaker: 'other', role: '妻子' },
             { id: 'f8', speaker: 'me', role: '我' },
             { id: 'f10', speaker: 'other', role: '妻子' },
             { id: 's9', speaker: 'me', role: '我' },
+            { id: 'k103', speaker: 'me', role: '我' },
             { id: 'k53', speaker: 'other', role: '妻子' }
           ]
         },
