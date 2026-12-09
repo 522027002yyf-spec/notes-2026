@@ -2483,21 +2483,15 @@
 
     .dlg-card {
       width: 100%;
-      min-height: 84px;
       padding: var(--ds-sp-3);
       border-radius: var(--ds-r-lg);
       background: var(--ds-surface);
       border: 1px solid var(--ds-border);
       box-shadow: var(--shadow-sm);
       display: flex;
-      align-items: center;
-      gap: var(--ds-sp-3);
-      text-align: left;
-      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .dlg-card:active {
-      transform: scale(0.985);
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     @media (hover: hover) {
@@ -2505,6 +2499,19 @@
         border-color: var(--ds-border-strong);
         box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
       }
+    }
+
+    .dlg-card-main {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--ds-sp-3);
+      text-align: left;
+      transition: transform 0.14s ease;
+    }
+
+    .dlg-card-main:active {
+      transform: scale(0.985);
     }
 
     .dlg-cover {
@@ -2552,13 +2559,6 @@
       flex-shrink: 0;
     }
 
-    .dlg-meta-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-    }
-
     .dlg-count-pill {
       font-size: var(--ds-fs-xs);
       font-weight: 700;
@@ -2571,29 +2571,91 @@
       white-space: nowrap;
     }
 
-    .dlg-done-text {
-      font-size: 11.5px;
+    /* Unified 3-Tier Dialogue Status Control (List Card & Chat Header) */
+    .dlg-status-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .dlg-seg-btn {
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--ds-text-muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      line-height: 1.2;
+      background: transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
     }
 
-    .dlg-done-text.is-active {
-      color: var(--ds-status-learned);
+    .dlg-seg-btn:active {
+      transform: scale(0.97);
     }
 
-    .dlg-done-text.is-complete {
-      color: var(--ds-status-learned);
+    .dlg-seg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.55;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .dlg-seg-btn[data-status="unlearned"] .dlg-seg-dot {
+      background: var(--ds-status-unlearned-dot);
+    }
+
+    .dlg-seg-btn[data-status="learning"] .dlg-seg-dot {
+      background: var(--ds-status-learning-dot);
+    }
+
+    .dlg-seg-btn[data-status="learned"] .dlg-seg-dot {
+      background: var(--ds-status-learned-dot);
+    }
+
+    .dlg-seg-btn.is-active {
       font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dlg-seg-btn.is-active .dlg-seg-dot {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .dlg-seg-btn[data-status="unlearned"].is-active {
+      background: var(--ds-status-unlearned-bg);
+      color: var(--ds-status-unlearned);
+      border-color: var(--ds-status-unlearned-border);
+    }
+
+    .dlg-seg-btn[data-status="learning"].is-active {
+      background: var(--ds-status-learning-bg);
+      color: var(--ds-status-learning);
+      border-color: var(--ds-status-learning-border);
+    }
+
+    .dlg-seg-btn[data-status="learned"].is-active {
+      background: var(--ds-status-learned-bg);
+      color: var(--ds-status-learned);
+      border-color: var(--ds-status-learned-border);
     }
 
     /* ===== Dialogue Chat View (v8 Two-Tone Bubbles) ===== */
     .chat-wrap {
       display: flex;
       flex-direction: column;
-      gap: var(--ds-sp-4);
+      gap: 12px;
       padding-bottom: 32px;
     }
 
@@ -2601,13 +2663,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--ds-sp-2);
+      gap: var(--ds-sp-3);
     }
 
     .chat-title-box {
       flex: 1;
       min-width: 0;
-      text-align: center;
+      text-align: right;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -2627,27 +2689,6 @@
       font-size: var(--ds-fs-xs);
       font-weight: 600;
       color: var(--ds-text-muted);
-    }
-
-    .chat-progress-pill {
-      flex-shrink: 0;
-      min-width: 44px;
-      text-align: center;
-      font-size: var(--ds-fs-xs);
-      font-weight: 800;
-      color: var(--ds-accent-ink);
-      background: var(--ds-accent-soft);
-      border: 1px solid var(--ds-accent-border);
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .chat-progress-pill.is-complete {
-      color: var(--ds-status-learned);
-      background: var(--ds-status-learned-bg);
-      border-color: var(--ds-status-learned-border);
     }
 
     .chat-stream {
@@ -2850,80 +2891,12 @@
       color: var(--ds-text-muted);
     }
 
-    .chat-status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 800;
-      line-height: 1;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .chat-status-dot {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .chat-status-badge.is-unlearned .chat-status-dot {
-      background: var(--ds-status-unlearned-dot);
-      opacity: 0.72;
-    }
-
-    .chat-status-badge.is-learning {
-      color: var(--ds-status-learning);
-    }
-
-    .chat-status-badge.is-learning .chat-status-dot {
-      background: var(--ds-status-learning-dot);
-    }
-
-    .chat-status-badge.is-learned {
-      color: var(--ds-status-learned);
-    }
-
-    .chat-status-badge.is-learned .chat-status-dot {
-      background: var(--ds-status-learned-dot);
-    }
-
     .chat-footer-hint {
       text-align: center;
       font-size: var(--ds-fs-xs);
       font-weight: 600;
       color: var(--ds-text-muted);
       padding: var(--ds-sp-2) 0;
-    }
-
-    .slist-status {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-      border: 1px solid transparent;
-    }
-
-    .slist-status.is-new {
-      background: var(--ds-surface-subtle);
-      color: var(--ds-text-muted);
-      border-color: var(--ds-border);
-    }
-
-    .slist-status.is-learning {
-      background: var(--ds-status-learning-bg);
-      color: var(--ds-status-learning);
-      border-color: var(--ds-status-learning-border);
-    }
-
-    .slist-status.is-mastered {
-      background: var(--ds-status-mastered-bg);
-      color: var(--ds-status-mastered);
-      border-color: var(--ds-status-mastered-border);
     }
 
     .slist-chevron {
@@ -3022,85 +2995,6 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--ds-text-muted);
-    }
-
-    .sdetail-status-seg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      padding: 4px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .sdetail-seg-btn {
-      min-height: 44px;
-      padding: 0 8px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ds-text-muted);
-      background: transparent;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
-    }
-
-    .sdetail-seg-btn:active {
-      transform: scale(0.97);
-    }
-
-    .sdetail-seg-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      opacity: 0.55;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .sdetail-seg-btn[data-status="unlearned"] .sdetail-seg-dot {
-      background: var(--ds-status-unlearned-dot);
-    }
-
-    .sdetail-seg-btn[data-status="learning"] .sdetail-seg-dot {
-      background: var(--ds-status-learning-dot);
-    }
-
-    .sdetail-seg-btn[data-status="learned"] .sdetail-seg-dot {
-      background: var(--ds-status-learned-dot);
-    }
-
-    .sdetail-seg-btn.is-active {
-      font-weight: 800;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .sdetail-seg-btn.is-active .sdetail-seg-dot {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-
-    .sdetail-seg-btn[data-status="unlearned"].is-active {
-      background: var(--ds-status-unlearned-bg);
-      color: var(--ds-status-unlearned);
-      border-color: var(--ds-status-unlearned-border);
-    }
-
-    .sdetail-seg-btn[data-status="learning"].is-active {
-      background: var(--ds-status-learning-bg);
-      color: var(--ds-status-learning);
-      border-color: var(--ds-status-learning-border);
-    }
-
-    .sdetail-seg-btn[data-status="learned"].is-active {
-      background: var(--ds-status-learned-bg);
-      color: var(--ds-status-learned);
-      border-color: var(--ds-status-learned-border);
     }
 
     .sdetail-nav {
@@ -3818,7 +3712,21 @@
             <div class="chat-title" id="chat-title"></div>
             <div class="chat-subtitle" id="chat-subtitle"></div>
           </div>
-          <span class="chat-progress-pill" id="chat-progress-pill">0/4</span>
+        </div>
+
+        <div class="dlg-status-seg" id="chat-status-seg" role="radiogroup" aria-label="本篇对话学习状态">
+          <button class="dlg-seg-btn" type="button" role="radio" aria-checked="false" data-status="unlearned">
+            <i class="dlg-seg-dot" aria-hidden="true"></i>
+            <span>没学</span>
+          </button>
+          <button class="dlg-seg-btn" type="button" role="radio" aria-checked="false" data-status="learning">
+            <i class="dlg-seg-dot" aria-hidden="true"></i>
+            <span>正在学</span>
+          </button>
+          <button class="dlg-seg-btn" type="button" role="radio" aria-checked="false" data-status="learned">
+            <i class="dlg-seg-dot" aria-hidden="true"></i>
+            <span>学完了</span>
+          </button>
         </div>
 
         <div class="chat-stream" id="chat-stream"></div>
@@ -3846,22 +3754,6 @@
               <div class="sdetail-zh" id="sdetail-zh"></div>
               <div class="sdetail-sub" id="sdetail-sub"></div>
             </div>
-          </div>
-
-          <!-- 3-Tier Manual Learning Status Control -->
-          <div class="sdetail-status-seg" id="sdetail-status-seg" role="radiogroup" aria-label="学习状态标记">
-            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="unlearned">
-              <i class="sdetail-seg-dot" aria-hidden="true"></i>
-              <span>没学</span>
-            </button>
-            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="learning">
-              <i class="sdetail-seg-dot" aria-hidden="true"></i>
-              <span>正在学</span>
-            </button>
-            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="learned">
-              <i class="sdetail-seg-dot" aria-hidden="true"></i>
-              <span>学完了</span>
-            </button>
           </div>
 
           <!-- Japanese Sentence + Ruby + Unified Chunks + Local MP3 (Top) -->
@@ -6824,9 +6716,9 @@
         });
       }, 1200);
 
-      // ===== 15. Sentence Cards Module (Independent Deck, 3-Tier Manual Status & Local MP3 Audio Only) =====
-      const SENT_STATUS_KEY = 'bilingual_sentences_status_v1';
-      const LEGACY_SENT_SRS_KEY = 'bilingual_sentences_srs_v1'; // Read-only for one-time migration; preserved untouched for rollback
+      // ===== 15. Sentence Cards Module (Independent Deck, 3-Tier Per-Dialogue Status & Local MP3 Audio Only) =====
+      const DIALOGUE_STATUS_KEY = 'bilingual_dialogues_status_v1';
+      const LEGACY_SENT_STATUS_KEY = 'bilingual_sentences_status_v1'; // Read-only for one-time migration; preserved untouched for rollback
       const SENT_IMG_BASE = 'sentence-assets/img/';
       const SENT_AUDIO_EN_BASE = 'sentence-assets/audio-en/';
       const SENT_AUDIO_JA_BASE = 'sentence-assets/audio-ja/';
@@ -8371,53 +8263,6 @@
 
       const SENT_MAP = Object.fromEntries(SENTENCES.map(s => [s.id, s]));
 
-      function saveSentStatus(obj) {
-        try {
-          localStorage.setItem(SENT_STATUS_KEY, JSON.stringify(obj));
-        } catch (e) {}
-      }
-
-      function loadSentStatus() {
-        try {
-          const raw = localStorage.getItem(SENT_STATUS_KEY);
-          if (raw !== null) {
-            const parsed = JSON.parse(raw);
-            const clean = {};
-            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-              Object.entries(parsed).forEach(([id, val]) => {
-                if (SENT_MAP[id] && (val === 'learning' || val === 'learned')) {
-                  clean[id] = val;
-                }
-              });
-            }
-            return clean;
-          }
-
-          // One-time initialization migration from legacy SRS key (read-only; old key is never modified or deleted)
-          const migrated = {};
-          const legacyRaw = localStorage.getItem(LEGACY_SENT_SRS_KEY);
-          if (legacyRaw) {
-            try {
-              const legacyParsed = JSON.parse(legacyRaw);
-              if (legacyParsed && typeof legacyParsed === 'object' && !Array.isArray(legacyParsed)) {
-                Object.entries(legacyParsed).forEach(([id, entry]) => {
-                  if (!SENT_MAP[id] || !entry || typeof entry !== 'object') return;
-                  const hasReviews = Number(entry.reviews) > 0 || Number(entry.reps) > 0;
-                  if (hasReviews) {
-                    migrated[id] = 'learning';
-                  }
-                });
-              }
-            } catch (e) {}
-          }
-          saveSentStatus(migrated);
-          return migrated;
-        } catch (e) {
-          return {};
-        }
-      }
-
-      let sentStatus = loadSentStatus();
       let currentDeck = 'words'; // 'words' | 'sentences' | 'phonemes'
 
       const brandTitleEl = document.getElementById('brand-title');
@@ -8587,6 +8432,67 @@
       ];
       const DIALOGUE_MAP = Object.fromEntries(DIALOGUE_STORIES.map(d => [d.id, d]));
 
+      function saveDialogueStatus(obj) {
+        try {
+          localStorage.setItem(DIALOGUE_STATUS_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      function loadDialogueStatus() {
+        try {
+          const raw = localStorage.getItem(DIALOGUE_STATUS_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            const clean = {};
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+              Object.entries(parsed).forEach(([id, val]) => {
+                if (DIALOGUE_MAP[id] && (val === 'learning' || val === 'learned')) {
+                  clean[id] = val;
+                }
+              });
+            }
+            return clean;
+          }
+
+          // One-time migration from legacy per-sentence status key (read-only; old key is preserved untouched for rollback)
+          const migrated = {};
+          const legacyRaw = localStorage.getItem(LEGACY_SENT_STATUS_KEY);
+          if (legacyRaw) {
+            try {
+              const legacyParsed = JSON.parse(legacyRaw);
+              if (legacyParsed && typeof legacyParsed === 'object' && !Array.isArray(legacyParsed)) {
+                DIALOGUE_STORIES.forEach(dlg => {
+                  const total = dlg.turns.length;
+                  if (total === 0) return;
+                  let learnedCnt = 0;
+                  let touchedCnt = 0;
+                  dlg.turns.forEach(t => {
+                    const st = legacyParsed[t.id];
+                    if (st === 'learned') {
+                      learnedCnt++;
+                      touchedCnt++;
+                    } else if (st === 'learning') {
+                      touchedCnt++;
+                    }
+                  });
+                  if (learnedCnt === total) {
+                    migrated[dlg.id] = 'learned';
+                  } else if (touchedCnt > 0) {
+                    migrated[dlg.id] = 'learning';
+                  }
+                });
+              }
+            } catch (e) {}
+          }
+          saveDialogueStatus(migrated);
+          return migrated;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      let dialogueStatus = loadDialogueStatus();
+
       const viewSentenceList = document.getElementById('view-sentence-list');
       const viewSentenceChat = document.getElementById('view-sentence-chat');
       const viewSentenceDetail = document.getElementById('view-sentence-detail');
@@ -8596,7 +8502,7 @@
       const chatBackBtn = document.getElementById('chat-back-btn');
       const chatTitle = document.getElementById('chat-title');
       const chatSubtitle = document.getElementById('chat-subtitle');
-      const chatProgressPill = document.getElementById('chat-progress-pill');
+      const chatStatusSeg = document.getElementById('chat-status-seg');
       const chatStream = document.getElementById('chat-stream');
 
       const sdetailBackBtn = document.getElementById('sdetail-back-btn');
@@ -8605,8 +8511,6 @@
       const sdetailImg = document.getElementById('sdetail-img');
       const sdetailZh = document.getElementById('sdetail-zh');
       const sdetailSub = document.getElementById('sdetail-sub');
-      const sdetailStatusSeg = document.getElementById('sdetail-status-seg');
-      const sdetailSegBtns = sdetailStatusSeg ? Array.from(sdetailStatusSeg.querySelectorAll('.sdetail-seg-btn')) : [];
       const sdetailEnPlayBtn = document.getElementById('sdetail-en-play-btn');
       const sdetailEnSlowBtn = document.getElementById('sdetail-en-slow-btn');
       const sdetailEnChunks = document.getElementById('sdetail-en-chunks');
@@ -8628,31 +8532,45 @@
       let sentListScrollY = 0;
       let sentChatScrollY = 0;
 
-      function getSentStatus(id) {
-        const val = sentStatus[id];
+      function getDialogueStatus(dlgId) {
+        const val = dialogueStatus[dlgId];
         if (val === 'learned') return 'learned';
         if (val === 'learning') return 'learning';
         return 'unlearned';
       }
 
-      function setSentStatus(id, status) {
-        if (!SENT_MAP[id]) return;
-        if (status === 'learning' || status === 'learned') {
-          sentStatus[id] = status;
-        } else {
-          delete sentStatus[id];
-        }
-        saveSentStatus(sentStatus);
-        updateSentStatusCounter();
+      function syncSegButtons(containerEl, status) {
+        if (!containerEl) return;
+        containerEl.querySelectorAll('.dlg-seg-btn').forEach(btn => {
+          const active = btn.dataset.status === status;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
       }
 
-      function updateSentStatusCounter() {
+      function setDialogueStatus(dlgId, status) {
+        if (!DIALOGUE_MAP[dlgId]) return;
+        if (status === 'learning' || status === 'learned') {
+          dialogueStatus[dlgId] = status;
+        } else {
+          delete dialogueStatus[dlgId];
+        }
+        saveDialogueStatus(dialogueStatus);
+        const currentStatus = getDialogueStatus(dlgId);
+        // Keep list card and chat header controls in bidirectional sync
+        const cardSeg = dlgCategoriesEl.querySelector(`.dlg-status-seg[data-dialogue-id="${dlgId}"]`);
+        if (cardSeg) syncSegButtons(cardSeg, currentStatus);
+        if (activeDialogueId === dlgId) syncSegButtons(chatStatusSeg, currentStatus);
+        updateDialogueStatusCounter();
+      }
+
+      function updateDialogueStatusCounter() {
         if (currentDeck !== 'sentences') return;
         let unlearned = 0;
         let learning = 0;
         let learned = 0;
-        SENTENCES.forEach(s => {
-          const st = getSentStatus(s.id);
+        DIALOGUE_STORIES.forEach(dlg => {
+          const st = getDialogueStatus(dlg.id);
           if (st === 'learned') learned++;
           else if (st === 'learning') learning++;
           else unlearned++;
@@ -8710,16 +8628,6 @@
         }
       }
 
-      function renderChatStatusBadge(status) {
-        if (status === 'learned') {
-          return '<span class="chat-status-badge is-learned" aria-label="学完了"><i class="chat-status-dot" aria-hidden="true"></i><span>✓</span></span>';
-        }
-        if (status === 'learning') {
-          return '<span class="chat-status-badge is-learning" aria-label="正在学"><i class="chat-status-dot" aria-hidden="true"></i><span>学</span></span>';
-        }
-        return '<span class="chat-status-badge is-unlearned" aria-label="没学"><i class="chat-status-dot" aria-hidden="true"></i></span>';
-      }
-
       function getDialogueCategories() {
         const map = new Map();
         DIALOGUE_STORIES.forEach(d => {
@@ -8743,25 +8651,37 @@
               .filter(Boolean)
               .join(' · ');
             const totalTurns = dlg.turns.length;
-            const learnedCount = dlg.turns.filter(t => getSentStatus(t.id) === 'learned').length;
-            const doneCls = learnedCount > 0
-              ? (learnedCount === totalTurns ? ' is-complete' : ' is-active')
-              : '';
+            const status = getDialogueStatus(dlg.id);
+            const safeId = escapeHtml(dlg.id);
+            const safeTitle = escapeHtml(dlg.title);
             return `
-              <button class="dlg-card" type="button" data-dialogue-id="${escapeHtml(dlg.id)}">
-                <img class="dlg-cover" src="${escapeHtml(coverUrl)}" alt="" loading="lazy" decoding="async" />
-                <span class="dlg-body">
-                  <span class="dlg-title">${escapeHtml(dlg.title)}</span>
-                  <span class="dlg-grammar-chain">${escapeHtml(grammarChain)}</span>
-                </span>
-                <span class="dlg-right">
-                  <span class="dlg-meta-col">
-                    <span class="dlg-count-pill">${totalTurns} 句</span>
-                    <span class="dlg-done-text${doneCls}">学完 ${learnedCount}/${totalTurns}</span>
+              <article class="dlg-card" data-dialogue-id="${safeId}">
+                <button class="dlg-card-main" type="button" data-dialogue-id="${safeId}">
+                  <img class="dlg-cover" src="${escapeHtml(coverUrl)}" alt="" loading="lazy" decoding="async" />
+                  <span class="dlg-body">
+                    <span class="dlg-title">${safeTitle}</span>
+                    <span class="dlg-grammar-chain">${escapeHtml(grammarChain)}</span>
                   </span>
-                  <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                </span>
-              </button>
+                  <span class="dlg-right">
+                    <span class="dlg-count-pill">${totalTurns} 句</span>
+                    <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                  </span>
+                </button>
+                <div class="dlg-status-seg" role="radiogroup" aria-label="${safeTitle}学习状态" data-dialogue-id="${safeId}">
+                  <button class="dlg-seg-btn${status === 'unlearned' ? ' is-active' : ''}" type="button" role="radio" aria-checked="${status === 'unlearned'}" data-status="unlearned">
+                    <i class="dlg-seg-dot" aria-hidden="true"></i>
+                    <span>没学</span>
+                  </button>
+                  <button class="dlg-seg-btn${status === 'learning' ? ' is-active' : ''}" type="button" role="radio" aria-checked="${status === 'learning'}" data-status="learning">
+                    <i class="dlg-seg-dot" aria-hidden="true"></i>
+                    <span>正在学</span>
+                  </button>
+                  <button class="dlg-seg-btn${status === 'learned' ? ' is-active' : ''}" type="button" role="radio" aria-checked="${status === 'learned'}" data-status="learned">
+                    <i class="dlg-seg-dot" aria-hidden="true"></i>
+                    <span>学完了</span>
+                  </button>
+                </div>
+              </article>
             `;
           }).join('');
 
@@ -8784,12 +8704,9 @@
         if (!dlg) return;
         sentFilteredIds = dlg.turns.map(t => t.id);
 
-        const learnedInDlg = dlg.turns.filter(t => getSentStatus(t.id) === 'learned').length;
-
         chatTitle.textContent = dlg.title;
         chatSubtitle.textContent = `${dlg.category} · ${dlg.turns.length} 句`;
-        chatProgressPill.textContent = `学完 ${learnedInDlg}/${dlg.turns.length}`;
-        chatProgressPill.classList.toggle('is-complete', dlg.turns.length > 0 && learnedInDlg === dlg.turns.length);
+        syncSegButtons(chatStatusSeg, getDialogueStatus(dlg.id));
 
         chatStream.innerHTML = dlg.turns.map(t => {
           const s = SENT_MAP[t.id];
@@ -8798,7 +8715,6 @@
           const speakerLabel = t.role || (isMe ? '我' : (dlg.otherRole || '对方'));
           const imgUrl = getSentImgUrl(s);
           const tagText = s.zhTag || '';
-          const status = getSentStatus(s.id);
           return `
             <div class="chat-msg ${isMe ? 'is-me' : 'is-other'}">
               <div class="chat-row">
@@ -8824,7 +8740,6 @@
               </div>
               <div class="chat-meta">
                 <span>${speakerLabel}</span>
-                ${renderChatStatusBadge(status)}
               </div>
             </div>
           `;
@@ -8837,7 +8752,7 @@
         stopAllAudio();
         activeDialogueId = dialogueId;
         showSentenceView('chat');
-        updateSentStatusCounter();
+        updateDialogueStatusCounter();
         renderDialogueChat();
         if (restoreScroll) {
           requestAnimationFrame(() => window.scrollTo({ top: sentChatScrollY, behavior: 'auto' }));
@@ -8850,7 +8765,7 @@
       function openSentenceList(restoreScroll = false) {
         stopAllAudio();
         showSentenceView('list');
-        updateSentStatusCounter();
+        updateDialogueStatusCounter();
         renderSentenceList();
         if (restoreScroll) {
           requestAnimationFrame(() => window.scrollTo({ top: sentListScrollY, behavior: 'auto' }));
@@ -8859,24 +8774,14 @@
         }
       }
 
-      function syncDetailStatusSeg(status) {
-        sdetailSegBtns.forEach(btn => {
-          const active = btn.dataset.status === status;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-checked', String(active));
-        });
-      }
-
       function renderSentenceDetail() {
         const s = SENT_MAP[sentDetailId];
         if (!s) return;
         const idx = sentFilteredIds.indexOf(s.id);
         const total = sentFilteredIds.length;
         const imgUrl = getSentImgUrl(s);
-        const status = getSentStatus(s.id);
 
         sdetailPos.textContent = idx >= 0 ? `${idx + 1} / ${total}` : '';
-        syncDetailStatusSeg(status);
 
         if (s.formula) {
           sdetailMeta.textContent = `公式 ${s.formula} · ${s.group}`;
@@ -8950,7 +8855,7 @@
         stopAllAudio();
         sentDetailId = id;
         showSentenceView('detail');
-        updateSentStatusCounter();
+        updateDialogueStatusCounter();
         renderSentenceDetail();
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -9258,11 +9163,33 @@
 
       // Dialogue Stories, Chat & Detail Event Listeners
       dlgCategoriesEl.addEventListener('click', e => {
-        const card = e.target.closest('.dlg-card');
-        if (!card) return;
-        const dlgId = card.dataset.dialogueId;
+        const segBtn = e.target.closest('.dlg-seg-btn');
+        if (segBtn) {
+          e.stopPropagation();
+          const seg = segBtn.closest('.dlg-status-seg');
+          const dlgId = seg && seg.dataset.dialogueId;
+          const nextStatus = segBtn.dataset.status;
+          if (dlgId && nextStatus) {
+            setDialogueStatus(dlgId, nextStatus);
+          }
+          return;
+        }
+        const mainBtn = e.target.closest('.dlg-card-main');
+        if (!mainBtn) return;
+        const dlgId = mainBtn.dataset.dialogueId;
         if (dlgId) openDialogueChat(dlgId, false);
       });
+
+      if (chatStatusSeg) {
+        chatStatusSeg.addEventListener('click', e => {
+          const btn = e.target.closest('.dlg-seg-btn');
+          if (!btn || !activeDialogueId) return;
+          const nextStatus = btn.dataset.status;
+          if (nextStatus) {
+            setDialogueStatus(activeDialogueId, nextStatus);
+          }
+        });
+      }
 
       chatBackBtn.addEventListener('click', () => openSentenceList(true));
 
@@ -9303,17 +9230,6 @@
         const s = SENT_MAP[sentDetailId];
         if (s) playSentenceMp3(getSentJaAudioUrl(s), sdetailJaSlowBtn, 0.72);
       });
-
-      if (sdetailStatusSeg) {
-        sdetailStatusSeg.addEventListener('click', e => {
-          const btn = e.target.closest('.sdetail-seg-btn');
-          if (!btn || !sentDetailId) return;
-          const nextStatus = btn.dataset.status;
-          if (!nextStatus) return;
-          setSentStatus(sentDetailId, nextStatus);
-          syncDetailStatusSeg(getSentStatus(sentDetailId));
-        });
-      }
 
       sdetailPrevBtn.addEventListener('click', () => {
         const idx = sentFilteredIds.indexOf(sentDetailId);
