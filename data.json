@@ -1038,7 +1038,16 @@
    "category": "食材买菜",
    "note": "嫩豆腐 ¥59、分摊税 ¥5、油豆腐 ¥98、分摊税 ¥7、WeChat Pay",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-09",
+   "item": "饮料（蚂蚁邦中野3丁目店）",
+   "amount": 386,
+   "currency": "JPY",
+   "category": "饮料零食",
+   "note": "冰 ¥99、分摊税 ¥8、Boss无糖咖啡浓缩液 ¥259、分摊税 ¥20、WeChat Pay",
+   "type": "expense"
   }
  ],
- "updatedAt": "2026-12-07T21:26:17+09:00"
+ "updatedAt": "2026-12-09T10:52:00+09:00"
 }
