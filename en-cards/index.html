@@ -3536,7 +3536,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">156</span>
+          <span>句子卡</span><span class="deck-count-pill">165</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -9811,6 +9811,228 @@
           subTargets: [],
           tip: '楽しみにしてる＝楽しみにしている的缩略，「一直期待着」；和上一句的楽しみ呼应收尾。',
           enNote: "look forward to 里的 to 是介词，后面接名词或动名词，别接动词原形。"
+        },
+        // ---- Pack 4: Video Dialogue 在超市核对价格 (v9–v17) ----
+        {
+          id: 'v9',
+          pack: 4,
+          title: '不好意思打扰一下',
+          grammar: 'あのう（开口搭话）',
+          zhTag: '在店里开口求助：不好意思',
+          zh: '那个，不好意思。',
+          en: 'Um, excuse me.',
+          ja: 'あのう、すみません。',
+          enChunks: [
+            { text: 'Um,', zh: '呃、那个，' },
+            { text: 'excuse me.', zh: '不好意思。' }
+          ],
+          jaChunks: [
+            { ruby: 'あのう、', text: 'あのう、', zh: '那个，' },
+            { ruby: 'すみません。', text: 'すみません。', zh: '不好意思。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'あのう是开口搭话的垫词，相当于「那个……」；すみません在店里既是道歉也是「劳驾一下」。',
+          enNote: 'excuse me 在这里不是道歉，是「劳驾一下」；Um 是开口前的犹豫音。'
+        },
+        {
+          id: 'v10',
+          pack: 4,
+          title: '请问有什么事',
+          grammar: '何でしょうか（礼貌询问）',
+          zhTag: '店员回应：请问有什么事',
+          zh: '您好，请问有什么事？',
+          en: 'Yes, how can I help you?',
+          ja: 'はい、何でしょうか。',
+          enChunks: [
+            { text: 'Yes,', zh: '好的，' },
+            { text: 'how can I help you?', zh: '我能帮您什么？' }
+          ],
+          jaChunks: [
+            { ruby: 'はい、', text: 'はい、', zh: '您好，' },
+            { ruby: '<ruby>何<rt>なん</rt></ruby>でしょうか。', text: '何でしょうか。', zh: '请问有什么事。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '何でしょうか是店员式的礼貌问法，比何ですか柔和得多，服务业里天天用。',
+          enNote: 'How can I help you? 是店员的标准开场白，直译是「我能怎么帮您」。'
+        },
+        {
+          id: 'v11',
+          pack: 4,
+          title: '这是刚在这里买的',
+          grammar: '〜んですけど（铺垫说法）',
+          zhTag: '说明情况：这是刚在这里买的',
+          zh: '这个是我刚刚在这里买的。',
+          en: 'I just bought this here a little while ago.',
+          ja: 'これ、さっきここで買ったんですけど。',
+          enChunks: [
+            { text: 'I just bought this', zh: '我刚买了这个' },
+            { text: 'here', zh: '在这里' },
+            { text: 'a little while ago.', zh: '就在刚才。' }
+          ],
+          jaChunks: [
+            { ruby: 'これ、', text: 'これ、', zh: '这个，' },
+            { ruby: 'さっき', text: 'さっき', zh: '刚刚' },
+            { ruby: 'ここで', text: 'ここで', zh: '在这里' },
+            { ruby: '<ruby>買<rt>か</rt></ruby>ったんですけど。', text: '買ったんですけど。', zh: '买的。' }
+          ],
+          subRule: 'さっき → 昨日（昨天）',
+          subSource: 'さっき',
+          subTargets: ['昨日'],
+          subExamples: ['これ、昨日ここで買ったんですけど。'],
+          tip: 'んですけど把话说一半留个尾巴，是开口提要求的万能铺垫：先讲情况，对方自然会问下去。',
+          enNote: 'a little while ago 是「刚才、不久前」；just bought 强调刚买完没多久。'
+        },
+        {
+          id: 'v12',
+          pack: 4,
+          title: '出什么问题了',
+          grammar: 'どうなさいましたか（敬语询问）',
+          zhTag: '店员询问：出什么问题了',
+          zh: '好的，请问出什么问题了？',
+          en: "Yes — what's the matter?",
+          ja: 'はい、どうなさいましたか。',
+          enChunks: [
+            { text: 'Yes —', zh: '好的——' },
+            { text: "what's the matter?", zh: '出什么问题了？' }
+          ],
+          jaChunks: [
+            { ruby: 'はい、', text: 'はい、', zh: '好的，' },
+            { ruby: 'どうなさいましたか。', text: 'どうなさいましたか。', zh: '出什么问题了。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'なさる是する的敬语，どうなさいましたか是店员问「怎么了」的礼貌版，医院、柜台都这么问。',
+          enNote: "What's the matter? 是「出什么事了」，语气关切，不是质问。"
+        },
+        {
+          id: 'v13',
+          pack: 4,
+          title: '这个价格不对',
+          grammar: '〜が違う（对不上）',
+          zhTag: '指出问题：这个价格不对',
+          zh: '可是这个的价格好像不对。',
+          en: 'But the price on this seems wrong.',
+          ja: 'これ、値段が違うんですけど。',
+          enChunks: [
+            { text: 'But the price on this', zh: '但这个的价格' },
+            { text: 'seems wrong.', zh: '好像不对。' }
+          ],
+          jaChunks: [
+            { ruby: 'これ、', text: 'これ、', zh: '这个，' },
+            { ruby: '<ruby>値段<rt>ねだん</rt></ruby>が', text: '値段が', zh: '价格' },
+            { ruby: '<ruby>違<rt>ちが</rt></ruby>うんですけど。', text: '違うんですけど。', zh: '对不上。' }
+          ],
+          subRule: '値段 → サイズ（尺寸）',
+          subSource: '値段',
+          subTargets: ['サイズ'],
+          subExamples: ['これ、サイズが違うんですけど。'],
+          tip: '違う在这里是「对不上、不一致」，不只是「不同」；提意见时用んですけど结尾，比直接说違います柔和。',
+          enNote: 'seems wrong 是「看起来不对」，比 is wrong 留有余地，提意见时更礼貌。'
+        },
+        {
+          id: 'v14',
+          pack: 4,
+          title: '我看一下可以吗',
+          grammar: '〜ていただけますか（拜托对方）',
+          zhTag: '店员请求：我看一下可以吗',
+          zh: '啊，我可以看一下吗？',
+          en: 'Ah — may I have a look?',
+          ja: 'ああ、ちょっと見せていただけますか。',
+          enChunks: [
+            { text: 'Ah —', zh: '啊——' },
+            { text: 'may I have a look?', zh: '我可以看一下吗？' }
+          ],
+          jaChunks: [
+            { ruby: 'ああ、', text: 'ああ、', zh: '啊，' },
+            { ruby: 'ちょっと', text: 'ちょっと', zh: '稍稍' },
+            { ruby: '<ruby>見<rt>み</rt></ruby>せていただけますか。', text: '見せていただけますか。', zh: '给我看一下可以吗。' }
+          ],
+          subRule: '見せて → 教えて（请告诉我）',
+          subSource: '見せて',
+          subTargets: ['教えて'],
+          subExamples: ['ああ、ちょっと教えていただけますか。'],
+          tip: '見せていただけますか是「能给我看一下吗」的礼貌说法；ちょっと在这里是软化语气，不表示「一点点」。',
+          enNote: 'have a look 是「看一下」；may I 是礼貌请求，比 can I 更客气。'
+        },
+        {
+          id: 'v15',
+          pack: 4,
+          title: '折扣写在下面',
+          grammar: '〜てある（写着的状态）',
+          zhTag: '店员说明：折扣写在下面',
+          zh: '折扣就写在这下面哦。',
+          en: 'The discount is written right here, underneath.',
+          ja: '割引はこの下に書いてあるんですよ。',
+          enChunks: [
+            { text: 'The discount', zh: '折扣' },
+            { text: 'is written', zh: '写着' },
+            { text: 'right here, underneath.', zh: '就在这下面。' }
+          ],
+          jaChunks: [
+            { ruby: '<ruby>割引<rt>わりびき</rt></ruby>は', text: '割引は', zh: '折扣' },
+            { ruby: 'この<ruby>下<rt>した</rt></ruby>に', text: 'この下に', zh: '在这下面' },
+            { ruby: '<ruby>書<rt>か</rt></ruby>いてあるんですよ。', text: '書いてあるんですよ。', zh: '写着呢。' }
+          ],
+          subRule: '下 → 上（上面）',
+          subSource: '下',
+          subTargets: ['上'],
+          subExamples: ['割引はこの上に書いてあるんですよ。'],
+          tip: '書いてある表示「写着」这个状态；んですよ是告诉对方信息的语气，「喏，就写在这儿」。',
+          enNote: 'is written 是「被写着」的状态；right here 强调「就在这里」，underneath 是「在下面」。'
+        },
+        {
+          id: 'v16',
+          pack: 4,
+          title: '原来如此谢谢',
+          grammar: 'そうなんですね（恍然大悟）',
+          zhTag: '顾客明白了：原来如此，谢谢',
+          zh: '啊，原来是这样。我明白了，谢谢您。',
+          en: 'Oh, I see. All right, thank you very much.',
+          ja: 'ああ、そうなんですね。分かりました、ありがとうございます。',
+          enChunks: [
+            { text: 'Oh, I see.', zh: '啊，原来如此。' },
+            { text: 'All right,', zh: '好的，' },
+            { text: 'thank you very much.', zh: '非常感谢。' }
+          ],
+          jaChunks: [
+            { ruby: 'ああ、', text: 'ああ、', zh: '啊，' },
+            { ruby: 'そうなんですね。', text: 'そうなんですね。', zh: '原来是这样。' },
+            { ruby: '<ruby>分<rt>わ</rt></ruby>かりました、', text: '分かりました、', zh: '我明白了，' },
+            { ruby: 'ありがとうございます。', text: 'ありがとうございます。', zh: '谢谢您。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'そうなんですね是听完解释后的「原来如此」，比そうですか更显恍然大悟；分かりました在这里是「我懂了」。',
+          enNote: 'I see. 是「我懂了」的固定说法，不是真的「我看见」；All right 在这里是「好的、行」。'
+        },
+        {
+          id: 'v17',
+          pack: 4,
+          title: '不客气',
+          grammar: 'どういたしまして（回应道谢）',
+          zhTag: '店员回应：不客气',
+          zh: '不客气。',
+          en: "You're very welcome.",
+          ja: 'いいえ、どういたしまして。',
+          enChunks: [
+            { text: "You're", zh: '您' },
+            { text: 'very welcome.', zh: '不用谢。' }
+          ],
+          jaChunks: [
+            { ruby: 'いいえ、', text: 'いいえ、', zh: '不，' },
+            { ruby: 'どういたしまして。', text: 'どういたしまして。', zh: '不客气。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'どういたしまして是回应谢谢的标准说法；开头的いいえ是轻描淡写的「没什么」，不是真的否定。',
+          enNote: "You're welcome 是回应谢谢的固定句，very 是加强语气。"
         }
       ];
 
@@ -10045,6 +10267,22 @@
             { id: 'v6', speaker: 'other', role: '樱' },
             { id: 'v7', speaker: 'me', role: '我' },
             { id: 'v8', speaker: 'other', role: '樱' }
+          ]
+        },
+        {
+          id: 'D26', category: '买东西', title: '在超市核对价格', cover: 'v9', otherRole: '店员',
+          video: 'sentence4-assets/video/d26.mp4',
+          poster: 'sentence4-assets/video/d26-poster.jpg',
+          turns: [
+            { id: 'v9', speaker: 'me', role: '我' },
+            { id: 'v10', speaker: 'other', role: '店员' },
+            { id: 'v11', speaker: 'me', role: '我' },
+            { id: 'v12', speaker: 'other', role: '店员' },
+            { id: 'v13', speaker: 'me', role: '我' },
+            { id: 'v14', speaker: 'other', role: '店员' },
+            { id: 'v15', speaker: 'other', role: '店员' },
+            { id: 'v16', speaker: 'me', role: '我' },
+            { id: 'v17', speaker: 'other', role: '店员' }
           ]
         }
       ];
