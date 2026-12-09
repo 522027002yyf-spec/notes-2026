@@ -2483,15 +2483,21 @@
 
     .dlg-card {
       width: 100%;
+      min-height: 84px;
       padding: var(--ds-sp-3);
       border-radius: var(--ds-r-lg);
       background: var(--ds-surface);
       border: 1px solid var(--ds-border);
       box-shadow: var(--shadow-sm);
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      align-items: center;
+      gap: var(--ds-sp-3);
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dlg-card:active {
+      transform: scale(0.985);
     }
 
     @media (hover: hover) {
@@ -2499,19 +2505,6 @@
         border-color: var(--ds-border-strong);
         box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
       }
-    }
-
-    .dlg-card-main {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: var(--ds-sp-3);
-      text-align: left;
-      transition: transform 0.14s ease;
-    }
-
-    .dlg-card-main:active {
-      transform: scale(0.985);
     }
 
     .dlg-cover {
@@ -2559,6 +2552,13 @@
       flex-shrink: 0;
     }
 
+    .dlg-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
     .dlg-count-pill {
       font-size: var(--ds-fs-xs);
       font-weight: 700;
@@ -2571,91 +2571,29 @@
       white-space: nowrap;
     }
 
-    /* Unified 3-Tier Dialogue Status Control (List Card & Chat Header) */
-    .dlg-status-seg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-      padding: 4px;
-      border-radius: 13px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .dlg-seg-btn {
-      min-height: 44px;
-      padding: 0 8px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 13.5px;
+    .dlg-done-text {
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ds-text-muted);
-      background: transparent;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.2;
     }
 
-    .dlg-seg-btn:active {
-      transform: scale(0.97);
-    }
-
-    .dlg-seg-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      opacity: 0.55;
-      transition: opacity 0.18s ease, transform 0.18s ease;
-    }
-
-    .dlg-seg-btn[data-status="unlearned"] .dlg-seg-dot {
-      background: var(--ds-status-unlearned-dot);
-    }
-
-    .dlg-seg-btn[data-status="learning"] .dlg-seg-dot {
-      background: var(--ds-status-learning-dot);
-    }
-
-    .dlg-seg-btn[data-status="learned"] .dlg-seg-dot {
-      background: var(--ds-status-learned-dot);
-    }
-
-    .dlg-seg-btn.is-active {
-      font-weight: 800;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .dlg-seg-btn.is-active .dlg-seg-dot {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-
-    .dlg-seg-btn[data-status="unlearned"].is-active {
-      background: var(--ds-status-unlearned-bg);
-      color: var(--ds-status-unlearned);
-      border-color: var(--ds-status-unlearned-border);
-    }
-
-    .dlg-seg-btn[data-status="learning"].is-active {
-      background: var(--ds-status-learning-bg);
-      color: var(--ds-status-learning);
-      border-color: var(--ds-status-learning-border);
-    }
-
-    .dlg-seg-btn[data-status="learned"].is-active {
-      background: var(--ds-status-learned-bg);
+    .dlg-done-text.is-active {
       color: var(--ds-status-learned);
-      border-color: var(--ds-status-learned-border);
+    }
+
+    .dlg-done-text.is-complete {
+      color: var(--ds-status-learned);
+      font-weight: 800;
     }
 
     /* ===== Dialogue Chat View (v8 Two-Tone Bubbles) ===== */
     .chat-wrap {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ds-sp-4);
       padding-bottom: 32px;
     }
 
@@ -2663,13 +2601,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: var(--ds-sp-3);
+      gap: var(--ds-sp-2);
     }
 
     .chat-title-box {
       flex: 1;
       min-width: 0;
-      text-align: right;
+      text-align: center;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -2691,126 +2629,25 @@
       color: var(--ds-text-muted);
     }
 
-    .chat-video-block {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 2px 0 4px;
-    }
-
-    .chat-video-block[hidden] {
-      display: none;
-    }
-
-    .chat-video-avatar-btn {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      min-width: 72px;
-      min-height: 44px;
-      border-radius: var(--ds-r-md);
-      transition: transform 0.14s ease;
-    }
-
-    .chat-video-avatar-btn:active {
-      transform: scale(0.96);
-    }
-
-    .chat-video-avatar {
-      position: relative;
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--ds-border-strong);
-      background: var(--ds-surface-subtle);
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .chat-video-avatar-btn.is-expanded .chat-video-avatar {
-      border-color: var(--ds-accent);
-      box-shadow: 0 0 0 3px var(--ds-accent-soft);
-    }
-
-    .chat-video-poster {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .chat-video-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(15, 23, 42, 0.16);
-    }
-
-    .chat-video-overlay-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.62);
-      color: #FFFFFF;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-    }
-
-    .chat-video-icon-play {
-      margin-left: 2px;
-    }
-
-    .chat-video-icon-collapse {
-      display: none;
-    }
-
-    .chat-video-avatar-btn.is-expanded .chat-video-icon-play {
-      display: none;
-    }
-
-    .chat-video-avatar-btn.is-expanded .chat-video-icon-collapse {
-      display: block;
-    }
-
-    .chat-video-label {
+    .chat-progress-pill {
+      flex-shrink: 0;
+      min-width: 44px;
+      text-align: center;
       font-size: var(--ds-fs-xs);
-      font-weight: 700;
-      color: var(--ds-text-muted);
-      line-height: 1.2;
-    }
-
-    .chat-video-avatar-btn.is-expanded .chat-video-label {
+      font-weight: 800;
       color: var(--ds-accent-ink);
+      background: var(--ds-accent-soft);
+      border: 1px solid var(--ds-accent-border);
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .chat-video-player-wrap {
-      width: 100%;
-      border-radius: var(--ds-r-lg);
-      overflow: hidden;
-      background: #000000;
-      border: 1px solid var(--ds-border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .chat-video-player-wrap[hidden] {
-      display: none;
-    }
-
-    .chat-video-el {
-      display: block;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      background: #000000;
-      object-fit: contain;
+    .chat-progress-pill.is-complete {
+      color: var(--ds-status-learned);
+      background: var(--ds-status-learned-bg);
+      border-color: var(--ds-status-learned-border);
     }
 
     .chat-stream {
@@ -3013,12 +2850,80 @@
       color: var(--ds-text-muted);
     }
 
+    .chat-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chat-status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chat-status-badge.is-unlearned .chat-status-dot {
+      background: var(--ds-status-unlearned-dot);
+      opacity: 0.72;
+    }
+
+    .chat-status-badge.is-learning {
+      color: var(--ds-status-learning);
+    }
+
+    .chat-status-badge.is-learning .chat-status-dot {
+      background: var(--ds-status-learning-dot);
+    }
+
+    .chat-status-badge.is-learned {
+      color: var(--ds-status-learned);
+    }
+
+    .chat-status-badge.is-learned .chat-status-dot {
+      background: var(--ds-status-learned-dot);
+    }
+
     .chat-footer-hint {
       text-align: center;
       font-size: var(--ds-fs-xs);
       font-weight: 600;
       color: var(--ds-text-muted);
       padding: var(--ds-sp-2) 0;
+    }
+
+    .slist-status {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .slist-status.is-new {
+      background: var(--ds-surface-subtle);
+      color: var(--ds-text-muted);
+      border-color: var(--ds-border);
+    }
+
+    .slist-status.is-learning {
+      background: var(--ds-status-learning-bg);
+      color: var(--ds-status-learning);
+      border-color: var(--ds-status-learning-border);
+    }
+
+    .slist-status.is-mastered {
+      background: var(--ds-status-mastered-bg);
+      color: var(--ds-status-mastered);
+      border-color: var(--ds-status-mastered-border);
     }
 
     .slist-chevron {
@@ -3117,6 +3022,85 @@
       font-size: 13px;
       font-weight: 600;
       color: var(--ds-text-muted);
+    }
+
+    .sdetail-status-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .sdetail-seg-btn {
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ds-text-muted);
+      background: transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .sdetail-seg-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sdetail-seg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.55;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .sdetail-seg-btn[data-status="unlearned"] .sdetail-seg-dot {
+      background: var(--ds-status-unlearned-dot);
+    }
+
+    .sdetail-seg-btn[data-status="learning"] .sdetail-seg-dot {
+      background: var(--ds-status-learning-dot);
+    }
+
+    .sdetail-seg-btn[data-status="learned"] .sdetail-seg-dot {
+      background: var(--ds-status-learned-dot);
+    }
+
+    .sdetail-seg-btn.is-active {
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sdetail-seg-btn.is-active .sdetail-seg-dot {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .sdetail-seg-btn[data-status="unlearned"].is-active {
+      background: var(--ds-status-unlearned-bg);
+      color: var(--ds-status-unlearned);
+      border-color: var(--ds-status-unlearned-border);
+    }
+
+    .sdetail-seg-btn[data-status="learning"].is-active {
+      background: var(--ds-status-learning-bg);
+      color: var(--ds-status-learning);
+      border-color: var(--ds-status-learning-border);
+    }
+
+    .sdetail-seg-btn[data-status="learned"].is-active {
+      background: var(--ds-status-learned-bg);
+      color: var(--ds-status-learned);
+      border-color: var(--ds-status-learned-border);
     }
 
     .sdetail-nav {
@@ -3532,7 +3516,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">106</span>
+          <span>句子卡</span><span class="deck-count-pill">98</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -3834,37 +3818,7 @@
             <div class="chat-title" id="chat-title"></div>
             <div class="chat-subtitle" id="chat-subtitle"></div>
           </div>
-        </div>
-
-        <div class="dlg-status-seg" id="chat-status-seg" role="radiogroup" aria-label="本篇对话学习状态">
-          <button class="dlg-seg-btn" type="button" role="radio" aria-checked="false" data-status="unlearned">
-            <i class="dlg-seg-dot" aria-hidden="true"></i>
-            <span>没学</span>
-          </button>
-          <button class="dlg-seg-btn" type="button" role="radio" aria-checked="false" data-status="learning">
-            <i class="dlg-seg-dot" aria-hidden="true"></i>
-            <span>正在学</span>
-          </button>
-          <button class="dlg-seg-btn" type="button" role="radio" aria-checked="false" data-status="learned">
-            <i class="dlg-seg-dot" aria-hidden="true"></i>
-            <span>学完了</span>
-          </button>
-        </div>
-
-        <div class="chat-video-block" id="chat-video-block" hidden>
-          <button class="chat-video-avatar-btn" id="chat-video-avatar-btn" type="button" aria-expanded="false" aria-controls="chat-video-player-wrap" aria-label="播放原视频">
-            <span class="chat-video-avatar">
-              <img class="chat-video-poster" id="chat-video-poster" alt="" decoding="async" />
-              <span class="chat-video-overlay" aria-hidden="true">
-                <span class="chat-video-overlay-badge">
-                  <svg class="chat-video-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  <svg class="chat-video-icon-collapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-                </span>
-              </span>
-            </span>
-            <span class="chat-video-label" id="chat-video-label">原视频</span>
-          </button>
-          <div class="chat-video-player-wrap" id="chat-video-player-wrap" hidden></div>
+          <span class="chat-progress-pill" id="chat-progress-pill">0/4</span>
         </div>
 
         <div class="chat-stream" id="chat-stream"></div>
@@ -3892,6 +3846,22 @@
               <div class="sdetail-zh" id="sdetail-zh"></div>
               <div class="sdetail-sub" id="sdetail-sub"></div>
             </div>
+          </div>
+
+          <!-- 3-Tier Manual Learning Status Control -->
+          <div class="sdetail-status-seg" id="sdetail-status-seg" role="radiogroup" aria-label="学习状态标记">
+            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="unlearned">
+              <i class="sdetail-seg-dot" aria-hidden="true"></i>
+              <span>没学</span>
+            </button>
+            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="learning">
+              <i class="sdetail-seg-dot" aria-hidden="true"></i>
+              <span>正在学</span>
+            </button>
+            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="learned">
+              <i class="sdetail-seg-dot" aria-hidden="true"></i>
+              <span>学完了</span>
+            </button>
           </div>
 
           <!-- Japanese Sentence + Ruby + Unified Chunks + Local MP3 (Top) -->
@@ -6854,9 +6824,9 @@
         });
       }, 1200);
 
-      // ===== 15. Sentence Cards Module (Independent Deck, 3-Tier Per-Dialogue Status & Local MP3 Audio Only) =====
-      const DIALOGUE_STATUS_KEY = 'bilingual_dialogues_status_v1';
-      const LEGACY_SENT_STATUS_KEY = 'bilingual_sentences_status_v1'; // Read-only for one-time migration; preserved untouched for rollback
+      // ===== 15. Sentence Cards Module (Independent Deck, 3-Tier Manual Status & Local MP3 Audio Only) =====
+      const SENT_STATUS_KEY = 'bilingual_sentences_status_v1';
+      const LEGACY_SENT_SRS_KEY = 'bilingual_sentences_srs_v1'; // Read-only for one-time migration; preserved untouched for rollback
       const SENT_IMG_BASE = 'sentence-assets/img/';
       const SENT_AUDIO_EN_BASE = 'sentence-assets/audio-en/';
       const SENT_AUDIO_JA_BASE = 'sentence-assets/audio-ja/';
@@ -6866,26 +6836,17 @@
       const SENT3_IMG_BASE = 'sentence3-assets/img/';
       const SENT3_AUDIO_EN_BASE = 'sentence3-assets/audio-en/';
       const SENT3_AUDIO_JA_BASE = 'sentence3-assets/audio-ja/';
-      const SENT4_IMG_BASE = 'sentence4-assets/img/';
-      const SENT4_AUDIO_EN_BASE = 'sentence4-assets/audio-en/';
-      const SENT4_AUDIO_JA_BASE = 'sentence4-assets/audio-ja/';
 
       function getSentImgUrl(s) {
-        const base = s.pack === 4
-          ? SENT4_IMG_BASE
-          : (s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE));
+        const base = s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE);
         return `${base}${s.id}.jpg`;
       }
       function getSentEnAudioUrl(s) {
-        const base = s.pack === 4
-          ? SENT4_AUDIO_EN_BASE
-          : (s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE));
+        const base = s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE);
         return `${base}${s.id}-en.mp3`;
       }
       function getSentJaAudioUrl(s) {
-        const base = s.pack === 4
-          ? SENT4_AUDIO_JA_BASE
-          : (s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE));
+        const base = s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE);
         return `${base}${s.id}-ja.mp3`;
       }
 
@@ -8405,221 +8366,58 @@
           subTargets: [],
           tip: '「寝なね」是亲近的人之间的叮嘱说法，带关心的语气。',
           enNote: 'get to bed＝上床睡觉；early＝早一点。'
-        },
-        // ---- Pack 4: Video Dialogue 土曜日の買い物 (v1–v8) ----
-        {
-          id: 'v1',
-          pack: 4,
-          title: '周六有空吗',
-          grammar: '空いてる（〜ている缩略）',
-          zhTag: '打电话约人：周六有空吗',
-          zh: '喂，樱吗？这个周六，你有空吗？',
-          en: 'Hello, Sakura? Are you free this Saturday?',
-          ja: 'もしもし、さくら？今度の土曜日、空いてる？',
-          enChunks: [
-            { text: 'Hello, Sakura?', zh: '喂，樱吗？' },
-            { text: 'Are you free', zh: '你有空吗' },
-            { text: 'this Saturday?', zh: '这个周六？' }
-          ],
-          jaChunks: [
-            { text: 'もしもし、', ruby: 'もしもし、', zh: '喂（电话开头）' },
-            { text: 'さくら？', ruby: 'さくら？', zh: '是樱吗？' },
-            { text: '今度の土曜日、', ruby: '<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、', zh: '这个周六，' },
-            { text: '空いてる？', ruby: '<ruby>空<rt>あ</rt></ruby>いてる？', zh: '有空吗？' }
-          ],
-          subRule: '土曜日 → 日曜日（周日）',
-          subSource: '土曜日',
-          subTargets: ['日曜日'],
-          subExamples: ['もしもし、さくら？今度の日曜日、空いてる？'],
-          tip: 'もしもし是打电话专用的「喂」；空いてる＝空いている的口语缩略，句尾一扬就是问句。',
-          enNote: 'Are you free…? 是问「你有空吗」的常用说法；this Saturday 指即将到的这个周六。'
-        },
-        {
-          id: 'v2',
-          pack: 4,
-          title: '有空怎么了',
-          grammar: 'どうしたの',
-          zhTag: '回应邀约：有空，怎么了',
-          zh: '周六？嗯，有空。怎么了？',
-          en: "Saturday? Yeah, I'm free. What's up?",
-          ja: '土曜日？うん、空いてるよ。どうしたの？',
-          enChunks: [
-            { text: 'Saturday?', zh: '周六？' },
-            { text: "Yeah, I'm free.", zh: '嗯，我有空。' },
-            { text: "What's up?", zh: '怎么了？' }
-          ],
-          jaChunks: [
-            { text: '土曜日？', ruby: '<ruby>土曜日<rt>どようび</rt></ruby>？', zh: '周六？' },
-            { text: 'うん、', ruby: 'うん、', zh: '嗯，' },
-            { text: '空いてるよ。', ruby: '<ruby>空<rt>あ</rt></ruby>いてるよ。', zh: '有空哦。' },
-            { text: 'どうしたの？', ruby: 'どうしたの？', zh: '怎么了？' }
-          ],
-          subRule: null,
-          subSource: null,
-          subTargets: [],
-          tip: 'どうしたの是熟人间的「怎么了／出什么事了」，语气亲切，不是质问。',
-          enNote: "What's up? 是熟人间的随口一问，相当于「怎么了」，不用逐字翻。"
-        },
-        {
-          id: 'v3',
-          pack: 4,
-          title: '想买冬外套',
-          grammar: '〜が欲しい／行かない？（邀请）',
-          zhTag: '说出想要的东西，再约人',
-          zh: '我想买件冬天的外套。一起去逛街吗？',
-          en: 'I want a winter coat. Want to go shopping together?',
-          ja: '冬のコートが欲しいんだ。一緒に買い物に行かない？',
-          enChunks: [
-            { text: 'I want a winter coat.', zh: '我想买件冬外套。' },
-            { text: 'Want to go shopping together?', zh: '一起去逛街吗？' }
-          ],
-          jaChunks: [
-            { text: '冬のコートが', ruby: '<ruby>冬<rt>ふゆ</rt></ruby>のコートが', zh: '冬天的外套' },
-            { text: '欲しいんだ。', ruby: '<ruby>欲<rt>ほ</rt></ruby>しいんだ。', zh: '我想要。' },
-            { text: '一緒に', ruby: '<ruby>一緒<rt>いっしょ</rt></ruby>に', zh: '一起' },
-            { text: '買い物に行かない？', ruby: '<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>かない？', zh: '去逛街吗？' }
-          ],
-          subRule: 'コート → セーター（毛衣）',
-          subSource: 'コート',
-          subTargets: ['セーター'],
-          subExamples: ['冬のセーターが欲しいんだ。一緒に買い物に行かない？'],
-          tip: '欲しいんだ的んだ是「说明情况」的语气；行かない？用否定疑问邀请对方，比行く？更柔和。',
-          enNote: 'Want to…? 是口语里省了 Do you 的邀请说法；winter coat 就是冬外套。'
-        },
-        {
-          id: 'v4',
-          pack: 4,
-          title: '百货店打折',
-          grammar: 'やってる（〜ている缩略）',
-          zhTag: '情报分享：店里在打折',
-          zh: '车站前的百货店现在正在打折呢。',
-          en: 'The department store by the station is having a sale now.',
-          ja: '駅前のデパート、今セールやってるよ。',
-          enChunks: [
-            { text: 'The department store by the station', zh: '车站前的百货店' },
-            { text: 'is having a sale', zh: '正在打折' },
-            { text: 'now.', zh: '现在。' }
-          ],
-          jaChunks: [
-            { text: '駅前のデパート、', ruby: '<ruby>駅前<rt>えきまえ</rt></ruby>のデパート、', zh: '车站前的百货店，' },
-            { text: '今', ruby: '<ruby>今<rt>いま</rt></ruby>', zh: '现在' },
-            { text: 'セールやってるよ。', ruby: 'セールやってるよ。', zh: '正在打折呢。' }
-          ],
-          subRule: null,
-          subSource: null,
-          subTargets: [],
-          tip: 'やってる是やっている的口语缩略；セール是 sale 的片假名说法，日本商场打折就用这个词。',
-          enNote: 'have a sale＝打折促销；by the station 是「在车站旁」，不是「被车站」。'
-        },
-        {
-          id: 'v5',
-          pack: 4,
-          title: '决定买新外套',
-          grammar: '〜なら／〜ことにした',
-          zhTag: '下决心：便宜就买新的',
-          zh: '真的吗？要是便宜，我今年就决定买件新外套了。',
-          en: "Really? If it's cheap, I've decided to buy a new coat this year.",
-          ja: '本当？安いなら、今年は新しいコートを買うことにしたんだ。',
-          enChunks: [
-            { text: 'Really?', zh: '真的吗？' },
-            { text: "If it's cheap,", zh: '要是便宜，' },
-            { text: "I've decided to buy a new coat", zh: '我决定买件新外套' },
-            { text: 'this year.', zh: '今年。' }
-          ],
-          jaChunks: [
-            { text: '本当？', ruby: '<ruby>本当<rt>ほんとう</rt></ruby>？', zh: '真的吗？' },
-            { text: '安いなら、', ruby: '<ruby>安<rt>やす</rt></ruby>いなら、', zh: '要是便宜的话，' },
-            { text: '今年は', ruby: '<ruby>今年<rt>ことし</rt></ruby>は', zh: '今年' },
-            { text: '新しいコートを', ruby: '<ruby>新<rt>あたら</rt></ruby>しいコートを', zh: '新外套' },
-            { text: '買うことにしたんだ。', ruby: '<ruby>買<rt>か</rt></ruby>うことにしたんだ。', zh: '就决定买了。' }
-          ],
-          subRule: 'コート → ブーツ（靴子）',
-          subSource: 'コート',
-          subTargets: ['ブーツ'],
-          subExamples: ['本当？安いなら、今年は新しいブーツを買うことにしたんだ。'],
-          tip: '〜なら是「要是…的话」；〜ことにした是「（我自己）决定了…」，表示已经下定决心。',
-          enNote: "I've decided to… 是「我已经决定要…」，decide 后面接 to do。"
-        },
-        {
-          id: 'v6',
-          pack: 4,
-          title: '约好时间地点',
-          grammar: '会おう／見よう（意向形）',
-          zhTag: '定时间和地点：车站见',
-          zh: '那周六十点在车站见吧。慢慢挑。',
-          en: "Then let's meet at the station at ten on Saturday. Let's take our time looking.",
-          ja: 'じゃあ、土曜日の十時に駅で会おう。ゆっくり見ようよ。',
-          enChunks: [
-            { text: "Let's meet at the station", zh: '在车站见吧' },
-            { text: 'at ten on Saturday.', zh: '周六十点。' },
-            { text: "Let's take our time looking.", zh: '慢慢挑。' }
-          ],
-          jaChunks: [
-            { text: 'じゃあ、', ruby: 'じゃあ、', zh: '那，' },
-            { text: '土曜日の十時に', ruby: '<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>十時<rt>じゅうじ</rt></ruby>に', zh: '周六十点' },
-            { text: '駅で会おう。', ruby: '<ruby>駅<rt>えき</rt></ruby>で<ruby>会<rt>あ</rt></ruby>おう。', zh: '在车站见吧。' },
-            { text: 'ゆっくり見ようよ。', ruby: 'ゆっくり<ruby>見<rt>み</rt></ruby>ようよ。', zh: '慢慢挑吧。' }
-          ],
-          subRule: '十時 → 九時（九点）',
-          subSource: '十時',
-          subTargets: ['九時'],
-          subExamples: ['じゃあ、土曜日の九時に駅で会おう。ゆっくり見ようよ。'],
-          tip: '会おう、見よう是意向形，相当于「见吧、看吧」，熟人之间提议时用，比ましょう随口。',
-          enNote: "Let's meet at… 是定见面地点的万能句；take our time 是「不着急、慢慢来」。"
-        },
-        {
-          id: 'v7',
-          pack: 4,
-          title: '好期待周六见',
-          grammar: '楽しみ／〜にね',
-          zhTag: '开心确认：就这么定了',
-          zh: '嗯，好期待！那就周六见。',
-          en: "Yeah, I can't wait! See you Saturday, then.",
-          ja: 'うん、楽しみ！じゃあ、土曜日にね。',
-          enChunks: [
-            { text: 'Yeah,', zh: '嗯，' },
-            { text: "I can't wait!", zh: '我等不及了（好期待）！' },
-            { text: 'See you Saturday, then.', zh: '那就周六见。' }
-          ],
-          jaChunks: [
-            { text: 'うん、', ruby: 'うん、', zh: '嗯，' },
-            { text: '楽しみ！', ruby: '<ruby>楽<rt>たの</rt></ruby>しみ！', zh: '好期待！' },
-            { text: 'じゃあ、土曜日にね。', ruby: 'じゃあ、<ruby>土曜日<rt>どようび</rt></ruby>にね。', zh: '那就周六见。' }
-          ],
-          subRule: null,
-          subSource: null,
-          subTargets: [],
-          tip: '楽しみ是名词当形容词用，「好期待」；句尾にね是确认约定的语气，「就周六了哦」。',
-          enNote: "I can't wait! 直译「我等不了了」，实际就是「太期待了」；See you Saturday 省了 on 也对。"
-        },
-        {
-          id: 'v8',
-          pack: 4,
-          title: '我也很期待',
-          grammar: '楽しみにしてる',
-          zhTag: '收尾呼应：我也期待',
-          zh: '嗯，周六见。我很期待哦。',
-          en: "Okay, see you Saturday. I'm looking forward to it.",
-          ja: 'うん、土曜日にね。楽しみにしてるよ。',
-          enChunks: [
-            { text: 'Okay, see you Saturday.', zh: '嗯，周六见。' },
-            { text: "I'm looking forward to it.", zh: '我很期待。' }
-          ],
-          jaChunks: [
-            { text: 'うん、', ruby: 'うん、', zh: '嗯，' },
-            { text: '土曜日にね。', ruby: '<ruby>土曜日<rt>どようび</rt></ruby>にね。', zh: '周六见。' },
-            { text: '楽しみにしてるよ。', ruby: '<ruby>楽<rt>たの</rt></ruby>しみにしてるよ。', zh: '我很期待哦。' }
-          ],
-          subRule: null,
-          subSource: null,
-          subTargets: [],
-          tip: '楽しみにしてる＝楽しみにしている的缩略，「一直期待着」；和上一句的楽しみ呼应收尾。',
-          enNote: "look forward to 里的 to 是介词，后面接名词或动名词，别接动词原形。"
         }
       ];
 
       const SENT_MAP = Object.fromEntries(SENTENCES.map(s => [s.id, s]));
 
+      function saveSentStatus(obj) {
+        try {
+          localStorage.setItem(SENT_STATUS_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      function loadSentStatus() {
+        try {
+          const raw = localStorage.getItem(SENT_STATUS_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            const clean = {};
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+              Object.entries(parsed).forEach(([id, val]) => {
+                if (SENT_MAP[id] && (val === 'learning' || val === 'learned')) {
+                  clean[id] = val;
+                }
+              });
+            }
+            return clean;
+          }
+
+          // One-time initialization migration from legacy SRS key (read-only; old key is never modified or deleted)
+          const migrated = {};
+          const legacyRaw = localStorage.getItem(LEGACY_SENT_SRS_KEY);
+          if (legacyRaw) {
+            try {
+              const legacyParsed = JSON.parse(legacyRaw);
+              if (legacyParsed && typeof legacyParsed === 'object' && !Array.isArray(legacyParsed)) {
+                Object.entries(legacyParsed).forEach(([id, entry]) => {
+                  if (!SENT_MAP[id] || !entry || typeof entry !== 'object') return;
+                  const hasReviews = Number(entry.reviews) > 0 || Number(entry.reps) > 0;
+                  if (hasReviews) {
+                    migrated[id] = 'learning';
+                  }
+                });
+              }
+            } catch (e) {}
+          }
+          saveSentStatus(migrated);
+          return migrated;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      let sentStatus = loadSentStatus();
       let currentDeck = 'words'; // 'words' | 'sentences' | 'phonemes'
 
       const brandTitleEl = document.getElementById('brand-title');
@@ -8785,85 +8583,9 @@
             { id: 's9', speaker: 'me', role: '我' },
             { id: 'k53', speaker: 'other', role: '妻子' }
           ]
-        },
-        {
-          id: 'D25', category: '约朋友', title: '约周六逛街', cover: 'v1', otherRole: '樱',
-          video: 'sentence4-assets/video/d25.mp4',
-          poster: 'sentence4-assets/video/d25-poster.jpg',
-          turns: [
-            { id: 'v1', speaker: 'me', role: '我' },
-            { id: 'v2', speaker: 'other', role: '樱' },
-            { id: 'v3', speaker: 'me', role: '我' },
-            { id: 'v4', speaker: 'other', role: '樱' },
-            { id: 'v5', speaker: 'me', role: '我' },
-            { id: 'v6', speaker: 'other', role: '樱' },
-            { id: 'v7', speaker: 'me', role: '我' },
-            { id: 'v8', speaker: 'other', role: '樱' }
-          ]
         }
       ];
       const DIALOGUE_MAP = Object.fromEntries(DIALOGUE_STORIES.map(d => [d.id, d]));
-
-      function saveDialogueStatus(obj) {
-        try {
-          localStorage.setItem(DIALOGUE_STATUS_KEY, JSON.stringify(obj));
-        } catch (e) {}
-      }
-
-      function loadDialogueStatus() {
-        try {
-          const raw = localStorage.getItem(DIALOGUE_STATUS_KEY);
-          if (raw !== null) {
-            const parsed = JSON.parse(raw);
-            const clean = {};
-            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-              Object.entries(parsed).forEach(([id, val]) => {
-                if (DIALOGUE_MAP[id] && (val === 'learning' || val === 'learned')) {
-                  clean[id] = val;
-                }
-              });
-            }
-            return clean;
-          }
-
-          // One-time migration from legacy per-sentence status key (read-only; old key is preserved untouched for rollback)
-          const migrated = {};
-          const legacyRaw = localStorage.getItem(LEGACY_SENT_STATUS_KEY);
-          if (legacyRaw) {
-            try {
-              const legacyParsed = JSON.parse(legacyRaw);
-              if (legacyParsed && typeof legacyParsed === 'object' && !Array.isArray(legacyParsed)) {
-                DIALOGUE_STORIES.forEach(dlg => {
-                  const total = dlg.turns.length;
-                  if (total === 0) return;
-                  let learnedCnt = 0;
-                  let touchedCnt = 0;
-                  dlg.turns.forEach(t => {
-                    const st = legacyParsed[t.id];
-                    if (st === 'learned') {
-                      learnedCnt++;
-                      touchedCnt++;
-                    } else if (st === 'learning') {
-                      touchedCnt++;
-                    }
-                  });
-                  if (learnedCnt === total) {
-                    migrated[dlg.id] = 'learned';
-                  } else if (touchedCnt > 0) {
-                    migrated[dlg.id] = 'learning';
-                  }
-                });
-              }
-            } catch (e) {}
-          }
-          saveDialogueStatus(migrated);
-          return migrated;
-        } catch (e) {
-          return {};
-        }
-      }
-
-      let dialogueStatus = loadDialogueStatus();
 
       const viewSentenceList = document.getElementById('view-sentence-list');
       const viewSentenceChat = document.getElementById('view-sentence-chat');
@@ -8874,12 +8596,7 @@
       const chatBackBtn = document.getElementById('chat-back-btn');
       const chatTitle = document.getElementById('chat-title');
       const chatSubtitle = document.getElementById('chat-subtitle');
-      const chatStatusSeg = document.getElementById('chat-status-seg');
-      const chatVideoBlock = document.getElementById('chat-video-block');
-      const chatVideoAvatarBtn = document.getElementById('chat-video-avatar-btn');
-      const chatVideoPoster = document.getElementById('chat-video-poster');
-      const chatVideoLabel = document.getElementById('chat-video-label');
-      const chatVideoPlayerWrap = document.getElementById('chat-video-player-wrap');
+      const chatProgressPill = document.getElementById('chat-progress-pill');
       const chatStream = document.getElementById('chat-stream');
 
       const sdetailBackBtn = document.getElementById('sdetail-back-btn');
@@ -8888,6 +8605,8 @@
       const sdetailImg = document.getElementById('sdetail-img');
       const sdetailZh = document.getElementById('sdetail-zh');
       const sdetailSub = document.getElementById('sdetail-sub');
+      const sdetailStatusSeg = document.getElementById('sdetail-status-seg');
+      const sdetailSegBtns = sdetailStatusSeg ? Array.from(sdetailStatusSeg.querySelectorAll('.sdetail-seg-btn')) : [];
       const sdetailEnPlayBtn = document.getElementById('sdetail-en-play-btn');
       const sdetailEnSlowBtn = document.getElementById('sdetail-en-slow-btn');
       const sdetailEnChunks = document.getElementById('sdetail-en-chunks');
@@ -8908,117 +8627,32 @@
       let sentDetailId = null;
       let sentListScrollY = 0;
       let sentChatScrollY = 0;
-      let chatVideoEl = null;
-      let chatVideoExpanded = false;
-      let chatVideoDlgId = null;
 
-      function pauseChatVideo() {
-        if (chatVideoEl && !chatVideoEl.paused) {
-          try { chatVideoEl.pause(); } catch (e) {}
-        }
-      }
-
-      function collapseChatVideo() {
-        pauseChatVideo();
-        chatVideoExpanded = false;
-        if (chatVideoPlayerWrap) chatVideoPlayerWrap.hidden = true;
-        if (chatVideoAvatarBtn) {
-          chatVideoAvatarBtn.classList.remove('is-expanded');
-          chatVideoAvatarBtn.setAttribute('aria-expanded', 'false');
-          chatVideoAvatarBtn.setAttribute('aria-label', '播放原视频');
-        }
-        if (chatVideoLabel) chatVideoLabel.textContent = '原视频';
-      }
-
-      function resetChatVideo() {
-        collapseChatVideo();
-        if (chatVideoEl) {
-          try {
-            chatVideoEl.pause();
-            chatVideoEl.removeAttribute('src');
-            chatVideoEl.load();
-          } catch (e) {}
-          chatVideoEl = null;
-        }
-        if (chatVideoPlayerWrap) chatVideoPlayerWrap.innerHTML = '';
-        chatVideoDlgId = null;
-      }
-
-      function toggleChatVideo() {
-        const dlg = DIALOGUE_MAP[activeDialogueId];
-        if (!dlg || !dlg.video) return;
-        if (chatVideoExpanded) {
-          collapseChatVideo();
-          return;
-        }
-        stopAllAudio();
-        if (!chatVideoEl || chatVideoDlgId !== dlg.id) {
-          const video = document.createElement('video');
-          video.className = 'chat-video-el';
-          video.controls = true;
-          video.playsInline = true;
-          video.setAttribute('playsinline', '');
-          video.setAttribute('webkit-playsinline', '');
-          video.preload = 'none';
-          if (dlg.poster) video.poster = dlg.poster;
-          video.src = dlg.video;
-          video.addEventListener('play', () => stopAllAudio());
-          chatVideoPlayerWrap.innerHTML = '';
-          chatVideoPlayerWrap.appendChild(video);
-          chatVideoEl = video;
-          chatVideoDlgId = dlg.id;
-        }
-        chatVideoExpanded = true;
-        chatVideoPlayerWrap.hidden = false;
-        chatVideoAvatarBtn.classList.add('is-expanded');
-        chatVideoAvatarBtn.setAttribute('aria-expanded', 'true');
-        chatVideoAvatarBtn.setAttribute('aria-label', '收起原视频');
-        chatVideoLabel.textContent = '收起视频';
-        const playPromise = chatVideoEl.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
-        }
-      }
-
-      function getDialogueStatus(dlgId) {
-        const val = dialogueStatus[dlgId];
+      function getSentStatus(id) {
+        const val = sentStatus[id];
         if (val === 'learned') return 'learned';
         if (val === 'learning') return 'learning';
         return 'unlearned';
       }
 
-      function syncSegButtons(containerEl, status) {
-        if (!containerEl) return;
-        containerEl.querySelectorAll('.dlg-seg-btn').forEach(btn => {
-          const active = btn.dataset.status === status;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-checked', String(active));
-        });
-      }
-
-      function setDialogueStatus(dlgId, status) {
-        if (!DIALOGUE_MAP[dlgId]) return;
+      function setSentStatus(id, status) {
+        if (!SENT_MAP[id]) return;
         if (status === 'learning' || status === 'learned') {
-          dialogueStatus[dlgId] = status;
+          sentStatus[id] = status;
         } else {
-          delete dialogueStatus[dlgId];
+          delete sentStatus[id];
         }
-        saveDialogueStatus(dialogueStatus);
-        const currentStatus = getDialogueStatus(dlgId);
-        // Keep list card and chat header controls in bidirectional sync
-        const cardSeg = dlgCategoriesEl.querySelector(`.dlg-status-seg[data-dialogue-id="${dlgId}"]`);
-        if (cardSeg) syncSegButtons(cardSeg, currentStatus);
-        if (activeDialogueId === dlgId) syncSegButtons(chatStatusSeg, currentStatus);
-        updateDialogueStatusCounter();
+        saveSentStatus(sentStatus);
+        updateSentStatusCounter();
       }
 
-      function updateDialogueStatusCounter() {
+      function updateSentStatusCounter() {
         if (currentDeck !== 'sentences') return;
         let unlearned = 0;
         let learning = 0;
         let learned = 0;
-        DIALOGUE_STORIES.forEach(dlg => {
-          const st = getDialogueStatus(dlg.id);
+        SENTENCES.forEach(s => {
+          const st = getSentStatus(s.id);
           if (st === 'learned') learned++;
           else if (st === 'learning') learning++;
           else unlearned++;
@@ -9043,7 +8677,6 @@
       // Strictly local MP3 playback with playbackRate (NO speechSynthesis!)
       async function playSentenceMp3(url, btnEl, rate = 1.0) {
         if (!url) return;
-        pauseChatVideo();
         stopAllAudio();
         const myToken = playToken;
         if (btnEl) {
@@ -9077,6 +8710,16 @@
         }
       }
 
+      function renderChatStatusBadge(status) {
+        if (status === 'learned') {
+          return '<span class="chat-status-badge is-learned" aria-label="学完了"><i class="chat-status-dot" aria-hidden="true"></i><span>✓</span></span>';
+        }
+        if (status === 'learning') {
+          return '<span class="chat-status-badge is-learning" aria-label="正在学"><i class="chat-status-dot" aria-hidden="true"></i><span>学</span></span>';
+        }
+        return '<span class="chat-status-badge is-unlearned" aria-label="没学"><i class="chat-status-dot" aria-hidden="true"></i></span>';
+      }
+
       function getDialogueCategories() {
         const map = new Map();
         DIALOGUE_STORIES.forEach(d => {
@@ -9100,37 +8743,25 @@
               .filter(Boolean)
               .join(' · ');
             const totalTurns = dlg.turns.length;
-            const status = getDialogueStatus(dlg.id);
-            const safeId = escapeHtml(dlg.id);
-            const safeTitle = escapeHtml(dlg.title);
+            const learnedCount = dlg.turns.filter(t => getSentStatus(t.id) === 'learned').length;
+            const doneCls = learnedCount > 0
+              ? (learnedCount === totalTurns ? ' is-complete' : ' is-active')
+              : '';
             return `
-              <article class="dlg-card" data-dialogue-id="${safeId}">
-                <button class="dlg-card-main" type="button" data-dialogue-id="${safeId}">
-                  <img class="dlg-cover" src="${escapeHtml(coverUrl)}" alt="" loading="lazy" decoding="async" />
-                  <span class="dlg-body">
-                    <span class="dlg-title">${safeTitle}</span>
-                    <span class="dlg-grammar-chain">${escapeHtml(grammarChain)}</span>
-                  </span>
-                  <span class="dlg-right">
+              <button class="dlg-card" type="button" data-dialogue-id="${escapeHtml(dlg.id)}">
+                <img class="dlg-cover" src="${escapeHtml(coverUrl)}" alt="" loading="lazy" decoding="async" />
+                <span class="dlg-body">
+                  <span class="dlg-title">${escapeHtml(dlg.title)}</span>
+                  <span class="dlg-grammar-chain">${escapeHtml(grammarChain)}</span>
+                </span>
+                <span class="dlg-right">
+                  <span class="dlg-meta-col">
                     <span class="dlg-count-pill">${totalTurns} 句</span>
-                    <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span class="dlg-done-text${doneCls}">学完 ${learnedCount}/${totalTurns}</span>
                   </span>
-                </button>
-                <div class="dlg-status-seg" role="radiogroup" aria-label="${safeTitle}学习状态" data-dialogue-id="${safeId}">
-                  <button class="dlg-seg-btn${status === 'unlearned' ? ' is-active' : ''}" type="button" role="radio" aria-checked="${status === 'unlearned'}" data-status="unlearned">
-                    <i class="dlg-seg-dot" aria-hidden="true"></i>
-                    <span>没学</span>
-                  </button>
-                  <button class="dlg-seg-btn${status === 'learning' ? ' is-active' : ''}" type="button" role="radio" aria-checked="${status === 'learning'}" data-status="learning">
-                    <i class="dlg-seg-dot" aria-hidden="true"></i>
-                    <span>正在学</span>
-                  </button>
-                  <button class="dlg-seg-btn${status === 'learned' ? ' is-active' : ''}" type="button" role="radio" aria-checked="${status === 'learned'}" data-status="learned">
-                    <i class="dlg-seg-dot" aria-hidden="true"></i>
-                    <span>学完了</span>
-                  </button>
-                </div>
-              </article>
+                  <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </button>
             `;
           }).join('');
 
@@ -9153,18 +8784,12 @@
         if (!dlg) return;
         sentFilteredIds = dlg.turns.map(t => t.id);
 
+        const learnedInDlg = dlg.turns.filter(t => getSentStatus(t.id) === 'learned').length;
+
         chatTitle.textContent = dlg.title;
         chatSubtitle.textContent = `${dlg.category} · ${dlg.turns.length} 句`;
-        syncSegButtons(chatStatusSeg, getDialogueStatus(dlg.id));
-
-        resetChatVideo();
-        if (dlg.video) {
-          chatVideoPoster.src = dlg.poster || '';
-          chatVideoBlock.hidden = false;
-        } else {
-          chatVideoBlock.hidden = true;
-          chatVideoPoster.removeAttribute('src');
-        }
+        chatProgressPill.textContent = `学完 ${learnedInDlg}/${dlg.turns.length}`;
+        chatProgressPill.classList.toggle('is-complete', dlg.turns.length > 0 && learnedInDlg === dlg.turns.length);
 
         chatStream.innerHTML = dlg.turns.map(t => {
           const s = SENT_MAP[t.id];
@@ -9173,6 +8798,7 @@
           const speakerLabel = t.role || (isMe ? '我' : (dlg.otherRole || '对方'));
           const imgUrl = getSentImgUrl(s);
           const tagText = s.zhTag || '';
+          const status = getSentStatus(s.id);
           return `
             <div class="chat-msg ${isMe ? 'is-me' : 'is-other'}">
               <div class="chat-row">
@@ -9198,6 +8824,7 @@
               </div>
               <div class="chat-meta">
                 <span>${speakerLabel}</span>
+                ${renderChatStatusBadge(status)}
               </div>
             </div>
           `;
@@ -9210,7 +8837,7 @@
         stopAllAudio();
         activeDialogueId = dialogueId;
         showSentenceView('chat');
-        updateDialogueStatusCounter();
+        updateSentStatusCounter();
         renderDialogueChat();
         if (restoreScroll) {
           requestAnimationFrame(() => window.scrollTo({ top: sentChatScrollY, behavior: 'auto' }));
@@ -9221,10 +8848,9 @@
       }
 
       function openSentenceList(restoreScroll = false) {
-        resetChatVideo();
         stopAllAudio();
         showSentenceView('list');
-        updateDialogueStatusCounter();
+        updateSentStatusCounter();
         renderSentenceList();
         if (restoreScroll) {
           requestAnimationFrame(() => window.scrollTo({ top: sentListScrollY, behavior: 'auto' }));
@@ -9233,14 +8859,24 @@
         }
       }
 
+      function syncDetailStatusSeg(status) {
+        sdetailSegBtns.forEach(btn => {
+          const active = btn.dataset.status === status;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+      }
+
       function renderSentenceDetail() {
         const s = SENT_MAP[sentDetailId];
         if (!s) return;
         const idx = sentFilteredIds.indexOf(s.id);
         const total = sentFilteredIds.length;
         const imgUrl = getSentImgUrl(s);
+        const status = getSentStatus(s.id);
 
         sdetailPos.textContent = idx >= 0 ? `${idx + 1} / ${total}` : '';
+        syncDetailStatusSeg(status);
 
         if (s.formula) {
           sdetailMeta.textContent = `公式 ${s.formula} · ${s.group}`;
@@ -9311,11 +8947,10 @@
       function openSentenceDetail(id, saveScroll = false) {
         if (!SENT_MAP[id]) return;
         if (saveScroll) sentChatScrollY = window.scrollY || 0;
-        resetChatVideo();
         stopAllAudio();
         sentDetailId = id;
         showSentenceView('detail');
-        updateDialogueStatusCounter();
+        updateSentStatusCounter();
         renderSentenceDetail();
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -9330,7 +8965,6 @@
 
       function switchDeck(deck) {
         if (deck === currentDeck) return;
-        resetChatVideo();
         stopAllAudio();
         if (spellAutoTimer) {
           clearTimeout(spellAutoTimer);
@@ -9624,37 +9258,11 @@
 
       // Dialogue Stories, Chat & Detail Event Listeners
       dlgCategoriesEl.addEventListener('click', e => {
-        const segBtn = e.target.closest('.dlg-seg-btn');
-        if (segBtn) {
-          e.stopPropagation();
-          const seg = segBtn.closest('.dlg-status-seg');
-          const dlgId = seg && seg.dataset.dialogueId;
-          const nextStatus = segBtn.dataset.status;
-          if (dlgId && nextStatus) {
-            setDialogueStatus(dlgId, nextStatus);
-          }
-          return;
-        }
-        const mainBtn = e.target.closest('.dlg-card-main');
-        if (!mainBtn) return;
-        const dlgId = mainBtn.dataset.dialogueId;
+        const card = e.target.closest('.dlg-card');
+        if (!card) return;
+        const dlgId = card.dataset.dialogueId;
         if (dlgId) openDialogueChat(dlgId, false);
       });
-
-      if (chatStatusSeg) {
-        chatStatusSeg.addEventListener('click', e => {
-          const btn = e.target.closest('.dlg-seg-btn');
-          if (!btn || !activeDialogueId) return;
-          const nextStatus = btn.dataset.status;
-          if (nextStatus) {
-            setDialogueStatus(activeDialogueId, nextStatus);
-          }
-        });
-      }
-
-      if (chatVideoAvatarBtn) {
-        chatVideoAvatarBtn.addEventListener('click', toggleChatVideo);
-      }
 
       chatBackBtn.addEventListener('click', () => openSentenceList(true));
 
@@ -9695,6 +9303,17 @@
         const s = SENT_MAP[sentDetailId];
         if (s) playSentenceMp3(getSentJaAudioUrl(s), sdetailJaSlowBtn, 0.72);
       });
+
+      if (sdetailStatusSeg) {
+        sdetailStatusSeg.addEventListener('click', e => {
+          const btn = e.target.closest('.sdetail-seg-btn');
+          if (!btn || !sentDetailId) return;
+          const nextStatus = btn.dataset.status;
+          if (!nextStatus) return;
+          setSentStatus(sentDetailId, nextStatus);
+          syncDetailStatusSeg(getSentStatus(sentDetailId));
+        });
+      }
 
       sdetailPrevBtn.addEventListener('click', () => {
         const idx = sentFilteredIds.indexOf(sentDetailId);
