@@ -2691,6 +2691,128 @@
       color: var(--ds-text-muted);
     }
 
+    .chat-video-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 2px 0 4px;
+    }
+
+    .chat-video-block[hidden] {
+      display: none;
+    }
+
+    .chat-video-avatar-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      min-width: 72px;
+      min-height: 44px;
+      border-radius: var(--ds-r-md);
+      transition: transform 0.14s ease;
+    }
+
+    .chat-video-avatar-btn:active {
+      transform: scale(0.96);
+    }
+
+    .chat-video-avatar {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--ds-border-strong);
+      background: var(--ds-surface-subtle);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chat-video-avatar-btn.is-expanded .chat-video-avatar {
+      border-color: var(--ds-accent);
+      box-shadow: 0 0 0 3px var(--ds-accent-soft);
+    }
+
+    .chat-video-poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .chat-video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    .chat-video-overlay-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.62);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .chat-video-icon-play {
+      margin-left: 2px;
+    }
+
+    .chat-video-icon-collapse {
+      display: none;
+    }
+
+    .chat-video-avatar-btn.is-expanded .chat-video-icon-play {
+      display: none;
+    }
+
+    .chat-video-avatar-btn.is-expanded .chat-video-icon-collapse {
+      display: block;
+    }
+
+    .chat-video-label {
+      font-size: var(--ds-fs-xs);
+      font-weight: 700;
+      color: var(--ds-text-muted);
+      line-height: 1.2;
+    }
+
+    .chat-video-avatar-btn.is-expanded .chat-video-label {
+      color: var(--ds-accent-ink);
+    }
+
+    .chat-video-player-wrap {
+      width: 100%;
+      border-radius: var(--ds-r-lg);
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--ds-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chat-video-player-wrap[hidden] {
+      display: none;
+    }
+
+    .chat-video-el {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      object-fit: contain;
+    }
+
     .chat-stream {
       display: flex;
       flex-direction: column;
@@ -3410,7 +3532,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">98</span>
+          <span>句子卡</span><span class="deck-count-pill">106</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -3727,6 +3849,22 @@
             <i class="dlg-seg-dot" aria-hidden="true"></i>
             <span>学完了</span>
           </button>
+        </div>
+
+        <div class="chat-video-block" id="chat-video-block" hidden>
+          <button class="chat-video-avatar-btn" id="chat-video-avatar-btn" type="button" aria-expanded="false" aria-controls="chat-video-player-wrap" aria-label="播放原视频">
+            <span class="chat-video-avatar">
+              <img class="chat-video-poster" id="chat-video-poster" alt="" decoding="async" />
+              <span class="chat-video-overlay" aria-hidden="true">
+                <span class="chat-video-overlay-badge">
+                  <svg class="chat-video-icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <svg class="chat-video-icon-collapse" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                </span>
+              </span>
+            </span>
+            <span class="chat-video-label" id="chat-video-label">原视频</span>
+          </button>
+          <div class="chat-video-player-wrap" id="chat-video-player-wrap" hidden></div>
         </div>
 
         <div class="chat-stream" id="chat-stream"></div>
@@ -6728,17 +6866,26 @@
       const SENT3_IMG_BASE = 'sentence3-assets/img/';
       const SENT3_AUDIO_EN_BASE = 'sentence3-assets/audio-en/';
       const SENT3_AUDIO_JA_BASE = 'sentence3-assets/audio-ja/';
+      const SENT4_IMG_BASE = 'sentence4-assets/img/';
+      const SENT4_AUDIO_EN_BASE = 'sentence4-assets/audio-en/';
+      const SENT4_AUDIO_JA_BASE = 'sentence4-assets/audio-ja/';
 
       function getSentImgUrl(s) {
-        const base = s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE);
+        const base = s.pack === 4
+          ? SENT4_IMG_BASE
+          : (s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE));
         return `${base}${s.id}.jpg`;
       }
       function getSentEnAudioUrl(s) {
-        const base = s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE);
+        const base = s.pack === 4
+          ? SENT4_AUDIO_EN_BASE
+          : (s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE));
         return `${base}${s.id}-en.mp3`;
       }
       function getSentJaAudioUrl(s) {
-        const base = s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE);
+        const base = s.pack === 4
+          ? SENT4_AUDIO_JA_BASE
+          : (s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE));
         return `${base}${s.id}-ja.mp3`;
       }
 
@@ -8258,6 +8405,216 @@
           subTargets: [],
           tip: '「寝なね」是亲近的人之间的叮嘱说法，带关心的语气。',
           enNote: 'get to bed＝上床睡觉；early＝早一点。'
+        },
+        // ---- Pack 4: Video Dialogue 土曜日の買い物 (v1–v8) ----
+        {
+          id: 'v1',
+          pack: 4,
+          title: '周六有空吗',
+          grammar: '空いてる（〜ている缩略）',
+          zhTag: '打电话约人：周六有空吗',
+          zh: '喂，樱吗？这个周六，你有空吗？',
+          en: 'Hello, Sakura? Are you free this Saturday?',
+          ja: 'もしもし、さくら？今度の土曜日、空いてる？',
+          enChunks: [
+            { text: 'Hello, Sakura?', zh: '喂，樱吗？' },
+            { text: 'Are you free', zh: '你有空吗' },
+            { text: 'this Saturday?', zh: '这个周六？' }
+          ],
+          jaChunks: [
+            { text: 'もしもし、', ruby: 'もしもし、', zh: '喂（电话开头）' },
+            { text: 'さくら？', ruby: 'さくら？', zh: '是樱吗？' },
+            { text: '今度の土曜日、', ruby: '<ruby>今度<rt>こんど</rt></ruby>の<ruby>土曜日<rt>どようび</rt></ruby>、', zh: '这个周六，' },
+            { text: '空いてる？', ruby: '<ruby>空<rt>あ</rt></ruby>いてる？', zh: '有空吗？' }
+          ],
+          subRule: '土曜日 → 日曜日（周日）',
+          subSource: '土曜日',
+          subTargets: ['日曜日'],
+          subExamples: ['もしもし、さくら？今度の日曜日、空いてる？'],
+          tip: 'もしもし是打电话专用的「喂」；空いてる＝空いている的口语缩略，句尾一扬就是问句。',
+          enNote: 'Are you free…? 是问「你有空吗」的常用说法；this Saturday 指即将到的这个周六。'
+        },
+        {
+          id: 'v2',
+          pack: 4,
+          title: '有空怎么了',
+          grammar: 'どうしたの',
+          zhTag: '回应邀约：有空，怎么了',
+          zh: '周六？嗯，有空。怎么了？',
+          en: "Saturday? Yeah, I'm free. What's up?",
+          ja: '土曜日？うん、空いてるよ。どうしたの？',
+          enChunks: [
+            { text: 'Saturday?', zh: '周六？' },
+            { text: "Yeah, I'm free.", zh: '嗯，我有空。' },
+            { text: "What's up?", zh: '怎么了？' }
+          ],
+          jaChunks: [
+            { text: '土曜日？', ruby: '<ruby>土曜日<rt>どようび</rt></ruby>？', zh: '周六？' },
+            { text: 'うん、', ruby: 'うん、', zh: '嗯，' },
+            { text: '空いてるよ。', ruby: '<ruby>空<rt>あ</rt></ruby>いてるよ。', zh: '有空哦。' },
+            { text: 'どうしたの？', ruby: 'どうしたの？', zh: '怎么了？' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'どうしたの是熟人间的「怎么了／出什么事了」，语气亲切，不是质问。',
+          enNote: "What's up? 是熟人间的随口一问，相当于「怎么了」，不用逐字翻。"
+        },
+        {
+          id: 'v3',
+          pack: 4,
+          title: '想买冬外套',
+          grammar: '〜が欲しい／行かない？（邀请）',
+          zhTag: '说出想要的东西，再约人',
+          zh: '我想买件冬天的外套。一起去逛街吗？',
+          en: 'I want a winter coat. Want to go shopping together?',
+          ja: '冬のコートが欲しいんだ。一緒に買い物に行かない？',
+          enChunks: [
+            { text: 'I want a winter coat.', zh: '我想买件冬外套。' },
+            { text: 'Want to go shopping together?', zh: '一起去逛街吗？' }
+          ],
+          jaChunks: [
+            { text: '冬のコートが', ruby: '<ruby>冬<rt>ふゆ</rt></ruby>のコートが', zh: '冬天的外套' },
+            { text: '欲しいんだ。', ruby: '<ruby>欲<rt>ほ</rt></ruby>しいんだ。', zh: '我想要。' },
+            { text: '一緒に', ruby: '<ruby>一緒<rt>いっしょ</rt></ruby>に', zh: '一起' },
+            { text: '買い物に行かない？', ruby: '<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>かない？', zh: '去逛街吗？' }
+          ],
+          subRule: 'コート → セーター（毛衣）',
+          subSource: 'コート',
+          subTargets: ['セーター'],
+          subExamples: ['冬のセーターが欲しいんだ。一緒に買い物に行かない？'],
+          tip: '欲しいんだ的んだ是「说明情况」的语气；行かない？用否定疑问邀请对方，比行く？更柔和。',
+          enNote: 'Want to…? 是口语里省了 Do you 的邀请说法；winter coat 就是冬外套。'
+        },
+        {
+          id: 'v4',
+          pack: 4,
+          title: '百货店打折',
+          grammar: 'やってる（〜ている缩略）',
+          zhTag: '情报分享：店里在打折',
+          zh: '车站前的百货店现在正在打折呢。',
+          en: 'The department store by the station is having a sale now.',
+          ja: '駅前のデパート、今セールやってるよ。',
+          enChunks: [
+            { text: 'The department store by the station', zh: '车站前的百货店' },
+            { text: 'is having a sale', zh: '正在打折' },
+            { text: 'now.', zh: '现在。' }
+          ],
+          jaChunks: [
+            { text: '駅前のデパート、', ruby: '<ruby>駅前<rt>えきまえ</rt></ruby>のデパート、', zh: '车站前的百货店，' },
+            { text: '今', ruby: '<ruby>今<rt>いま</rt></ruby>', zh: '现在' },
+            { text: 'セールやってるよ。', ruby: 'セールやってるよ。', zh: '正在打折呢。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: 'やってる是やっている的口语缩略；セール是 sale 的片假名说法，日本商场打折就用这个词。',
+          enNote: 'have a sale＝打折促销；by the station 是「在车站旁」，不是「被车站」。'
+        },
+        {
+          id: 'v5',
+          pack: 4,
+          title: '决定买新外套',
+          grammar: '〜なら／〜ことにした',
+          zhTag: '下决心：便宜就买新的',
+          zh: '真的吗？要是便宜，我今年就决定买件新外套了。',
+          en: "Really? If it's cheap, I've decided to buy a new coat this year.",
+          ja: '本当？安いなら、今年は新しいコートを買うことにしたんだ。',
+          enChunks: [
+            { text: 'Really?', zh: '真的吗？' },
+            { text: "If it's cheap,", zh: '要是便宜，' },
+            { text: "I've decided to buy a new coat", zh: '我决定买件新外套' },
+            { text: 'this year.', zh: '今年。' }
+          ],
+          jaChunks: [
+            { text: '本当？', ruby: '<ruby>本当<rt>ほんとう</rt></ruby>？', zh: '真的吗？' },
+            { text: '安いなら、', ruby: '<ruby>安<rt>やす</rt></ruby>いなら、', zh: '要是便宜的话，' },
+            { text: '今年は', ruby: '<ruby>今年<rt>ことし</rt></ruby>は', zh: '今年' },
+            { text: '新しいコートを', ruby: '<ruby>新<rt>あたら</rt></ruby>しいコートを', zh: '新外套' },
+            { text: '買うことにしたんだ。', ruby: '<ruby>買<rt>か</rt></ruby>うことにしたんだ。', zh: '就决定买了。' }
+          ],
+          subRule: 'コート → ブーツ（靴子）',
+          subSource: 'コート',
+          subTargets: ['ブーツ'],
+          subExamples: ['本当？安いなら、今年は新しいブーツを買うことにしたんだ。'],
+          tip: '〜なら是「要是…的话」；〜ことにした是「（我自己）决定了…」，表示已经下定决心。',
+          enNote: "I've decided to… 是「我已经决定要…」，decide 后面接 to do。"
+        },
+        {
+          id: 'v6',
+          pack: 4,
+          title: '约好时间地点',
+          grammar: '会おう／見よう（意向形）',
+          zhTag: '定时间和地点：车站见',
+          zh: '那周六十点在车站见吧。慢慢挑。',
+          en: "Then let's meet at the station at ten on Saturday. Let's take our time looking.",
+          ja: 'じゃあ、土曜日の十時に駅で会おう。ゆっくり見ようよ。',
+          enChunks: [
+            { text: "Let's meet at the station", zh: '在车站见吧' },
+            { text: 'at ten on Saturday.', zh: '周六十点。' },
+            { text: "Let's take our time looking.", zh: '慢慢挑。' }
+          ],
+          jaChunks: [
+            { text: 'じゃあ、', ruby: 'じゃあ、', zh: '那，' },
+            { text: '土曜日の十時に', ruby: '<ruby>土曜日<rt>どようび</rt></ruby>の<ruby>十時<rt>じゅうじ</rt></ruby>に', zh: '周六十点' },
+            { text: '駅で会おう。', ruby: '<ruby>駅<rt>えき</rt></ruby>で<ruby>会<rt>あ</rt></ruby>おう。', zh: '在车站见吧。' },
+            { text: 'ゆっくり見ようよ。', ruby: 'ゆっくり<ruby>見<rt>み</rt></ruby>ようよ。', zh: '慢慢挑吧。' }
+          ],
+          subRule: '十時 → 九時（九点）',
+          subSource: '十時',
+          subTargets: ['九時'],
+          subExamples: ['じゃあ、土曜日の九時に駅で会おう。ゆっくり見ようよ。'],
+          tip: '会おう、見よう是意向形，相当于「见吧、看吧」，熟人之间提议时用，比ましょう随口。',
+          enNote: "Let's meet at… 是定见面地点的万能句；take our time 是「不着急、慢慢来」。"
+        },
+        {
+          id: 'v7',
+          pack: 4,
+          title: '好期待周六见',
+          grammar: '楽しみ／〜にね',
+          zhTag: '开心确认：就这么定了',
+          zh: '嗯，好期待！那就周六见。',
+          en: "Yeah, I can't wait! See you Saturday, then.",
+          ja: 'うん、楽しみ！じゃあ、土曜日にね。',
+          enChunks: [
+            { text: 'Yeah,', zh: '嗯，' },
+            { text: "I can't wait!", zh: '我等不及了（好期待）！' },
+            { text: 'See you Saturday, then.', zh: '那就周六见。' }
+          ],
+          jaChunks: [
+            { text: 'うん、', ruby: 'うん、', zh: '嗯，' },
+            { text: '楽しみ！', ruby: '<ruby>楽<rt>たの</rt></ruby>しみ！', zh: '好期待！' },
+            { text: 'じゃあ、土曜日にね。', ruby: 'じゃあ、<ruby>土曜日<rt>どようび</rt></ruby>にね。', zh: '那就周六见。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '楽しみ是名词当形容词用，「好期待」；句尾にね是确认约定的语气，「就周六了哦」。',
+          enNote: "I can't wait! 直译「我等不了了」，实际就是「太期待了」；See you Saturday 省了 on 也对。"
+        },
+        {
+          id: 'v8',
+          pack: 4,
+          title: '我也很期待',
+          grammar: '楽しみにしてる',
+          zhTag: '收尾呼应：我也期待',
+          zh: '嗯，周六见。我很期待哦。',
+          en: "Okay, see you Saturday. I'm looking forward to it.",
+          ja: 'うん、土曜日にね。楽しみにしてるよ。',
+          enChunks: [
+            { text: 'Okay, see you Saturday.', zh: '嗯，周六见。' },
+            { text: "I'm looking forward to it.", zh: '我很期待。' }
+          ],
+          jaChunks: [
+            { text: 'うん、', ruby: 'うん、', zh: '嗯，' },
+            { text: '土曜日にね。', ruby: '<ruby>土曜日<rt>どようび</rt></ruby>にね。', zh: '周六见。' },
+            { text: '楽しみにしてるよ。', ruby: '<ruby>楽<rt>たの</rt></ruby>しみにしてるよ。', zh: '我很期待哦。' }
+          ],
+          subRule: null,
+          subSource: null,
+          subTargets: [],
+          tip: '楽しみにしてる＝楽しみにしている的缩略，「一直期待着」；和上一句的楽しみ呼应收尾。',
+          enNote: "look forward to 里的 to 是介词，后面接名词或动名词，别接动词原形。"
         }
       ];
 
@@ -8428,6 +8785,21 @@
             { id: 's9', speaker: 'me', role: '我' },
             { id: 'k53', speaker: 'other', role: '妻子' }
           ]
+        },
+        {
+          id: 'D25', category: '约朋友', title: '约周六逛街', cover: 'v1', otherRole: '樱',
+          video: 'sentence4-assets/video/d25.mp4',
+          poster: 'sentence4-assets/video/d25-poster.jpg',
+          turns: [
+            { id: 'v1', speaker: 'me', role: '我' },
+            { id: 'v2', speaker: 'other', role: '樱' },
+            { id: 'v3', speaker: 'me', role: '我' },
+            { id: 'v4', speaker: 'other', role: '樱' },
+            { id: 'v5', speaker: 'me', role: '我' },
+            { id: 'v6', speaker: 'other', role: '樱' },
+            { id: 'v7', speaker: 'me', role: '我' },
+            { id: 'v8', speaker: 'other', role: '樱' }
+          ]
         }
       ];
       const DIALOGUE_MAP = Object.fromEntries(DIALOGUE_STORIES.map(d => [d.id, d]));
@@ -8503,6 +8875,11 @@
       const chatTitle = document.getElementById('chat-title');
       const chatSubtitle = document.getElementById('chat-subtitle');
       const chatStatusSeg = document.getElementById('chat-status-seg');
+      const chatVideoBlock = document.getElementById('chat-video-block');
+      const chatVideoAvatarBtn = document.getElementById('chat-video-avatar-btn');
+      const chatVideoPoster = document.getElementById('chat-video-poster');
+      const chatVideoLabel = document.getElementById('chat-video-label');
+      const chatVideoPlayerWrap = document.getElementById('chat-video-player-wrap');
       const chatStream = document.getElementById('chat-stream');
 
       const sdetailBackBtn = document.getElementById('sdetail-back-btn');
@@ -8531,6 +8908,77 @@
       let sentDetailId = null;
       let sentListScrollY = 0;
       let sentChatScrollY = 0;
+      let chatVideoEl = null;
+      let chatVideoExpanded = false;
+      let chatVideoDlgId = null;
+
+      function pauseChatVideo() {
+        if (chatVideoEl && !chatVideoEl.paused) {
+          try { chatVideoEl.pause(); } catch (e) {}
+        }
+      }
+
+      function collapseChatVideo() {
+        pauseChatVideo();
+        chatVideoExpanded = false;
+        if (chatVideoPlayerWrap) chatVideoPlayerWrap.hidden = true;
+        if (chatVideoAvatarBtn) {
+          chatVideoAvatarBtn.classList.remove('is-expanded');
+          chatVideoAvatarBtn.setAttribute('aria-expanded', 'false');
+          chatVideoAvatarBtn.setAttribute('aria-label', '播放原视频');
+        }
+        if (chatVideoLabel) chatVideoLabel.textContent = '原视频';
+      }
+
+      function resetChatVideo() {
+        collapseChatVideo();
+        if (chatVideoEl) {
+          try {
+            chatVideoEl.pause();
+            chatVideoEl.removeAttribute('src');
+            chatVideoEl.load();
+          } catch (e) {}
+          chatVideoEl = null;
+        }
+        if (chatVideoPlayerWrap) chatVideoPlayerWrap.innerHTML = '';
+        chatVideoDlgId = null;
+      }
+
+      function toggleChatVideo() {
+        const dlg = DIALOGUE_MAP[activeDialogueId];
+        if (!dlg || !dlg.video) return;
+        if (chatVideoExpanded) {
+          collapseChatVideo();
+          return;
+        }
+        stopAllAudio();
+        if (!chatVideoEl || chatVideoDlgId !== dlg.id) {
+          const video = document.createElement('video');
+          video.className = 'chat-video-el';
+          video.controls = true;
+          video.playsInline = true;
+          video.setAttribute('playsinline', '');
+          video.setAttribute('webkit-playsinline', '');
+          video.preload = 'none';
+          if (dlg.poster) video.poster = dlg.poster;
+          video.src = dlg.video;
+          video.addEventListener('play', () => stopAllAudio());
+          chatVideoPlayerWrap.innerHTML = '';
+          chatVideoPlayerWrap.appendChild(video);
+          chatVideoEl = video;
+          chatVideoDlgId = dlg.id;
+        }
+        chatVideoExpanded = true;
+        chatVideoPlayerWrap.hidden = false;
+        chatVideoAvatarBtn.classList.add('is-expanded');
+        chatVideoAvatarBtn.setAttribute('aria-expanded', 'true');
+        chatVideoAvatarBtn.setAttribute('aria-label', '收起原视频');
+        chatVideoLabel.textContent = '收起视频';
+        const playPromise = chatVideoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
 
       function getDialogueStatus(dlgId) {
         const val = dialogueStatus[dlgId];
@@ -8595,6 +9043,7 @@
       // Strictly local MP3 playback with playbackRate (NO speechSynthesis!)
       async function playSentenceMp3(url, btnEl, rate = 1.0) {
         if (!url) return;
+        pauseChatVideo();
         stopAllAudio();
         const myToken = playToken;
         if (btnEl) {
@@ -8708,6 +9157,15 @@
         chatSubtitle.textContent = `${dlg.category} · ${dlg.turns.length} 句`;
         syncSegButtons(chatStatusSeg, getDialogueStatus(dlg.id));
 
+        resetChatVideo();
+        if (dlg.video) {
+          chatVideoPoster.src = dlg.poster || '';
+          chatVideoBlock.hidden = false;
+        } else {
+          chatVideoBlock.hidden = true;
+          chatVideoPoster.removeAttribute('src');
+        }
+
         chatStream.innerHTML = dlg.turns.map(t => {
           const s = SENT_MAP[t.id];
           if (!s) return '';
@@ -8763,6 +9221,7 @@
       }
 
       function openSentenceList(restoreScroll = false) {
+        resetChatVideo();
         stopAllAudio();
         showSentenceView('list');
         updateDialogueStatusCounter();
@@ -8852,6 +9311,7 @@
       function openSentenceDetail(id, saveScroll = false) {
         if (!SENT_MAP[id]) return;
         if (saveScroll) sentChatScrollY = window.scrollY || 0;
+        resetChatVideo();
         stopAllAudio();
         sentDetailId = id;
         showSentenceView('detail');
@@ -8870,6 +9330,7 @@
 
       function switchDeck(deck) {
         if (deck === currentDeck) return;
+        resetChatVideo();
         stopAllAudio();
         if (spellAutoTimer) {
           clearTimeout(spellAutoTimer);
@@ -9189,6 +9650,10 @@
             setDialogueStatus(activeDialogueId, nextStatus);
           }
         });
+      }
+
+      if (chatVideoAvatarBtn) {
+        chatVideoAvatarBtn.addEventListener('click', toggleChatVideo);
       }
 
       chatBackBtn.addEventListener('click', () => openSentenceList(true));
