@@ -1047,6 +1047,15 @@
    "category": "饮料零食",
    "note": "冰 ¥99、分摊税 ¥8、Boss无糖咖啡浓缩液 ¥259、分摊税 ¥20、WeChat Pay",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-09",
+   "item": "海苔盐味薯片（蚂蚁邦新大久保駅前店）",
+   "amount": 105,
+   "currency": "JPY",
+   "category": "饮料零食",
+   "note": "海苔盐味薯片 ¥98、分摊税 ¥7、WeChat Pay",
+   "type": "expense"
   }
  ],
  "updatedAt": "2026-12-09T10:52:00+09:00"
