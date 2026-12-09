@@ -1056,7 +1056,34 @@
    "category": "饮料零食",
    "note": "海苔盐味薯片 ¥98、分摊税 ¥7、WeChat Pay",
    "type": "expense"
+  },
+  {
+   "date": "2026-12-09",
+   "item": "买菜（成城石井中野店）",
+   "amount": 1294,
+   "currency": "JPY",
+   "category": "食材买菜",
+   "note": "辣肉末担担炒面 ¥599、分摊税 ¥48、奶酪金枪鱼意面 ¥599、分摊税 ¥48、信用卡",
+   "type": "expense"
+  },
+  {
+   "date": "2026-12-09",
+   "item": "黑芝麻布丁（成城石井中野店）",
+   "amount": 430,
+   "currency": "JPY",
+   "category": "饮料零食",
+   "note": "黑芝麻布丁 ¥399、分摊税 ¥31、信用卡",
+   "type": "expense"
+  },
+  {
+   "date": "2026-12-09",
+   "item": "塑料袋（成城石井中野店）",
+   "amount": 5,
+   "currency": "JPY",
+   "category": "日用家用",
+   "note": "塑料袋 ¥5、信用卡",
+   "type": "expense"
   }
  ],
- "updatedAt": "2026-12-09T10:52:00+09:00"
+ "updatedAt": "2026-12-09T17:09:00+09:00"
 }
