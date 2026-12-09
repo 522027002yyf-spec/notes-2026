@@ -89,12 +89,21 @@
       --ds-accent-ink: #1D4ED8;
       --ds-accent-soft: #EFF6FF;
       --ds-accent-border: rgba(37, 99, 235, 0.22);
-      --ds-status-mastered: #047857;
-      --ds-status-mastered-bg: #ECFDF5;
-      --ds-status-mastered-border: rgba(4, 120, 87, 0.22);
-      --ds-status-learning: #92400E;
-      --ds-status-learning-bg: #FFFBEB;
-      --ds-status-learning-border: rgba(146, 64, 14, 0.22);
+      --ds-status-unlearned: #0F172A;
+      --ds-status-unlearned-dot: #94A3B8;
+      --ds-status-unlearned-bg: #FFFFFF;
+      --ds-status-unlearned-border: rgba(15, 23, 42, 0.16);
+      --ds-status-learned: #047857;
+      --ds-status-learned-dot: #10B981;
+      --ds-status-learned-bg: #ECFDF5;
+      --ds-status-learned-border: rgba(5, 150, 105, 0.32);
+      --ds-status-mastered: var(--ds-status-learned);
+      --ds-status-mastered-bg: var(--ds-status-learned-bg);
+      --ds-status-mastered-border: var(--ds-status-learned-border);
+      --ds-status-learning: #C2410C;
+      --ds-status-learning-dot: #F97316;
+      --ds-status-learning-bg: #FFF7ED;
+      --ds-status-learning-border: rgba(234, 88, 12, 0.34);
       --ds-bubble-me-bg: #1D4ED8;
       --ds-bubble-me-border: #1E40AF;
       --ds-bubble-me-text: #FFFFFF;
@@ -218,12 +227,21 @@
         --ds-accent-ink: #93C5FD;
         --ds-accent-soft: rgba(59, 130, 246, 0.18);
         --ds-accent-border: rgba(96, 165, 250, 0.30);
-        --ds-status-mastered: #34D399;
-        --ds-status-mastered-bg: rgba(52, 211, 153, 0.15);
-        --ds-status-mastered-border: rgba(52, 211, 153, 0.30);
-        --ds-status-learning: #FCD34D;
-        --ds-status-learning-bg: rgba(251, 191, 36, 0.15);
-        --ds-status-learning-border: rgba(251, 191, 36, 0.30);
+        --ds-status-unlearned: #F8FAFC;
+        --ds-status-unlearned-dot: #94A3B8;
+        --ds-status-unlearned-bg: #243252;
+        --ds-status-unlearned-border: rgba(148, 163, 184, 0.36);
+        --ds-status-learned: #6EE7B7;
+        --ds-status-learned-dot: #34D399;
+        --ds-status-learned-bg: rgba(16, 185, 129, 0.22);
+        --ds-status-learned-border: rgba(52, 211, 153, 0.44);
+        --ds-status-mastered: var(--ds-status-learned);
+        --ds-status-mastered-bg: var(--ds-status-learned-bg);
+        --ds-status-mastered-border: var(--ds-status-learned-border);
+        --ds-status-learning: #FDBA74;
+        --ds-status-learning-dot: #FB923C;
+        --ds-status-learning-bg: rgba(249, 115, 22, 0.22);
+        --ds-status-learning-border: rgba(251, 146, 60, 0.44);
         --ds-bubble-me-bg: #1E40AF;
         --ds-bubble-me-border: rgba(147, 197, 253, 0.34);
         --ds-bubble-me-text: #F8FAFC;
@@ -327,9 +345,11 @@
       border-radius: 15px;
       padding: 8px 14px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      column-gap: 8px;
+      row-gap: 2px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -338,6 +358,7 @@
       font-weight: 800;
       color: var(--text);
       letter-spacing: -0.01em;
+      flex-shrink: 0;
     }
 
     .daily-meta {
@@ -345,6 +366,7 @@
       font-weight: 600;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .daily-meta strong {
@@ -2409,115 +2431,12 @@
       background: var(--ds-accent);
     }
 
-    /* ===== Sentence List & Detail Redesign (v5) ===== */
+    /* ===== Sentence List & Detail ===== */
     .slist-wrap {
       display: flex;
       flex-direction: column;
       gap: 14px;
       padding-bottom: 24px;
-    }
-
-    .slist-hero {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: var(--ds-sp-3);
-      padding: var(--ds-sp-4);
-      border-radius: var(--ds-r-xl);
-      background: var(--ds-surface);
-      border: 1px solid var(--ds-border);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .slist-hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--ds-sp-3);
-    }
-
-    .slist-hero-copy {
-      display: flex;
-      flex-direction: column;
-      gap: var(--ds-sp-1);
-      min-width: 0;
-    }
-
-    .slist-hero-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ds-text);
-      letter-spacing: -0.01em;
-    }
-
-    .slist-hero-sub {
-      font-size: var(--ds-fs-sm);
-      font-weight: 600;
-      color: var(--ds-text-muted);
-      line-height: 1.4;
-    }
-
-    .slist-hero-sub strong {
-      color: var(--ds-text);
-      font-weight: 800;
-    }
-
-    .slist-study-btn {
-      flex-shrink: 0;
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      background: var(--ds-accent);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: var(--shadow-btn);
-      transition: transform 0.14s ease, background 0.18s ease;
-    }
-
-    .slist-study-btn:active {
-      transform: scale(0.96);
-    }
-
-    @media (hover: hover) {
-      .slist-study-btn:hover {
-        background: var(--ds-accent-hover);
-      }
-    }
-
-    .slist-progress-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .slist-progress-track {
-      flex: 1;
-      height: 6px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-3);
-      overflow: hidden;
-    }
-
-    .slist-progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: var(--radius-pill);
-      background: var(--ds-accent);
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .slist-progress-label {
-      font-size: var(--ds-fs-xs);
-      font-weight: 700;
-      color: var(--ds-text-muted);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
     }
 
     /* ===== Dialogue Stories Home (v7) ===== */
@@ -2633,6 +2552,13 @@
       flex-shrink: 0;
     }
 
+    .dlg-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
     .dlg-count-pill {
       font-size: var(--ds-fs-xs);
       font-weight: 700;
@@ -2643,6 +2569,24 @@
       color: var(--ds-text-sub);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+    }
+
+    .dlg-done-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ds-text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .dlg-done-text.is-active {
+      color: var(--ds-status-learned);
+    }
+
+    .dlg-done-text.is-complete {
+      color: var(--ds-status-learned);
+      font-weight: 800;
     }
 
     /* ===== Dialogue Chat View (v8 Two-Tone Bubbles) ===== */
@@ -2697,6 +2641,13 @@
       padding: 5px 10px;
       border-radius: var(--radius-pill);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chat-progress-pill.is-complete {
+      color: var(--ds-status-learned);
+      background: var(--ds-status-learned-bg);
+      border-color: var(--ds-status-learned-border);
     }
 
     .chat-stream {
@@ -2899,16 +2850,45 @@
       color: var(--ds-text-muted);
     }
 
-    .chat-state-dot {
-      font-weight: 700;
+    .chat-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    .chat-state-dot.is-mastered {
-      color: var(--ds-status-mastered);
+    .chat-status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .chat-state-dot.is-learning {
+    .chat-status-badge.is-unlearned .chat-status-dot {
+      background: var(--ds-status-unlearned-dot);
+      opacity: 0.72;
+    }
+
+    .chat-status-badge.is-learning {
       color: var(--ds-status-learning);
+    }
+
+    .chat-status-badge.is-learning .chat-status-dot {
+      background: var(--ds-status-learning-dot);
+    }
+
+    .chat-status-badge.is-learned {
+      color: var(--ds-status-learned);
+    }
+
+    .chat-status-badge.is-learned .chat-status-dot {
+      background: var(--ds-status-learned-dot);
     }
 
     .chat-footer-hint {
@@ -3044,41 +3024,83 @@
       color: var(--ds-text-muted);
     }
 
-    .sdetail-rate-panel {
-      background: var(--ds-surface);
-      border: 1px solid var(--ds-border);
-      border-radius: var(--ds-r-xl);
-      box-shadow: var(--shadow-sm);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .sdetail-status-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
 
-    .sdetail-rate-head {
-      display: flex;
+    .sdetail-seg-btn {
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 0 2px;
-    }
-
-    .sdetail-rate-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ds-text-sub);
-    }
-
-    .sdetail-rate-feedback {
-      font-size: 12px;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--ds-status-mastered);
-      min-height: 16px;
+      color: var(--ds-text-muted);
+      background: transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
     }
 
-    .sdetail-rate-panel .rate-btn.is-selected {
-      box-shadow: 0 0 0 2px currentColor;
-      transform: scale(0.98);
+    .sdetail-seg-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sdetail-seg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      opacity: 0.55;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .sdetail-seg-btn[data-status="unlearned"] .sdetail-seg-dot {
+      background: var(--ds-status-unlearned-dot);
+    }
+
+    .sdetail-seg-btn[data-status="learning"] .sdetail-seg-dot {
+      background: var(--ds-status-learning-dot);
+    }
+
+    .sdetail-seg-btn[data-status="learned"] .sdetail-seg-dot {
+      background: var(--ds-status-learned-dot);
+    }
+
+    .sdetail-seg-btn.is-active {
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sdetail-seg-btn.is-active .sdetail-seg-dot {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .sdetail-seg-btn[data-status="unlearned"].is-active {
+      background: var(--ds-status-unlearned-bg);
+      color: var(--ds-status-unlearned);
+      border-color: var(--ds-status-unlearned-border);
+    }
+
+    .sdetail-seg-btn[data-status="learning"].is-active {
+      background: var(--ds-status-learning-bg);
+      color: var(--ds-status-learning);
+      border-color: var(--ds-status-learning-border);
+    }
+
+    .sdetail-seg-btn[data-status="learned"].is-active {
+      background: var(--ds-status-learned-bg);
+      color: var(--ds-status-learned);
+      border-color: var(--ds-status-learned-border);
     }
 
     .sdetail-nav {
@@ -3111,13 +3133,6 @@
     .sdetail-nav-btn:disabled {
       opacity: 0.38;
       cursor: not-allowed;
-    }
-
-    .sstudy-back-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-start;
-      margin-bottom: 2px;
     }
 
     .sent-sub-box.visible {
@@ -3786,26 +3801,6 @@
     <!-- View 5A: Dialogue Stories Home (Default Entry for Sentence Deck) -->
     <main class="view" id="view-sentence-list" aria-label="对话故事列表">
       <div class="slist-wrap">
-        <!-- Today's Study Hero Entry -->
-        <section class="slist-hero" aria-label="今日学习入口">
-          <div class="slist-hero-top">
-            <div class="slist-hero-copy">
-              <div class="slist-hero-title">今日学习</div>
-              <div class="slist-hero-sub" id="slist-hero-sub">新句 <strong>0/10</strong> · 待复习 <strong>0</strong></div>
-            </div>
-            <button class="slist-study-btn" id="slist-start-study-btn" type="button">
-              <span>开始学习</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-          <div class="slist-progress-row">
-            <div class="slist-progress-track" aria-hidden="true">
-              <div class="slist-progress-fill" id="slist-mastered-fill"></div>
-            </div>
-            <span class="slist-progress-label" id="slist-mastered-label">已掌握 0/98</span>
-          </div>
-        </section>
-
         <!-- 7 Categories × 12 Dialogue Story Cards -->
         <div class="dlg-categories" id="dlg-categories"></div>
       </div>
@@ -3840,7 +3835,6 @@
             <span>返回对话</span>
           </button>
           <span class="sdetail-pos" id="sdetail-pos">1 / 4</span>
-          <span class="slist-status is-new" id="sdetail-status">新卡</span>
         </div>
 
         <article class="sdetail-card">
@@ -3852,6 +3846,22 @@
               <div class="sdetail-zh" id="sdetail-zh"></div>
               <div class="sdetail-sub" id="sdetail-sub"></div>
             </div>
+          </div>
+
+          <!-- 3-Tier Manual Learning Status Control -->
+          <div class="sdetail-status-seg" id="sdetail-status-seg" role="radiogroup" aria-label="学习状态标记">
+            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="unlearned">
+              <i class="sdetail-seg-dot" aria-hidden="true"></i>
+              <span>没学</span>
+            </button>
+            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="learning">
+              <i class="sdetail-seg-dot" aria-hidden="true"></i>
+              <span>正在学</span>
+            </button>
+            <button class="sdetail-seg-btn" type="button" role="radio" aria-checked="false" data-status="learned">
+              <i class="sdetail-seg-dot" aria-hidden="true"></i>
+              <span>学完了</span>
+            </button>
           </div>
 
           <!-- Japanese Sentence + Ruby + Unified Chunks + Local MP3 (Top) -->
@@ -3914,29 +3924,7 @@
 
         </article>
 
-        <!-- SRS 3-tier Rating Panel -->
-        <section class="sdetail-rate-panel" aria-label="掌握程度评分">
-          <div class="sdetail-rate-head">
-            <span class="sdetail-rate-title">标记掌握程度（同步学习进度）</span>
-            <span class="sdetail-rate-feedback" id="sdetail-rate-feedback" aria-live="polite"></span>
-          </div>
-          <div class="rating-grid">
-            <button class="rate-btn rate-again" id="sdetail-btn-again" type="button">
-              <span class="rate-label">不认识</span>
-              <span class="rate-sub">明天复习</span>
-            </button>
-            <button class="rate-btn rate-hard" id="sdetail-btn-hard" type="button">
-              <span class="rate-label">模糊</span>
-              <span class="rate-sub">2 天后</span>
-            </button>
-            <button class="rate-btn rate-good" id="sdetail-btn-good" type="button">
-              <span class="rate-label">认识</span>
-              <span class="rate-sub" id="sdetail-good-interval-label">1 天后</span>
-            </button>
-          </div>
-        </section>
-
-        <!-- Prev / Next Navigation along current filtered list -->
+        <!-- Prev / Next Navigation along current dialogue -->
         <div class="sdetail-nav">
           <button class="sdetail-nav-btn" id="sdetail-prev-btn" type="button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -3946,176 +3934,6 @@
             <span>下一句</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-        </div>
-      </div>
-    </main>
-
-    <!-- View 5C: Sentence Flashcard View (Today's Study SRS Flow) -->
-    <main class="view" id="view-sentence">
-      <div class="sstudy-back-row">
-        <button class="sdetail-back-btn" id="sstudy-back-list-btn" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          <span>返回对话列表</span>
-        </button>
-      </div>
-      <div class="study-stage">
-        <div class="card-scene">
-          <div class="card-inner" id="sent-flashcard">
-            <!-- Sentence Front: Photo + Chinese + Task Prompt + Progressive Chunk Hint + Tap to Flip -->
-            <section class="card-face card-front" id="sent-card-front" role="button" tabindex="0" aria-label="句子卡正面，点击翻看答案">
-              <div class="photo-box" id="sent-front-photo-box">
-                <img id="sent-front-img" alt="句子场景图" decoding="async" />
-                <div class="photo-fallback">
-                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-                  <span>场景图待补充，可看下方中文意思回忆</span>
-                </div>
-                <span class="retry-badge" id="sent-retry-badge">本轮重现</span>
-              </div>
-
-              <div class="front-cue-block">
-                <div class="front-meaning" id="sent-front-meaning">就要这个，麻烦了。</div>
-                <div class="sent-formula-bar" id="sent-front-formula" hidden>
-                  <span class="sent-formula-badge">语法</span>
-                  <span id="sent-front-formula-text"></span>
-                </div>
-                <div class="front-task-prompt">
-                  <span class="prompt-dots" aria-hidden="true">
-                    <span class="prompt-dot en"></span>
-                    <span class="prompt-dot ja"></span>
-                  </span>
-                  <span>说出这句的英语和日语</span>
-                </div>
-              </div>
-
-              <div class="front-hint-box" id="sent-front-hint-box" aria-live="polite"></div>
-
-              <div class="front-footer-row">
-                <button class="front-hint-btn" id="sent-hint-btn" type="button">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.74V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1.26A7 7 0 0 0 12 2z"/></svg>
-                  <span id="sent-hint-btn-label">给点提示</span>
-                </button>
-                <span class="front-tap-cue" aria-hidden="true">
-                  <span>轻点卡片翻面</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                </span>
-              </div>
-            </section>
-
-            <!-- Sentence Back: Learn-by-Sentence Layout -->
-            <section class="card-face card-back" aria-label="句子卡背面">
-              <div class="sent-back-meta" id="sent-back-meta" hidden></div>
-              <div class="back-hero">
-                <img class="back-mini-img" id="sent-back-mini-img" alt="" decoding="async" />
-                <div class="back-hero-text">
-                  <div class="back-zh-meaning" id="sent-back-zh">就要这个，麻烦了。</div>
-                  <div class="back-hero-sub" id="sent-back-title">日常常用句 · 就要这个</div>
-                </div>
-              </div>
-
-              <!-- Japanese Sentence + Ruby + Unified Chunks + Local MP3 (Top) -->
-              <div class="lang-section ja-sec" aria-label="日语整句">
-                <div class="sec-head">
-                  <span class="lang-pill ja">JA 日语整句</span>
-                  <div class="sent-audio-group">
-                    <button class="sent-audio-btn ja-btn" id="sent-ja-play-btn" type="button" aria-label="播放日语整句">
-                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>播放</span>
-                    </button>
-                    <button class="sent-audio-btn ja-btn" id="sent-ja-slow-btn" type="button" aria-label="慢速播放日语整句">
-                      <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>慢速</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="sent-chunk-flow" id="sent-ja-chunks"></div>
-                <div class="tip-bar">
-                <svg class="tip-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                <span id="sent-tip"></span>
-              </div>
-            <div class="sent-sub-box" id="sent-sub-box">
-                <div class="sent-sub-head">
-                  <span class="sent-sub-badge">替换槽</span>
-                  <span class="sent-sub-rule" id="sent-sub-rule"></span>
-                </div>
-                <div class="sent-sub-examples" id="sent-sub-examples"></div>
-              </div>
-              </div>
-
-              <!-- English Sentence + Unified Chunks + Local MP3 (Bottom) -->
-              <div class="lang-section en-sec" aria-label="英语整句">
-                <div class="sec-head">
-                  <span class="lang-pill en">EN 英语整句</span>
-                  <div class="sent-audio-group">
-                    <button class="sent-audio-btn" id="sent-en-play-btn" type="button" aria-label="播放英语整句">
-                      <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>播放</span>
-                    </button>
-                    <button class="sent-audio-btn" id="sent-en-slow-btn" type="button" aria-label="慢速播放英语整句">
-                      <svg class="audio-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
-                      <span>慢速</span>
-                    </button>
-                  </div>
-                </div>
-                <div class="sent-chunk-flow" id="sent-en-chunks"></div>
-                <div class="sent-en-note" id="sent-en-note" hidden>
-                <div class="sent-en-note-head">
-                  <span class="sent-en-note-badge">英语讲解</span>
-                </div>
-                <p class="sent-en-note-text" id="sent-en-note-text"></p>
-              </div>
-
-              </div>
-
-            </section>
-          </div>
-        </div>
-
-        <!-- Sticky Bottom Action / Rating Bar for Sentences -->
-        <div class="action-area">
-          <button class="primary-btn" id="sent-flip-btn" type="button">看答案</button>
-          <div class="rating-wrap" id="sent-rating-wrap">
-            <div class="rating-grid">
-              <button class="rate-btn rate-again" id="sent-btn-again" type="button">
-                <span class="rate-label">不认识</span>
-                <span class="rate-sub">明天 · 重现</span>
-              </button>
-              <button class="rate-btn rate-hard" id="sent-btn-hard" type="button">
-                <span class="rate-label">模糊</span>
-                <span class="rate-sub">2 天后</span>
-              </button>
-              <button class="rate-btn rate-good" id="sent-btn-good" type="button">
-                <span class="rate-label">认识</span>
-                <span class="rate-sub" id="sent-good-interval-label">1 天后</span>
-              </button>
-            </div>
-            <button class="skip-easy-btn" id="sent-btn-skip" type="button">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>太简单，跳过（长期不再出现）</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <!-- View 6: Sentence Summary View -->
-    <main class="view" id="view-sentence-summary">
-      <div class="summary-card">
-        <div class="summary-badge" aria-hidden="true">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
-        <h1 class="summary-title">本轮句子卡完成！</h1>
-        <p class="summary-sub" id="sent-summary-sub">日常常用句进度已独立保存</p>
-
-        <div class="stat-grid" id="sent-summary-stats"></div>
-
-        <div class="summary-actions">
-          <button class="primary-btn" id="sent-restart-btn" type="button">再来一轮</button>
-          <button class="ghost-btn" id="sent-summary-to-list-btn" type="button" style="width: 100%; min-height: 48px;">返回对话列表</button>
-          <button class="ghost-btn" id="sent-to-words-btn" type="button" style="width: 100%; min-height: 48px;">切回词卡继续学</button>
         </div>
       </div>
     </main>
@@ -7006,8 +6824,9 @@
         });
       }, 1200);
 
-      // ===== 15. Sentence Cards Module (Independent Deck, Storage & Local MP3 Audio Only) =====
-      const SENT_STORAGE_KEY = 'bilingual_sentences_srs_v1';
+      // ===== 15. Sentence Cards Module (Independent Deck, 3-Tier Manual Status & Local MP3 Audio Only) =====
+      const SENT_STATUS_KEY = 'bilingual_sentences_status_v1';
+      const LEGACY_SENT_SRS_KEY = 'bilingual_sentences_srs_v1'; // Read-only for one-time migration; preserved untouched for rollback
       const SENT_IMG_BASE = 'sentence-assets/img/';
       const SENT_AUDIO_EN_BASE = 'sentence-assets/audio-en/';
       const SENT_AUDIO_JA_BASE = 'sentence-assets/audio-ja/';
@@ -8552,30 +8371,54 @@
 
       const SENT_MAP = Object.fromEntries(SENTENCES.map(s => [s.id, s]));
 
-      function loadSentProgress() {
+      function saveSentStatus(obj) {
         try {
-          const raw = localStorage.getItem(SENT_STORAGE_KEY);
-          if (!raw) return {};
-          const parsed = JSON.parse(raw);
-          return parsed && typeof parsed === 'object' ? parsed : {};
+          localStorage.setItem(SENT_STATUS_KEY, JSON.stringify(obj));
+        } catch (e) {}
+      }
+
+      function loadSentStatus() {
+        try {
+          const raw = localStorage.getItem(SENT_STATUS_KEY);
+          if (raw !== null) {
+            const parsed = JSON.parse(raw);
+            const clean = {};
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+              Object.entries(parsed).forEach(([id, val]) => {
+                if (SENT_MAP[id] && (val === 'learning' || val === 'learned')) {
+                  clean[id] = val;
+                }
+              });
+            }
+            return clean;
+          }
+
+          // One-time initialization migration from legacy SRS key (read-only; old key is never modified or deleted)
+          const migrated = {};
+          const legacyRaw = localStorage.getItem(LEGACY_SENT_SRS_KEY);
+          if (legacyRaw) {
+            try {
+              const legacyParsed = JSON.parse(legacyRaw);
+              if (legacyParsed && typeof legacyParsed === 'object' && !Array.isArray(legacyParsed)) {
+                Object.entries(legacyParsed).forEach(([id, entry]) => {
+                  if (!SENT_MAP[id] || !entry || typeof entry !== 'object') return;
+                  const hasReviews = Number(entry.reviews) > 0 || Number(entry.reps) > 0;
+                  if (hasReviews) {
+                    migrated[id] = 'learning';
+                  }
+                });
+              }
+            } catch (e) {}
+          }
+          saveSentStatus(migrated);
+          return migrated;
         } catch (e) {
           return {};
         }
       }
 
-      function saveSentProgress(obj) {
-        try {
-          localStorage.setItem(SENT_STORAGE_KEY, JSON.stringify(obj));
-        } catch (e) {}
-      }
-
-      let sentProgress = loadSentProgress();
-      let currentDeck = 'words'; // 'words' | 'sentences'
-      let sentQueue = [];
-      let sentIndex = 0;
-      let sentFlipped = false;
-      let sentHintStep = 0;
-      let sentFirstRatings = {};
+      let sentStatus = loadSentStatus();
+      let currentDeck = 'words'; // 'words' | 'sentences' | 'phonemes'
 
       const brandTitleEl = document.getElementById('brand-title');
       const deckWordsBtn = document.getElementById('deck-words-btn');
@@ -8747,13 +8590,7 @@
       const viewSentenceList = document.getElementById('view-sentence-list');
       const viewSentenceChat = document.getElementById('view-sentence-chat');
       const viewSentenceDetail = document.getElementById('view-sentence-detail');
-      const viewSentence = document.getElementById('view-sentence');
-      const viewSentenceSummary = document.getElementById('view-sentence-summary');
 
-      const slistHeroSub = document.getElementById('slist-hero-sub');
-      const slistStartStudyBtn = document.getElementById('slist-start-study-btn');
-      const slistMasteredFill = document.getElementById('slist-mastered-fill');
-      const slistMasteredLabel = document.getElementById('slist-mastered-label');
       const dlgCategoriesEl = document.getElementById('dlg-categories');
 
       const chatBackBtn = document.getElementById('chat-back-btn');
@@ -8764,11 +8601,12 @@
 
       const sdetailBackBtn = document.getElementById('sdetail-back-btn');
       const sdetailPos = document.getElementById('sdetail-pos');
-      const sdetailStatus = document.getElementById('sdetail-status');
       const sdetailMeta = document.getElementById('sdetail-meta');
       const sdetailImg = document.getElementById('sdetail-img');
       const sdetailZh = document.getElementById('sdetail-zh');
       const sdetailSub = document.getElementById('sdetail-sub');
+      const sdetailStatusSeg = document.getElementById('sdetail-status-seg');
+      const sdetailSegBtns = sdetailStatusSeg ? Array.from(sdetailStatusSeg.querySelectorAll('.sdetail-seg-btn')) : [];
       const sdetailEnPlayBtn = document.getElementById('sdetail-en-play-btn');
       const sdetailEnSlowBtn = document.getElementById('sdetail-en-slow-btn');
       const sdetailEnChunks = document.getElementById('sdetail-en-chunks');
@@ -8781,15 +8619,8 @@
       const sdetailSubRule = document.getElementById('sdetail-sub-rule');
       const sdetailSubExamples = document.getElementById('sdetail-sub-examples');
       const sdetailTip = document.getElementById('sdetail-tip');
-      const sdetailRateFeedback = document.getElementById('sdetail-rate-feedback');
-      const sdetailBtnAgain = document.getElementById('sdetail-btn-again');
-      const sdetailBtnHard = document.getElementById('sdetail-btn-hard');
-      const sdetailBtnGood = document.getElementById('sdetail-btn-good');
-      const sdetailGoodIntervalLabel = document.getElementById('sdetail-good-interval-label');
       const sdetailPrevBtn = document.getElementById('sdetail-prev-btn');
       const sdetailNextBtn = document.getElementById('sdetail-next-btn');
-      const sstudyBackListBtn = document.getElementById('sstudy-back-list-btn');
-      const sentSummaryToListBtn = document.getElementById('sent-summary-to-list-btn');
 
       let activeDialogueId = null;
       let sentFilteredIds = [];
@@ -8797,143 +8628,36 @@
       let sentListScrollY = 0;
       let sentChatScrollY = 0;
 
-      const sentFlashcard = document.getElementById('sent-flashcard');
-      const sentCardFront = document.getElementById('sent-card-front');
-      const sentFrontPhotoBox = document.getElementById('sent-front-photo-box');
-      const sentFrontImg = document.getElementById('sent-front-img');
-      const sentRetryBadge = document.getElementById('sent-retry-badge');
-      const sentFrontMeaning = document.getElementById('sent-front-meaning');
-      const sentFrontFormula = document.getElementById('sent-front-formula');
-      const sentFrontFormulaText = document.getElementById('sent-front-formula-text');
-      const sentBackMeta = document.getElementById('sent-back-meta');
-      const sentFrontHintBox = document.getElementById('sent-front-hint-box');
-      const sentHintBtn = document.getElementById('sent-hint-btn');
-      const sentHintBtnLabel = document.getElementById('sent-hint-btn-label');
-
-      const sentBackMiniImg = document.getElementById('sent-back-mini-img');
-      const sentBackZh = document.getElementById('sent-back-zh');
-      const sentBackTitle = document.getElementById('sent-back-title');
-      const sentEnPlayBtn = document.getElementById('sent-en-play-btn');
-      const sentEnSlowBtn = document.getElementById('sent-en-slow-btn');
-      const sentEnChunksEl = document.getElementById('sent-en-chunks');
-      const sentEnNote = document.getElementById('sent-en-note');
-      const sentEnNoteText = document.getElementById('sent-en-note-text');
-      const sentJaPlayBtn = document.getElementById('sent-ja-play-btn');
-      const sentJaSlowBtn = document.getElementById('sent-ja-slow-btn');
-      const sentJaChunksEl = document.getElementById('sent-ja-chunks');
-      const sentSubBox = document.getElementById('sent-sub-box');
-      const sentSubRule = document.getElementById('sent-sub-rule');
-      const sentSubExamples = document.getElementById('sent-sub-examples');
-      const sentTipEl = document.getElementById('sent-tip');
-
-      const sentFlipBtn = document.getElementById('sent-flip-btn');
-      const sentRatingWrap = document.getElementById('sent-rating-wrap');
-      const sentBtnAgain = document.getElementById('sent-btn-again');
-      const sentBtnHard = document.getElementById('sent-btn-hard');
-      const sentBtnGood = document.getElementById('sent-btn-good');
-      const sentBtnSkip = document.getElementById('sent-btn-skip');
-      const sentGoodIntervalLabel = document.getElementById('sent-good-interval-label');
-
-      const sentSummarySub = document.getElementById('sent-summary-sub');
-      const sentSummaryStats = document.getElementById('sent-summary-stats');
-      const sentRestartBtn = document.getElementById('sent-restart-btn');
-      const sentToWordsBtn = document.getElementById('sent-to-words-btn');
-
-      function getSentState(id) {
-        return sentProgress[id] || { level: 0, dueAt: 0, reviews: 0, lastRating: null, skipped: false, firstLearnedDate: null };
+      function getSentStatus(id) {
+        const val = sentStatus[id];
+        if (val === 'learned') return 'learned';
+        if (val === 'learning') return 'learning';
+        return 'unlearned';
       }
 
-      function getSentNextGoodDays(id) {
-        const st = getSentState(id);
-        const nextLevel = Math.min(GOOD_INTERVALS.length, (st.level || 0) + 1);
-        return GOOD_INTERVALS[nextLevel - 1];
-      }
-
-      function applySentRating(id, rating) {
-        const st = getSentState(id);
-        const today = getTodayStart();
-        const todayKey = getTodayKey();
-        let nextLevel = st.level || 0;
-        let days = 1;
-
-        if (rating === 'again') {
-          nextLevel = 0;
-          days = 1;
-        } else if (rating === 'hard') {
-          nextLevel = Math.max(1, nextLevel);
-          days = 2;
-        } else if (rating === 'good') {
-          nextLevel = Math.min(GOOD_INTERVALS.length, nextLevel + 1);
-          days = GOOD_INTERVALS[nextLevel - 1];
+      function setSentStatus(id, status) {
+        if (!SENT_MAP[id]) return;
+        if (status === 'learning' || status === 'learned') {
+          sentStatus[id] = status;
+        } else {
+          delete sentStatus[id];
         }
-
-        const isFirstReview = !st.reviews;
-        sentProgress[id] = {
-          level: nextLevel,
-          dueAt: today + days * DAY_MS,
-          reviews: (st.reviews || 0) + 1,
-          lastRating: rating,
-          skipped: false,
-          firstLearnedDate: st.firstLearnedDate || (isFirstReview ? todayKey : null)
-        };
-        saveSentProgress(sentProgress);
-        updateSentDailyCounter();
+        saveSentStatus(sentStatus);
+        updateSentStatusCounter();
       }
 
-      function applySentSkip(id) {
-        const st = getSentState(id);
-        sentProgress[id] = {
-          level: GOOD_INTERVALS.length,
-          dueAt: getTodayStart() + 3650 * DAY_MS,
-          reviews: (st.reviews || 0) + 1,
-          lastRating: 'skip',
-          skipped: true,
-          firstLearnedDate: st.firstLearnedDate || null
-        };
-        saveSentProgress(sentProgress);
-        updateSentDailyCounter();
-      }
-
-      function updateSentDailyCounter() {
+      function updateSentStatusCounter() {
         if (currentDeck !== 'sentences') return;
-        const today = getTodayStart();
-        const todayKey = getTodayKey();
-        let newToday = 0;
-        let dueCount = 0;
+        let unlearned = 0;
+        let learning = 0;
+        let learned = 0;
         SENTENCES.forEach(s => {
-          const st = getSentState(s.id);
-          if (st.skipped) return;
-          if (st.firstLearnedDate === todayKey) newToday++;
-          if (st.reviews > 0 && st.dueAt <= today) dueCount++;
+          const st = getSentStatus(s.id);
+          if (st === 'learned') learned++;
+          else if (st === 'learning') learning++;
+          else unlearned++;
         });
-        dailySummaryText.innerHTML = `今日新句 <strong>${newToday}/${DAILY_NEW_LIMIT}</strong> · 待复习 <strong>${dueCount}</strong>`;
-      }
-
-      function buildSentStudyOrder() {
-        const today = getTodayStart();
-        const todayKey = getTodayKey();
-        let newToday = 0;
-        const due = [];
-        const fresh = [];
-        const upcoming = [];
-
-        SENTENCES.forEach((s, idx) => {
-          const st = getSentState(s.id);
-          if (st.skipped) return;
-          if (st.firstLearnedDate === todayKey) newToday++;
-          if (!st.reviews) fresh.push({ id: s.id, order: idx });
-          else if (st.dueAt <= today) due.push({ id: s.id, dueAt: st.dueAt, order: idx });
-          else upcoming.push({ id: s.id, dueAt: st.dueAt, order: idx });
-        });
-
-        due.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
-        upcoming.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
-
-        const remainingNew = Math.max(0, DAILY_NEW_LIMIT - newToday);
-        const combined = [...due, ...fresh.slice(0, remainingNew)];
-        if (combined.length > 0) return combined.map(x => ({ id: x.id, isRetry: false }));
-        if (upcoming.length > 0) return upcoming.map(x => ({ id: x.id, isRetry: false }));
-        return SENTENCES.map(s => ({ id: s.id, isRetry: false }));
+        dailySummaryText.innerHTML = `没学 <strong>${unlearned}</strong> · 正在学 <strong>${learning}</strong> · 学完了 <strong>${learned}</strong>`;
       }
 
       function preloadSentenceAssets(id) {
@@ -8986,67 +8710,14 @@
         }
       }
 
-      function getSentMaxHintSteps(s) {
-        // Reveal chunk-by-chunk, always leaving at least the final chunk hidden so full sentence never leaks
-        const maxChunks = Math.max(s.enChunks.length, s.jaChunks.length);
-        return Math.max(1, maxChunks - 1);
-      }
-
-      function renderSentFrontHint(s) {
-        if (!s || sentHintStep === 0) {
-          sentFrontHintBox.classList.remove('visible');
-          sentFrontHintBox.innerHTML = '';
-          sentHintBtn.disabled = false;
-          sentHintBtnLabel.textContent = '给点提示';
-          return;
+      function renderChatStatusBadge(status) {
+        if (status === 'learned') {
+          return '<span class="chat-status-badge is-learned" aria-label="学完了"><i class="chat-status-dot" aria-hidden="true"></i><span>✓</span></span>';
         }
-
-        const maxSteps = getSentMaxHintSteps(s);
-        const enShow = Math.min(sentHintStep, Math.max(1, s.enChunks.length - 1));
-        const jaShow = Math.min(sentHintStep, Math.max(1, s.jaChunks.length - 1));
-
-        const enSingleWords = s.enChunks[0].text.split(/\s+/);
-        const enPart = s.enChunks.length === 1
-          ? escapeHtml(
-              enSingleWords.length > 1
-                ? enSingleWords.slice(0, Math.max(1, Math.floor(enSingleWords.length / 2))).join(' ')
-                : s.enChunks[0].text.slice(0, Math.max(1, Math.floor(s.enChunks[0].text.length / 2)))
-            )
-          : s.enChunks.slice(0, enShow).map(c => escapeHtml(c.text)).join(' ');
-        const jaPart = s.jaChunks.length === 1
-          ? escapeHtml(s.jaChunks[0].text.slice(0, Math.max(1, Math.floor(s.jaChunks[0].text.length / 2))))
-          : s.jaChunks.slice(0, jaShow).map(c => escapeHtml(c.text)).join('');
-
-        sentFrontHintBox.innerHTML = `
-          <div class="front-hint-row">
-            <span class="front-hint-tag en">EN</span>
-            <span class="sent-hint-chunk">${enPart}<span class="sent-hint-mask-tail">···</span></span>
-          </div>
-          <div class="front-hint-row">
-            <span class="front-hint-tag ja">JA</span>
-            <span class="sent-hint-chunk">${jaPart}<span class="sent-hint-mask-tail">···</span></span>
-          </div>
-        `;
-        sentFrontHintBox.classList.add('visible');
-
-        if (sentHintStep < maxSteps) {
-          sentHintBtn.disabled = false;
-          sentHintBtnLabel.textContent = `再露一块 (${sentHintStep}/${maxSteps})`;
-        } else {
-          sentHintBtn.disabled = true;
-          sentHintBtnLabel.textContent = `提示已展开 (${maxSteps}/${maxSteps})`;
+        if (status === 'learning') {
+          return '<span class="chat-status-badge is-learning" aria-label="正在学"><i class="chat-status-dot" aria-hidden="true"></i><span>学</span></span>';
         }
-      }
-
-      function getSentStatusInfo(id) {
-        const st = getSentState(id);
-        if (st.skipped || (st.level || 0) >= 3) {
-          return { key: 'mastered', label: '已掌握', cls: 'is-mastered' };
-        }
-        if (st.reviews > 0) {
-          return { key: 'learning', label: '学习中', cls: 'is-learning' };
-        }
-        return { key: 'new', label: '新卡', cls: 'is-new' };
+        return '<span class="chat-status-badge is-unlearned" aria-label="没学"><i class="chat-status-dot" aria-hidden="true"></i></span>';
       }
 
       function getDialogueCategories() {
@@ -9059,25 +8730,6 @@
       }
 
       function renderSentenceList() {
-        const today = getTodayStart();
-        const todayKey = getTodayKey();
-        let newToday = 0;
-        let dueCount = 0;
-        let masteredCount = 0;
-        SENTENCES.forEach(s => {
-          const st = getSentState(s.id);
-          const info = getSentStatusInfo(s.id);
-          if (info.key === 'mastered') masteredCount++;
-          if (st.skipped) return;
-          if (st.firstLearnedDate === todayKey) newToday++;
-          if (st.reviews > 0 && st.dueAt <= today) dueCount++;
-        });
-
-        slistHeroSub.innerHTML = `新句 <strong>${newToday}/${DAILY_NEW_LIMIT}</strong> · 待复习 <strong>${dueCount}</strong>`;
-        const pct = Math.round((masteredCount / SENTENCES.length) * 100);
-        slistMasteredFill.style.width = `${pct}%`;
-        slistMasteredLabel.textContent = `已掌握 ${masteredCount}/${SENTENCES.length}`;
-
         const categories = getDialogueCategories();
         dlgCategoriesEl.innerHTML = categories.map(({ category, dialogues }) => {
           const cardsHtml = dialogues.map(dlg => {
@@ -9090,6 +8742,11 @@
               })
               .filter(Boolean)
               .join(' · ');
+            const totalTurns = dlg.turns.length;
+            const learnedCount = dlg.turns.filter(t => getSentStatus(t.id) === 'learned').length;
+            const doneCls = learnedCount > 0
+              ? (learnedCount === totalTurns ? ' is-complete' : ' is-active')
+              : '';
             return `
               <button class="dlg-card" type="button" data-dialogue-id="${escapeHtml(dlg.id)}">
                 <img class="dlg-cover" src="${escapeHtml(coverUrl)}" alt="" loading="lazy" decoding="async" />
@@ -9098,7 +8755,10 @@
                   <span class="dlg-grammar-chain">${escapeHtml(grammarChain)}</span>
                 </span>
                 <span class="dlg-right">
-                  <span class="dlg-count-pill">${dlg.turns.length} 句</span>
+                  <span class="dlg-meta-col">
+                    <span class="dlg-count-pill">${totalTurns} 句</span>
+                    <span class="dlg-done-text${doneCls}">学完 ${learnedCount}/${totalTurns}</span>
+                  </span>
                   <svg class="slist-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                 </span>
               </button>
@@ -9124,14 +8784,12 @@
         if (!dlg) return;
         sentFilteredIds = dlg.turns.map(t => t.id);
 
-        let learnedInDlg = 0;
-        dlg.turns.forEach(t => {
-          if (getSentStatusInfo(t.id).key !== 'new') learnedInDlg++;
-        });
+        const learnedInDlg = dlg.turns.filter(t => getSentStatus(t.id) === 'learned').length;
 
         chatTitle.textContent = dlg.title;
         chatSubtitle.textContent = `${dlg.category} · ${dlg.turns.length} 句`;
-        chatProgressPill.textContent = `${learnedInDlg}/${dlg.turns.length}`;
+        chatProgressPill.textContent = `学完 ${learnedInDlg}/${dlg.turns.length}`;
+        chatProgressPill.classList.toggle('is-complete', dlg.turns.length > 0 && learnedInDlg === dlg.turns.length);
 
         chatStream.innerHTML = dlg.turns.map(t => {
           const s = SENT_MAP[t.id];
@@ -9140,7 +8798,7 @@
           const speakerLabel = t.role || (isMe ? '我' : (dlg.otherRole || '对方'));
           const imgUrl = getSentImgUrl(s);
           const tagText = s.zhTag || '';
-          const info = getSentStatusInfo(s.id);
+          const status = getSentStatus(s.id);
           return `
             <div class="chat-msg ${isMe ? 'is-me' : 'is-other'}">
               <div class="chat-row">
@@ -9166,8 +8824,7 @@
               </div>
               <div class="chat-meta">
                 <span>${speakerLabel}</span>
-                <span>·</span>
-                <span class="chat-state-dot ${info.cls}">${info.label}</span>
+                ${renderChatStatusBadge(status)}
               </div>
             </div>
           `;
@@ -9180,6 +8837,7 @@
         stopAllAudio();
         activeDialogueId = dialogueId;
         showSentenceView('chat');
+        updateSentStatusCounter();
         renderDialogueChat();
         if (restoreScroll) {
           requestAnimationFrame(() => window.scrollTo({ top: sentChatScrollY, behavior: 'auto' }));
@@ -9192,7 +8850,7 @@
       function openSentenceList(restoreScroll = false) {
         stopAllAudio();
         showSentenceView('list');
-        updateSentDailyCounter();
+        updateSentStatusCounter();
         renderSentenceList();
         if (restoreScroll) {
           requestAnimationFrame(() => window.scrollTo({ top: sentListScrollY, behavior: 'auto' }));
@@ -9201,18 +8859,24 @@
         }
       }
 
-      function renderSentenceDetail(feedbackText = '') {
+      function syncDetailStatusSeg(status) {
+        sdetailSegBtns.forEach(btn => {
+          const active = btn.dataset.status === status;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', String(active));
+        });
+      }
+
+      function renderSentenceDetail() {
         const s = SENT_MAP[sentDetailId];
         if (!s) return;
         const idx = sentFilteredIds.indexOf(s.id);
         const total = sentFilteredIds.length;
         const imgUrl = getSentImgUrl(s);
-        const info = getSentStatusInfo(s.id);
-        const st = getSentState(s.id);
+        const status = getSentStatus(s.id);
 
         sdetailPos.textContent = idx >= 0 ? `${idx + 1} / ${total}` : '';
-        sdetailStatus.className = `slist-status ${info.cls}`;
-        sdetailStatus.textContent = info.label;
+        syncDetailStatusSeg(status);
 
         if (s.formula) {
           sdetailMeta.textContent = `公式 ${s.formula} · ${s.group}`;
@@ -9272,12 +8936,6 @@
         }
 
         sdetailTip.textContent = s.tip;
-        sdetailGoodIntervalLabel.textContent = `${getSentNextGoodDays(s.id)} 天后`;
-
-        sdetailBtnAgain.classList.toggle('is-selected', st.lastRating === 'again');
-        sdetailBtnHard.classList.toggle('is-selected', st.lastRating === 'hard');
-        sdetailBtnGood.classList.toggle('is-selected', st.lastRating === 'good');
-        sdetailRateFeedback.textContent = feedbackText;
 
         sdetailPrevBtn.disabled = idx <= 0;
         sdetailNextBtn.disabled = idx < 0 || idx >= total - 1;
@@ -9292,19 +8950,9 @@
         stopAllAudio();
         sentDetailId = id;
         showSentenceView('detail');
+        updateSentStatusCounter();
         renderSentenceDetail();
         window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-
-      function handleDetailRate(rating) {
-        const s = SENT_MAP[sentDetailId];
-        if (!s) return;
-        const expectedDays = rating === 'again'
-          ? 1
-          : (rating === 'hard' ? 2 : getSentNextGoodDays(s.id));
-        applySentRating(s.id, rating);
-        const label = rating === 'again' ? '不认识' : (rating === 'hard' ? '模糊' : '认识');
-        renderSentenceDetail(`已标记「${label}」· ${expectedDays} 天后复习`);
       }
 
       function showSentenceView(which) {
@@ -9312,178 +8960,7 @@
         viewSentenceList.classList.toggle('active', which === 'list');
         viewSentenceChat.classList.toggle('active', which === 'chat');
         viewSentenceDetail.classList.toggle('active', which === 'detail');
-        viewSentence.classList.toggle('active', which === 'card');
-        viewSentenceSummary.classList.toggle('active', which === 'summary');
-        progressRow.style.display = (which === 'card' || which === 'summary') ? 'flex' : 'none';
-      }
-
-      function startSentenceRound() {
-        stopAllAudio();
-        sentQueue = buildSentStudyOrder();
-        sentIndex = 0;
-        sentFlipped = false;
-        sentHintStep = 0;
-        sentFirstRatings = {};
-        showSentenceView('card');
-        renderSentenceCard(true);
-      }
-
-      function renderSentenceCard(animate) {
-        if (sentIndex >= sentQueue.length) {
-          showSentenceSummary();
-          return;
-        }
-        const entry = sentQueue[sentIndex];
-        const s = SENT_MAP[entry.id];
-        const imgUrl = getSentImgUrl(s);
-
-        sentFlipped = false;
-        sentHintStep = 0;
-        sentFlashcard.classList.remove('is-flipped');
-        if (animate) {
-          sentFlashcard.classList.remove('card-enter');
-          void sentFlashcard.offsetWidth;
-          sentFlashcard.classList.add('card-enter');
-        }
-
-        // Front
-        loadPhoto(sentFrontImg, sentFrontPhotoBox, imgUrl, s.zh);
-        sentRetryBadge.classList.toggle('visible', Boolean(entry.isRetry));
-        sentFrontMeaning.textContent = s.zh;
-        if (s.zhTag) {
-          sentFrontFormulaText.textContent = s.zhTag;
-          sentFrontFormula.hidden = false;
-        } else {
-          sentFrontFormulaText.textContent = '';
-          sentFrontFormula.hidden = true;
-        }
-        renderSentFrontHint(s);
-
-        // Back
-        sentBackMiniImg.src = imgUrl;
-        sentBackMiniImg.alt = s.zh;
-        sentBackMiniImg.onerror = () => { sentBackMiniImg.style.visibility = 'hidden'; };
-        sentBackMiniImg.onload = () => { sentBackMiniImg.style.visibility = 'visible'; };
-        sentBackZh.textContent = s.zh;
-        if (s.formula) {
-          sentBackMeta.textContent = `公式 ${s.formula} · ${s.group}`;
-          sentBackMeta.hidden = false;
-          sentBackTitle.textContent = `口语公式 · ${s.title}`;
-        } else {
-          sentBackMeta.textContent = '';
-          sentBackMeta.hidden = true;
-          sentBackTitle.textContent = `日常常用句 · ${s.title}`;
-        }
-
-        sentEnChunksEl.innerHTML = s.enChunks
-          .map(c => `
-            <div class="sent-chunk">
-              <span class="sent-chunk-text">${escapeHtml(c.text)}</span>
-              <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
-            </div>
-          `)
-          .join('');
-
-        if (s.enNote && s.enNote.trim()) {
-          sentEnNoteText.textContent = s.enNote;
-          sentEnNote.hidden = false;
-        } else {
-          sentEnNoteText.textContent = '';
-          sentEnNote.hidden = true;
-        }
-
-        sentJaChunksEl.innerHTML = s.jaChunks
-          .map(c => `
-            <div class="sent-chunk">
-              <span class="sent-chunk-text">${c.ruby}<span class="ruby-strut" aria-hidden="true"><ruby>あ<rt>あ</rt></ruby></span></span>
-              <span class="sent-chunk-zh">${escapeHtml(c.zh)}</span>
-            </div>
-          `)
-          .join('');
-
-        if (s.subRule && ((s.subExamples && s.subExamples.length > 0) || (s.subSource && s.subTargets.length > 0))) {
-          sentSubBox.classList.add('visible');
-          sentSubRule.textContent = s.subRule;
-          const examples = s.subExamples && s.subExamples.length > 0
-            ? s.subExamples
-            : s.subTargets.map(target => s.ja.replace(s.subSource, target));
-          sentSubExamples.innerHTML = examples
-            .map(ex => `<div>→ ${escapeHtml(ex)}</div>`)
-            .join('');
-        } else {
-          sentSubBox.classList.remove('visible');
-          sentSubRule.textContent = '';
-          sentSubExamples.innerHTML = '';
-        }
-
-        sentTipEl.textContent = s.tip;
-        sentGoodIntervalLabel.textContent = `${getSentNextGoodDays(s.id)} 天后`;
-
-        sentFlipBtn.style.display = 'inline-flex';
-        sentRatingWrap.style.display = 'none';
-
-        updateProgress(sentIndex + 1, sentQueue.length);
-        updateSentDailyCounter();
-
-        // Preload current + next 2 sentences' MP3s and images
-        preloadSentenceAssets(s.id);
-        if (sentIndex + 1 < sentQueue.length) preloadSentenceAssets(sentQueue[sentIndex + 1].id);
-        if (sentIndex + 2 < sentQueue.length) preloadSentenceAssets(sentQueue[sentIndex + 2].id);
-      }
-
-      function flipSentenceToBack() {
-        if (sentFlipped) return;
-        sentFlipped = true;
-        sentFlashcard.classList.add('is-flipped');
-        sentFlipBtn.style.display = 'none';
-        sentRatingWrap.style.display = 'flex';
-      }
-
-      function handleSentRate(rating) {
-        if (!sentFlipped || sentIndex >= sentQueue.length) return;
-        stopAllAudio();
-        const entry = sentQueue[sentIndex];
-        const id = entry.id;
-
-        if (!sentFirstRatings[id]) sentFirstRatings[id] = rating;
-
-        if (rating === 'skip') {
-          applySentSkip(id);
-        } else {
-          applySentRating(id, rating);
-          if (rating === 'again') {
-            sentQueue.push({ id, isRetry: true });
-          }
-        }
-
-        sentIndex += 1;
-        if (sentIndex >= sentQueue.length) {
-          showSentenceSummary();
-        } else {
-          renderSentenceCard(true);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }
-
-      function showSentenceSummary() {
-        updateProgress(sentQueue.length, sentQueue.length);
-        let good = 0, hard = 0, again = 0, skipped = 0;
-        Object.values(sentFirstRatings).forEach(r => {
-          if (r === 'good') good++;
-          else if (r === 'hard') hard++;
-          else if (r === 'again') again++;
-          else if (r === 'skip') skipped++;
-        });
-        const totalDone = good + hard + again + skipped;
-        sentSummarySub.textContent = skipped > 0
-          ? `共学习 ${totalDone} 张句子卡（含跳过 ${skipped} 句），进度已独立保存`
-          : `共复习 ${totalDone} 张句子卡，进度已独立保存`;
-        sentSummaryStats.innerHTML = `
-          <div class="stat-pill good"><span class="stat-num">${good}</span><span class="stat-label">认识</span></div>
-          <div class="stat-pill hard"><span class="stat-num">${hard}</span><span class="stat-label">模糊</span></div>
-          <div class="stat-pill again"><span class="stat-num">${again}</span><span class="stat-label">不认识</span></div>
-        `;
-        showSentenceView('summary');
+        progressRow.style.display = 'none';
       }
 
       function switchDeck(deck) {
@@ -9511,8 +8988,6 @@
           viewSentenceList.classList.remove('active');
           viewSentenceChat.classList.remove('active');
           viewSentenceDetail.classList.remove('active');
-          viewSentence.classList.remove('active');
-          viewSentenceSummary.classList.remove('active');
           renderPhonemeChartOnce();
           viewPhonemes.classList.add('active');
           window.scrollTo({ top: 0, behavior: 'auto' });
@@ -9530,8 +9005,6 @@
           viewSentenceList.classList.remove('active');
           viewSentenceChat.classList.remove('active');
           viewSentenceDetail.classList.remove('active');
-          viewSentence.classList.remove('active');
-          viewSentenceSummary.classList.remove('active');
           updateDailyCounter();
           switchTab(currentMode);
         }
@@ -9783,57 +9256,7 @@
       deckSentencesBtn.addEventListener('click', () => switchDeck('sentences'));
       deckPhonemesBtn.addEventListener('click', () => switchDeck('phonemes'));
 
-      sentCardFront.addEventListener('click', () => {
-        if (!sentFlipped) flipSentenceToBack();
-      });
-      sentCardFront.addEventListener('keydown', e => {
-        if ((e.key === 'Enter' || e.key === ' ') && !sentFlipped) {
-          e.preventDefault();
-          flipSentenceToBack();
-        }
-      });
-
-      sentHintBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        const entry = sentQueue[sentIndex];
-        if (!entry || sentFlipped) return;
-        const s = SENT_MAP[entry.id];
-        if (sentHintStep >= getSentMaxHintSteps(s)) return;
-        sentHintStep += 1;
-        renderSentFrontHint(s);
-      });
-
-      sentFlipBtn.addEventListener('click', flipSentenceToBack);
-      sentBtnAgain.addEventListener('click', () => handleSentRate('again'));
-      sentBtnHard.addEventListener('click', () => handleSentRate('hard'));
-      sentBtnGood.addEventListener('click', () => handleSentRate('good'));
-      sentBtnSkip.addEventListener('click', () => handleSentRate('skip'));
-
-      sentEnPlayBtn.addEventListener('click', () => {
-        const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(getSentEnAudioUrl(SENT_MAP[entry.id]), sentEnPlayBtn, 1.0);
-      });
-      sentEnSlowBtn.addEventListener('click', () => {
-        const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(getSentEnAudioUrl(SENT_MAP[entry.id]), sentEnSlowBtn, 0.72);
-      });
-      sentJaPlayBtn.addEventListener('click', () => {
-        const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(getSentJaAudioUrl(SENT_MAP[entry.id]), sentJaPlayBtn, 1.0);
-      });
-      sentJaSlowBtn.addEventListener('click', () => {
-        const entry = sentQueue[sentIndex];
-        if (entry) playSentenceMp3(getSentJaAudioUrl(SENT_MAP[entry.id]), sentJaSlowBtn, 0.72);
-      });
-
-      sentRestartBtn.addEventListener('click', startSentenceRound);
-      sentSummaryToListBtn.addEventListener('click', () => openSentenceList(false));
-      sentToWordsBtn.addEventListener('click', () => switchDeck('words'));
-
       // Dialogue Stories, Chat & Detail Event Listeners
-      slistStartStudyBtn.addEventListener('click', startSentenceRound);
-      sstudyBackListBtn.addEventListener('click', () => openSentenceList(true));
-
       dlgCategoriesEl.addEventListener('click', e => {
         const card = e.target.closest('.dlg-card');
         if (!card) return;
@@ -9881,9 +9304,16 @@
         if (s) playSentenceMp3(getSentJaAudioUrl(s), sdetailJaSlowBtn, 0.72);
       });
 
-      sdetailBtnAgain.addEventListener('click', () => handleDetailRate('again'));
-      sdetailBtnHard.addEventListener('click', () => handleDetailRate('hard'));
-      sdetailBtnGood.addEventListener('click', () => handleDetailRate('good'));
+      if (sdetailStatusSeg) {
+        sdetailStatusSeg.addEventListener('click', e => {
+          const btn = e.target.closest('.sdetail-seg-btn');
+          if (!btn || !sentDetailId) return;
+          const nextStatus = btn.dataset.status;
+          if (!nextStatus) return;
+          setSentStatus(sentDetailId, nextStatus);
+          syncDetailStatusSeg(getSentStatus(sentDetailId));
+        });
+      }
 
       sdetailPrevBtn.addEventListener('click', () => {
         const idx = sentFilteredIds.indexOf(sentDetailId);
