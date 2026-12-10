@@ -3536,7 +3536,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">165</span>
+          <span>句子卡</span><span class="deck-count-pill">259</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -6873,23 +6873,32 @@
       const SENT4_IMG_BASE = 'sentence4-assets/img/';
       const SENT4_AUDIO_EN_BASE = 'sentence4-assets/audio-en/';
       const SENT4_AUDIO_JA_BASE = 'sentence4-assets/audio-ja/';
+      const SENT5_IMG_BASE = 'sentence5-assets/img/';
+      const SENT5_AUDIO_EN_BASE = 'sentence5-assets/audio-en/';
+      const SENT5_AUDIO_JA_BASE = 'sentence5-assets/audio-ja/';
 
       function getSentImgUrl(s) {
-        const base = s.pack === 4
-          ? SENT4_IMG_BASE
-          : (s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE));
+        const base = s.pack === 5
+          ? SENT5_IMG_BASE
+          : (s.pack === 4
+            ? SENT4_IMG_BASE
+            : (s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE)));
         return `${base}${s.id}.jpg`;
       }
       function getSentEnAudioUrl(s) {
-        const base = s.pack === 4
-          ? SENT4_AUDIO_EN_BASE
-          : (s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE));
+        const base = s.pack === 5
+          ? SENT5_AUDIO_EN_BASE
+          : (s.pack === 4
+            ? SENT4_AUDIO_EN_BASE
+            : (s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE)));
         return `${base}${s.id}-en.mp3`;
       }
       function getSentJaAudioUrl(s) {
-        const base = s.pack === 4
-          ? SENT4_AUDIO_JA_BASE
-          : (s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE));
+        const base = s.pack === 5
+          ? SENT5_AUDIO_JA_BASE
+          : (s.pack === 4
+            ? SENT4_AUDIO_JA_BASE
+            : (s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE)));
         return `${base}${s.id}-ja.mp3`;
       }
 
@@ -10033,6 +10042,3675 @@
           subTargets: [],
           tip: 'どういたしまして是回应谢谢的标准说法；开头的いいえ是轻描淡写的「没什么」，不是真的否定。',
           enNote: "You're welcome 是回应谢谢的固定句，very 是加强语气。"
+        },
+        // ---- Pack 5: 兼职面试 (i1–i94) ----
+        {
+          "id": "i1",
+          "pack": 5,
+          "title": "打电话先报家门",
+          "grammar": "谦逊自称的说法",
+          "zhTag": "打电话开口：不好意思，我叫……",
+          "zh": "喂，不好意思在您忙的时候打电话。我叫〇〇。看到兼职招聘，所以打电话过来。",
+          "en": "Hello, sorry to bother you when you're busy. My name is 〇〇. I saw your part-time job posting, so I'm calling.",
+          "ja": "もしもし。お忙しいところ、すみません。〇〇と申します。アルバイトの募集を見て、お電話しました。",
+          "enChunks": [
+            {
+              "text": "Hello,",
+              "zh": "喂，"
+            },
+            {
+              "text": "sorry to bother you",
+              "zh": "不好意思打扰您"
+            },
+            {
+              "text": "when you're busy.",
+              "zh": "在您忙的时候。"
+            },
+            {
+              "text": "My name is 〇〇.",
+              "zh": "我叫〇〇。"
+            },
+            {
+              "text": "I saw your part-time job posting,",
+              "zh": "我看到兼职招聘，"
+            },
+            {
+              "text": "so I'm calling.",
+              "zh": "所以打电话过来。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "もしもし。",
+              "ruby": "もしもし。",
+              "zh": "喂。"
+            },
+            {
+              "text": "お忙しいところ、",
+              "ruby": "お<ruby>忙<rt>いそが</rt></ruby>しいところ、",
+              "zh": "在您忙的时候，"
+            },
+            {
+              "text": "すみません。",
+              "ruby": "すみません。",
+              "zh": "不好意思。"
+            },
+            {
+              "text": "〇〇と申します。",
+              "ruby": "〇〇と<ruby>申<rt>もう</rt></ruby>します。",
+              "zh": "我叫〇〇。"
+            },
+            {
+              "text": "アルバイトの募集を見て、",
+              "ruby": "アルバイトの<ruby>募集<rt>ぼしゅう</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、",
+              "zh": "看到兼职招聘，"
+            },
+            {
+              "text": "お電話しました。",
+              "ruby": "お<ruby>電話<rt>でんわ</rt></ruby>しました。",
+              "zh": "所以打电话过来。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "申します是「叫」的谦逊说法，电话和面试报名字都用它，比「〇〇です」正式。",
+          "enNote": "sorry to bother you 是打电话打扰对方时的固定开场白。"
+        },
+        {
+          "id": "i2",
+          "pack": 5,
+          "title": "找招聘负责人",
+          "grammar": "尊敬语询问在不在",
+          "zhTag": "打电话找人：负责人在吗",
+          "zh": "请问负责招聘的人在吗？",
+          "en": "Is the person in charge of hiring available?",
+          "ja": "採用担当の方はいらっしゃいますか。",
+          "enChunks": [
+            {
+              "text": "Is the person in charge of hiring",
+              "zh": "负责招聘的人"
+            },
+            {
+              "text": "available?",
+              "zh": "在吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "採用担当の方は",
+              "ruby": "<ruby>採用<rt>さいよう</rt></ruby><ruby>担当<rt>たんとう</rt></ruby>の<ruby>方<rt>かた</rt></ruby>は",
+              "zh": "负责招聘的人"
+            },
+            {
+              "text": "いらっしゃいますか。",
+              "ruby": "いらっしゃいますか。",
+              "zh": "在吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "いらっしゃいますか是「いますか」的尊敬语，找店里负责人时用它最稳妥。",
+          "enNote": "the person in charge of hiring 就是「负责招聘的人」，in charge of 是高频搭配。"
+        },
+        {
+          "id": "i3",
+          "pack": 5,
+          "title": "还在招聘吗",
+          "grammar": "状态持续的问法",
+          "zhTag": "确认招聘：还在招吗",
+          "zh": "现在还在招聘吗？",
+          "en": "Are you still hiring?",
+          "ja": "まだ募集していますか。",
+          "enChunks": [
+            {
+              "text": "Are you still",
+              "zh": "你们还"
+            },
+            {
+              "text": "hiring?",
+              "zh": "在招人吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "まだ",
+              "ruby": "まだ",
+              "zh": "还"
+            },
+            {
+              "text": "募集していますか。",
+              "ruby": "<ruby>募集<rt>ぼしゅう</rt></ruby>していますか。",
+              "zh": "在招聘吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "まだ〜していますか是确认「还在……吗」的固定问法，招聘、营业中都能用。",
+          "enNote": "still hiring 两个词就够了，英语问招聘不用说 recruiting。"
+        },
+        {
+          "id": "i4",
+          "pack": 5,
+          "title": "还在招聘",
+          "grammar": "状态持续的肯定回答",
+          "zhTag": "店员回答：还在招",
+          "zh": "是的，还在招聘。",
+          "en": "Yes, we're still hiring.",
+          "ja": "はい、募集しています。",
+          "enChunks": [
+            {
+              "text": "Yes,",
+              "zh": "是的，"
+            },
+            {
+              "text": "we're still hiring.",
+              "zh": "我们还在招人。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "是的，"
+            },
+            {
+              "text": "募集しています。",
+              "ruby": "<ruby>募集<rt>ぼしゅう</rt></ruby>しています。",
+              "zh": "还在招聘。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "回答时把对方的动词原样接回来，是日语对话最自然的接法。",
+          "enNote": "we're still hiring 里的 we 指店家，英语里商家常用 we 自称。"
+        },
+        {
+          "id": "i5",
+          "pack": 5,
+          "title": "想申请约面试",
+          "grammar": "委婉请求的说法",
+          "zhTag": "提出申请：想约面试",
+          "zh": "我想申请，可以请您安排面试吗？",
+          "en": "I'd like to apply. Could I schedule an interview?",
+          "ja": "応募したいのですが、面接をお願いできますか。",
+          "enChunks": [
+            {
+              "text": "I'd like to apply.",
+              "zh": "我想申请。"
+            },
+            {
+              "text": "Could I schedule an interview?",
+              "zh": "可以约个面试吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "応募したいのですが、",
+              "ruby": "<ruby>応募<rt>おうぼ</rt></ruby>したいのですが、",
+              "zh": "我想申请，"
+            },
+            {
+              "text": "面接をお願いできますか。",
+              "ruby": "<ruby>面接<rt>めんせつ</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いできますか。",
+              "zh": "可以请您安排面试吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "のですが把话说一半留个尾巴，是提请求前的万能铺垫；お願いできますか比「できますか」礼貌得多。",
+          "enNote": "I'd like to 是 I want to 的礼貌版，申请、点单都用它；schedule 作动词是「安排时间」。"
+        },
+        {
+          "id": "i6",
+          "pack": 5,
+          "title": "请告诉我姓名电话",
+          "grammar": "礼貌请对方告知的说法",
+          "zhTag": "店员询问：姓名和电话",
+          "zh": "可以，请告诉我您的姓名和电话号码。",
+          "en": "Sure. Could I have your name and phone number?",
+          "ja": "はい。お名前と電話番号を教えてください。",
+          "enChunks": [
+            {
+              "text": "Sure.",
+              "zh": "可以。"
+            },
+            {
+              "text": "Could I have your name",
+              "zh": "能告诉我您的姓名"
+            },
+            {
+              "text": "and phone number?",
+              "zh": "和电话号码吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい。",
+              "ruby": "はい。",
+              "zh": "可以。"
+            },
+            {
+              "text": "お名前と電話番号を",
+              "ruby": "お<ruby>名前<rt>なまえ</rt></ruby>と<ruby>電話番号<rt>でんわばんごう</rt></ruby>を",
+              "zh": "姓名和电话号码"
+            },
+            {
+              "text": "教えてください。",
+              "ruby": "<ruby>教<rt>おし</rt></ruby>えてください。",
+              "zh": "请告诉我。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "教えてください字面是「请教我」，实际就是「请告诉我」，问路、问信息都用它。",
+          "enNote": "Could I have... 是向对方要信息的礼貌说法，比 Give me 柔和得多。"
+        },
+        {
+          "id": "i7",
+          "pack": 5,
+          "title": "报上姓名和电话",
+          "grammar": "谦逊自称加信息告知",
+          "zhTag": "报信息：我叫……电话是……",
+          "zh": "我叫〇〇，电话号码是〇〇。",
+          "en": "My name is 〇〇, and my phone number is 〇〇.",
+          "ja": "〇〇と申します。電話番号は〇〇です。",
+          "enChunks": [
+            {
+              "text": "My name is 〇〇,",
+              "zh": "我叫〇〇，"
+            },
+            {
+              "text": "and my phone number is 〇〇.",
+              "zh": "我的电话号码是〇〇。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "〇〇と申します。",
+              "ruby": "〇〇と<ruby>申<rt>もう</rt></ruby>します。",
+              "zh": "我叫〇〇。"
+            },
+            {
+              "text": "電話番号は〇〇です。",
+              "ruby": "<ruby>電話番号<rt>でんわばんごう</rt></ruby>は〇〇です。",
+              "zh": "电话号码是〇〇。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "报电话号码时日语逐个数字读，〇读ゼロ或れい，提前把自己的号码练顺。",
+          "enNote": "phone number 前面加 my，英语里报自己的信息习惯带所有格。"
+        },
+        {
+          "id": "i8",
+          "pack": 5,
+          "title": "什么时候面试方便",
+          "grammar": "询问对方方便时间的说法",
+          "zhTag": "店员询问：面试时间",
+          "zh": "什么时候面试比较方便？",
+          "en": "When would be a good time for the interview?",
+          "ja": "面接はいつがいいですか。",
+          "enChunks": [
+            {
+              "text": "When would be a good time",
+              "zh": "什么时候比较方便"
+            },
+            {
+              "text": "for the interview?",
+              "zh": "面试？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "面接は",
+              "ruby": "<ruby>面接<rt>めんせつ</rt></ruby>は",
+              "zh": "面试"
+            },
+            {
+              "text": "いつがいいですか。",
+              "ruby": "いつがいいですか。",
+              "zh": "什么时候好？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "いつがいいですか是「什么时候好」，约时间时店家和客人都会这么问。",
+          "enNote": "When would be a good time 是约时间的万能句，比 When are you free 更礼貌。"
+        },
+        {
+          "id": "i9",
+          "pack": 5,
+          "title": "提议面试时间",
+          "grammar": "条件加提议的说法",
+          "zhTag": "提议时间：那天可以，这个点怎么样",
+          "zh": "〇月〇日可以。下午〇点左右怎么样？",
+          "en": "〇〇 works for me. How about around 〇 in the afternoon?",
+          "ja": "〇月〇日なら大丈夫です。午後〇時頃はいかがでしょうか。",
+          "enChunks": [
+            {
+              "text": "〇〇 works for me.",
+              "zh": "〇〇对我来说可以。"
+            },
+            {
+              "text": "How about around 〇",
+              "zh": "〇点左右怎么样"
+            },
+            {
+              "text": "in the afternoon?",
+              "zh": "下午？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "〇月〇日なら",
+              "ruby": "〇<ruby>月<rt>がつ</rt></ruby>〇<ruby>日<rt>にち</rt></ruby>なら",
+              "zh": "如果是〇月〇日的话"
+            },
+            {
+              "text": "大丈夫です。",
+              "ruby": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "zh": "可以。"
+            },
+            {
+              "text": "午後〇時頃は",
+              "ruby": "<ruby>午後<rt>ごご</rt></ruby>〇<ruby>時<rt>じ</rt></ruby><ruby>頃<rt>ごろ</rt></ruby>は",
+              "zh": "下午〇点左右"
+            },
+            {
+              "text": "いかがでしょうか。",
+              "ruby": "いかがでしょうか。",
+              "zh": "怎么样？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "なら是「如果是……的话」；いかがでしょうか是どうですか的礼貌版，提议时间专用。",
+          "enNote": "works for me 是「对我方便」的口语说法，约时间时美国人天天用。"
+        },
+        {
+          "id": "i10",
+          "pack": 5,
+          "title": "就定这个时间",
+          "grammar": "敲定安排的说法",
+          "zhTag": "店员确认：就定那时",
+          "zh": "那么就定在〇月〇日下午〇点。",
+          "en": "Then let's say 〇〇 at 〇 in the afternoon.",
+          "ja": "では、〇月〇日の午後〇時でお願いします。",
+          "enChunks": [
+            {
+              "text": "Then let's say",
+              "zh": "那么就定"
+            },
+            {
+              "text": "〇〇 at 〇 in the afternoon.",
+              "zh": "〇〇下午〇点。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "では、",
+              "ruby": "では、",
+              "zh": "那么，"
+            },
+            {
+              "text": "〇月〇日の午後〇時で",
+              "ruby": "〇<ruby>月<rt>がつ</rt></ruby>〇<ruby>日<rt>にち</rt></ruby>の<ruby>午後<rt>ごご</rt></ruby>〇<ruby>時<rt>じ</rt></ruby>で",
+              "zh": "定在〇月〇日下午〇点"
+            },
+            {
+              "text": "お願いします。",
+              "ruby": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "拜托了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "時間＋でお願いします是「就定这个时间」的固定说法，预约、排班都用它。",
+          "enNote": "let's say 在这里是「就定为」，不是「让我们说」。"
+        },
+        {
+          "id": "i11",
+          "pack": 5,
+          "title": "复述确认加问带什么",
+          "grammar": "复述确认与询问携带物品",
+          "zhTag": "确认加询问：我那时过去，带什么",
+          "zh": "好的，我明白了。我会在〇月〇日下午〇点过去。需要带什么东西吗？需要简历吗？",
+          "en": "Got it. I'll come by on 〇〇 at 〇 in the afternoon. Is there anything I should bring? Do I need a resume?",
+          "ja": "はい、わかりました。〇月〇日午後〇時に伺います。持ち物はありますか。履歴書は必要ですか。",
+          "enChunks": [
+            {
+              "text": "Got it.",
+              "zh": "明白了。"
+            },
+            {
+              "text": "I'll come by on 〇〇 at 〇 in the afternoon.",
+              "zh": "我会在〇〇下午〇点过去。"
+            },
+            {
+              "text": "Is there anything I should bring?",
+              "zh": "有什么需要我带的吗？"
+            },
+            {
+              "text": "Do I need a resume?",
+              "zh": "需要简历吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、わかりました。",
+              "ruby": "はい、わかりました。",
+              "zh": "好的，我明白了。"
+            },
+            {
+              "text": "〇月〇日午後〇時に",
+              "ruby": "〇<ruby>月<rt>がつ</rt></ruby>〇<ruby>日<rt>にち</rt></ruby><ruby>午後<rt>ごご</rt></ruby>〇<ruby>時<rt>じ</rt></ruby>に",
+              "zh": "〇月〇日下午〇点"
+            },
+            {
+              "text": "伺います。",
+              "ruby": "<ruby>伺<rt>うかが</rt></ruby>います。",
+              "zh": "我过去。"
+            },
+            {
+              "text": "持ち物はありますか。",
+              "ruby": "<ruby>持<rt>も</rt></ruby>ち<ruby>物<rt>もの</rt></ruby>はありますか。",
+              "zh": "需要带什么吗？"
+            },
+            {
+              "text": "履歴書は必要ですか。",
+              "ruby": "<ruby>履歴書<rt>りれきしょ</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ですか。",
+              "zh": "需要简历吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "伺います是「行く」的谦逊语；电话里复述一遍时间确认，是日本电话礼仪的加分项。",
+          "enNote": "come by 是「顺路过来一趟」；resume 在美国指简历，读作「瑞祖梅」。"
+        },
+        {
+          "id": "i12",
+          "pack": 5,
+          "title": "带简历和在留卡",
+          "grammar": "请对方携带物品的说法",
+          "zhTag": "店员告知：带简历和在留卡",
+          "zh": "请带简历和在留卡过来。",
+          "en": "Please bring your resume and your residence card.",
+          "ja": "はい、履歴書と在留カードを持ってきてください。",
+          "enChunks": [
+            {
+              "text": "Please bring your resume",
+              "zh": "请带您的简历"
+            },
+            {
+              "text": "and your residence card.",
+              "zh": "和在留卡。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "好的，"
+            },
+            {
+              "text": "履歴書と在留カードを",
+              "ruby": "<ruby>履歴書<rt>りれきしょ</rt></ruby>と<ruby>在留<rt>ざいりゅう</rt></ruby>カードを",
+              "zh": "简历和在留卡"
+            },
+            {
+              "text": "持ってきてください。",
+              "ruby": "<ruby>持<rt>も</rt></ruby>ってきてください。",
+              "zh": "请带过来。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "持ってきてください是「请带过来」，持っていく是带过去，方向别搞反。",
+          "enNote": "residence card 就是在留卡的英语说法，面试带证件时用得上。"
+        },
+        {
+          "id": "i13",
+          "pack": 5,
+          "title": "道谢挂电话",
+          "grammar": "谦逊的告辞说法",
+          "zhTag": "电话收尾：谢谢您，我先挂了",
+          "zh": "明白了。今天谢谢您，我先挂了。",
+          "en": "Understood. Thank you for your time today. Goodbye.",
+          "ja": "わかりました。本日はありがとうございました。失礼いたします。",
+          "enChunks": [
+            {
+              "text": "Understood.",
+              "zh": "明白了。"
+            },
+            {
+              "text": "Thank you for your time today.",
+              "zh": "谢谢您今天的时间。"
+            },
+            {
+              "text": "Goodbye.",
+              "zh": "再见。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "わかりました。",
+              "ruby": "わかりました。",
+              "zh": "明白了。"
+            },
+            {
+              "text": "本日はありがとうございました。",
+              "ruby": "<ruby>本日<rt>ほんじつ</rt></ruby>はありがとうございました。",
+              "zh": "今天谢谢您。"
+            },
+            {
+              "text": "失礼いたします。",
+              "ruby": "<ruby>失礼<rt>しつれい</rt></ruby>いたします。",
+              "zh": "我先告辞了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "失礼いたします是电话和面试收尾的固定告辞，比「さようなら」正式得多。",
+          "enNote": "Thank you for your time 是商务场合道谢的固定句，面试后也能用。"
+        },
+        {
+          "id": "i14",
+          "pack": 5,
+          "title": "报上预约来面试",
+          "grammar": "说明来意与预约的说法",
+          "zhTag": "到店报到：约好来面试的",
+          "zh": "不好意思，我是约好〇点来面试的〇〇。",
+          "en": "Excuse me, I'm 〇〇. I have an interview appointment at 〇.",
+          "ja": "すみません。〇時に面接の約束をしている〇〇です。",
+          "enChunks": [
+            {
+              "text": "Excuse me,",
+              "zh": "不好意思，"
+            },
+            {
+              "text": "I'm 〇〇.",
+              "zh": "我是〇〇。"
+            },
+            {
+              "text": "I have an interview appointment at 〇.",
+              "zh": "我约了〇点的面试。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "すみません。",
+              "ruby": "すみません。",
+              "zh": "不好意思。"
+            },
+            {
+              "text": "〇時に面接の約束をしている",
+              "ruby": "〇<ruby>時<rt>じ</rt></ruby>に<ruby>面接<rt>めんせつ</rt></ruby>の<ruby>約束<rt>やくそく</rt></ruby>をしている",
+              "zh": "约好〇点面试的"
+            },
+            {
+              "text": "〇〇です。",
+              "ruby": "〇〇です。",
+              "zh": "我是〇〇。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "約束をしている是「已经约好了」的状态，报到时把时间和名字一起报上最清楚。",
+          "enNote": "appointment 是预约好的会面，面试、看病都用这个词。"
+        },
+        {
+          "id": "i15",
+          "pack": 5,
+          "title": "请多多关照",
+          "grammar": "初次见面的固定招呼",
+          "zhTag": "礼貌招呼：请多多关照",
+          "zh": "请多多关照。",
+          "en": "Nice to meet you.",
+          "ja": "よろしくお願いします。",
+          "enChunks": [
+            {
+              "text": "Nice to meet you.",
+              "zh": "很高兴认识您。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "よろしく",
+              "ruby": "よろしく",
+              "zh": "请多多"
+            },
+            {
+              "text": "お願いします。",
+              "ruby": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "关照。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "よろしくお願いします没有直译，初次见面、拜托事情、面试开场都靠它。",
+          "enNote": "英语没有完全对应的说法，初次见面用 Nice to meet you 就够了。"
+        },
+        {
+          "id": "i16",
+          "pack": 5,
+          "title": "请稍等",
+          "grammar": "请对方稍候的敬语",
+          "zhTag": "店员回应：请稍等",
+          "zh": "请稍等。",
+          "en": "Please wait just a moment.",
+          "ja": "少々お待ちください。",
+          "enChunks": [
+            {
+              "text": "Please wait",
+              "zh": "请等一下"
+            },
+            {
+              "text": "just a moment.",
+              "zh": "就一会儿。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "少々",
+              "ruby": "<ruby>少々<rt>しょうしょう</rt></ruby>",
+              "zh": "稍微"
+            },
+            {
+              "text": "お待ちください。",
+              "ruby": "お<ruby>待<rt>ま</rt></ruby>ちください。",
+              "zh": "请等一下。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "少々お待ちください是店员、柜台请人稍等的标准敬语，听懂它就站着等。",
+          "enNote": "just a moment 是「就一小会儿」，比 wait a minute 更柔和。"
+        },
+        {
+          "id": "i17",
+          "pack": 5,
+          "title": "好的明白了",
+          "grammar": "表示理解的回应",
+          "zhTag": "回应：好的，我明白了",
+          "zh": "好的，我明白了。",
+          "en": "Okay, thank you.",
+          "ja": "はい、わかりました。",
+          "enChunks": [
+            {
+              "text": "Okay,",
+              "zh": "好的，"
+            },
+            {
+              "text": "thank you.",
+              "zh": "谢谢。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "好的，"
+            },
+            {
+              "text": "わかりました。",
+              "ruby": "わかりました。",
+              "zh": "我明白了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "わかりました是「明白了」，比「わかります」更适合回应对方的交代。",
+          "enNote": "这种场合英语说 Okay, thank you 就自然，不用逐字译「我明白了」。"
+        },
+        {
+          "id": "i18",
+          "pack": 5,
+          "title": "请做自我介绍",
+          "grammar": "请对方做某事的礼貌说法",
+          "zhTag": "面试官提问：请自我介绍",
+          "zh": "请做一下自我介绍。",
+          "en": "Please introduce yourself.",
+          "ja": "自己紹介をお願いします。",
+          "enChunks": [
+            {
+              "text": "Please introduce yourself.",
+              "zh": "请介绍一下您自己。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "自己紹介を",
+              "ruby": "<ruby>自己紹介<rt>じこしょうかい</rt></ruby>を",
+              "zh": "自我介绍"
+            },
+            {
+              "text": "お願いします。",
+              "ruby": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "请做一下。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "お願いします放在名词后面就是「请做……」，点单、请求都这么用。",
+          "enNote": "introduce yourself 是「介绍你自己」，面试开场必听的一句。"
+        },
+        {
+          "id": "i19",
+          "pack": 5,
+          "title": "我叫什么来自中国",
+          "grammar": "谦逊自称与出发地说法",
+          "zhTag": "自我介绍：名字和来历",
+          "zh": "我叫〇〇，来自中国。",
+          "en": "My name is 〇〇, and I'm from China.",
+          "ja": "〇〇と申します。中国から来ました。",
+          "enChunks": [
+            {
+              "text": "My name is 〇〇,",
+              "zh": "我叫〇〇，"
+            },
+            {
+              "text": "and I'm from China.",
+              "zh": "我来自中国。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "〇〇と申します。",
+              "ruby": "〇〇と<ruby>申<rt>もう</rt></ruby>します。",
+              "zh": "我叫〇〇。"
+            },
+            {
+              "text": "中国から来ました。",
+              "ruby": "<ruby>中国<rt>ちゅうごく</rt></ruby>から<ruby>来<rt>き</rt></ruby>ました。",
+              "zh": "来自中国。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "から来ました是「从……来的」，介绍来历的固定句型。",
+          "enNote": "I'm from China 是最简洁的来历说法，不用说 I come from。"
+        },
+        {
+          "id": "i20",
+          "pack": 5,
+          "title": "来日本几个月了",
+          "grammar": "经过时间的说法",
+          "zhTag": "自我介绍：来日时长",
+          "zh": "我来日本〇个月了。",
+          "en": "I've been in Japan for 〇 months.",
+          "ja": "日本に来て、〇ヶ月になります。",
+          "enChunks": [
+            {
+              "text": "I've been in Japan",
+              "zh": "我在日本已经"
+            },
+            {
+              "text": "for 〇 months.",
+              "zh": "〇个月了。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "日本に来て、",
+              "ruby": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>て、",
+              "zh": "来日本，"
+            },
+            {
+              "text": "〇ヶ月になります。",
+              "ruby": "〇<ruby>ヶ月<rt>かげつ</rt></ruby>になります。",
+              "zh": "有〇个月了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "〜になります表示「到现在已经……了」，说来日时长、工作年数都用它。",
+          "enNote": "I've been in... for... 是「在某地待了多久」的固定句型。"
+        },
+        {
+          "id": "i21",
+          "pack": 5,
+          "title": "在日语学校学习",
+          "grammar": "正在进行的状态说法",
+          "zhTag": "自我介绍：正在学日语",
+          "zh": "我现在在日语学校学习日语。",
+          "en": "I'm currently studying Japanese at a language school.",
+          "ja": "今、日本語学校で日本語を勉強しています。",
+          "enChunks": [
+            {
+              "text": "I'm currently studying Japanese",
+              "zh": "我现在正在学日语"
+            },
+            {
+              "text": "at a language school.",
+              "zh": "在一所语言学校。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "今、",
+              "ruby": "<ruby>今<rt>いま</rt></ruby>、",
+              "zh": "现在，"
+            },
+            {
+              "text": "日本語学校で",
+              "ruby": "<ruby>日本語学校<rt>にほんごがっこう</rt></ruby>で",
+              "zh": "在日语学校"
+            },
+            {
+              "text": "日本語を勉強しています。",
+              "ruby": "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。",
+              "zh": "学习日语。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "勉強しています是「正在学习」的状态，介绍现状时比「勉強します」准确。",
+          "enNote": "currently 是「目前」，放在动词前显得正式，面试介绍现状常用。"
+        },
+        {
+          "id": "i22",
+          "pack": 5,
+          "title": "认真努力工作",
+          "grammar": "表决心的说法",
+          "zhTag": "自我介绍收尾：认真努力",
+          "zh": "我会认真、努力地工作。请多多关照。",
+          "en": "I'll work hard and do my best. Thank you for your consideration.",
+          "ja": "まじめに、一生懸命働きます。よろしくお願いします。",
+          "enChunks": [
+            {
+              "text": "I'll work hard",
+              "zh": "我会努力工作"
+            },
+            {
+              "text": "and do my best.",
+              "zh": "尽我所能。"
+            },
+            {
+              "text": "Thank you for your consideration.",
+              "zh": "谢谢您的考虑。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "まじめに、",
+              "ruby": "まじめに、",
+              "zh": "认真地，"
+            },
+            {
+              "text": "一生懸命働きます。",
+              "ruby": "<ruby>一生懸命<rt>いっしょうけんめい</rt></ruby><ruby>働<rt>はたら</rt></ruby>きます。",
+              "zh": "努力工作。"
+            },
+            {
+              "text": "よろしくお願いします。",
+              "ruby": "よろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "请多多关照。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "一生懸命是「拼命努力」，面试表决心的关键词，读音いっしょうけんめい要记牢。",
+          "enNote": "Thank you for your consideration 是面试收尾的固定客套，相当于「请多关照」。"
+        },
+        {
+          "id": "i23",
+          "pack": 5,
+          "title": "为什么选这份工作",
+          "grammar": "询问理由的说法",
+          "zhTag": "面试官提问：选择理由",
+          "zh": "为什么选择这份工作？",
+          "en": "Why did you choose this job?",
+          "ja": "どうしてこの仕事を選びましたか。",
+          "enChunks": [
+            {
+              "text": "Why did you choose",
+              "zh": "你为什么选择"
+            },
+            {
+              "text": "this job?",
+              "zh": "这份工作？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "どうして",
+              "ruby": "どうして",
+              "zh": "为什么"
+            },
+            {
+              "text": "この仕事を",
+              "ruby": "この<ruby>仕事<rt>しごと</rt></ruby>を",
+              "zh": "这份工作"
+            },
+            {
+              "text": "選びましたか。",
+              "ruby": "<ruby>選<rt>えら</rt></ruby>びましたか。",
+              "zh": "选择了？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "どうして是「为什么」，回答时常用「〜からです」收尾，问答是一对。",
+          "enNote": "Why did you choose... 是面试问动机的标准问法。"
+        },
+        {
+          "id": "i24",
+          "pack": 5,
+          "title": "离家近时间合适",
+          "grammar": "并列理由的说法",
+          "zhTag": "回答理由：离家近时间合",
+          "zh": "因为离家近，而且工作时间适合我。",
+          "en": "Because it's close to my home, and the hours work for me.",
+          "ja": "家から近くて、仕事の時間が合うからです。",
+          "enChunks": [
+            {
+              "text": "Because it's close to my home,",
+              "zh": "因为离我家近，"
+            },
+            {
+              "text": "and the hours work for me.",
+              "zh": "而且时间对我合适。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "家から近くて、",
+              "ruby": "<ruby>家<rt>いえ</rt></ruby>から<ruby>近<rt>ちか</rt></ruby>くて、",
+              "zh": "离家近，"
+            },
+            {
+              "text": "仕事の時間が",
+              "ruby": "<ruby>仕事<rt>しごと</rt></ruby>の<ruby>時間<rt>じかん</rt></ruby>が",
+              "zh": "工作时间"
+            },
+            {
+              "text": "合うからです。",
+              "ruby": "<ruby>合<rt>あ</rt></ruby>うからです。",
+              "zh": "因为适合。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "形容词て形连接两个理由，最后からです收尾，是回答「为什么」的标准结构。",
+          "enNote": "the hours work for me 里的 hours 指工作时段，work for me 是「对我合适」。"
+        },
+        {
+          "id": "i25",
+          "pack": 5,
+          "title": "对接待工作感兴趣",
+          "grammar": "表达兴趣与愿望的说法",
+          "zhTag": "回答理由：想做接待工作",
+          "zh": "我对接待客人的工作感兴趣，想做能用日语的工作。",
+          "en": "I'm interested in customer service, and I'd like a job where I can use Japanese.",
+          "ja": "接客の仕事に興味があります。日本語を使う仕事がしたいです。",
+          "enChunks": [
+            {
+              "text": "I'm interested in customer service,",
+              "zh": "我对接待服务感兴趣，"
+            },
+            {
+              "text": "and I'd like a job",
+              "zh": "我想找一份工作"
+            },
+            {
+              "text": "where I can use Japanese.",
+              "zh": "能用上日语的。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "接客の仕事に",
+              "ruby": "<ruby>接客<rt>せっきゃく</rt></ruby>の<ruby>仕事<rt>しごと</rt></ruby>に",
+              "zh": "对接待客人的工作"
+            },
+            {
+              "text": "興味があります。",
+              "ruby": "<ruby>興味<rt>きょうみ</rt></ruby>があります。",
+              "zh": "感兴趣。"
+            },
+            {
+              "text": "日本語を使う仕事が",
+              "ruby": "<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>仕事<rt>しごと</rt></ruby>が",
+              "zh": "能用日语的工作"
+            },
+            {
+              "text": "したいです。",
+              "ruby": "したいです。",
+              "zh": "想做。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "興味があります是「感兴趣」；動詞たいです是「想做……」，愿望表达两件套。",
+          "enNote": "interested in 后面接名词或动名词；where 引导的从句修饰 job，是自然的说法。"
+        },
+        {
+          "id": "i26",
+          "pack": 5,
+          "title": "喜欢这家店的氛围",
+          "grammar": "表达好感的说法",
+          "zhTag": "回答理由：喜欢店的氛围",
+          "zh": "我喜欢这家店的氛围。",
+          "en": "I like the atmosphere of this restaurant.",
+          "ja": "このお店の雰囲気が好きです。",
+          "enChunks": [
+            {
+              "text": "I like the atmosphere",
+              "zh": "我喜欢这里的氛围"
+            },
+            {
+              "text": "of this restaurant.",
+              "zh": "这家餐厅的。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "このお店の",
+              "ruby": "このお<ruby>店<rt>みせ</rt></ruby>の",
+              "zh": "这家店的"
+            },
+            {
+              "text": "雰囲気が",
+              "ruby": "<ruby>雰囲気<rt>ふんいき</rt></ruby>が",
+              "zh": "氛围"
+            },
+            {
+              "text": "好きです。",
+              "ruby": "<ruby>好<rt>す</rt></ruby>きです。",
+              "zh": "喜欢。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "雰囲気读ふんいき，是面试里夸店的加分词，比只说好きです具体。",
+          "enNote": "atmosphere 是「氛围」，夸一家店、一座城市都能用。"
+        },
+        {
+          "id": "i27",
+          "pack": 5,
+          "title": "每周能工作几天",
+          "grammar": "询问可能天数的说法",
+          "zhTag": "面试官提问：每周天数",
+          "zh": "每周可以工作几天？",
+          "en": "How many days a week can you work?",
+          "ja": "週に何日働けますか。",
+          "enChunks": [
+            {
+              "text": "How many days a week",
+              "zh": "每周几天"
+            },
+            {
+              "text": "can you work?",
+              "zh": "你能工作？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "週に",
+              "ruby": "<ruby>週<rt>しゅう</rt></ruby>に",
+              "zh": "每周"
+            },
+            {
+              "text": "何日",
+              "ruby": "<ruby>何日<rt>なんにち</rt></ruby>",
+              "zh": "几天"
+            },
+            {
+              "text": "働けますか。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けますか。",
+              "zh": "可以工作？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "働けます是働く的可能形「能工作」，面试问时间、内容全是这个句型。",
+          "enNote": "How many days a week 是问频率的固定结构，a week 放在天数后面。"
+        },
+        {
+          "id": "i28",
+          "pack": 5,
+          "title": "希望每周三到四天",
+          "grammar": "表达希望的说法",
+          "zhTag": "回答希望：每周三四天",
+          "zh": "我希望每周工作3到4天，每天4到5小时左右。",
+          "en": "I'd like to work three to four days a week, about four to five hours a day.",
+          "ja": "週に3日から4日、1日4時間から5時間くらい希望です。",
+          "enChunks": [
+            {
+              "text": "I'd like to work three to four days a week,",
+              "zh": "我想每周工作三到四天，"
+            },
+            {
+              "text": "about four to five hours a day.",
+              "zh": "每天大约四到五小时。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "週に3日から4日、",
+              "ruby": "<ruby>週<rt>しゅう</rt></ruby>に3<ruby>日<rt>みっか</rt></ruby>から4<ruby>日<rt>よっか</rt></ruby>、",
+              "zh": "每周3到4天，"
+            },
+            {
+              "text": "1日4時間から5時間くらい",
+              "ruby": "1<ruby>日<rt>いちにち</rt></ruby>4<ruby>時間<rt>よじかん</rt></ruby>から5<ruby>時間<rt>ごじかん</rt></ruby>くらい",
+              "zh": "每天4到5小时左右"
+            },
+            {
+              "text": "希望です。",
+              "ruby": "<ruby>希望<rt>きぼう</rt></ruby>です。",
+              "zh": "是我的希望。"
+            }
+          ],
+          "subRule": "週に3日から4日 可换成 週に2日から3日／週に4日から5日",
+          "subSource": "週に3日から4日",
+          "subTargets": [
+            "週に2日から3日",
+            "週に4日から5日"
+          ],
+          "tip": "3日读みっか、4日读よっか，是特殊读音；くらい是「左右」，给时间留余地。",
+          "enNote": "three to four 是「三到四」，数字范围用 to 连接；about 是「大约」。",
+          "subExamples": [
+            "週に2日から3日、1日4時間から5時間くらい希望です。"
+          ]
+        },
+        {
+          "id": "i29",
+          "pack": 5,
+          "title": "学校几点到几点",
+          "grammar": "询问起止时间的说法",
+          "zhTag": "面试官提问：上课时间",
+          "zh": "学校是几点到几点？",
+          "en": "What time does your school start and finish?",
+          "ja": "学校は何時から何時までですか。",
+          "enChunks": [
+            {
+              "text": "What time does your school",
+              "zh": "你的学校几点"
+            },
+            {
+              "text": "start and finish?",
+              "zh": "开始和结束？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "学校は",
+              "ruby": "<ruby>学校<rt>がっこう</rt></ruby>は",
+              "zh": "学校"
+            },
+            {
+              "text": "何時から何時までですか。",
+              "ruby": "<ruby>何時<rt>なんじ</rt></ruby>から<ruby>何時<rt>なんじ</rt></ruby>までですか。",
+              "zh": "是几点到几点？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "何時から何時まで是「几点到几点」，问营业时间、上课时间都用它。",
+          "enNote": "start and finish 一对词问起止，比 from when to when 自然。"
+        },
+        {
+          "id": "i30",
+          "pack": 5,
+          "title": "下午一点二十到四点四十",
+          "grammar": "时刻表达与起止说法",
+          "zhTag": "回答时间：上课时段",
+          "zh": "下午1点20分到下午4点40分。傍晚到晚上可以工作。",
+          "en": "From 1:20 to 4:40 in the afternoon. I can work from the evening into the night.",
+          "ja": "午後一時二十分から、午後四時四十分までです。夕方から夜まで働けます。",
+          "enChunks": [
+            {
+              "text": "From 1:20 to 4:40 in the afternoon.",
+              "zh": "下午1点20到4点40。"
+            },
+            {
+              "text": "I can work from the evening",
+              "zh": "我可以从傍晚"
+            },
+            {
+              "text": "into the night.",
+              "zh": "工作到晚上。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "午後一時二十分から、",
+              "ruby": "<ruby>午後<rt>ごご</rt></ruby><ruby>一時<rt>いちじ</rt></ruby><ruby>二十分<rt>にじゅっぷん</rt></ruby>から、",
+              "zh": "下午1点20分开始，"
+            },
+            {
+              "text": "午後四時四十分までです。",
+              "ruby": "<ruby>午後<rt>ごご</rt></ruby><ruby>四時<rt>よじ</rt></ruby><ruby>四十分<rt>よんじゅっぷん</rt></ruby>までです。",
+              "zh": "到下午4点40分。"
+            },
+            {
+              "text": "夕方から夜まで",
+              "ruby": "<ruby>夕方<rt>ゆうがた</rt></ruby>から<ruby>夜<rt>よる</rt></ruby>まで",
+              "zh": "从傍晚到晚上"
+            },
+            {
+              "text": "働けます。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けます。",
+              "zh": "可以工作。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "二十分读にじゅっぷん、四十分读よんじゅっぷん，分钟的读音有促音变化，要整块记。",
+          "enNote": "into the night 是「一直到夜里」，比 until night 更地道。"
+        },
+        {
+          "id": "i31",
+          "pack": 5,
+          "title": "周末能工作吗",
+          "grammar": "询问可能性的说法",
+          "zhTag": "面试官提问：周末可否",
+          "zh": "星期六和星期天可以工作吗？",
+          "en": "Can you work on Saturdays and Sundays?",
+          "ja": "土曜日と日曜日は働けますか。",
+          "enChunks": [
+            {
+              "text": "Can you work",
+              "zh": "你能工作吗"
+            },
+            {
+              "text": "on Saturdays and Sundays?",
+              "zh": "在周六和周日？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "土曜日と日曜日は",
+              "ruby": "<ruby>土曜日<rt>どようび</rt></ruby>と<ruby>日曜日<rt>にちようび</rt></ruby>は",
+              "zh": "星期六和星期天"
+            },
+            {
+              "text": "働けますか。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けますか。",
+              "zh": "可以工作吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "星期几后面加は再接働けますか，是问「某天能不能上班」的固定结构。",
+          "enNote": "星期几前面用 on，复数 Saturdays 表示「每个周六」。"
+        },
+        {
+          "id": "i32",
+          "pack": 5,
+          "title": "周末可以",
+          "grammar": "可能形的肯定回答",
+          "zhTag": "简短肯定回答",
+          "zh": "可以。",
+          "en": "Yes, I can.",
+          "ja": "はい、働けます。",
+          "enChunks": [
+            {
+              "text": "Yes, I can.",
+              "zh": "是的，我可以。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "是的，"
+            },
+            {
+              "text": "働けます。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けます。",
+              "zh": "可以工作。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "简短回答时把动词接回来，比只说はい更明确、更礼貌。",
+          "enNote": "Yes, I can 是最简洁的肯定回答，can 后面省略 work。"
+        },
+        {
+          "id": "i33",
+          "pack": 5,
+          "title": "晚上能到几点",
+          "grammar": "询问截止时刻的说法",
+          "zhTag": "面试官提问：晚班上限",
+          "zh": "晚上可以工作到几点？",
+          "en": "How late can you work in the evening?",
+          "ja": "夜は何時まで働けますか。",
+          "enChunks": [
+            {
+              "text": "How late can you work",
+              "zh": "你最晚能工作到几点"
+            },
+            {
+              "text": "in the evening?",
+              "zh": "晚上？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "夜は",
+              "ruby": "<ruby>夜<rt>よる</rt></ruby>は",
+              "zh": "晚上"
+            },
+            {
+              "text": "何時まで働けますか。",
+              "ruby": "<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>働<rt>はたら</rt></ruby>けますか。",
+              "zh": "可以工作到几点？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "何時まで是「到几点为止」，问晚班、营业结束都用它。",
+          "enNote": "How late 是「最晚到什么时候」，问晚班上限的自然说法。"
+        },
+        {
+          "id": "i34",
+          "pack": 5,
+          "title": "能到晚上十一点",
+          "grammar": "截止时刻的回答",
+          "zhTag": "回答上限：到十一点",
+          "zh": "可以工作到晚上11点。",
+          "en": "I can work until 11 p.m.",
+          "ja": "午後十一時まで働けます。",
+          "enChunks": [
+            {
+              "text": "I can work until 11 p.m.",
+              "zh": "我可以工作到晚上11点。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "午後十一時まで",
+              "ruby": "<ruby>午後<rt>ごご</rt></ruby><ruby>十一時<rt>じゅういちじ</rt></ruby>まで",
+              "zh": "到晚上11点"
+            },
+            {
+              "text": "働けます。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けます。",
+              "zh": "可以工作。"
+            }
+          ],
+          "subRule": "午後十一時 可换成 午後十時／午後十二時",
+          "subSource": "午後十一時",
+          "subTargets": [
+            "午後十時",
+            "午後十二時"
+          ],
+          "tip": "午後十一時是晚上11点；まで表示截止点，前面接时刻。",
+          "enNote": "until 11 p.m. 是「到晚上11点为止」，p.m. 表示下午和晚上。",
+          "subExamples": [
+            "午後十時まで働けます。"
+          ]
+        },
+        {
+          "id": "i35",
+          "pack": 5,
+          "title": "考试期间排班商量",
+          "grammar": "请求商量的说法",
+          "zhTag": "提出商量：考试期少排班",
+          "zh": "考试期间，排班可以商量减少一点吗？",
+          "en": "During exam periods, could I work fewer shifts?",
+          "ja": "試験の時期は、シフトを少なく相談できますか。",
+          "enChunks": [
+            {
+              "text": "During exam periods,",
+              "zh": "考试期间，"
+            },
+            {
+              "text": "could I work fewer shifts?",
+              "zh": "我可以少上些班吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "試験の時期は、",
+              "ruby": "<ruby>試験<rt>しけん</rt></ruby>の<ruby>時期<rt>じき</rt></ruby>は、",
+              "zh": "考试期间，"
+            },
+            {
+              "text": "シフトを少なく",
+              "ruby": "シフトを<ruby>少<rt>すく</rt></ruby>なく",
+              "zh": "把排班减少"
+            },
+            {
+              "text": "相談できますか。",
+              "ruby": "<ruby>相談<rt>そうだん</rt></ruby>できますか。",
+              "zh": "可以商量吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "相談できますか是「可以商量吗」，提前把考试期的安排说清，比临时请假好得多。",
+          "enNote": "fewer shifts 是「更少的班次」，shift 指一班的工作时段。"
+        },
+        {
+          "id": "i36",
+          "pack": 5,
+          "title": "以前工作过吗",
+          "grammar": "询问经验有无的说法",
+          "zhTag": "面试官提问：工作经历",
+          "zh": "以前工作过吗？",
+          "en": "Have you worked before?",
+          "ja": "今まで仕事をしたことがありますか。",
+          "enChunks": [
+            {
+              "text": "Have you worked before?",
+              "zh": "你以前工作过吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "今まで",
+              "ruby": "<ruby>今<rt>いま</rt></ruby>まで",
+              "zh": "到现在为止"
+            },
+            {
+              "text": "仕事をしたことがありますか。",
+              "ruby": "<ruby>仕事<rt>しごと</rt></ruby>をしたことがありますか。",
+              "zh": "做过工作吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "〜たことがあります是「有过……的经历」，问经验的标准句型。",
+          "enNote": "Have you worked before 用现在完成时问经历，before 放在句尾。"
+        },
+        {
+          "id": "i37",
+          "pack": 5,
+          "title": "和丈夫经营过餐饮店",
+          "grammar": "过去持续状态的说法",
+          "zhTag": "回答经验：经营过餐饮店",
+          "zh": "有。我在中国和丈夫一起经营过餐饮店。",
+          "en": "Yes. I ran a restaurant in China with my husband.",
+          "ja": "はい、あります。中国で、夫と一緒に飲食店を経営していました。",
+          "enChunks": [
+            {
+              "text": "Yes.",
+              "zh": "有。"
+            },
+            {
+              "text": "I ran a restaurant in China",
+              "zh": "我在中国经营过一家餐厅"
+            },
+            {
+              "text": "with my husband.",
+              "zh": "和我丈夫一起。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、あります。",
+              "ruby": "はい、あります。",
+              "zh": "有。"
+            },
+            {
+              "text": "中国で、",
+              "ruby": "<ruby>中国<rt>ちゅうごく</rt></ruby>で、",
+              "zh": "在中国，"
+            },
+            {
+              "text": "夫と一緒に",
+              "ruby": "<ruby>夫<rt>おっと</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に",
+              "zh": "和丈夫一起"
+            },
+            {
+              "text": "飲食店を経営していました。",
+              "ruby": "<ruby>飲食店<rt>いんしょくてん</rt></ruby>を<ruby>経営<rt>けいえい</rt></ruby>していました。",
+              "zh": "经营过餐饮店。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "経営していました是「当时在经营」的状态，讲过去经历用ていました。",
+          "enNote": "ran a restaurant 里的 run 是「经营」，不是跑步；run a business 是固定搭配。"
+        },
+        {
+          "id": "i38",
+          "pack": 5,
+          "title": "有接待和做菜经验",
+          "grammar": "列举经验的说法",
+          "zhTag": "补充经验：接待与烹饪",
+          "zh": "我有接待客人和做菜的经验。",
+          "en": "I have experience in customer service and cooking.",
+          "ja": "接客や調理の経験があります。",
+          "enChunks": [
+            {
+              "text": "I have experience in customer service",
+              "zh": "我有接待服务的经验"
+            },
+            {
+              "text": "and cooking.",
+              "zh": "和做菜的经验。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "接客や調理の",
+              "ruby": "<ruby>接客<rt>せっきゃく</rt></ruby>や<ruby>調理<rt>ちょうり</rt></ruby>の",
+              "zh": "接待客人和做菜的"
+            },
+            {
+              "text": "経験があります。",
+              "ruby": "<ruby>経験<rt>けいけん</rt></ruby>があります。",
+              "zh": "有经验。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "や连接并列名词，带「等等」的语气；経験があります是「有经验」。",
+          "enNote": "experience in 后面接领域，customer service 是「接待服务」的固定说法。"
+        },
+        {
+          "id": "i39",
+          "pack": 5,
+          "title": "在日本打工是第一次",
+          "grammar": "转折加愿望的说法",
+          "zhTag": "说明现状：日本打工首秀",
+          "zh": "在日本打工是第一次，但我想尽快学会。",
+          "en": "This would be my first part-time job in Japan, but I want to learn quickly.",
+          "ja": "日本でのアルバイトは初めてですが、早く覚えたいです。",
+          "enChunks": [
+            {
+              "text": "This would be my first part-time job in Japan,",
+              "zh": "这将是我在日本的第一份兼职，"
+            },
+            {
+              "text": "but I want to learn quickly.",
+              "zh": "但我想尽快学会。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "日本でのアルバイトは",
+              "ruby": "<ruby>日本<rt>にほん</rt></ruby>でのアルバイトは",
+              "zh": "在日本的兼职"
+            },
+            {
+              "text": "初めてですが、",
+              "ruby": "<ruby>初<rt>はじ</rt></ruby>めてですが、",
+              "zh": "是第一次，但是"
+            },
+            {
+              "text": "早く覚えたいです。",
+              "ruby": "<ruby>早<rt>はや</rt></ruby>く<ruby>覚<rt>おぼ</rt></ruby>えたいです。",
+              "zh": "想尽快学会。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "初めてですが先承认没经验，再用覚えたいです表态度，是诚实又加分的说法。",
+          "enNote": "would be 表示「将会是」，还没入职时用它最准确。"
+        },
+        {
+          "id": "i40",
+          "pack": 5,
+          "title": "能做收银吗",
+          "grammar": "询问能否胜任的说法",
+          "zhTag": "面试官提问：收银可否",
+          "zh": "可以做收银工作吗？",
+          "en": "Can you work the register?",
+          "ja": "レジの仕事ができますか。",
+          "enChunks": [
+            {
+              "text": "Can you work the register?",
+              "zh": "你能做收银吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "レジの仕事が",
+              "ruby": "レジの<ruby>仕事<rt>しごと</rt></ruby>が",
+              "zh": "收银的工作"
+            },
+            {
+              "text": "できますか。",
+              "ruby": "できますか。",
+              "zh": "能做吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "レジ是收银台、收银机，できますか问「能不能做」，工作内容都这么问。",
+          "enNote": "work the register 是「操作收银机」的地道说法，不用 say cashier work。"
+        },
+        {
+          "id": "i41",
+          "pack": 5,
+          "title": "想试试请教我",
+          "grammar": "愿望加请求的说法",
+          "zhTag": "回答意愿：想试请指导",
+          "zh": "可以，我想试试。如果能教我，我会努力的。",
+          "en": "Yes, I'd like to try. If you can teach me, I'll do my best.",
+          "ja": "はい、やってみたいです。教えていただければ、がんばります。",
+          "enChunks": [
+            {
+              "text": "Yes, I'd like to try.",
+              "zh": "可以，我想试试。"
+            },
+            {
+              "text": "If you can teach me,",
+              "zh": "如果您能教我，"
+            },
+            {
+              "text": "I'll do my best.",
+              "zh": "我会尽力的。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、やってみたいです。",
+              "ruby": "はい、やってみたいです。",
+              "zh": "可以，我想试试。"
+            },
+            {
+              "text": "教えていただければ、",
+              "ruby": "<ruby>教<rt>おし</rt></ruby>えていただければ、",
+              "zh": "如果能教我，"
+            },
+            {
+              "text": "がんばります。",
+              "ruby": "がんばります。",
+              "zh": "我会努力的。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "やってみたいです是「想试试看」；ていただければ是「如果能请您……」的礼貌假设。",
+          "enNote": "I'd like to try 比 I want to try 礼貌，面试表意愿专用。"
+        },
+        {
+          "id": "i42",
+          "pack": 5,
+          "title": "忙的时候可以吗",
+          "grammar": "确认承受能力的说法",
+          "zhTag": "面试官提问：忙时可否",
+          "zh": "忙碌的时间也可以吗？",
+          "en": "Are you okay working during busy hours?",
+          "ja": "忙しい時間も大丈夫ですか。",
+          "enChunks": [
+            {
+              "text": "Are you okay working",
+              "zh": "你工作没问题吗"
+            },
+            {
+              "text": "during busy hours?",
+              "zh": "在忙碌的时段？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "忙しい時間も",
+              "ruby": "<ruby>忙<rt>いそが</rt></ruby>しい<ruby>時間<rt>じかん</rt></ruby>も",
+              "zh": "忙碌的时间也"
+            },
+            {
+              "text": "大丈夫ですか。",
+              "ruby": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか。",
+              "zh": "可以吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "大丈夫ですか是「没问题吗」，确认对方能不能承受时用它。",
+          "enNote": "busy hours 是「忙碌时段」，餐厅、商店都这么说。"
+        },
+        {
+          "id": "i43",
+          "pack": 5,
+          "title": "忙的时候没问题",
+          "grammar": "表示没问题的回答",
+          "zhTag": "肯定回答：没问题",
+          "zh": "可以，没问题。",
+          "en": "Yes, that's fine.",
+          "ja": "はい、大丈夫です。",
+          "enChunks": [
+            {
+              "text": "Yes, that's fine.",
+              "zh": "是的，没问题。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "是的，"
+            },
+            {
+              "text": "大丈夫です。",
+              "ruby": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "zh": "没问题。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "大丈夫です一句话顶很多，确认、拒绝、安慰都能用，看语境。",
+          "enNote": "that's fine 是「那没问题」，回答确认类问题很自然。"
+        },
+        {
+          "id": "i44",
+          "pack": 5,
+          "title": "站着搬重物可以吗",
+          "grammar": "并列询问的说法",
+          "zhTag": "面试官提问：体力工作",
+          "zh": "站着工作、搬重物的工作可以吗？",
+          "en": "Are you okay with standing for long hours and lifting heavy things?",
+          "ja": "立ち仕事や、重い物を持つ仕事は大丈夫ですか。",
+          "enChunks": [
+            {
+              "text": "Are you okay with standing for long hours",
+              "zh": "长时间站着你没问题吗"
+            },
+            {
+              "text": "and lifting heavy things?",
+              "zh": "和搬重物？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "立ち仕事や、",
+              "ruby": "<ruby>立<rt>た</rt></ruby>ち<ruby>仕事<rt>しごと</rt></ruby>や、",
+              "zh": "站着的工作、"
+            },
+            {
+              "text": "重い物を持つ仕事は",
+              "ruby": "<ruby>重<rt>おも</rt></ruby>い<ruby>物<rt>もの</rt></ruby>を<ruby>持<rt>も</rt></ruby>つ<ruby>仕事<rt>しごと</rt></ruby>は",
+              "zh": "搬重物的工作"
+            },
+            {
+              "text": "大丈夫ですか。",
+              "ruby": "<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか。",
+              "zh": "可以吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "立ち仕事是「站着干的活」一个词，餐饮、零售面试常问。",
+          "enNote": "be okay with 后面接动名词，表示「对……没问题」。"
+        },
+        {
+          "id": "i45",
+          "pack": 5,
+          "title": "体力活没问题",
+          "grammar": "表态的说法",
+          "zhTag": "肯定回答：我会努力",
+          "zh": "可以，我会努力的。",
+          "en": "Yes, I'll do my best.",
+          "ja": "はい、大丈夫です。がんばります。",
+          "enChunks": [
+            {
+              "text": "Yes,",
+              "zh": "可以，"
+            },
+            {
+              "text": "I'll do my best.",
+              "zh": "我会尽力的。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、大丈夫です。",
+              "ruby": "はい、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "zh": "可以，没问题。"
+            },
+            {
+              "text": "がんばります。",
+              "ruby": "がんばります。",
+              "zh": "我会努力的。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "がんばります是「我会加油努力」，面试里出现频率最高的表态词。",
+          "enNote": "do my best 是「尽我所能」，和がんばります意思最接近。"
+        },
+        {
+          "id": "i46",
+          "pack": 5,
+          "title": "会说日语吗",
+          "grammar": "询问语言能力的说法",
+          "zhTag": "面试官提问：日语能力",
+          "zh": "会说日语吗？",
+          "en": "Can you speak Japanese?",
+          "ja": "日本語は話せますか。",
+          "enChunks": [
+            {
+              "text": "Can you speak Japanese?",
+              "zh": "你会说日语吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "日本語は",
+              "ruby": "<ruby>日本語<rt>にほんご</rt></ruby>は",
+              "zh": "日语"
+            },
+            {
+              "text": "話せますか。",
+              "ruby": "<ruby>話<rt>はな</rt></ruby>せますか。",
+              "zh": "会说吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "話せます是話す的可能形「会说」，问语言能力就用它。",
+          "enNote": "speak 后面直接接语言名，不加 the。"
+        },
+        {
+          "id": "i47",
+          "pack": 5,
+          "title": "基本会话可以",
+          "grammar": "说明能力范围的说法",
+          "zhTag": "回答水平：基本会话行",
+          "zh": "基本会话可以。",
+          "en": "I can handle basic conversation.",
+          "ja": "基本的な会話はできます。",
+          "enChunks": [
+            {
+              "text": "I can handle basic conversation.",
+              "zh": "我能应付基本会话。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "基本的な会話は",
+              "ruby": "<ruby>基本的<rt>きほんてき</rt></ruby>な<ruby>会話<rt>かいわ</rt></ruby>は",
+              "zh": "基本的会话"
+            },
+            {
+              "text": "できます。",
+              "ruby": "できます。",
+              "zh": "可以。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "基本的な会話はできます先给对方信心，比「少しだけ」开场好得多。",
+          "enNote": "handle 是「应付、处理」，handle basic conversation 很地道。"
+        },
+        {
+          "id": "i48",
+          "pack": 5,
+          "title": "十二月考了考试等结果",
+          "grammar": "过去经历加当前状态",
+          "zhTag": "补充水平：刚考完等结果",
+          "zh": "我12月参加了日语能力考试，结果还没出来，正在等。",
+          "en": "I took the Japanese language proficiency test in December, and I'm waiting for the results.",
+          "ja": "12月に日本語能力試験を受けました。今、結果を待っています。",
+          "enChunks": [
+            {
+              "text": "I took the Japanese language proficiency test in December,",
+              "zh": "我12月参加了日语能力考试，"
+            },
+            {
+              "text": "and I'm waiting for the results.",
+              "zh": "正在等结果。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "12月に",
+              "ruby": "12<ruby>月<rt>がつ</rt></ruby>に",
+              "zh": "在12月"
+            },
+            {
+              "text": "日本語能力試験を",
+              "ruby": "<ruby>日本語能力試験<rt>にほんごのうりょくしけん</rt></ruby>を",
+              "zh": "日语能力考试"
+            },
+            {
+              "text": "受けました。",
+              "ruby": "<ruby>受<rt>う</rt></ruby>けました。",
+              "zh": "参加了。"
+            },
+            {
+              "text": "今、結果を待っています。",
+              "ruby": "<ruby>今<rt>いま</rt></ruby>、<ruby>結果<rt>けっか</rt></ruby>を<ruby>待<rt>ま</rt></ruby>っています。",
+              "zh": "现在在等结果。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "試験を受ける是「参加考试」的固定搭配，不能说試験をします。",
+          "enNote": "take a test 是「参加考试」，waiting for the results 是「等结果」。"
+        },
+        {
+          "id": "i49",
+          "pack": 5,
+          "title": "不懂时一定会问",
+          "grammar": "条件加承诺的说法",
+          "zhTag": "表态：不懂就问",
+          "zh": "不明白的时候，我一定会询问。",
+          "en": "If I don't understand something, I'll be sure to ask.",
+          "ja": "わからない時は、必ず聞きます。",
+          "enChunks": [
+            {
+              "text": "If I don't understand something,",
+              "zh": "如果我有不明白的，"
+            },
+            {
+              "text": "I'll be sure to ask.",
+              "zh": "我一定会问。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "わからない時は、",
+              "ruby": "わからない<ruby>時<rt>とき</rt></ruby>は、",
+              "zh": "不明白的时候，"
+            },
+            {
+              "text": "必ず聞きます。",
+              "ruby": "<ruby>必<rt>かなら</rt></ruby>ず<ruby>聞<rt>き</rt></ruby>きます。",
+              "zh": "一定会询问。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "わからない時は「不明白的时候」，必ず是「一定」，这句是面试的安心剂。",
+          "enNote": "be sure to do 是「一定会做」，表承诺时很好用。"
+        },
+        {
+          "id": "i50",
+          "pack": 5,
+          "title": "在留资格是什么",
+          "grammar": "询问身份类别的说法",
+          "zhTag": "面试官提问：在留资格",
+          "zh": "你的在留资格是什么？",
+          "en": "What is your residence status?",
+          "ja": "在留資格は何ですか。",
+          "enChunks": [
+            {
+              "text": "What is your residence status?",
+              "zh": "你的在留资格是什么？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "在留資格は",
+              "ruby": "<ruby>在留資格<rt>ざいりゅうしかく</rt></ruby>は",
+              "zh": "在留资格"
+            },
+            {
+              "text": "何ですか。",
+              "ruby": "<ruby>何<rt>なん</rt></ruby>ですか。",
+              "zh": "是什么？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "在留資格是签证类别的正式说法，留学生面试必问。",
+          "enNote": "residence status 是「在留资格」的英语对应说法。"
+        },
+        {
+          "id": "i51",
+          "pack": 5,
+          "title": "是留学签证",
+          "grammar": "简短类别回答",
+          "zhTag": "回答资格：留学",
+          "zh": "是留学签证。",
+          "en": "I'm on a student visa.",
+          "ja": "留学です。",
+          "enChunks": [
+            {
+              "text": "I'm on a student visa.",
+              "zh": "我持的是留学签证。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "留学です。",
+              "ruby": "<ruby>留学<rt>りゅうがく</rt></ruby>です。",
+              "zh": "是留学。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "留学です一个词回答就够，面试官问的是类别不是细节。",
+          "enNote": "on a student visa 是「持留学签证」，on 表示处于某种签证状态。"
+        },
+        {
+          "id": "i52",
+          "pack": 5,
+          "title": "有打工许可吗",
+          "grammar": "询问许可有无的说法",
+          "zhTag": "面试官提问：打工许可",
+          "zh": "有资格外活动许可吗？",
+          "en": "Do you have permission to work part-time?",
+          "ja": "資格外活動許可はありますか。",
+          "enChunks": [
+            {
+              "text": "Do you have permission",
+              "zh": "你有许可吗"
+            },
+            {
+              "text": "to work part-time?",
+              "zh": "打工的？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "資格外活動許可は",
+              "ruby": "<ruby>資格外活動許可<rt>しかくがいかつどうきょか</rt></ruby>は",
+              "zh": "资格外活动许可"
+            },
+            {
+              "text": "ありますか。",
+              "ruby": "ありますか。",
+              "zh": "有吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "資格外活動許可就是留学生打工许可的正式名称，读音长，整块记。",
+          "enNote": "permission to work 是「工作许可」，part-time 是兼职。"
+        },
+        {
+          "id": "i53",
+          "pack": 5,
+          "title": "有许可带了证件",
+          "grammar": "肯定加补充说明",
+          "zhTag": "回答许可：有，证件带了",
+          "zh": "有。我带了在留卡和学生证。",
+          "en": "Yes, I do. I brought my residence card and student ID.",
+          "ja": "はい、あります。在留カードと学生証を持ってきました。",
+          "enChunks": [
+            {
+              "text": "Yes, I do.",
+              "zh": "是的，我有。"
+            },
+            {
+              "text": "I brought my residence card",
+              "zh": "我带了在留卡"
+            },
+            {
+              "text": "and student ID.",
+              "zh": "和学生证。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、あります。",
+              "ruby": "はい、あります。",
+              "zh": "有。"
+            },
+            {
+              "text": "在留カードと学生証を",
+              "ruby": "<ruby>在留<rt>ざいりゅう</rt></ruby>カードと<ruby>学生証<rt>がくせいしょう</rt></ruby>を",
+              "zh": "在留卡和学生证"
+            },
+            {
+              "text": "持ってきました。",
+              "ruby": "<ruby>持<rt>も</rt></ruby>ってきました。",
+              "zh": "带过来了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "持ってきました是「已经带过来了」，面试带证件主动亮出来最加分。",
+          "enNote": "student ID 是学生证，ID 读作「爱迪」。"
+        },
+        {
+          "id": "i54",
+          "pack": 5,
+          "title": "每周能工作几小时",
+          "grammar": "询问时长上限的说法",
+          "zhTag": "面试官提问：每周小时数",
+          "zh": "每周可以工作几小时？",
+          "en": "How many hours a week can you work?",
+          "ja": "週に何時間働けますか。",
+          "enChunks": [
+            {
+              "text": "How many hours a week",
+              "zh": "每周几小时"
+            },
+            {
+              "text": "can you work?",
+              "zh": "你能工作？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "週に",
+              "ruby": "<ruby>週<rt>しゅう</rt></ruby>に",
+              "zh": "每周"
+            },
+            {
+              "text": "何時間",
+              "ruby": "<ruby>何時間<rt>なんじかん</rt></ruby>",
+              "zh": "几小时"
+            },
+            {
+              "text": "働けますか。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けますか。",
+              "zh": "可以工作？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "何時間是「几小时」，和何日、何時是一组疑问词。",
+          "enNote": "How many hours a week 和问天数是同一个句型，换个名词就行。"
+        },
+        {
+          "id": "i55",
+          "pack": 5,
+          "title": "每周二十八小时以内",
+          "grammar": "范围以内的说法",
+          "zhTag": "回答上限：二十八小时内",
+          "zh": "我可以每周工作不超过28小时。",
+          "en": "I can work up to 28 hours a week.",
+          "ja": "週二十八時間以内で働けます。",
+          "enChunks": [
+            {
+              "text": "I can work up to 28 hours a week.",
+              "zh": "我每周最多能工作28小时。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "週二十八時間以内で",
+              "ruby": "<ruby>週<rt>しゅう</rt></ruby><ruby>二十八時間<rt>にじゅうはちじかん</rt></ruby><ruby>以内<rt>いない</rt></ruby>で",
+              "zh": "每周28小时以内"
+            },
+            {
+              "text": "働けます。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けます。",
+              "zh": "可以工作。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "以内是「不超过」，留学生每周28小时是法律上限，面试必须说清。",
+          "enNote": "up to 是「最多到」，up to 28 hours 就是不超过28小时。"
+        },
+        {
+          "id": "i56",
+          "pack": 5,
+          "title": "怎么来上班",
+          "grammar": "询问方式的说法",
+          "zhTag": "面试官提问：交通方式",
+          "zh": "你怎么来上班？",
+          "en": "How will you get here?",
+          "ja": "どうやって来ますか。",
+          "enChunks": [
+            {
+              "text": "How will you get here?",
+              "zh": "你怎么过来？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "どうやって",
+              "ruby": "どうやって",
+              "zh": "怎么"
+            },
+            {
+              "text": "来ますか。",
+              "ruby": "<ruby>来<rt>き</rt></ruby>ますか。",
+              "zh": "来？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "どうやって是「用什么方式」，问交通、问做法都用它。",
+          "enNote": "get here 是「到达这里」，问通勤方式最自然。"
+        },
+        {
+          "id": "i57",
+          "pack": 5,
+          "title": "骑自行车来",
+          "grammar": "交通工具加移动的说法",
+          "zhTag": "回答方式：骑自行车",
+          "zh": "我骑自行车来。",
+          "en": "I'll come by bicycle.",
+          "ja": "自転車で来ます。",
+          "enChunks": [
+            {
+              "text": "I'll come by bicycle.",
+              "zh": "我骑自行车来。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "自転車で",
+              "ruby": "<ruby>自転車<rt>じてんしゃ</rt></ruby>で",
+              "zh": "骑自行车"
+            },
+            {
+              "text": "来ます。",
+              "ruby": "<ruby>来<rt>き</rt></ruby>ます。",
+              "zh": "来。"
+            }
+          ],
+          "subRule": "自転車 可换成 電車／バス",
+          "subSource": "自転車",
+          "subTargets": [
+            "電車",
+            "バス"
+          ],
+          "tip": "交通工具加で表示方式，自転車で、電車で、歩いて是一组。",
+          "enNote": "by bicycle 是「骑自行车」，交通方式前用 by，不加冠词。",
+          "subExamples": [
+            "電車で来ます。"
+          ]
+        },
+        {
+          "id": "i58",
+          "pack": 5,
+          "title": "从家过来多久",
+          "grammar": "询问所需时间的说法",
+          "zhTag": "面试官提问：通勤时长",
+          "zh": "从家里过来需要多久？",
+          "en": "How long does it take from your home?",
+          "ja": "家からどのくらいかかりますか。",
+          "enChunks": [
+            {
+              "text": "How long does it take",
+              "zh": "需要多久"
+            },
+            {
+              "text": "from your home?",
+              "zh": "从你家？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "家から",
+              "ruby": "<ruby>家<rt>いえ</rt></ruby>から",
+              "zh": "从家里"
+            },
+            {
+              "text": "どのくらいかかりますか。",
+              "ruby": "どのくらいかかりますか。",
+              "zh": "需要多久？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "どのくらいかかりますか是「需要多长时间」，问路程、问工时都用它。",
+          "enNote": "How long does it take 是问耗时的固定句型。"
+        },
+        {
+          "id": "i59",
+          "pack": 5,
+          "title": "大约二十分钟",
+          "grammar": "大约时长的说法",
+          "zhTag": "回答时长：二十分钟左右",
+          "zh": "大约20分钟。",
+          "en": "About 20 minutes.",
+          "ja": "二十分ぐらいです。",
+          "enChunks": [
+            {
+              "text": "About 20 minutes.",
+              "zh": "大约20分钟。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "二十分ぐらいです。",
+              "ruby": "<ruby>二十分<rt>にじゅっぷん</rt></ruby>ぐらいです。",
+              "zh": "大约20分钟。"
+            }
+          ],
+          "subRule": "二十分 可换成 十分／三十分",
+          "subSource": "二十分",
+          "subTargets": [
+            "十分",
+            "三十分"
+          ],
+          "tip": "ぐらい是「大约」，二十分读にじゅっぷん，和上课时间那句是同一个读音。",
+          "enNote": "About 放在数字前就是「大约」，回答时长最简洁。",
+          "subExamples": [
+            "十分ぐらいです。"
+          ]
+        },
+        {
+          "id": "i60",
+          "pack": 5,
+          "title": "能长期做吗",
+          "grammar": "询问持续意愿的说法",
+          "zhTag": "面试官提问：能否长期",
+          "zh": "能长期做吗？",
+          "en": "Can you work here long-term?",
+          "ja": "長く働けますか。",
+          "enChunks": [
+            {
+              "text": "Can you work here long-term?",
+              "zh": "你能在这里长期工作吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "長く",
+              "ruby": "<ruby>長<rt>なが</rt></ruby>く",
+              "zh": "长期地"
+            },
+            {
+              "text": "働けますか。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けますか。",
+              "zh": "能工作吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "長く働けますか是留学生面试必问题，店家怕招进来没多久就走。",
+          "enNote": "long-term 是「长期的」，作副词修饰 work。"
+        },
+        {
+          "id": "i61",
+          "pack": 5,
+          "title": "想做到毕业",
+          "grammar": "期限加愿望的说法",
+          "zhTag": "回答意愿：做到毕业",
+          "zh": "可以，我想一直做到毕业。",
+          "en": "Yes, I'd like to stay until I graduate.",
+          "ja": "はい、卒業まで長く働きたいです。",
+          "enChunks": [
+            {
+              "text": "Yes,",
+              "zh": "可以，"
+            },
+            {
+              "text": "I'd like to stay until I graduate.",
+              "zh": "我想一直做到毕业。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "可以，"
+            },
+            {
+              "text": "卒業まで",
+              "ruby": "<ruby>卒業<rt>そつぎょう</rt></ruby>まで",
+              "zh": "到毕业为止"
+            },
+            {
+              "text": "長く働きたいです。",
+              "ruby": "<ruby>長<rt>なが</rt></ruby>く<ruby>働<rt>はたら</rt></ruby>きたいです。",
+              "zh": "想长期工作。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "卒業まで是「到毕业为止」，给店家一个明确的长期承诺。",
+          "enNote": "stay until I graduate 是「待到我毕业」，stay 在这里指留下来工作。"
+        },
+        {
+          "id": "i62",
+          "pack": 5,
+          "title": "还在做其他兼职吗",
+          "grammar": "询问其他工作的说法",
+          "zhTag": "面试官提问：兼职挂靠",
+          "zh": "还在做其他兼职吗？",
+          "en": "Do you have another part-time job?",
+          "ja": "他にアルバイトもしていますか。",
+          "enChunks": [
+            {
+              "text": "Do you have another part-time job?",
+              "zh": "你还有另一份兼职吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "他に",
+              "ruby": "<ruby>他<rt>ほか</rt></ruby>に",
+              "zh": "另外"
+            },
+            {
+              "text": "アルバイトもしていますか。",
+              "ruby": "アルバイトもしていますか。",
+              "zh": "也在做兼职吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "他に〜もしていますか是「另外也在做……吗」，28小时合计上限所以必问。",
+          "enNote": "another part-time job 是「另一份兼职」，another 后接单数。"
+        },
+        {
+          "id": "i63",
+          "pack": 5,
+          "title": "没有想专心在这里",
+          "grammar": "否定加意愿的说法",
+          "zhTag": "回答挂靠：没有，专心做",
+          "zh": "没有。我想专心在这里工作。",
+          "en": "No, I don't. I'd like to focus on working here.",
+          "ja": "いいえ、していません。こちらで集中して働きたいです。",
+          "enChunks": [
+            {
+              "text": "No, I don't.",
+              "zh": "没有。"
+            },
+            {
+              "text": "I'd like to focus on working here.",
+              "zh": "我想专心在这里工作。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "いいえ、していません。",
+              "ruby": "いいえ、していません。",
+              "zh": "没有在做。"
+            },
+            {
+              "text": "こちらで集中して",
+              "ruby": "こちらで<ruby>集中<rt>しゅうちゅう</rt></ruby>して",
+              "zh": "在这里专心地"
+            },
+            {
+              "text": "働きたいです。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>きたいです。",
+              "zh": "想工作。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "集中して働きたい是「想专心工作」，回答挂靠问题时态度分拉满。",
+          "enNote": "focus on 后面接动名词，focus on working 是「专注于工作」。"
+        },
+        {
+          "id": "i64",
+          "pack": 5,
+          "title": "什么时候能开始",
+          "grammar": "询问起始时间的说法",
+          "zhTag": "面试官提问：开始时间",
+          "zh": "什么时候可以开始工作？",
+          "en": "When can you start?",
+          "ja": "いつから働けますか。",
+          "enChunks": [
+            {
+              "text": "When can you start?",
+              "zh": "你什么时候能开始？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "いつから",
+              "ruby": "いつから",
+              "zh": "从什么时候"
+            },
+            {
+              "text": "働けますか。",
+              "ruby": "<ruby>働<rt>はたら</rt></ruby>けますか。",
+              "zh": "能工作？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "いつから是「从什么时候起」，问开始时间专用。",
+          "enNote": "When can you start 是面试问入职时间的标准问法。"
+        },
+        {
+          "id": "i65",
+          "pack": 5,
+          "title": "随时可以下周开始",
+          "grammar": "即时加具体时间的说法",
+          "zhTag": "回答开始：随时，下周起",
+          "zh": "随时都可以。下周就可以开始工作。",
+          "en": "Anytime. I can start next week.",
+          "ja": "いつでも大丈夫です。来週から働けます。",
+          "enChunks": [
+            {
+              "text": "Anytime.",
+              "zh": "随时都可以。"
+            },
+            {
+              "text": "I can start next week.",
+              "zh": "我下周可以开始。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "いつでも大丈夫です。",
+              "ruby": "いつでも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "zh": "随时都可以。"
+            },
+            {
+              "text": "来週から働けます。",
+              "ruby": "<ruby>来週<rt>らいしゅう</rt></ruby>から<ruby>働<rt>はたら</rt></ruby>けます。",
+              "zh": "下周可以开始工作。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "いつでも大丈夫です是「随时都行」，先表态度再给具体时间。",
+          "enNote": "Anytime 一个词回答「什么时候」，口语里很常见。"
+        },
+        {
+          "id": "i66",
+          "pack": 5,
+          "title": "有制服吗",
+          "grammar": "询问有无的说法",
+          "zhTag": "向店里确认：制服有无",
+          "zh": "有制服吗？",
+          "en": "Is there a uniform?",
+          "ja": "制服はありますか。",
+          "enChunks": [
+            {
+              "text": "Is there a uniform?",
+              "zh": "有制服吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "制服は",
+              "ruby": "<ruby>制服<rt>せいふく</rt></ruby>は",
+              "zh": "制服"
+            },
+            {
+              "text": "ありますか。",
+              "ruby": "ありますか。",
+              "zh": "有吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "ありますか问「有没有」，制服、培训、交通费都这么问。",
+          "enNote": "Is there... 是问「有没有某物」的固定开头。"
+        },
+        {
+          "id": "i67",
+          "pack": 5,
+          "title": "制服免费借用",
+          "grammar": "免费借用的说法",
+          "zhTag": "店员回答：制服免费借",
+          "zh": "有，制服是免费借用的。",
+          "en": "Yes, we lend uniforms free of charge.",
+          "ja": "はい、制服は無料で貸し出します。",
+          "enChunks": [
+            {
+              "text": "Yes, we lend uniforms",
+              "zh": "是的，我们借出制服"
+            },
+            {
+              "text": "free of charge.",
+              "zh": "免费。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、制服は",
+              "ruby": "はい、<ruby>制服<rt>せいふく</rt></ruby>は",
+              "zh": "有，制服"
+            },
+            {
+              "text": "無料で貸し出します。",
+              "ruby": "<ruby>無料<rt>むりょう</rt></ruby>で<ruby>貸<rt>か</rt></ruby>し<ruby>出<rt>だ</rt></ruby>します。",
+              "zh": "免费借出。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "貸し出します是「借出」，無料で是「免费地」，制服、储物柜都这么说。",
+          "enNote": "free of charge 是「免费」的正式说法，比 free 更完整。"
+        },
+        {
+          "id": "i68",
+          "pack": 5,
+          "title": "头发美甲有规定吗",
+          "grammar": "询问规定的说法",
+          "zhTag": "向店里确认：仪容规定",
+          "zh": "头发颜色和美甲有规定吗？",
+          "en": "Are there rules about hair color and nails?",
+          "ja": "髪の色やネイルに決まりはありますか。",
+          "enChunks": [
+            {
+              "text": "Are there rules about hair color",
+              "zh": "有关于发色的规定吗"
+            },
+            {
+              "text": "and nails?",
+              "zh": "和美甲的？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "髪の色やネイルに",
+              "ruby": "<ruby>髪<rt>かみ</rt></ruby>の<ruby>色<rt>いろ</rt></ruby>やネイルに",
+              "zh": "对头发颜色和美甲"
+            },
+            {
+              "text": "決まりはありますか。",
+              "ruby": "<ruby>決<rt>き</rt></ruby>まりはありますか。",
+              "zh": "有规定吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "決まりはありますか是「有规定吗」，主动问仪容规定显得懂规矩。",
+          "enNote": "rules about 是「关于……的规定」，问规定时很好用。"
+        },
+        {
+          "id": "i69",
+          "pack": 5,
+          "title": "发色别太亮不能美甲",
+          "grammar": "请求加禁止的说法",
+          "zhTag": "店员回答：仪容规定",
+          "zh": "头发请不要太亮的颜色。美甲不可以。",
+          "en": "Please keep your hair color natural. Nail polish isn't allowed.",
+          "ja": "髪は明るすぎない色でお願いします。ネイルはできません。",
+          "enChunks": [
+            {
+              "text": "Please keep your hair color natural.",
+              "zh": "请保持发色自然。"
+            },
+            {
+              "text": "Nail polish isn't allowed.",
+              "zh": "不允许涂指甲油。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "髪は明るすぎない色で",
+              "ruby": "<ruby>髪<rt>かみ</rt></ruby>は<ruby>明<rt>あか</rt></ruby>るすぎない<ruby>色<rt>いろ</rt></ruby>で",
+              "zh": "头发用不太亮的颜色"
+            },
+            {
+              "text": "お願いします。",
+              "ruby": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "拜托了。"
+            },
+            {
+              "text": "ネイルはできません。",
+              "ruby": "ネイルはできません。",
+              "zh": "美甲不可以。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "明るすぎない是「不要太亮」，すぎる是「过于」，否定形就是控制程度。",
+          "enNote": "isn't allowed 是「不被允许」，说规定时比 can't 更正式。"
+        },
+        {
+          "id": "i70",
+          "pack": 5,
+          "title": "有交通费吗",
+          "grammar": "询问补贴的说法",
+          "zhTag": "向店里确认：交通费",
+          "zh": "有交通费吗？",
+          "en": "Do you cover transportation costs?",
+          "ja": "交通費は出ますか。",
+          "enChunks": [
+            {
+              "text": "Do you cover transportation costs?",
+              "zh": "你们报销交通费吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "交通費は",
+              "ruby": "<ruby>交通費<rt>こうつうひ</rt></ruby>は",
+              "zh": "交通费"
+            },
+            {
+              "text": "出ますか。",
+              "ruby": "<ruby>出<rt>で</rt></ruby>ますか。",
+              "zh": "会出吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "出ます在这里是「（钱）会出、会发」，交通费、奖金都用出る。",
+          "enNote": "cover costs 是「承担费用」，问报销时很地道。"
+        },
+        {
+          "id": "i71",
+          "pack": 5,
+          "title": "交通费实报有上限",
+          "grammar": "实费支付的说法",
+          "zhTag": "店员回答：交通费规定",
+          "zh": "有，按实际费用支付。有上限。",
+          "en": "Yes, we reimburse the actual cost, up to a limit.",
+          "ja": "はい、実費を支給します。上限があります。",
+          "enChunks": [
+            {
+              "text": "Yes, we reimburse the actual cost,",
+              "zh": "是的，我们报销实际费用，"
+            },
+            {
+              "text": "up to a limit.",
+              "zh": "有上限。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、実費を支給します。",
+              "ruby": "はい、<ruby>実費<rt>じっぴ</rt></ruby>を<ruby>支給<rt>しきゅう</rt></ruby>します。",
+              "zh": "是的，支付实际费用。"
+            },
+            {
+              "text": "上限があります。",
+              "ruby": "<ruby>上限<rt>じょうげん</rt></ruby>があります。",
+              "zh": "有上限。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "実費是「实际花的钱」，支給します是「支付、发放」，工资条上常见词。",
+          "enNote": "reimburse 是「报销」，actual cost 是「实际费用」。"
+        },
+        {
+          "id": "i72",
+          "pack": 5,
+          "title": "穿什么都可以吗",
+          "grammar": "询问自由度的说法",
+          "zhTag": "向店里确认：服装要求",
+          "zh": "穿什么衣服都可以吗？",
+          "en": "Can I wear anything under the uniform?",
+          "ja": "服装は何でもいいですか。",
+          "enChunks": [
+            {
+              "text": "Can I wear anything",
+              "zh": "我穿什么都可以吗"
+            },
+            {
+              "text": "under the uniform?",
+              "zh": "在制服里面？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "服装は",
+              "ruby": "<ruby>服装<rt>ふくそう</rt></ruby>は",
+              "zh": "服装"
+            },
+            {
+              "text": "何でもいいですか。",
+              "ruby": "<ruby>何<rt>なん</rt></ruby>でもいいですか。",
+              "zh": "什么都可以吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "何でもいいですか是「什么都可以吗」，问自由度时用它。",
+          "enNote": "anything 在疑问句里表示「任何东西」，wear anything 是穿什么都行。"
+        },
+        {
+          "id": "i73",
+          "pack": 5,
+          "title": "制服下自由穿方便的",
+          "grammar": "自由加建议的说法",
+          "zhTag": "店员回答：服装要求",
+          "zh": "制服下面自由。请穿方便活动的衣服来。",
+          "en": "What you wear under the uniform is up to you. Please wear something comfortable to move in.",
+          "ja": "制服の下は自由です。動きやすい服装で来てください。",
+          "enChunks": [
+            {
+              "text": "What you wear under the uniform is up to you.",
+              "zh": "制服里面穿什么由你决定。"
+            },
+            {
+              "text": "Please wear something comfortable to move in.",
+              "zh": "请穿方便活动的衣服。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "制服の下は自由です。",
+              "ruby": "<ruby>制服<rt>せいふく</rt></ruby>の<ruby>下<rt>した</rt></ruby>は<ruby>自由<rt>じゆう</rt></ruby>です。",
+              "zh": "制服下面是自由的。"
+            },
+            {
+              "text": "動きやすい服装で",
+              "ruby": "<ruby>動<rt>うご</rt></ruby>きやすい<ruby>服装<rt>ふくそう</rt></ruby>で",
+              "zh": "穿方便活动的衣服"
+            },
+            {
+              "text": "来てください。",
+              "ruby": "<ruby>来<rt>き</rt></ruby>てください。",
+              "zh": "请来。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "動きやすい是「容易活动的」，动词ます形加やすい表示「容易……」。",
+          "enNote": "up to you 是「由你决定」，comfortable to move in 是「穿着活动方便」。"
+        },
+        {
+          "id": "i74",
+          "pack": 5,
+          "title": "有培训吗",
+          "grammar": "询问有无的说法",
+          "zhTag": "向店里确认：培训有无",
+          "zh": "有培训吗？",
+          "en": "Is there training?",
+          "ja": "研修はありますか。",
+          "enChunks": [
+            {
+              "text": "Is there training?",
+              "zh": "有培训吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "研修は",
+              "ruby": "<ruby>研修<rt>けんしゅう</rt></ruby>は",
+              "zh": "培训"
+            },
+            {
+              "text": "ありますか。",
+              "ruby": "ありますか。",
+              "zh": "有吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "研修是入职培训的正式说法，ありますか问有无，和制服那句同结构。",
+          "enNote": "training 在这里是入职培训，Is there training 一句问清。"
+        },
+        {
+          "id": "i75",
+          "pack": 5,
+          "title": "先培训前辈会教",
+          "grammar": "顺序说明的说法",
+          "zhTag": "店员回答：培训安排",
+          "zh": "有，一开始有培训。前辈会教你。",
+          "en": "Yes, there's training at the start. A senior staff member will teach you.",
+          "ja": "はい、最初に研修があります。先輩が教えます。",
+          "enChunks": [
+            {
+              "text": "Yes, there's training at the start.",
+              "zh": "有，一开始有培训。"
+            },
+            {
+              "text": "A senior staff member will teach you.",
+              "zh": "一位前辈会教你。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、最初に研修があります。",
+              "ruby": "はい、<ruby>最初<rt>さいしょ</rt></ruby>に<ruby>研修<rt>けんしゅう</rt></ruby>があります。",
+              "zh": "有，一开始有培训。"
+            },
+            {
+              "text": "先輩が教えます。",
+              "ruby": "<ruby>先輩<rt>せんぱい</rt></ruby>が<ruby>教<rt>おし</rt></ruby>えます。",
+              "zh": "前辈会教。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "最初に是「一开始」，先輩是「前辈、老员工」，职场高频词。",
+          "enNote": "senior staff member 是「资深员工」，对应日语的先輩。"
+        },
+        {
+          "id": "i76",
+          "pack": 5,
+          "title": "排班什么时候定",
+          "grammar": "询问确定时点的说法",
+          "zhTag": "向店里确认：排班时间",
+          "zh": "排班什么时候确定？",
+          "en": "When is the shift schedule decided?",
+          "ja": "シフトはいつ決まりますか。",
+          "enChunks": [
+            {
+              "text": "When is the shift schedule decided?",
+              "zh": "排班表什么时候定？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "シフトは",
+              "ruby": "シフトは",
+              "zh": "排班"
+            },
+            {
+              "text": "いつ決まりますか。",
+              "ruby": "いつ<ruby>決<rt>き</rt></ruby>まりますか。",
+              "zh": "什么时候确定？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "決まります是「被定下来」，シフト是排班的外来语，天天用。",
+          "enNote": "shift schedule 是「排班表」，decided 是「被决定」。"
+        },
+        {
+          "id": "i77",
+          "pack": 5,
+          "title": "每月二十号左右定下月",
+          "grammar": "每月固定时点的说法",
+          "zhTag": "店员回答：排班节奏",
+          "zh": "每月20号左右，定下个月的排班。",
+          "en": "Around the 20th of each month, we decide the next month's shifts.",
+          "ja": "毎月20日頃に、来月のシフトが決まります。",
+          "enChunks": [
+            {
+              "text": "Around the 20th of each month,",
+              "zh": "每月20号左右，"
+            },
+            {
+              "text": "we decide the next month's shifts.",
+              "zh": "我们定下个月的排班。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "毎月20日頃に、",
+              "ruby": "<ruby>毎月<rt>まいつき</rt></ruby>20<ruby>日頃<rt>はつかごろ</rt></ruby>に、",
+              "zh": "每月20号左右，"
+            },
+            {
+              "text": "来月のシフトが決まります。",
+              "ruby": "<ruby>来月<rt>らいげつ</rt></ruby>のシフトが<ruby>決<rt>き</rt></ruby>まります。",
+              "zh": "下个月的排班定下来。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "20日读はつか，是特殊读音；頃是「左右」，日期后面常用。",
+          "enNote": "the 20th 是「20号」，日期序数词前面加 the。"
+        },
+        {
+          "id": "i78",
+          "pack": 5,
+          "title": "排班可以商量吗",
+          "grammar": "请求商量的说法",
+          "zhTag": "向店里确认：排班商量",
+          "zh": "排班时间可以商量吗？",
+          "en": "Can I request certain shifts?",
+          "ja": "シフトは相談できますか。",
+          "enChunks": [
+            {
+              "text": "Can I request certain shifts?",
+              "zh": "我可以申请特定的班次吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "シフトは",
+              "ruby": "シフトは",
+              "zh": "排班"
+            },
+            {
+              "text": "相談できますか。",
+              "ruby": "<ruby>相談<rt>そうだん</rt></ruby>できますか。",
+              "zh": "可以商量吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "相談できますか和考试期那句同结构，问能不能商量都用它。",
+          "enNote": "request certain shifts 是「申请想要的班次」，比 negotiate 自然。"
+        },
+        {
+          "id": "i79",
+          "pack": 5,
+          "title": "可以商量交希望",
+          "grammar": "许可加请求的说法",
+          "zhTag": "店员回答：交希望表",
+          "zh": "可以商量。请提交你的希望。",
+          "en": "Yes, you can. Please let us know your preferences.",
+          "ja": "はい、相談できます。希望を出してください。",
+          "enChunks": [
+            {
+              "text": "Yes, you can.",
+              "zh": "可以。"
+            },
+            {
+              "text": "Please let us know your preferences.",
+              "zh": "请告诉我们你的偏好。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、相談できます。",
+              "ruby": "はい、<ruby>相談<rt>そうだん</rt></ruby>できます。",
+              "zh": "可以商量。"
+            },
+            {
+              "text": "希望を出してください。",
+              "ruby": "<ruby>希望<rt>きぼう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してください。",
+              "zh": "请提交希望。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "希望を出す是「提交希望（表）」，排班文化里每月都要交。",
+          "enNote": "preferences 是「偏好、希望」，let us know 是「告诉我们」。"
+        },
+        {
+          "id": "i80",
+          "pack": 5,
+          "title": "时薪是多少",
+          "grammar": "询问金额的说法",
+          "zhTag": "向店里确认：时薪",
+          "zh": "时薪是多少？",
+          "en": "What is the hourly wage?",
+          "ja": "時給はいくらですか。",
+          "enChunks": [
+            {
+              "text": "What is the hourly wage?",
+              "zh": "时薪是多少？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "時給は",
+              "ruby": "<ruby>時給<rt>じきゅう</rt></ruby>は",
+              "zh": "时薪"
+            },
+            {
+              "text": "いくらですか。",
+              "ruby": "いくらですか。",
+              "zh": "是多少？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "時給是时薪，いくらですか问金额；招聘信息上通常已写明，问之前先确认。",
+          "enNote": "hourly wage 是「时薪」，hourly 是「按小时的」。"
+        },
+        {
+          "id": "i81",
+          "pack": 5,
+          "title": "时薪按招聘信息深夜加成",
+          "grammar": "按规定加成的说法",
+          "zhTag": "店员回答：时薪口径",
+          "zh": "时薪按招聘信息写的。22点以后加25%。",
+          "en": "The hourly wage is as listed in the posting. After 10 p.m., it goes up by 25 percent.",
+          "ja": "時給は募集の内容のとおりです。22時以降は25%アップします。",
+          "enChunks": [
+            {
+              "text": "The hourly wage is as listed in the posting.",
+              "zh": "时薪按招聘信息所列。"
+            },
+            {
+              "text": "After 10 p.m., it goes up by 25 percent.",
+              "zh": "晚上10点后涨25%。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "時給は募集の内容のとおりです。",
+              "ruby": "<ruby>時給<rt>じきゅう</rt></ruby>は<ruby>募集<rt>ぼしゅう</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>のとおりです。",
+              "zh": "时薪按招聘内容所写。"
+            },
+            {
+              "text": "22時以降は25%アップします。",
+              "ruby": "22<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>は25%アップします。",
+              "zh": "22点以后加25%。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "〜のとおりです是「按照……所写」，以降是「之后」，深夜加成是法律规定。",
+          "enNote": "as listed 是「如所列」，goes up by 是「上涨了多少」。"
+        },
+        {
+          "id": "i82",
+          "pack": 5,
+          "title": "工资支付日和转账",
+          "grammar": "询问日期与方式",
+          "zhTag": "向店里确认：发薪方式",
+          "zh": "工资的支付日是什么时候？是银行转账吗？",
+          "en": "When is payday? Is it paid by bank transfer?",
+          "ja": "お給料の支払日はいつですか。銀行振込ですか。",
+          "enChunks": [
+            {
+              "text": "When is payday?",
+              "zh": "发薪日是什么时候？"
+            },
+            {
+              "text": "Is it paid by bank transfer?",
+              "zh": "是银行转账支付吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "お給料の支払日は",
+              "ruby": "お<ruby>給料<rt>きゅうりょう</rt></ruby>の<ruby>支払日<rt>しはらいび</rt></ruby>は",
+              "zh": "工资的支付日"
+            },
+            {
+              "text": "いつですか。",
+              "ruby": "いつですか。",
+              "zh": "是什么时候？"
+            },
+            {
+              "text": "銀行振込ですか。",
+              "ruby": "<ruby>銀行振込<rt>ぎんこうふりこみ</rt></ruby>ですか。",
+              "zh": "是银行转账吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "支払日是支付日，銀行振込是银行转账，问发薪方式的固定组合。",
+          "enNote": "payday 是「发薪日」一个词，bank transfer 是银行转账。"
+        },
+        {
+          "id": "i83",
+          "pack": 5,
+          "title": "月末截止次月转账",
+          "grammar": "截止与支付的说法",
+          "zhTag": "店员回答：发薪节奏",
+          "zh": "月末截止，次月25日银行转账。",
+          "en": "We close the month at the end of the month and pay by bank transfer on the 25th of the next month.",
+          "ja": "月末締め、翌月25日に銀行振込です。",
+          "enChunks": [
+            {
+              "text": "We close the month at the end of the month",
+              "zh": "我们月末截止结算"
+            },
+            {
+              "text": "and pay by bank transfer",
+              "zh": "并通过银行转账支付"
+            },
+            {
+              "text": "on the 25th of the next month.",
+              "zh": "在次月25日。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "月末締め、",
+              "ruby": "<ruby>月末締<rt>げつまつじめ</rt></ruby>め、",
+              "zh": "月末截止，"
+            },
+            {
+              "text": "翌月25日に",
+              "ruby": "<ruby>翌月<rt>よくげつ</rt></ruby>25<ruby>日<rt>にち</rt></ruby>に",
+              "zh": "次月25日"
+            },
+            {
+              "text": "銀行振込です。",
+              "ruby": "<ruby>銀行振込<rt>ぎんこうふりこみ</rt></ruby>です。",
+              "zh": "银行转账。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "月末締め是「月末截止结算」，翌月是「下个月」的正式说法，工资条上常见。",
+          "enNote": "close the month 是「月末结账」，next month 是下个月。"
+        },
+        {
+          "id": "i84",
+          "pack": 5,
+          "title": "结果何时如何通知",
+          "grammar": "询问时点与方式",
+          "zhTag": "向店里确认：结果通知",
+          "zh": "结果大概什么时候、用什么方式通知我？",
+          "en": "When and how will I hear the result?",
+          "ja": "結果はいつ頃、どのようにご連絡いただけますか。",
+          "enChunks": [
+            {
+              "text": "When and how",
+              "zh": "什么时候、用什么方式"
+            },
+            {
+              "text": "will I hear the result?",
+              "zh": "我会得知结果？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "結果は",
+              "ruby": "<ruby>結果<rt>けっか</rt></ruby>は",
+              "zh": "结果"
+            },
+            {
+              "text": "いつ頃、",
+              "ruby": "いつ<ruby>頃<rt>ごろ</rt></ruby>、",
+              "zh": "大概什么时候、"
+            },
+            {
+              "text": "どのようにご連絡いただけますか。",
+              "ruby": "どのようにご<ruby>連絡<rt>れんらく</rt></ruby>いただけますか。",
+              "zh": "用什么方式通知我？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "ご連絡いただけますか是「能请您联系我吗」的礼貌说法，问结果通知专用。",
+          "enNote": "hear the result 是「得知结果」，when and how 一句问清两件事。"
+        },
+        {
+          "id": "i85",
+          "pack": 5,
+          "title": "之后联系您",
+          "grammar": "稍后联络的说法",
+          "zhTag": "店员回答：稍后联系",
+          "zh": "之后联系您。",
+          "en": "We'll contact you later.",
+          "ja": "後で連絡します。",
+          "enChunks": [
+            {
+              "text": "We'll contact you later.",
+              "zh": "我们之后联系您。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "後で",
+              "ruby": "<ruby>後<rt>あと</rt></ruby>で",
+              "zh": "之后"
+            },
+            {
+              "text": "連絡します。",
+              "ruby": "<ruby>連絡<rt>れんらく</rt></ruby>します。",
+              "zh": "联系。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "後で連絡します是「之后联系」，面试结束时听到它就是等通知的意思。",
+          "enNote": "contact you 是「联系你」，later 是「之后、稍后」。"
+        },
+        {
+          "id": "i86",
+          "pack": 5,
+          "title": "明白了拜托了",
+          "grammar": "接受加拜托的说法",
+          "zhTag": "回应拜托：明白了",
+          "zh": "明白了，拜托您了。",
+          "en": "Understood. Thank you very much.",
+          "ja": "わかりました。よろしくお願いします。",
+          "enChunks": [
+            {
+              "text": "Understood.",
+              "zh": "明白了。"
+            },
+            {
+              "text": "Thank you very much.",
+              "zh": "非常感谢。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "わかりました。",
+              "ruby": "わかりました。",
+              "zh": "明白了。"
+            },
+            {
+              "text": "よろしくお願いします。",
+              "ruby": "よろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "拜托您了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "わかりました加よろしくお願いします，是接受安排时的标准收尾组合。",
+          "enNote": "这种场合英语用 Thank you very much 收尾最自然。"
+        },
+        {
+          "id": "i87",
+          "pack": 5,
+          "title": "请再说一次",
+          "grammar": "请求重复的说法",
+          "zhTag": "求助：请再说一次",
+          "zh": "不好意思，请再说一次。",
+          "en": "Sorry, could you say that again?",
+          "ja": "すみません、もう一度お願いします。",
+          "enChunks": [
+            {
+              "text": "Sorry,",
+              "zh": "不好意思，"
+            },
+            {
+              "text": "could you say that again?",
+              "zh": "能再说一次吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "すみません、",
+              "ruby": "すみません、",
+              "zh": "不好意思，"
+            },
+            {
+              "text": "もう一度お願いします。",
+              "ruby": "もう<ruby>一度<rt>いちど</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "请再说一次。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "もう一度お願いします是「请再来一次」，听不清、没听懂都靠它救场。",
+          "enNote": "could you say that again 是请对方重复的标准说法。"
+        },
+        {
+          "id": "i88",
+          "pack": 5,
+          "title": "请说慢一点",
+          "grammar": "请求放慢的说法",
+          "zhTag": "求助：请说慢点",
+          "zh": "请说慢一点。",
+          "en": "Could you speak more slowly, please?",
+          "ja": "ゆっくりお願いします。",
+          "enChunks": [
+            {
+              "text": "Could you speak more slowly, please?",
+              "zh": "能请您说慢一点吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "ゆっくり",
+              "ruby": "ゆっくり",
+              "zh": "慢慢地"
+            },
+            {
+              "text": "お願いします。",
+              "ruby": "お<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "拜托了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "ゆっくり是「慢慢地」，ゆっくりお願いします一句就能让对方放慢语速。",
+          "enNote": "more slowly 是「更慢地」，speak slowly 是固定搭配。"
+        },
+        {
+          "id": "i89",
+          "pack": 5,
+          "title": "不明白请写给我",
+          "grammar": "请求书写说明的说法",
+          "zhTag": "求助：请写下来",
+          "zh": "不好意思，我不明白。可以写给我看吗？",
+          "en": "Sorry, I don't understand. Could you write it down for me?",
+          "ja": "すみません、わかりません。書いていただけますか。",
+          "enChunks": [
+            {
+              "text": "Sorry, I don't understand.",
+              "zh": "不好意思，我不明白。"
+            },
+            {
+              "text": "Could you write it down for me?",
+              "zh": "能写下来给我吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "すみません、わかりません。",
+              "ruby": "すみません、わかりません。",
+              "zh": "不好意思，我不明白。"
+            },
+            {
+              "text": "書いていただけますか。",
+              "ruby": "<ruby>書<rt>か</rt></ruby>いていただけますか。",
+              "zh": "可以写给我吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "書いていただけますか是「能请您写下来吗」，汉字词听不懂时最管用。",
+          "enNote": "write it down 是「写下来」，for me 是「为我」。"
+        },
+        {
+          "id": "i90",
+          "pack": 5,
+          "title": "可以记笔记吗",
+          "grammar": "请求许可的说法",
+          "zhTag": "求助：记笔记许可",
+          "zh": "我可以记笔记吗？",
+          "en": "May I take notes?",
+          "ja": "メモを取ってもいいですか。",
+          "enChunks": [
+            {
+              "text": "May I take notes?",
+              "zh": "我可以记笔记吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "メモを",
+              "ruby": "メモを",
+              "zh": "笔记"
+            },
+            {
+              "text": "取ってもいいですか。",
+              "ruby": "<ruby>取<rt>と</rt></ruby>ってもいいですか。",
+              "zh": "可以记吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "〜てもいいですか是「可以……吗」的许可问法，メモを取る是记笔记。",
+          "enNote": "take notes 是「记笔记」，May I 比 Can I 更正式。"
+        },
+        {
+          "id": "i91",
+          "pack": 5,
+          "title": "好的明白了救场",
+          "grammar": "表示理解的回应",
+          "zhTag": "回应：好的明白了",
+          "zh": "好的，我明白了。",
+          "en": "Okay, I understand now.",
+          "ja": "はい、わかりました。",
+          "enChunks": [
+            {
+              "text": "Okay, I understand now.",
+              "zh": "好的，我现在明白了。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "はい、",
+              "ruby": "はい、",
+              "zh": "好的，"
+            },
+            {
+              "text": "わかりました。",
+              "ruby": "わかりました。",
+              "zh": "我明白了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "听懂之后回一句わかりました，对方就知道可以继续往下讲了。",
+          "enNote": "now 放在句尾表示「现在（懂了）」，和之前没懂形成对照。"
+        },
+        {
+          "id": "i92",
+          "pack": 5,
+          "title": "有什么问题吗",
+          "grammar": "询问疑问的说法",
+          "zhTag": "面试官提问：有无问题",
+          "zh": "你有什么问题吗？",
+          "en": "Do you have any questions?",
+          "ja": "何か質問はありますか。",
+          "enChunks": [
+            {
+              "text": "Do you have any questions?",
+              "zh": "你有什么问题吗？"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "何か質問は",
+              "ruby": "<ruby>何<rt>なに</rt></ruby>か<ruby>質問<rt>しつもん</rt></ruby>は",
+              "zh": "什么问题"
+            },
+            {
+              "text": "ありますか。",
+              "ruby": "ありますか。",
+              "zh": "有吗？"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "何か質問はありますか是面试收尾必问题，提前准备一两个问题更好。",
+          "enNote": "any questions 是「任何问题」，疑问句里用 any。"
+        },
+        {
+          "id": "i93",
+          "pack": 5,
+          "title": "没有特别的问题",
+          "grammar": "柔和否定的说法",
+          "zhTag": "回答：没有问题",
+          "zh": "没有特别的问题，谢谢您。",
+          "en": "No, I don't have any questions. Thank you.",
+          "ja": "特にありません。ありがとうございます。",
+          "enChunks": [
+            {
+              "text": "No, I don't have any questions.",
+              "zh": "没有，我没有问题。"
+            },
+            {
+              "text": "Thank you.",
+              "zh": "谢谢。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "特にありません。",
+              "ruby": "<ruby>特<rt>とく</rt></ruby>にありません。",
+              "zh": "没有特别的。"
+            },
+            {
+              "text": "ありがとうございます。",
+              "ruby": "ありがとうございます。",
+              "zh": "谢谢您。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "特にありません比只说ありません柔和，是「没什么特别的」。",
+          "enNote": "don't have any questions 是完整否定回答，比只说 No 礼貌。"
+        },
+        {
+          "id": "i94",
+          "pack": 5,
+          "title": "感谢占用时间告辞",
+          "grammar": "感谢加告辞的说法",
+          "zhTag": "面试收尾：感谢与告辞",
+          "zh": "今天占用您的时间，非常感谢。请多多关照，我先告辞了。",
+          "en": "Thank you very much for your time today. I appreciate your consideration. Goodbye.",
+          "ja": "本日はお時間をいただき、ありがとうございました。よろしくお願いします。失礼します。",
+          "enChunks": [
+            {
+              "text": "Thank you very much for your time today.",
+              "zh": "非常感谢您今天的时间。"
+            },
+            {
+              "text": "I appreciate your consideration.",
+              "zh": "感谢您的考虑。"
+            },
+            {
+              "text": "Goodbye.",
+              "zh": "再见。"
+            }
+          ],
+          "jaChunks": [
+            {
+              "text": "本日はお時間をいただき、",
+              "ruby": "<ruby>本日<rt>ほんじつ</rt></ruby>はお<ruby>時間<rt>じかん</rt></ruby>をいただき、",
+              "zh": "今天占用您的时间，"
+            },
+            {
+              "text": "ありがとうございました。",
+              "ruby": "ありがとうございました。",
+              "zh": "非常感谢。"
+            },
+            {
+              "text": "よろしくお願いします。",
+              "ruby": "よろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+              "zh": "请多多关照。"
+            },
+            {
+              "text": "失礼します。",
+              "ruby": "<ruby>失礼<rt>しつれい</rt></ruby>します。",
+              "zh": "我先告辞了。"
+            }
+          ],
+          "subRule": null,
+          "subSource": null,
+          "subTargets": [],
+          "tip": "お時間をいただき是「占用了您的时间」的谦逊说法，面试收尾的定番。",
+          "enNote": "appreciate your consideration 是面试感谢的正式说法。"
         }
       ];
 
@@ -10283,6 +13961,621 @@
             { id: 'v15', speaker: 'other', role: '店员' },
             { id: 'v16', speaker: 'me', role: '我' },
             { id: 'v17', speaker: 'other', role: '店员' }
+          ]
+        },
+        // ---- 兼职面试 (D27–D42) ----
+        {
+          "id": "D27",
+          "category": "兼职面试",
+          "title": "打电话问兼职",
+          "cover": "i1",
+          "otherRole": "店员",
+          "turns": [
+            {
+              "id": "i1",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i2",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i3",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i4",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i5",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i6",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i7",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i8",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i9",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i10",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i11",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i12",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i13",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D28",
+          "category": "兼职面试",
+          "title": "到店报到",
+          "cover": "i14",
+          "otherRole": "店员",
+          "turns": [
+            {
+              "id": "i14",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i15",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i16",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i17",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D29",
+          "category": "兼职面试",
+          "title": "自我介绍",
+          "cover": "i18",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i18",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i19",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i20",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i21",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i22",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D30",
+          "category": "兼职面试",
+          "title": "为什么选这份工作",
+          "cover": "i23",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i23",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i24",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i25",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i26",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D31",
+          "category": "兼职面试",
+          "title": "工作时间",
+          "cover": "i27",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i27",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i28",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i29",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i30",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i31",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i32",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i33",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i34",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i35",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D32",
+          "category": "兼职面试",
+          "title": "工作经验",
+          "cover": "i36",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i36",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i37",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i38",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i39",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D33",
+          "category": "兼职面试",
+          "title": "工作内容",
+          "cover": "i40",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i40",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i41",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i42",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i43",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i44",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i45",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D34",
+          "category": "兼职面试",
+          "title": "日语水平",
+          "cover": "i46",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i46",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i47",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i48",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i49",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D35",
+          "category": "兼职面试",
+          "title": "签证和打工许可",
+          "cover": "i50",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i50",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i51",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i52",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i53",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i54",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i55",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D36",
+          "category": "兼职面试",
+          "title": "交通和到店时间",
+          "cover": "i56",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i56",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i57",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i58",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i59",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D37",
+          "category": "兼职面试",
+          "title": "能做多久",
+          "cover": "i60",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i60",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i61",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i62",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i63",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i64",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i65",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D38",
+          "category": "兼职面试",
+          "title": "制服仪容和交通费",
+          "cover": "i66",
+          "otherRole": "店员",
+          "turns": [
+            {
+              "id": "i66",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i67",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i68",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i69",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i70",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i71",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i72",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i73",
+              "speaker": "other",
+              "role": "店员"
+            }
+          ]
+        },
+        {
+          "id": "D39",
+          "category": "兼职面试",
+          "title": "培训和排班",
+          "cover": "i74",
+          "otherRole": "店员",
+          "turns": [
+            {
+              "id": "i74",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i75",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i76",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i77",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i78",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i79",
+              "speaker": "other",
+              "role": "店员"
+            }
+          ]
+        },
+        {
+          "id": "D40",
+          "category": "兼职面试",
+          "title": "工资",
+          "cover": "i80",
+          "otherRole": "店员",
+          "turns": [
+            {
+              "id": "i80",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i81",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i82",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i83",
+              "speaker": "other",
+              "role": "店员"
+            }
+          ]
+        },
+        {
+          "id": "D41",
+          "category": "兼职面试",
+          "title": "结果通知",
+          "cover": "i84",
+          "otherRole": "店员",
+          "turns": [
+            {
+              "id": "i84",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i85",
+              "speaker": "other",
+              "role": "店员"
+            },
+            {
+              "id": "i86",
+              "speaker": "me",
+              "role": "我"
+            }
+          ]
+        },
+        {
+          "id": "D42",
+          "category": "兼职面试",
+          "title": "听不懂时和面试结束",
+          "cover": "i87",
+          "otherRole": "面试官",
+          "turns": [
+            {
+              "id": "i87",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i88",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i89",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i90",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i91",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i92",
+              "speaker": "other",
+              "role": "面试官"
+            },
+            {
+              "id": "i93",
+              "speaker": "me",
+              "role": "我"
+            },
+            {
+              "id": "i94",
+              "speaker": "me",
+              "role": "我"
+            }
           ]
         }
       ];
