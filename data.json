@@ -1121,7 +1121,25 @@
       "type": "income",
       "person": "严",
       "note": "19:00–23:00，4小时（含深夜1小时）"
+    },
+    {
+      "date": "2026-12-09",
+      "item": "电车费往返",
+      "amount": 620,
+      "currency": "JPY",
+      "category": "交通",
+      "type": "expense",
+      "note": "电车单程 ¥310×2"
+    },
+    {
+      "date": "2026-12-10",
+      "item": "电车费往返",
+      "amount": 620,
+      "currency": "JPY",
+      "category": "交通",
+      "type": "expense",
+      "note": "电车单程 ¥310×2"
     }
   ],
-  "updatedAt": "2026-12-10T23:05:59+09:00"
+  "updatedAt": "2026-12-10T23:49:15+09:00"
 }
