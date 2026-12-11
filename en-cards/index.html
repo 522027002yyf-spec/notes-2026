@@ -154,6 +154,12 @@
       --ds-r-md: 14px;
       --ds-r-lg: 18px;
       --ds-r-xl: 22px;
+
+      /* Unified Sticky Nav & Filter Sheet Tokens */
+      --nav-glass: rgba(255, 255, 255, 0.88);
+      --nav-scrolled-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.18);
+      --sheet-bg: rgba(255, 255, 255, 0.98);
+      --sheet-backdrop: rgba(15, 23, 42, 0.34);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -279,6 +285,12 @@
         --ds-en-note-border: rgba(147, 197, 253, 0.20);
         --ds-en-note-accent: #3B82F6;
         --ds-audio-btn-bg: rgba(59, 130, 246, 0.18);
+
+        /* Unified Sticky Nav & Filter Sheet Dark Tokens */
+        --nav-glass: rgba(17, 25, 43, 0.88);
+        --nav-scrolled-shadow: 0 10px 28px -10px rgba(2, 6, 23, 0.62);
+        --sheet-bg: rgba(21, 30, 50, 0.98);
+        --sheet-backdrop: rgba(2, 6, 23, 0.56);
       }
     }
 
@@ -320,57 +332,62 @@
       max-width: 440px;
       min-height: 100dvh;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+      padding: 0 16px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* ===== Top Header ===== */
+    /* ===== Unified Sticky App Navigation Bar (Minimal 2-Tier Glass Header) ===== */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin: 0 -16px;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      background: var(--nav-glass);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
+      backdrop-filter: blur(20px) saturate(170%);
+      border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
+      transition: box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    .brand-row {
+    .topbar.is-scrolled {
+      box-shadow: var(--nav-scrolled-shadow);
+    }
+
+    .topbar.is-sheet-open {
+      background: var(--sheet-bg);
+      box-shadow: none;
+    }
+
+    .nav-meta-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: center;
+      min-height: 22px;
+      padding-top: 1px;
     }
 
-    .daily-summary-pill {
-      flex: 1;
-      min-height: 44px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 8px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      column-gap: 8px;
-      row-gap: 2px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .brand-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.01em;
-      flex-shrink: 0;
+    .nav-meta-bar[hidden] {
+      display: none;
     }
 
     .daily-meta {
       font-size: 12px;
       font-weight: 600;
+      line-height: 1.3;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
     .daily-meta strong {
@@ -378,23 +395,63 @@
       font-weight: 800;
     }
 
-    .settings-icon-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      box-shadow: var(--shadow-sm);
+    .nav-stat-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.14s ease;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .settings-icon-btn:active {
-      transform: scale(0.94);
+    .nav-stat-btn:active {
+      transform: scale(0.96);
+    }
+
+    @media (hover: hover) {
+      .nav-stat-btn:hover {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+    }
+
+    .nav-stat-btn.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-stat-btn.is-active strong {
+      color: var(--primary);
+    }
+
+    .nav-stat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-stat-dot.is-unlearned { background: var(--ds-status-unlearned-dot); }
+    .nav-stat-dot.is-learning { background: var(--ds-status-learning-dot); }
+    .nav-stat-dot.is-learned { background: var(--ds-status-learned-dot); }
+
+    .nav-stat-sep {
+      color: var(--border-strong);
+      user-select: none;
+    }
+
+    .word-subbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .word-subbar[hidden] {
+      display: none;
     }
 
     /* Mode Tabs */
@@ -2012,120 +2069,37 @@
     .level-tag.learning { background: var(--primary-soft); color: var(--primary); }
     .level-tag.skipped { background: var(--surface-3); color: var(--text-muted); }
 
-    /* ===== Settings Modal ===== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.48);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeSlideIn 0.2s ease;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border-radius: 26px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .modal-close {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--surface-2);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .modal-section {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .modal-section-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .modal-btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .modal-status {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--success);
-      min-height: 18px;
-    }
-
-    .modal-status.error {
-      color: var(--danger);
-    }
-
-    /* ===== Top Deck Switcher (词卡 / 句子卡 / 音标图) ===== */
+    /* ===== Primary Floating Pill Deck Switcher ===== */
     .deck-switch {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3.5px;
+      border-radius: 14px;
       background: var(--surface-2);
-      padding: 4px;
-      border-radius: 15px;
       border: 1px solid var(--border);
-      gap: 4px;
     }
 
     .deck-btn {
-      min-height: 44px;
-      padding: 0 4px;
-      border-radius: 11px;
+      position: relative;
+      min-height: 38px;
+      padding: 0 6px;
+      border-radius: 10.5px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
       white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+      transition: background 0.2s ease, color 0.18s ease, box-shadow 0.2s ease, transform 0.12s ease;
+    }
+
+    @media (hover: hover) {
+      .deck-btn:not(.active):hover {
+        color: var(--text);
+      }
     }
 
     .deck-btn:active {
@@ -2135,16 +2109,608 @@
     .deck-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: var(--shadow-sm);
+      font-weight: 800;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 10px -3px rgba(15, 23, 42, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .deck-btn.active {
+        background: var(--surface-3);
+        box-shadow: 0 2px 8px rgba(2, 6, 23, 0.45);
+      }
     }
 
     .deck-count-pill {
       font-size: 11px;
+      font-weight: 700;
+      padding: 1.5px 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(100, 116, 139, 0.12);
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .deck-btn.active .deck-count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
       font-weight: 800;
-      padding: 2px 6px;
+    }
+
+    /* ===== Sentence Category Bar & Expandable Filter Sheet (Reference-Inspired) ===== */
+    .dlg-nav-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+
+    /* ===== Sentence List Compact Progress Quick-Filter Strip ===== */
+    .dlg-progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 5px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dlg-progress-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .dlg-prog-btn {
+      min-height: 36px;
+      padding: 0 6px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .dlg-prog-btn strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    @media (hover: hover) {
+      .dlg-prog-btn:hover {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+    }
+
+    .dlg-prog-btn:active {
+      transform: scale(0.97);
+    }
+
+    .dlg-prog-btn.is-active[data-quick-status="unlearned"] {
+      background: var(--surface-2);
+      border-color: var(--ds-status-unlearned-border);
+      color: var(--ds-status-unlearned);
+    }
+
+    .dlg-prog-btn.is-active[data-quick-status="learning"] {
+      background: var(--ds-status-learning-bg);
+      border-color: var(--ds-status-learning-border);
+      color: var(--ds-status-learning);
+    }
+
+    .dlg-prog-btn.is-active[data-quick-status="learning"] strong {
+      color: var(--ds-status-learning);
+    }
+
+    .dlg-prog-btn.is-active[data-quick-status="learned"] {
+      background: var(--ds-status-learned-bg);
+      border-color: var(--ds-status-learned-border);
+      color: var(--ds-status-learned);
+    }
+
+    .dlg-prog-btn.is-active[data-quick-status="learned"] strong {
+      color: var(--ds-status-learned);
+    }
+
+    .dlg-prog-meter {
+      height: 3px;
+      margin: 0 6px 2px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .dlg-prog-seg-learned {
+      height: 100%;
+      background: var(--ds-status-learned-dot);
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dlg-prog-seg-learning {
+      height: 100%;
+      background: var(--ds-status-learning-dot);
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dlg-nav-bar[hidden] {
+      display: none;
+    }
+
+    .dlg-chip-rail-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .dlg-chip-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 18px;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    }
+
+    .dlg-chip-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .dlg-chip {
+      flex-shrink: 0;
+      min-height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    @media (hover: hover) {
+      .dlg-chip:hover {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+    }
+
+    .dlg-chip:active {
+      transform: scale(0.95);
+    }
+
+    .dlg-chip.is-active {
+      background: var(--primary-soft-strong);
+      color: var(--primary);
+      font-weight: 800;
+      border-color: var(--ds-accent-border);
+    }
+
+    .dlg-chip-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dlg-chip.is-active .dlg-chip-cnt {
+      opacity: 0.92;
+    }
+
+    .dlg-expand-btn {
+      position: relative;
+      width: 34px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+    }
+
+    @media (hover: hover) {
+      .dlg-expand-btn:hover {
+        background: var(--surface-3);
+        color: var(--text);
+      }
+    }
+
+    .dlg-expand-btn:active {
+      transform: scale(0.93);
+    }
+
+    .dlg-expand-btn svg {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dlg-expand-btn[aria-expanded="true"] {
+      background: var(--primary-soft);
+      border-color: var(--ds-accent-border);
+      color: var(--primary);
+    }
+
+    .dlg-expand-btn[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .dlg-expand-dot {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: none;
+    }
+
+    .dlg-expand-btn.has-filter .dlg-expand-dot {
+      display: block;
+    }
+
+    /* Dropdown Filter Sheet (Expands right below unified nav bar) */
+    .dlg-sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 44;
+      background: var(--sheet-backdrop);
+      -webkit-backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .dlg-sheet-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .dlg-filter-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      z-index: 52;
+      background: var(--sheet-bg);
+      border-bottom: 1px solid var(--border-strong);
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 22px 44px -12px rgba(15, 23, 42, 0.26);
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s;
+    }
+
+    .dlg-filter-sheet.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      visibility: visible;
+    }
+
+    .dlg-sheet-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dlg-sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dlg-sheet-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .dlg-sheet-reset {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 3px 8px;
+      border-radius: 8px;
+      transition: background 0.16s ease;
+    }
+
+    .dlg-sheet-reset[hidden] {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      .dlg-sheet-reset:hover {
+        background: var(--primary-soft);
+      }
+    }
+
+    .dlg-sheet-status-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .dlg-sheet-status-btn {
+      min-height: 36px;
+      padding: 0 6px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .dlg-sheet-status-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dlg-sheet-status-btn.is-active[data-status="all"] {
+      background: var(--primary-soft-strong);
+      border-color: var(--ds-accent-border);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .dlg-sheet-status-btn.is-active[data-status="unlearned"] {
+      background: var(--ds-status-unlearned-bg);
+      border-color: var(--ds-status-unlearned-border);
+      color: var(--ds-status-unlearned);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dlg-sheet-status-btn.is-active[data-status="learning"] {
+      background: var(--ds-status-learning-bg);
+      border-color: var(--ds-status-learning-border);
+      color: var(--ds-status-learning);
+      font-weight: 800;
+    }
+
+    .dlg-sheet-status-btn.is-active[data-status="learned"] {
+      background: var(--ds-status-learned-bg);
+      border-color: var(--ds-status-learned-border);
+      color: var(--ds-status-learned);
+      font-weight: 800;
+    }
+
+    .dlg-sheet-cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dlg-sheet-cat-btn {
+      min-height: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+    }
+
+    @media (hover: hover) {
+      .dlg-sheet-cat-btn:hover {
+        background: var(--surface-3);
+        color: var(--text);
+      }
+    }
+
+    .dlg-sheet-cat-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dlg-sheet-cat-btn.is-active {
+      background: var(--primary-soft-strong);
+      border-color: var(--ds-accent-border);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .dlg-sheet-cat-btn.is-zero {
+      opacity: 0.48;
+    }
+
+    .dlg-sheet-cat-cnt {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .dlg-sheet-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .dlg-sheet-result {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dlg-sheet-result strong {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .dlg-sheet-done-btn {
+      min-height: 34px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.12s ease, background 0.16s ease;
+    }
+
+    .dlg-sheet-done-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Active Filter Summary Strip & Empty State */
+    .dlg-active-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--ds-accent-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .dlg-active-bar[hidden] {
+      display: none;
+    }
+
+    .dlg-active-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .dlg-active-tag {
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
       background: var(--primary-soft);
       color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .dlg-active-clear {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      flex-shrink: 0;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    @media (hover: hover) {
+      .dlg-active-clear:hover {
+        background: var(--surface-3);
+        color: var(--text);
+      }
+    }
+
+    .dlg-empty-state {
+      padding: 40px 20px;
+      border-radius: var(--ds-r-lg);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .dlg-empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dlg-empty-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .dlg-empty-desc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .dlg-empty-btn {
+      margin-top: 4px;
+      min-height: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-btn);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topbar,
+      .deck-btn::after,
+      .dlg-expand-btn svg,
+      .dlg-sheet-backdrop,
+      .dlg-filter-sheet {
+        transition: none !important;
+      }
     }
 
     /* ===== Sentence Card Back Layout (Unified DS v8) ===== */
@@ -2461,22 +3027,50 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--ds-sp-2);
-      padding: 0 var(--ds-sp-1);
+      padding: 2px var(--ds-sp-1);
+    }
+
+    .dlg-cat-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
     }
 
     .dlg-cat-title {
       margin: 0;
-      font-size: var(--ds-fs-sm);
+      font-size: 14px;
       font-weight: 800;
-      color: var(--ds-text-muted);
-      letter-spacing: 0.02em;
+      color: var(--ds-text);
+      letter-spacing: -0.01em;
     }
 
     .dlg-cat-count {
-      font-size: var(--ds-fs-xs);
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--ds-text-muted);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
       font-variant-numeric: tabular-nums;
+    }
+
+    .dlg-cat-focus-btn {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      transition: background 0.16s ease;
+    }
+
+    @media (hover: hover) {
+      .dlg-cat-focus-btn:hover {
+        background: var(--primary-soft);
+      }
     }
 
     .dlg-cards {
@@ -3518,19 +4112,9 @@
 </head>
 <body>
   <div class="app">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand-row">
-        <div class="daily-summary-pill">
-          <span class="brand-title" id="brand-title">英日双语词卡</span>
-          <span class="daily-meta" id="daily-summary-text">今日新卡 <strong>0/10</strong> · 待复习 <strong>0</strong></span>
-        </div>
-        <button class="settings-icon-btn" id="open-settings-btn" type="button" aria-label="设置与进度备份">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-
-      <!-- Deck Switcher: 词卡 / 句子卡 / 音标图 -->
+    <!-- Unified Sticky Top Navigation Bar -->
+    <header class="topbar" id="app-topbar">
+      <!-- Primary Floating Pill Deck Switcher: 词卡 / 句子卡 / 音标图 -->
       <nav class="deck-switch" role="tablist" aria-label="板块切换">
         <button class="deck-btn active" id="deck-words-btn" role="tab" aria-selected="true" data-deck="words">
           <span>词卡</span><span class="deck-count-pill">20</span>
@@ -3543,6 +4127,48 @@
         </button>
       </nav>
 
+      <!-- Compact Contextual Status Line (Shown on Word, Phoneme, Chat & Detail views) -->
+      <div class="nav-meta-bar" id="nav-meta-bar">
+        <span class="daily-meta" id="daily-summary-text">今日新卡 <strong>0/10</strong> · 待复习 <strong>0</strong></span>
+      </div>
+
+      <!-- Sentence List Integrated Category Rail (Hidden outside sentence list) -->
+      <div class="dlg-nav-bar" id="dlg-nav-bar" hidden>
+        <div class="dlg-chip-rail-wrap">
+          <div class="dlg-chip-rail" id="dlg-chip-rail" role="tablist" aria-label="对话主题分类"></div>
+        </div>
+        <button class="dlg-expand-btn" id="dlg-expand-btn" type="button" aria-expanded="false" aria-controls="dlg-filter-sheet" aria-label="展开全部分类与学习进度筛选">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          <span class="dlg-expand-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Expandable All-Categories & Progress Dropdown Sheet -->
+      <div class="dlg-filter-sheet" id="dlg-filter-sheet" role="region" aria-label="主题与进度筛选面板" aria-hidden="true">
+        <div class="dlg-sheet-section">
+          <div class="dlg-sheet-head">
+            <span class="dlg-sheet-title">学习进度</span>
+            <button class="dlg-sheet-reset" id="dlg-sheet-reset" type="button" hidden>重置筛选</button>
+          </div>
+          <div class="dlg-sheet-status-row" id="dlg-sheet-status-row" role="radiogroup" aria-label="按学习进度筛选"></div>
+        </div>
+        <div class="dlg-sheet-section">
+          <div class="dlg-sheet-head">
+            <span class="dlg-sheet-title">全部主题</span>
+          </div>
+          <div class="dlg-sheet-cat-grid" id="dlg-sheet-cat-grid" role="radiogroup" aria-label="按对话主题筛选"></div>
+        </div>
+        <div class="dlg-sheet-footer">
+          <span class="dlg-sheet-result" id="dlg-sheet-result">共 <strong>30</strong> 段对话</span>
+          <button class="dlg-sheet-done-btn" id="dlg-sheet-done-btn" type="button">完成</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="dlg-sheet-backdrop" id="dlg-filter-backdrop" aria-hidden="true"></div>
+
+    <!-- Word Deck Subbar (Mode Switcher & Progress) -->
+    <div class="word-subbar" id="word-subbar">
       <nav class="segmented" id="word-mode-tabs" role="tablist" aria-label="学习模式切换">
         <button class="seg-btn active" id="tab-recognize" role="tab" aria-selected="true" data-mode="recognize">认词</button>
         <button class="seg-btn" id="tab-spell" role="tab" aria-selected="false" data-mode="spell">拼写</button>
@@ -3555,7 +4181,7 @@
         </div>
         <div class="progress-count" id="progress-count">1 / 10</div>
       </div>
-    </header>
+    </div>
 
     <!-- View 1: Recognize Mode -->
     <main class="view active" id="view-recognize">
@@ -3821,7 +4447,8 @@
     <!-- View 5A: Dialogue Stories Home (Default Entry for Sentence Deck) -->
     <main class="view" id="view-sentence-list" aria-label="对话故事列表">
       <div class="slist-wrap">
-        <!-- 7 Categories × 12 Dialogue Story Cards -->
+        <div class="dlg-progress-strip" id="dlg-progress-strip" aria-label="学习进度统计与快捷筛选"></div>
+        <div class="dlg-active-bar" id="dlg-active-bar" hidden></div>
         <div class="dlg-categories" id="dlg-categories"></div>
       </div>
     </main>
@@ -4027,31 +4654,6 @@
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- Settings & Backup Modal -->
-  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h2 class="modal-title" id="settings-title">设置与学习进度</h2>
-        <button class="modal-close" id="close-settings-btn" type="button" aria-label="关闭">×</button>
-      </div>
-
-      <div class="modal-section">
-        <div class="modal-section-title">学习进度备份（JSON 文件）</div>
-        <div class="modal-btn-row">
-          <button class="ghost-btn" id="export-json-btn" type="button">导出 JSON</button>
-          <button class="ghost-btn" id="import-json-btn" type="button">导入恢复</button>
-        </div>
-        <input type="file" id="import-file-input" accept="application/json,.json" style="display:none;" />
-        <div class="modal-status" id="settings-status"></div>
-      </div>
-
-      <div class="modal-section">
-        <div class="modal-section-title" id="skipped-count-label">已跳过熟词：0 个</div>
-        <button class="ghost-btn" id="restore-skipped-btn" type="button" style="width:100%;">恢复所有已跳过的熟词</button>
-      </div>
-    </div>
   </div>
 
   <script>
@@ -5687,16 +6289,6 @@
       const wordlistContainer = document.getElementById('wordlist-container');
       const wordlistDueSummary = document.getElementById('wordlist-due-summary');
 
-      const settingsModal = document.getElementById('settings-modal');
-      const openSettingsBtn = document.getElementById('open-settings-btn');
-      const closeSettingsBtn = document.getElementById('close-settings-btn');
-      const exportJsonBtn = document.getElementById('export-json-btn');
-      const importJsonBtn = document.getElementById('import-json-btn');
-      const importFileInput = document.getElementById('import-file-input');
-      const settingsStatus = document.getElementById('settings-status');
-      const skippedCountLabel = document.getElementById('skipped-count-label');
-      const restoreSkippedBtn = document.getElementById('restore-skipped-btn');
-
       // ===== 7. Counters & Asset Preloading =====
       const preloadedImageUrls = new Set();
 
@@ -6477,80 +7069,6 @@
         wordlistDueSummary.textContent = `待复习 ${dueCount} · 新词 ${newCount}`;
       }
 
-      // ===== 12. Settings Modal =====
-      function updateSkippedSummary() {
-        const skippedIds = CARDS.filter(c => getCardState(c.id).skipped).map(c => c.id);
-        skippedCountLabel.textContent = `已跳过熟词：${skippedIds.length} 个`;
-        restoreSkippedBtn.disabled = skippedIds.length === 0;
-        restoreSkippedBtn.style.opacity = skippedIds.length === 0 ? '0.5' : '1';
-      }
-
-      function openSettingsModal() {
-        settingsStatus.textContent = '';
-        settingsStatus.className = 'modal-status';
-        updateSkippedSummary();
-        settingsModal.classList.add('open');
-      }
-
-      function closeSettingsModal() {
-        settingsModal.classList.remove('open');
-      }
-
-      function exportProgressJson() {
-        const payload = {
-          version: 7,
-          exportedAt: new Date().toISOString(),
-          progress,
-          prefs
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `bilingual-cards-progress-${getTodayKey()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        settingsStatus.className = 'modal-status';
-        settingsStatus.textContent = '已导出进度文件（JSON）';
-      }
-
-      function handleImportFile(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            const importedProgress = parsed.progress && typeof parsed.progress === 'object'
-              ? parsed.progress
-              : (parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null);
-            if (!importedProgress) throw new Error('Invalid format');
-
-            progress = { ...progress, ...importedProgress };
-            saveProgress(progress);
-
-            if (parsed.prefs && typeof parsed.prefs === 'object') {
-              prefs = { ...prefs, ...parsed.prefs };
-              savePrefs(prefs);
-            }
-
-            updateDailyCounter();
-            updateSkippedSummary();
-            if (currentMode === 'list') renderWordList();
-            else if (currentMode === 'spell') startSpellRound();
-            else startRecognizeRound();
-
-            settingsStatus.className = 'modal-status';
-            settingsStatus.textContent = '导入成功！学习进度已恢复。';
-          } catch (e) {
-            settingsStatus.className = 'modal-status error';
-            settingsStatus.textContent = '导入失败：JSON 文件格式不正确。';
-          }
-        };
-        reader.readAsText(file);
-      }
-
       // ===== 13. Event Listeners =====
       Object.values(tabs).forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.mode));
@@ -6806,43 +7324,6 @@
       summarySwitchBtn.addEventListener('click', () => {
         const target = summarySwitchBtn.dataset.target || 'spell';
         switchTab(target);
-      });
-
-      openSettingsBtn.addEventListener('click', openSettingsModal);
-      closeSettingsBtn.addEventListener('click', closeSettingsModal);
-      settingsModal.addEventListener('click', e => {
-        if (e.target === settingsModal) closeSettingsModal();
-      });
-
-      exportJsonBtn.addEventListener('click', exportProgressJson);
-      importJsonBtn.addEventListener('click', () => {
-        importFileInput.value = '';
-        importFileInput.click();
-      });
-      importFileInput.addEventListener('change', () => {
-        const file = importFileInput.files && importFileInput.files[0];
-        if (file) handleImportFile(file);
-      });
-
-      restoreSkippedBtn.addEventListener('click', () => {
-        let changed = 0;
-        CARDS.forEach(c => {
-          if (progress[c.id] && progress[c.id].skipped) {
-            progress[c.id].skipped = false;
-            progress[c.id].dueAt = getTodayStart();
-            changed++;
-          }
-        });
-        if (changed > 0) {
-          saveProgress(progress);
-          updateDailyCounter();
-          updateSkippedSummary();
-          settingsStatus.className = 'modal-status';
-          settingsStatus.textContent = `已恢复 ${changed} 个熟词，回到复习队列。`;
-          if (currentMode === 'list') renderWordList();
-          else if (currentMode === 'spell') startSpellRound();
-          else startRecognizeRound();
-        }
       });
 
       // ===== 14. Boot =====
@@ -13718,7 +14199,6 @@
 
       let currentDeck = 'words'; // 'words' | 'sentences' | 'phonemes'
 
-      const brandTitleEl = document.getElementById('brand-title');
       const deckWordsBtn = document.getElementById('deck-words-btn');
       const deckSentencesBtn = document.getElementById('deck-sentences-btn');
       const wordModeTabs = document.getElementById('word-mode-tabs');
@@ -14642,10 +15122,25 @@
 
       let dialogueStatus = loadDialogueStatus();
 
+      const appTopbar = document.getElementById('app-topbar');
+      const navMetaBar = document.getElementById('nav-meta-bar');
+      const wordSubbar = document.getElementById('word-subbar');
       const viewSentenceList = document.getElementById('view-sentence-list');
       const viewSentenceChat = document.getElementById('view-sentence-chat');
       const viewSentenceDetail = document.getElementById('view-sentence-detail');
 
+      const dlgNavBar = document.getElementById('dlg-nav-bar');
+      const dlgChipRail = document.getElementById('dlg-chip-rail');
+      const dlgExpandBtn = document.getElementById('dlg-expand-btn');
+      const dlgFilterSheet = document.getElementById('dlg-filter-sheet');
+      const dlgFilterBackdrop = document.getElementById('dlg-filter-backdrop');
+      const dlgSheetReset = document.getElementById('dlg-sheet-reset');
+      const dlgSheetStatusRow = document.getElementById('dlg-sheet-status-row');
+      const dlgSheetCatGrid = document.getElementById('dlg-sheet-cat-grid');
+      const dlgSheetResult = document.getElementById('dlg-sheet-result');
+      const dlgSheetDoneBtn = document.getElementById('dlg-sheet-done-btn');
+      const dlgProgressStrip = document.getElementById('dlg-progress-strip');
+      const dlgActiveBar = document.getElementById('dlg-active-bar');
       const dlgCategoriesEl = document.getElementById('dlg-categories');
 
       const chatBackBtn = document.getElementById('chat-back-btn');
@@ -14681,6 +15176,10 @@
       const sdetailNextBtn = document.getElementById('sdetail-next-btn');
 
       let activeDialogueId = null;
+      let activeDialogueCategory = 'all';
+      let activeDialogueStatusFilter = 'all'; // 'all' | 'unlearned' | 'learning' | 'learned'
+      let activeSentenceView = 'list'; // 'list' | 'chat' | 'detail'
+      let isFilterSheetOpen = false;
       let sentFilteredIds = [];
       let sentDetailId = null;
       let sentListScrollY = 0;
@@ -14773,6 +15272,26 @@
         });
       }
 
+      const STATUS_FILTER_LABELS = {
+        all: '全部',
+        unlearned: '没学',
+        learning: '正在学',
+        learned: '学完了'
+      };
+
+      function getDialogueStatusCounts() {
+        let unlearned = 0;
+        let learning = 0;
+        let learned = 0;
+        DIALOGUE_STORIES.forEach(dlg => {
+          const st = getDialogueStatus(dlg.id);
+          if (st === 'learned') learned++;
+          else if (st === 'learning') learning++;
+          else unlearned++;
+        });
+        return { all: DIALOGUE_STORIES.length, unlearned, learning, learned };
+      }
+
       function setDialogueStatus(dlgId, status) {
         if (!DIALOGUE_MAP[dlgId]) return;
         if (status === 'learning' || status === 'learned') {
@@ -14787,20 +15306,55 @@
         if (cardSeg) syncSegButtons(cardSeg, currentStatus);
         if (activeDialogueId === dlgId) syncSegButtons(chatStatusSeg, currentStatus);
         updateDialogueStatusCounter();
+        if (currentDeck === 'sentences' && activeSentenceView === 'list') {
+          renderDialogueFilterUI(false);
+          if (activeDialogueStatusFilter !== 'all') {
+            renderSentenceList();
+          }
+        }
       }
 
       function updateDialogueStatusCounter() {
         if (currentDeck !== 'sentences') return;
-        let unlearned = 0;
-        let learning = 0;
-        let learned = 0;
-        DIALOGUE_STORIES.forEach(dlg => {
-          const st = getDialogueStatus(dlg.id);
-          if (st === 'learned') learned++;
-          else if (st === 'learning') learning++;
-          else unlearned++;
-        });
-        dailySummaryText.innerHTML = `没学 <strong>${unlearned}</strong> · 正在学 <strong>${learning}</strong> · 学完了 <strong>${learned}</strong>`;
+        const { all, unlearned, learning, learned } = getDialogueStatusCounts();
+        const isUnlearned = activeDialogueStatusFilter === 'unlearned';
+        const isLearning = activeDialogueStatusFilter === 'learning';
+        const isLearned = activeDialogueStatusFilter === 'learned';
+        dailySummaryText.innerHTML =
+          `<button class="nav-stat-btn${isUnlearned ? ' is-active' : ''}" type="button" data-quick-status="unlearned" aria-pressed="${isUnlearned}"><i class="nav-stat-dot is-unlearned" aria-hidden="true"></i>没学 <strong>${unlearned}</strong></button>` +
+          `<span class="nav-stat-sep" aria-hidden="true">·</span>` +
+          `<button class="nav-stat-btn${isLearning ? ' is-active' : ''}" type="button" data-quick-status="learning" aria-pressed="${isLearning}"><i class="nav-stat-dot is-learning" aria-hidden="true"></i>正在学 <strong>${learning}</strong></button>` +
+          `<span class="nav-stat-sep" aria-hidden="true">·</span>` +
+          `<button class="nav-stat-btn${isLearned ? ' is-active' : ''}" type="button" data-quick-status="learned" aria-pressed="${isLearned}"><i class="nav-stat-dot is-learned" aria-hidden="true"></i>学完了 <strong>${learned}</strong></button>`;
+
+        if (dlgProgressStrip) {
+          const total = Math.max(all, 1);
+          const learnedPct = (learned / total) * 100;
+          const learningPct = (learning / total) * 100;
+          dlgProgressStrip.innerHTML = `
+            <div class="dlg-progress-btns">
+              <button class="dlg-prog-btn${isUnlearned ? ' is-active' : ''}" type="button" data-quick-status="unlearned" aria-pressed="${isUnlearned}">
+                <i class="nav-stat-dot is-unlearned" aria-hidden="true"></i>
+                <span>没学</span>
+                <strong>${unlearned}</strong>
+              </button>
+              <button class="dlg-prog-btn${isLearning ? ' is-active' : ''}" type="button" data-quick-status="learning" aria-pressed="${isLearning}">
+                <i class="nav-stat-dot is-learning" aria-hidden="true"></i>
+                <span>正在学</span>
+                <strong>${learning}</strong>
+              </button>
+              <button class="dlg-prog-btn${isLearned ? ' is-active' : ''}" type="button" data-quick-status="learned" aria-pressed="${isLearned}">
+                <i class="nav-stat-dot is-learned" aria-hidden="true"></i>
+                <span>学完了</span>
+                <strong>${learned}</strong>
+              </button>
+            </div>
+            <div class="dlg-prog-meter" aria-hidden="true">
+              <div class="dlg-prog-seg-learned" style="width:${learnedPct.toFixed(2)}%"></div>
+              <div class="dlg-prog-seg-learning" style="width:${learningPct.toFixed(2)}%"></div>
+            </div>
+          `;
+        }
       }
 
       function preloadSentenceAssets(id) {
@@ -14854,17 +15408,224 @@
         }
       }
 
-      function getDialogueCategories() {
+      function getDialogueCategories(statusFilter = 'all') {
         const map = new Map();
         DIALOGUE_STORIES.forEach(d => {
           if (!map.has(d.category)) map.set(d.category, []);
-          map.get(d.category).push(d);
+          if (statusFilter === 'all' || getDialogueStatus(d.id) === statusFilter) {
+            map.get(d.category).push(d);
+          }
         });
         return Array.from(map.entries()).map(([category, dialogues]) => ({ category, dialogues }));
       }
 
+      function getFilteredDialogueCategories() {
+        const allCats = getDialogueCategories(activeDialogueStatusFilter);
+        if (activeDialogueCategory !== 'all') {
+          return allCats.filter(c => c.category === activeDialogueCategory && c.dialogues.length > 0);
+        }
+        return allCats.filter(c => c.dialogues.length > 0);
+      }
+
+      function scrollActiveChipIntoView(smooth = true) {
+        if (!dlgChipRail) return;
+        const activeChip = dlgChipRail.querySelector('.dlg-chip.is-active');
+        if (!activeChip) return;
+        try {
+          activeChip.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+        } catch (e) {}
+      }
+
+      function renderDialogueFilterUI(shouldScrollChip = false) {
+        if (!dlgChipRail || !dlgSheetStatusRow || !dlgSheetCatGrid) return;
+        const statusCounts = getDialogueStatusCounts();
+        const catsForCurrentStatus = getDialogueCategories(activeDialogueStatusFilter);
+        const totalForStatus = catsForCurrentStatus.reduce((acc, c) => acc + c.dialogues.length, 0);
+        const hasStatusFilter = activeDialogueStatusFilter !== 'all';
+        const hasAnyFilter = activeDialogueCategory !== 'all' || hasStatusFilter;
+
+        // 1. Horizontal scrollable chip rail
+        const railItems = [
+          { value: 'all', label: '全部', count: totalForStatus },
+          ...catsForCurrentStatus.map(c => ({ value: c.category, label: c.category, count: c.dialogues.length }))
+        ];
+        dlgChipRail.innerHTML = railItems.map(item => {
+          const active = activeDialogueCategory === item.value;
+          const safeVal = escapeHtml(item.value);
+          return `
+            <button
+              class="dlg-chip${active ? ' is-active' : ''}"
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              data-category="${safeVal}"
+            >
+              <span>${escapeHtml(item.label)}</span>
+              <span class="dlg-chip-cnt">${item.count}</span>
+            </button>
+          `;
+        }).join('');
+
+        if (dlgExpandBtn) {
+          dlgExpandBtn.classList.toggle('has-filter', hasStatusFilter);
+        }
+
+        // 2. Dropdown sheet: Learning progress row
+        const statusItems = [
+          { key: 'all', label: '全部', count: statusCounts.all, dot: '' },
+          { key: 'unlearned', label: '没学', count: statusCounts.unlearned, dot: 'is-unlearned' },
+          { key: 'learning', label: '正在学', count: statusCounts.learning, dot: 'is-learning' },
+          { key: 'learned', label: '学完了', count: statusCounts.learned, dot: 'is-learned' }
+        ];
+        dlgSheetStatusRow.innerHTML = statusItems.map(st => {
+          const active = activeDialogueStatusFilter === st.key;
+          const dotHtml = st.dot ? `<i class="nav-stat-dot ${st.dot}" aria-hidden="true"></i>` : '';
+          return `
+            <button
+              class="dlg-sheet-status-btn${active ? ' is-active' : ''}"
+              type="button"
+              role="radio"
+              aria-checked="${active}"
+              data-status="${st.key}"
+            >
+              ${dotHtml}<span>${st.label}</span><span>${st.count}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 3. Dropdown sheet: All categories wrapped grid
+        const sheetCatItems = [
+          { value: 'all', label: '全部主题', count: totalForStatus },
+          ...catsForCurrentStatus.map(c => ({ value: c.category, label: c.category, count: c.dialogues.length }))
+        ];
+        dlgSheetCatGrid.innerHTML = sheetCatItems.map(item => {
+          const active = activeDialogueCategory === item.value;
+          const zeroClass = item.count === 0 && !active ? ' is-zero' : '';
+          return `
+            <button
+              class="dlg-sheet-cat-btn${active ? ' is-active' : ''}${zeroClass}"
+              type="button"
+              role="radio"
+              aria-checked="${active}"
+              data-category="${escapeHtml(item.value)}"
+            >
+              <span>${escapeHtml(item.label)}</span>
+              <span class="dlg-sheet-cat-cnt">${item.count}</span>
+            </button>
+          `;
+        }).join('');
+
+        const matchedTotal = getFilteredDialogueCategories().reduce((acc, c) => acc + c.dialogues.length, 0);
+        if (dlgSheetResult) {
+          dlgSheetResult.innerHTML = `共 <strong>${matchedTotal}</strong> 段对话`;
+        }
+        if (dlgSheetReset) {
+          dlgSheetReset.hidden = !hasAnyFilter;
+        }
+        if (shouldScrollChip) {
+          requestAnimationFrame(() => scrollActiveChipIntoView(true));
+        }
+      }
+
+      function openFilterSheet() {
+        if (isFilterSheetOpen || currentDeck !== 'sentences' || activeSentenceView !== 'list') return;
+        isFilterSheetOpen = true;
+        renderDialogueFilterUI(false);
+        dlgFilterSheet.classList.add('is-open');
+        dlgFilterSheet.setAttribute('aria-hidden', 'false');
+        dlgFilterBackdrop.classList.add('is-open');
+        dlgFilterBackdrop.setAttribute('aria-hidden', 'false');
+        appTopbar.classList.add('is-sheet-open');
+        dlgExpandBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeFilterSheet() {
+        if (!isFilterSheetOpen) return;
+        isFilterSheetOpen = false;
+        dlgFilterSheet.classList.remove('is-open');
+        dlgFilterSheet.setAttribute('aria-hidden', 'true');
+        dlgFilterBackdrop.classList.remove('is-open');
+        dlgFilterBackdrop.setAttribute('aria-hidden', 'true');
+        appTopbar.classList.remove('is-sheet-open');
+        dlgExpandBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function toggleFilterSheet() {
+        if (isFilterSheetOpen) closeFilterSheet();
+        else openFilterSheet();
+      }
+
+      function setDialogueCategoryFilter(cat, closeSheet = false) {
+        activeDialogueCategory = cat || 'all';
+        renderDialogueFilterUI(true);
+        renderSentenceList();
+        if (closeSheet) closeFilterSheet();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function setDialogueStatusFilter(status) {
+        activeDialogueStatusFilter = status || 'all';
+        updateDialogueStatusCounter();
+        renderDialogueFilterUI(false);
+        renderSentenceList();
+      }
+
+      function resetDialogueFilters() {
+        activeDialogueCategory = 'all';
+        activeDialogueStatusFilter = 'all';
+        updateDialogueStatusCounter();
+        renderDialogueFilterUI(true);
+        renderSentenceList();
+        closeFilterSheet();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function renderSentenceList() {
-        const categories = getDialogueCategories();
+        renderDialogueFilterUI(false);
+        const categories = getFilteredDialogueCategories();
+        const totalShown = categories.reduce((acc, c) => acc + c.dialogues.length, 0);
+        const isSingleCategory = activeDialogueCategory !== 'all';
+        const hasStatusFilter = activeDialogueStatusFilter !== 'all';
+
+        // Active filter summary strip (only shown when progress filter is active)
+        if (dlgActiveBar) {
+          if (hasStatusFilter) {
+            const stLabel = STATUS_FILTER_LABELS[activeDialogueStatusFilter] || activeDialogueStatusFilter;
+            const catTagHtml = isSingleCategory
+              ? `<span class="dlg-active-tag">${escapeHtml(activeDialogueCategory)}</span>`
+              : '';
+            dlgActiveBar.innerHTML = `
+              <div class="dlg-active-info">
+                <span class="dlg-active-tag">${escapeHtml(stLabel)}</span>
+                ${catTagHtml}
+                <span>共 ${totalShown} 段</span>
+              </div>
+              <button class="dlg-active-clear" type="button" data-action="reset-filters">查看全部</button>
+            `;
+            dlgActiveBar.hidden = false;
+          } else {
+            dlgActiveBar.hidden = true;
+            dlgActiveBar.innerHTML = '';
+          }
+        }
+
+        if (categories.length === 0) {
+          const stLabel = STATUS_FILTER_LABELS[activeDialogueStatusFilter] || '';
+          const scopeText = isSingleCategory ? `「${activeDialogueCategory}」中` : '当前筛选条件下';
+          const statusText = hasStatusFilter ? `标记为「${stLabel}」的` : '';
+          dlgCategoriesEl.innerHTML = `
+            <div class="dlg-empty-state">
+              <div class="dlg-empty-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="dlg-empty-title">暂无匹配的对话</div>
+              <div class="dlg-empty-desc">${escapeHtml(scopeText)}还没有${escapeHtml(statusText)}对话，可以切换其他分类或查看全部内容。</div>
+              <button class="dlg-empty-btn" type="button" data-action="reset-filters">查看全部对话</button>
+            </div>
+          `;
+          return;
+        }
+
         dlgCategoriesEl.innerHTML = categories.map(({ category, dialogues }) => {
           const cardsHtml = dialogues.map(dlg => {
             const coverSent = SENT_MAP[dlg.cover];
@@ -14911,11 +15672,19 @@
             `;
           }).join('');
 
+          const safeCat = escapeHtml(category);
+          const rightActionHtml = isSingleCategory
+            ? `<button class="dlg-cat-focus-btn" type="button" data-action="focus-category" data-category="all"><span>全部主题</span></button>`
+            : `<button class="dlg-cat-focus-btn" type="button" data-action="focus-category" data-category="${safeCat}"><span>只看本类</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>`;
+
           return `
-            <section class="dlg-cat" aria-label="${escapeHtml(category)}">
+            <section class="dlg-cat" aria-label="${safeCat}">
               <div class="dlg-cat-head">
-                <h2 class="dlg-cat-title">${escapeHtml(category)}</h2>
-                <span class="dlg-cat-count">${dialogues.length} 段</span>
+                <div class="dlg-cat-head-left">
+                  <h2 class="dlg-cat-title">${safeCat}</h2>
+                  <span class="dlg-cat-count">${dialogues.length} 段</span>
+                </div>
+                ${rightActionHtml}
               </div>
               <div class="dlg-cards">
                 ${cardsHtml}
@@ -15098,15 +15867,21 @@
       }
 
       function showSentenceView(which) {
+        activeSentenceView = which;
+        if (which !== 'list') closeFilterSheet();
         Object.values(views).forEach(el => el.classList.remove('active'));
         viewSentenceList.classList.toggle('active', which === 'list');
         viewSentenceChat.classList.toggle('active', which === 'chat');
         viewSentenceDetail.classList.toggle('active', which === 'detail');
+        if (dlgNavBar) dlgNavBar.hidden = which !== 'list';
+        if (navMetaBar) navMetaBar.hidden = which === 'list';
+        if (wordSubbar) wordSubbar.hidden = true;
         progressRow.style.display = 'none';
       }
 
       function switchDeck(deck) {
         if (deck === currentDeck) return;
+        closeFilterSheet();
         resetChatVideo();
         stopAllAudio();
         if (spellAutoTimer) {
@@ -15123,8 +15898,11 @@
         deckPhonemesBtn.setAttribute('aria-selected', String(deck === 'phonemes'));
 
         if (deck === 'phonemes') {
-          brandTitleEl.textContent = '英语音标图';
+          document.title = '英语音标图';
           dailySummaryText.innerHTML = '美式发音 · <strong>44</strong> 音 · 点击发音';
+          if (wordSubbar) wordSubbar.hidden = true;
+          if (dlgNavBar) dlgNavBar.hidden = true;
+          if (navMetaBar) navMetaBar.hidden = false;
           wordModeTabs.style.display = 'none';
           progressRow.style.display = 'none';
           Object.values(views).forEach(el => el.classList.remove('active'));
@@ -15137,13 +15915,17 @@
         } else if (deck === 'sentences') {
           closePhonemeVideo();
           viewPhonemes.classList.remove('active');
-          brandTitleEl.textContent = '英日双语句子卡';
+          document.title = '英日双语句子卡';
+          if (wordSubbar) wordSubbar.hidden = true;
           wordModeTabs.style.display = 'none';
           openSentenceList(false);
         } else {
           closePhonemeVideo();
           viewPhonemes.classList.remove('active');
-          brandTitleEl.textContent = '英日双语词卡';
+          document.title = '英日双语图片词卡';
+          if (wordSubbar) wordSubbar.hidden = false;
+          if (dlgNavBar) dlgNavBar.hidden = true;
+          if (navMetaBar) navMetaBar.hidden = false;
           wordModeTabs.style.display = 'grid';
           viewSentenceList.classList.remove('active');
           viewSentenceChat.classList.remove('active');
@@ -15394,6 +16176,87 @@
         }
       });
 
+      // Unified Sticky Topbar Scroll Shadow & Quick Status Filter
+      window.addEventListener('scroll', () => {
+        if (appTopbar) appTopbar.classList.toggle('is-scrolled', (window.scrollY || 0) > 4);
+      }, { passive: true });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && isFilterSheetOpen) closeFilterSheet();
+      });
+
+      function handleQuickStatusToggle(targetStatus) {
+        if (!targetStatus || currentDeck !== 'sentences') return;
+        activeDialogueStatusFilter = activeDialogueStatusFilter === targetStatus ? 'all' : targetStatus;
+        if (activeSentenceView !== 'list') {
+          openSentenceList(false);
+        } else {
+          updateDialogueStatusCounter();
+          renderDialogueFilterUI(false);
+          renderSentenceList();
+        }
+      }
+
+      dailySummaryText.addEventListener('click', e => {
+        const statBtn = e.target.closest('[data-quick-status]');
+        if (statBtn) handleQuickStatusToggle(statBtn.dataset.quickStatus);
+      });
+
+      if (dlgProgressStrip) {
+        dlgProgressStrip.addEventListener('click', e => {
+          const statBtn = e.target.closest('[data-quick-status]');
+          if (statBtn) handleQuickStatusToggle(statBtn.dataset.quickStatus);
+        });
+      }
+
+      if (dlgChipRail) {
+        dlgChipRail.addEventListener('click', e => {
+          const chip = e.target.closest('.dlg-chip');
+          if (!chip) return;
+          setDialogueCategoryFilter(chip.dataset.category, true);
+        });
+      }
+
+      if (dlgExpandBtn) {
+        dlgExpandBtn.addEventListener('click', toggleFilterSheet);
+      }
+
+      if (dlgFilterBackdrop) {
+        dlgFilterBackdrop.addEventListener('click', closeFilterSheet);
+      }
+
+      if (dlgSheetDoneBtn) {
+        dlgSheetDoneBtn.addEventListener('click', closeFilterSheet);
+      }
+
+      if (dlgSheetReset) {
+        dlgSheetReset.addEventListener('click', resetDialogueFilters);
+      }
+
+      if (dlgSheetStatusRow) {
+        dlgSheetStatusRow.addEventListener('click', e => {
+          const btn = e.target.closest('.dlg-sheet-status-btn');
+          if (!btn) return;
+          setDialogueStatusFilter(btn.dataset.status);
+        });
+      }
+
+      if (dlgSheetCatGrid) {
+        dlgSheetCatGrid.addEventListener('click', e => {
+          const btn = e.target.closest('.dlg-sheet-cat-btn');
+          if (!btn) return;
+          setDialogueCategoryFilter(btn.dataset.category, true);
+        });
+      }
+
+      if (dlgActiveBar) {
+        dlgActiveBar.addEventListener('click', e => {
+          if (e.target.closest('[data-action="reset-filters"]')) {
+            resetDialogueFilters();
+          }
+        });
+      }
+
       // Deck Switch & Sentence Deck Event Listeners
       deckWordsBtn.addEventListener('click', () => switchDeck('words'));
       deckSentencesBtn.addEventListener('click', () => switchDeck('sentences'));
@@ -15401,6 +16264,15 @@
 
       // Dialogue Stories, Chat & Detail Event Listeners
       dlgCategoriesEl.addEventListener('click', e => {
+        if (e.target.closest('[data-action="reset-filters"]')) {
+          resetDialogueFilters();
+          return;
+        }
+        const focusBtn = e.target.closest('[data-action="focus-category"]');
+        if (focusBtn) {
+          setDialogueCategoryFilter(focusBtn.dataset.category, true);
+          return;
+        }
         const segBtn = e.target.closest('.dlg-seg-btn');
         if (segBtn) {
           e.stopPropagation();
