@@ -1253,7 +1253,17 @@
       "category": "外食",
       "type": "expense",
       "note": "毛经小榴同步，原分类：餐饮"
+    },
+    {
+      "date": "2026-12-13",
+      "item": "工资（玄 中野店）",
+      "amount": 6720,
+      "currency": "JPY",
+      "category": "兼职",
+      "type": "income",
+      "person": "严",
+      "note": "18:00–23:00，5小时（含深夜1小时）"
     }
   ],
-  "updatedAt": "2026-12-13T17:50:51+09:00"
+  "updatedAt": "2026-12-13T23:05:52+09:00"
 }
