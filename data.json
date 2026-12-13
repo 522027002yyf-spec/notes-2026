@@ -1235,7 +1235,25 @@
       "category": "衣物美容",
       "type": "expense",
       "note": "MEDiHEAL加绒卫衣 L码两件 ¥4600、含消费税 ¥418"
+    },
+    {
+      "date": "2026-12-13",
+      "item": "7-Eleven",
+      "amount": 475,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "毛经小榴同步"
+    },
+    {
+      "date": "2026-12-13",
+      "item": "火锅",
+      "amount": 6000,
+      "currency": "JPY",
+      "category": "外食",
+      "type": "expense",
+      "note": "毛经小榴同步，原分类：餐饮"
     }
   ],
-  "updatedAt": "2026-12-13T15:47:07+09:00"
+  "updatedAt": "2026-12-13T17:50:51+09:00"
 }
