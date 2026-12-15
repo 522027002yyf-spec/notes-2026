@@ -1335,7 +1335,16 @@
       "category": "饮料零食",
       "type": "expense",
       "note": "毛经小榴同步"
+    },
+    {
+      "date": "2026-12-15",
+      "item": "水果",
+      "amount": 750,
+      "currency": "JPY",
+      "category": "食材买菜",
+      "type": "expense",
+      "note": "毛经小榴同步"
     }
   ],
-  "updatedAt": "2026-12-15T18:11:41.620846+09:00"
+  "updatedAt": "2026-12-15T22:05:53.141771+09:00"
 }
