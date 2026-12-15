@@ -1326,7 +1326,16 @@
       "category": "居住固定费",
       "type": "expense",
       "note": "毛经小榴同步，原分类：水电费"
+    },
+    {
+      "date": "2026-12-15",
+      "item": "超市零食",
+      "amount": 319,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "毛经小榴同步"
     }
   ],
-  "updatedAt": "2026-12-15T17:34:26.158333+09:00"
+  "updatedAt": "2026-12-15T18:11:41.620846+09:00"
 }
