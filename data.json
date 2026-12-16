@@ -1372,7 +1372,16 @@
       "category": "饮料零食",
       "type": "expense",
       "note": "毛经小榴同步"
+    },
+    {
+      "date": "2026-12-16",
+      "item": "My Basket豆腐",
+      "amount": 138,
+      "currency": "JPY",
+      "category": "食材买菜",
+      "type": "expense",
+      "note": "毛经小榴同步"
     }
   ],
-  "updatedAt": "2026-12-16T17:39:25.696008+09:00"
+  "updatedAt": "2026-12-16T18:27:24.648076+09:00"
 }
