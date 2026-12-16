@@ -1354,7 +1354,25 @@
       "type": "income",
       "person": "严",
       "note": "18:00–23:00，5小时（含深夜1小时）"
+    },
+    {
+      "date": "2026-12-16",
+      "item": "おかしのまちおか中野店",
+      "amount": 904,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "奥林匹亚浓厚松露巧克力 ¥452×2、含消费税 ¥66、毛经小榴同步"
+    },
+    {
+      "date": "2026-12-16",
+      "item": "DAISO零食",
+      "amount": 542,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "毛经小榴同步"
     }
   ],
-  "updatedAt": "2026-12-15T23:06:30.315128+09:00"
+  "updatedAt": "2026-12-16T17:39:25.696008+09:00"
 }
