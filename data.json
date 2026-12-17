@@ -1399,7 +1399,16 @@
       "category": "食材买菜",
       "type": "expense",
       "note": "毛经小榴同步"
+    },
+    {
+      "date": "2026-12-17",
+      "item": "My Basket炒面",
+      "amount": 430,
+      "currency": "JPY",
+      "category": "外食",
+      "type": "expense",
+      "note": "毛经小榴同步，原分类：餐饮"
     }
   ],
-  "updatedAt": "2026-12-17T15:52:54+09:00"
+  "updatedAt": "2026-12-17T16:05:12+09:00"
 }
