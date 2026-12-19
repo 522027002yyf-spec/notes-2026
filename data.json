@@ -1531,7 +1531,34 @@
       "category": "饮料零食",
       "type": "expense",
       "note": "莲花焦糖饼干¥414、加州圣塔系列食品¥429（品名截断），信用卡"
+    },
+    {
+      "date": "2026-12-19",
+      "item": "DAISO百元店",
+      "amount": 768,
+      "currency": "JPY",
+      "category": "日用家用",
+      "type": "expense",
+      "note": "毛经小榴同步，原分类：日常购物"
+    },
+    {
+      "date": "2026-12-19",
+      "item": "DAISO百元店",
+      "amount": 220,
+      "currency": "JPY",
+      "category": "日用家用",
+      "type": "expense",
+      "note": "毛经小榴同步，原分类：日常购物"
+    },
+    {
+      "date": "2026-12-19",
+      "item": "堂吉诃德 中野店",
+      "amount": 624,
+      "currency": "JPY",
+      "category": "日用家用",
+      "type": "expense",
+      "note": "毛经小榴同步，原分类：日常购物"
     }
   ],
-  "updatedAt": "2026-12-19T17:58:36+09:00"
+  "updatedAt": "2026-12-19T18:56:49+09:00"
 }
