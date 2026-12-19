@@ -3499,6 +3499,34 @@
       padding: var(--ds-sp-2) 0;
     }
 
+    .chat-practice-box {
+      margin-top: var(--ds-sp-1);
+      padding: 12px 14px;
+      border-radius: var(--ds-r-md);
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-left: 3px solid var(--ds-accent);
+      color: var(--tip-text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chat-practice-label {
+      font-size: var(--ds-fs-xs);
+      font-weight: 800;
+      color: var(--tip-title);
+      letter-spacing: 0.02em;
+    }
+
+    .chat-practice-text {
+      font-size: var(--ds-fs-sm);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--tip-text);
+      word-break: break-word;
+    }
+
     .slist-chevron {
       color: var(--ds-text-muted);
       opacity: 0.72;
@@ -4000,7 +4028,7 @@
           <span>词卡</span><span class="deck-count-pill">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
-          <span>句子卡</span><span class="deck-count-pill">259</span>
+          <span>句子卡</span><span class="deck-count-pill">265</span>
         </button>
         <button class="deck-btn" id="deck-phonemes-btn" role="tab" aria-selected="false" data-deck="phonemes">
           <span>音标图</span><span class="deck-count-pill">44</span>
@@ -4016,7 +4044,7 @@
       <div class="dlg-sticky-bar" id="dlg-sticky-bar" hidden>
         <div class="dlg-sticky-summary">
           <span class="dlg-sticky-summary-text" id="dlg-sticky-summary-text">全部主题</span>
-          <span class="dlg-sticky-cnt" id="dlg-sticky-cnt">30 段</span>
+          <span class="dlg-sticky-cnt" id="dlg-sticky-cnt">31 段</span>
         </div>
         <button class="dlg-sticky-trigger" id="dlg-expand-btn" type="button" aria-expanded="false" aria-controls="dlg-filter-sheet">
           <span>切换主题</span>
@@ -4040,7 +4068,7 @@
           <div class="dlg-topic-grid" id="dlg-sheet-cat-grid" role="radiogroup" aria-label="按对话主题筛选"></div>
         </div>
         <div class="dlg-sheet-footer">
-          <span class="dlg-sheet-result" id="dlg-sheet-result">共 <strong>30</strong> 段对话</span>
+          <span class="dlg-sheet-result" id="dlg-sheet-result">共 <strong>31</strong> 段对话</span>
           <button class="dlg-sheet-done-btn" id="dlg-sheet-done-btn" type="button">完成</button>
         </div>
       </div>
@@ -7255,29 +7283,38 @@
       const SENT5_IMG_BASE = 'sentence5-assets/img/';
       const SENT5_AUDIO_EN_BASE = 'sentence5-assets/audio-en/';
       const SENT5_AUDIO_JA_BASE = 'sentence5-assets/audio-ja/';
+      const SENT6_IMG_BASE = 'sentence6-assets/img/';
+      const SENT6_AUDIO_EN_BASE = 'sentence6-assets/audio-en/';
+      const SENT6_AUDIO_JA_BASE = 'sentence6-assets/audio-ja/';
 
       function getSentImgUrl(s) {
-        const base = s.pack === 5
-          ? SENT5_IMG_BASE
-          : (s.pack === 4
-            ? SENT4_IMG_BASE
-            : (s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE)));
+        const base = s.pack === 6
+          ? SENT6_IMG_BASE
+          : (s.pack === 5
+            ? SENT5_IMG_BASE
+            : (s.pack === 4
+              ? SENT4_IMG_BASE
+              : (s.pack === 3 ? SENT3_IMG_BASE : (s.pack === 2 ? SENT2_IMG_BASE : SENT_IMG_BASE))));
         return `${base}${s.id}.jpg`;
       }
       function getSentEnAudioUrl(s) {
-        const base = s.pack === 5
-          ? SENT5_AUDIO_EN_BASE
-          : (s.pack === 4
-            ? SENT4_AUDIO_EN_BASE
-            : (s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE)));
+        const base = s.pack === 6
+          ? SENT6_AUDIO_EN_BASE
+          : (s.pack === 5
+            ? SENT5_AUDIO_EN_BASE
+            : (s.pack === 4
+              ? SENT4_AUDIO_EN_BASE
+              : (s.pack === 3 ? SENT3_AUDIO_EN_BASE : (s.pack === 2 ? SENT2_AUDIO_EN_BASE : SENT_AUDIO_EN_BASE))));
         return `${base}${s.id}-en.mp3`;
       }
       function getSentJaAudioUrl(s) {
-        const base = s.pack === 5
-          ? SENT5_AUDIO_JA_BASE
-          : (s.pack === 4
-            ? SENT4_AUDIO_JA_BASE
-            : (s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE)));
+        const base = s.pack === 6
+          ? SENT6_AUDIO_JA_BASE
+          : (s.pack === 5
+            ? SENT5_AUDIO_JA_BASE
+            : (s.pack === 4
+              ? SENT4_AUDIO_JA_BASE
+              : (s.pack === 3 ? SENT3_AUDIO_JA_BASE : (s.pack === 2 ? SENT2_AUDIO_JA_BASE : SENT_AUDIO_JA_BASE))));
         return `${base}${s.id}-ja.mp3`;
       }
 
@@ -14090,6 +14127,302 @@
           "subTargets": [],
           "tip": "お時間をいただき是「占用了您的时间」的谦逊说法，面试收尾的定番。",
           "enNote": "appreciate your consideration 是面试感谢的正式说法。"
+        },
+        // ---- Pack 6: 每日口语 (y1–y6) ----
+        {
+          "en": "Hey, do you have work again after class today?",
+          "enChunks": [
+            {
+              "text": "Hey,",
+              "zh": "哎，"
+            },
+            {
+              "text": "do you have work again",
+              "zh": "你也要去打工吗"
+            },
+            {
+              "text": "after class today?",
+              "zh": "今天放学后"
+            }
+          ],
+          "enNote": "have work 是「有班要上」；again 对应日语的「も」，表示今天也一样。",
+          "grammar": "名词＋なの？",
+          "id": "y1",
+          "ja": "ねえ、今日もこれからバイトなの？",
+          "jaChunks": [
+            {
+              "ruby": "ねえ、",
+              "text": "ねえ、",
+              "zh": "哎，"
+            },
+            {
+              "ruby": "<ruby>今日<rt>きょう</rt></ruby>も",
+              "text": "今日も",
+              "zh": "今天也"
+            },
+            {
+              "ruby": "これから",
+              "text": "これから",
+              "zh": "接下来"
+            },
+            {
+              "ruby": "バイトなの？",
+              "text": "バイトなの？",
+              "zh": "是打工吗？"
+            }
+          ],
+          "pack": 6,
+          "subRule": "バイト → 授業 / 約束（把名词换掉照样问）",
+          "subSource": "バイト",
+          "subTargets": [
+            "授業",
+            "約束"
+          ],
+          "tip": "バイト＋な＋の？：名词后面问情况用「なの？」，熟人之间随意语气的问法，比「ですか」亲近。",
+          "title": "今天也去打工吗",
+          "zh": "哎，你今天放学后也要去打工吗？",
+          "zhTag": "问情况：名词后用「なの？」"
+        },
+        {
+          "en": "Yeah, I start at six today.",
+          "enChunks": [
+            {
+              "text": "Yeah,",
+              "zh": "嗯，"
+            },
+            {
+              "text": "I start at six",
+              "zh": "我六点开始"
+            },
+            {
+              "text": "today.",
+              "zh": "今天。"
+            }
+          ],
+          "enNote": "start at six 里 at 是时间点介词；口语里不用说 o'clock。",
+          "grammar": "〜時からだよ",
+          "id": "y2",
+          "ja": "うん、今日は6時からだよ。",
+          "jaChunks": [
+            {
+              "ruby": "うん、",
+              "text": "うん、",
+              "zh": "嗯，"
+            },
+            {
+              "ruby": "<ruby>今日<rt>きょう</rt></ruby>は",
+              "text": "今日は",
+              "zh": "今天"
+            },
+            {
+              "ruby": "6<ruby>時<rt>じ</rt></ruby>からだよ。",
+              "text": "6時からだよ。",
+              "zh": "六点开始。"
+            }
+          ],
+          "pack": 6,
+          "subRule": "6時 → 7時 / 5時半（换时间照样说）",
+          "subSource": "6時",
+          "subTargets": [
+            "7時",
+            "5時半"
+          ],
+          "tip": "6時＋から＋だ＋よ：から表示起点「从……开始」，だよ是随意语气的断定加提醒。",
+          "title": "六点开始",
+          "zh": "嗯，今天六点开始。",
+          "zhTag": "说时间：から表示起点"
+        },
+        {
+          "en": "Are you heading straight to the shop?",
+          "enChunks": [
+            {
+              "text": "Are you heading",
+              "zh": "你要去吗"
+            },
+            {
+              "text": "straight",
+              "zh": "直接"
+            },
+            {
+              "text": "to the shop?",
+              "zh": "去店里？"
+            }
+          ],
+          "enNote": "head straight to 是「直接去」；head 比 go 更口语，表示朝某处去。",
+          "grammar": "動詞普通形＋の？",
+          "id": "y3",
+          "ja": "そのままお店に行くの？",
+          "jaChunks": [
+            {
+              "ruby": "そのまま",
+              "text": "そのまま",
+              "zh": "就这样直接"
+            },
+            {
+              "ruby": "お<ruby>店<rt>みせ</rt></ruby>に",
+              "text": "お店に",
+              "zh": "去店里"
+            },
+            {
+              "ruby": "<ruby>行<rt>い</rt></ruby>くの？",
+              "text": "行くの？",
+              "zh": "去吗？"
+            }
+          ],
+          "pack": 6,
+          "subRule": "お店 → 学校 / 駅（换地点照样问）",
+          "subSource": "お店",
+          "subTargets": [
+            "学校",
+            "駅"
+          ],
+          "tip": "行く＋の？：动词普通形直接接「の」问情况，不用加な；和名词后用「なの？」对照记。",
+          "title": "直接去店里吗",
+          "zh": "你直接去店里吗？",
+          "zhTag": "问去向：动词普通形直接接「の」"
+        },
+        {
+          "en": "No, I'm going home first, then heading over.",
+          "enChunks": [
+            {
+              "text": "No,",
+              "zh": "不，"
+            },
+            {
+              "text": "I'm going home first,",
+              "zh": "我先回家，"
+            },
+            {
+              "text": "then heading over.",
+              "zh": "再过去。"
+            }
+          ],
+          "enNote": "first…then… 是英语说先后顺序的固定搭配；head over 是「过去（那边）」。",
+          "grammar": "〜てから行く",
+          "id": "y4",
+          "ja": "ううん、家に帰ってから行くよ。",
+          "jaChunks": [
+            {
+              "ruby": "ううん、",
+              "text": "ううん、",
+              "zh": "不，"
+            },
+            {
+              "ruby": "<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ってから",
+              "text": "家に帰ってから",
+              "zh": "先回趟家之后"
+            },
+            {
+              "ruby": "<ruby>行<rt>い</rt></ruby>くよ。",
+              "text": "行くよ。",
+              "zh": "再去。"
+            }
+          ],
+          "pack": 6,
+          "subRule": "家 → スーパー / 銀行（换地点照样说）",
+          "subSource": "家",
+          "subTargets": [
+            "スーパー",
+            "銀行"
+          ],
+          "tip": "帰る→帰って＋から：て形＋から表示先做完前一件事再做下一件，「先…再…」。",
+          "title": "先回家再去",
+          "zh": "不，我先回趟家再去。",
+          "zhTag": "先后顺序：て形＋から，先…再…"
+        },
+        {
+          "en": "What are you doing for dinner?",
+          "enChunks": [
+            {
+              "text": "What are you doing",
+              "zh": "你打算怎么安排"
+            },
+            {
+              "text": "for dinner?",
+              "zh": "晚饭？"
+            }
+          ],
+          "enNote": "What are you doing for dinner? 不是问「你在干什么」，是问晚饭的安排，for 表示「就……而言」。",
+          "grammar": "〜はどうするの？",
+          "id": "y5",
+          "ja": "晩ご飯はどうするの？",
+          "jaChunks": [
+            {
+              "ruby": "<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>は",
+              "text": "晩ご飯は",
+              "zh": "晚饭"
+            },
+            {
+              "ruby": "どうするの？",
+              "text": "どうするの？",
+              "zh": "怎么解决？"
+            }
+          ],
+          "pack": 6,
+          "subRule": "晩ご飯 → 昼ご飯 / 休みの日（换主题照样问）",
+          "subSource": "晩ご飯",
+          "subTargets": [
+            "昼ご飯",
+            "休みの日"
+          ],
+          "tip": "晩ご飯＋は＋どうする＋の？：问对方对某件事的安排，「……怎么办/怎么安排」。",
+          "title": "晚饭怎么解决",
+          "zh": "那晚饭怎么解决？",
+          "zhTag": "询问安排：〜はどうするの？"
+        },
+        {
+          "en": "I'm planning to eat a little at home before I go.",
+          "enChunks": [
+            {
+              "text": "I'm planning to",
+              "zh": "我打算"
+            },
+            {
+              "text": "eat a little at home",
+              "zh": "在家吃点东西"
+            },
+            {
+              "text": "before I go.",
+              "zh": "再去。"
+            }
+          ],
+          "enNote": "be planning to 是「打算」；a little 表示「一点点」，对应日语的軽く。",
+          "grammar": "〜ていくつもり",
+          "id": "y6",
+          "ja": "家で軽く食べていくつもり。",
+          "jaChunks": [
+            {
+              "ruby": "<ruby>家<rt>いえ</rt></ruby>で",
+              "text": "家で",
+              "zh": "在家"
+            },
+            {
+              "ruby": "<ruby>軽<rt>かる</rt></ruby>く",
+              "text": "軽く",
+              "zh": "随便吃点"
+            },
+            {
+              "ruby": "<ruby>食<rt>た</rt></ruby>べていく",
+              "text": "食べていく",
+              "zh": "吃了再走"
+            },
+            {
+              "ruby": "つもり。",
+              "text": "つもり。",
+              "zh": "打算。"
+            }
+          ],
+          "pack": 6,
+          "subRule": "家 → 店 / コンビニ（换地点照样说）",
+          "subSource": "家",
+          "subTargets": [
+            "店",
+            "コンビニ"
+          ],
+          "tip": "食べる→食べて＋いく是「吃了再走」；食べていく＋つもり，辞书形＋つもり表示打算。",
+          "title": "在家吃点再去",
+          "zh": "我打算在家吃点东西再去。",
+          "zhTag": "说打算：辞书形＋つもり"
         }
       ];
 
@@ -14955,6 +15288,47 @@
               "role": "我"
             }
           ]
+        },
+        // ---- 每日口语 (D43) ----
+        {
+          "category": "每日口语",
+          "cover": "y1",
+          "id": "D43",
+          "otherRole": "同学",
+          "practice": "换个时间再说一遍：把上班时间改成晚上七点，练习绿底的三句（你说的三句）。",
+          "title": "DAY 01 下课后聊打工",
+          "turns": [
+            {
+              "id": "y1",
+              "role": "同学",
+              "speaker": "other"
+            },
+            {
+              "id": "y2",
+              "role": "我",
+              "speaker": "me"
+            },
+            {
+              "id": "y3",
+              "role": "同学",
+              "speaker": "other"
+            },
+            {
+              "id": "y4",
+              "role": "我",
+              "speaker": "me"
+            },
+            {
+              "id": "y5",
+              "role": "同学",
+              "speaker": "other"
+            },
+            {
+              "id": "y6",
+              "role": "我",
+              "speaker": "me"
+            }
+          ]
         }
       ];
       const DIALOGUE_MAP = Object.fromEntries(DIALOGUE_STORIES.map(d => [d.id, d]));
@@ -15592,6 +15966,15 @@
             </div>
           `;
         }).join('');
+        const practiceText = typeof dlg.practice === 'string' ? dlg.practice.trim() : '';
+        if (practiceText) {
+          chatStream.innerHTML += `
+            <div class="chat-practice-box" role="note" aria-label="练习提示">
+              <div class="chat-practice-label">练习提示</div>
+              <div class="chat-practice-text">${escapeHtml(practiceText)}</div>
+            </div>
+          `;
+        }
       }
 
       function openDialogueChat(dialogueId, restoreScroll = false) {
