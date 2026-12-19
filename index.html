@@ -2027,7 +2027,8 @@ function noteHtml(e) {
 }
 
 function allEntries() {
-  return remoteEntries;
+  // 缺 currency 字段的条目按 JPY 算，避免入账漏字段时被统计静默排除（2026-12-19 漏算 ¥11,380 教训）
+  return remoteEntries.map(e => e.currency ? e : Object.assign({}, e, { currency: "JPY" }));
 }
 
 function showToast(msg) {
