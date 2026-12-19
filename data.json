@@ -1513,7 +1513,16 @@
       "category": "饮料零食",
       "type": "expense",
       "note": "毛经小榴同步"
+    },
+    {
+      "date": "2026-12-19",
+      "item": "Honeys アトレ中野店",
+      "amount": 4194,
+      "currency": "JPY",
+      "category": "衣物美容",
+      "type": "expense",
+      "note": "裙子¥2,680、针织上衣¥1,980，App九折-¥466，信用卡"
     }
   ],
-  "updatedAt": "2026-12-19T17:02:00+09:00"
+  "updatedAt": "2026-12-19T17:56:54+09:00"
 }
