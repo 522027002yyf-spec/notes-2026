@@ -1494,7 +1494,26 @@
       "category": "食材买菜",
       "type": "expense",
       "note": "黄瓜¥258，消费税¥20，现金"
+    },
+    {
+      "date": "2026-12-19",
+      "item": "兼职工资",
+      "amount": 6500,
+      "currency": "JPY",
+      "category": "兼职",
+      "type": "income",
+      "note": "5小时",
+      "person": "毛"
+    },
+    {
+      "date": "2026-12-19",
+      "item": "罗森红薯",
+      "amount": 322,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "毛经小榴同步"
     }
   ],
-  "updatedAt": "2026-12-19T16:58:00+09:00"
+  "updatedAt": "2026-12-19T17:02:00+09:00"
 }
