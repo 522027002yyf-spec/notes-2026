@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="app-version" content="7.2" />
+  <meta name="app-version" content="7.3" />
   <title>英日双语图片词卡</title>
   <style>
     :root {
@@ -6310,6 +6310,12 @@
 
       // 「日常生活」场景字典：支持按生活场景分组与后续分批扩词（仅展示已有词卡的场景）
       const DAILY_SCENES = [
+        { id: 'body',      label: '身体',     order: 0.1 },
+        { id: 'time',      label: '时间',     order: 0.2 },
+        { id: 'direction', label: '方位',     order: 0.3 },
+        { id: 'weather',   label: '天气',     order: 0.4 },
+        { id: 'home',      label: '家里物品', order: 0.5 },
+        { id: 'action',    label: '基本动作', order: 0.6 },
         { id: 'grocery',  label: '买菜超市', order: 1 },
         { id: 'verbs',    label: '高频动词', order: 2 },
         { id: 'parttime', label: '兼职店',   order: 3 },
@@ -6346,7 +6352,1093 @@
 
       // 「日常生活」后续分批扩充词池（Muse 备好写实图片与本地 Emma/Nanami 音频后往这里追加）
       // 字段同 CARDS，额外带 scene: 'grocery' | 'parttime' | 'school' | 'transit' | 'medical' | 'housing' | ...
-      const DAILY_EXTRA_CARDS = [];
+      const DAILY_EXTRA_CARDS = [
+                {
+                        "id": "me",
+                        "primaryLang": "ja",
+                        "meaning": "眼睛",
+                        "imageUrl": "img/me.jpg",
+                        "scene": "body",
+                        "sceneLabel": "身体",
+                        "en": {
+                                "word": "eye",
+                                "phonetic": "/aɪ/",
+                                "example": "My eyes are tired.",
+                                "exampleZh": "我的眼睛累了。",
+                                "tip": "读作「爱」，拼写 e-y-e 别漏中间的 y。",
+                                "wordAudioUrl": "assets-en/me-en.mp3"
+                        },
+                        "ja": {
+                                "word": "目",
+                                "rubyHtml": "<ruby>目<rt>め</rt></ruby>",
+                                "kana": "め",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "目が疲れました。",
+                                "exampleZh": "眼睛累了。",
+                                "collocation": "目が疲れる",
+                                "tip": "眼药水是目薬（めぐすり），你天天用的那个。",
+                                "wordAudioUrl": "assets-ja/me-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/me-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "mimi",
+                        "primaryLang": "ja",
+                        "meaning": "耳朵",
+                        "imageUrl": "img/mimi.jpg",
+                        "scene": "body",
+                        "sceneLabel": "身体",
+                        "en": {
+                                "word": "ear",
+                                "phonetic": "/ɪr/",
+                                "example": "My ear hurts.",
+                                "exampleZh": "我耳朵疼。",
+                                "tip": "ear 和 year（年）只差一个 y，听的时候分清。",
+                                "wordAudioUrl": "assets-en/mimi-en.mp3"
+                        },
+                        "ja": {
+                                "word": "耳",
+                                "rubyHtml": "<ruby>耳<rt>みみ</rt></ruby>",
+                                "kana": "みみ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "耳が痛いです。",
+                                "exampleZh": "耳朵疼。",
+                                "collocation": "耳が痛い",
+                                "tip": "耳机是イヤホン，耳鼻科是じびか。",
+                                "wordAudioUrl": "assets-ja/mimi-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/mimi-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "te",
+                        "primaryLang": "ja",
+                        "meaning": "手",
+                        "imageUrl": "img/te.jpg",
+                        "scene": "body",
+                        "sceneLabel": "身体",
+                        "en": {
+                                "word": "hand",
+                                "phonetic": "/hænd/",
+                                "example": "Wash your hands.",
+                                "exampleZh": "洗洗手。",
+                                "tip": "hand 里的 a 读「哎」短音，别读成「汉德」拖长。",
+                                "wordAudioUrl": "assets-en/te-en.mp3"
+                        },
+                        "ja": {
+                                "word": "手",
+                                "rubyHtml": "<ruby>手<rt>て</rt></ruby>",
+                                "kana": "て",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "手を洗ってください。",
+                                "exampleZh": "请洗手。",
+                                "collocation": "手を洗う",
+                                "tip": "帮忙是手伝う（てつだう），字面就是把手递过去。",
+                                "wordAudioUrl": "assets-ja/te-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/te-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "ashi",
+                        "primaryLang": "ja",
+                        "meaning": "脚/腿",
+                        "imageUrl": "img/ashi.jpg",
+                        "scene": "body",
+                        "sceneLabel": "身体",
+                        "en": {
+                                "word": "leg / foot",
+                                "phonetic": "/leɡ/ · /fʊt/",
+                                "example": "My leg hurts.",
+                                "exampleZh": "我腿疼。",
+                                "tip": "日语足一个词，英语分 leg（整条腿）和 foot（脚掌）。",
+                                "wordAudioUrl": "assets-en/ashi-en.mp3"
+                        },
+                        "ja": {
+                                "word": "足",
+                                "rubyHtml": "<ruby>足<rt>あし</rt></ruby>",
+                                "kana": "あし",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "足が痛いです。",
+                                "exampleZh": "脚/腿疼。",
+                                "collocation": "足が痛い",
+                                "tip": "足りない（不够）也是这个足，记成「脚不够长、够不着」。",
+                                "wordAudioUrl": "assets-ja/ashi-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/ashi-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "onaka",
+                        "primaryLang": "ja",
+                        "meaning": "肚子",
+                        "imageUrl": "img/onaka.jpg",
+                        "scene": "body",
+                        "sceneLabel": "身体",
+                        "en": {
+                                "word": "stomach",
+                                "phonetic": "/ˈstʌmək/",
+                                "example": "My stomach hurts.",
+                                "exampleZh": "我肚子疼。",
+                                "tip": "stomach 结尾 ch 读 k，别读成「斯托马奇」。",
+                                "wordAudioUrl": "assets-en/onaka-en.mp3"
+                        },
+                        "ja": {
+                                "word": "お腹",
+                                "rubyHtml": "お<ruby>腹<rt>なか</rt></ruby>",
+                                "kana": "おなか",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "お腹が痛いです。",
+                                "exampleZh": "肚子疼。",
+                                "collocation": "お腹が痛い",
+                                "tip": "饿了是お腹がすいた，店里干活饿的时候最常用。",
+                                "wordAudioUrl": "assets-ja/onaka-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/onaka-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "asa",
+                        "primaryLang": "ja",
+                        "meaning": "早上",
+                        "imageUrl": "img/asa.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "morning",
+                                "phonetic": "/ˈmɔːrnɪŋ/",
+                                "example": "I get up early in the morning.",
+                                "exampleZh": "我早上起得早。",
+                                "tip": "morning 里的 or 读「奥」，别读成「毛宁」。",
+                                "wordAudioUrl": "assets-en/asa-en.mp3"
+                        },
+                        "ja": {
+                                "word": "朝",
+                                "rubyHtml": "<ruby>朝<rt>あさ</rt></ruby>",
+                                "kana": "あさ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "朝、早く起きます。",
+                                "exampleZh": "早上起得早。",
+                                "collocation": "朝早く",
+                                "tip": "早饭是朝ごはん，你和毛的晨间散步就在朝。",
+                                "wordAudioUrl": "assets-ja/asa-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/asa-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "yoru",
+                        "primaryLang": "ja",
+                        "meaning": "夜晚",
+                        "imageUrl": "img/yoru.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "night",
+                                "phonetic": "/naɪt/",
+                                "example": "I work at night.",
+                                "exampleZh": "我晚上上班。",
+                                "tip": "night 里 gh 不发音，别读出 g 和 h。",
+                                "wordAudioUrl": "assets-en/yoru-en.mp3"
+                        },
+                        "ja": {
+                                "word": "夜",
+                                "rubyHtml": "<ruby>夜<rt>よる</rt></ruby>",
+                                "kana": "よる",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "夜、バイトがあります。",
+                                "exampleZh": "晚上有兼职。",
+                                "collocation": "夜バイト",
+                                "tip": "晚饭是夜ご飯，也说晩ご飯（ばんごはん）。",
+                                "wordAudioUrl": "assets-ja/yoru-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/yoru-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "gozen",
+                        "primaryLang": "ja",
+                        "meaning": "上午",
+                        "imageUrl": "img/gozen.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "morning (a.m.)",
+                                "phonetic": "/ˈmɔːrnɪŋ/",
+                                "example": "The class starts at 10 a.m.",
+                                "exampleZh": "课上午10点开始。",
+                                "tip": "英语上午说 a.m.，如 10 a.m. 就是午前10時。",
+                                "wordAudioUrl": "assets-en/gozen-en.mp3"
+                        },
+                        "ja": {
+                                "word": "午前",
+                                "rubyHtml": "<ruby>午前<rt>ごぜん</rt></ruby>",
+                                "kana": "ごぜん",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "午前十時に学校へ行きます。",
+                                "exampleZh": "上午十点去学校。",
+                                "collocation": "午前十時",
+                                "tip": "午（うま）是中午，午前=中午前、午後=中午后。",
+                                "wordAudioUrl": "assets-ja/gozen-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/gozen-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "gogo",
+                        "primaryLang": "ja",
+                        "meaning": "下午",
+                        "imageUrl": "img/gogo.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "afternoon",
+                                "phonetic": "/ˌæftərˈnuːn/",
+                                "example": "I have class in the afternoon.",
+                                "exampleZh": "我下午有课。",
+                                "tip": "after（之后）+noon（中午）=下午，拼写拆开记。",
+                                "wordAudioUrl": "assets-en/gogo-en.mp3"
+                        },
+                        "ja": {
+                                "word": "午後",
+                                "rubyHtml": "<ruby>午後<rt>ごご</rt></ruby>",
+                                "kana": "ごご",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "午後一時から授業です。",
+                                "exampleZh": "下午一点开始上课。",
+                                "collocation": "午後一時",
+                                "tip": "你的语校课13:20，就是午後一時二十分。",
+                                "wordAudioUrl": "assets-ja/gogo-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/gogo-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "mainichi",
+                        "primaryLang": "ja",
+                        "meaning": "每天",
+                        "imageUrl": "img/mainichi.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "every day",
+                                "phonetic": "/ˈevri deɪ/",
+                                "example": "I study Japanese every day.",
+                                "exampleZh": "我每天学日语。",
+                                "tip": "every day 分开写是「每天」，everyday 连写是「日常的」。",
+                                "wordAudioUrl": "assets-en/mainichi-en.mp3"
+                        },
+                        "ja": {
+                                "word": "毎日",
+                                "rubyHtml": "<ruby>毎日<rt>まいにち</rt></ruby>",
+                                "kana": "まいにち",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "毎日日本語を勉強します。",
+                                "exampleZh": "每天学日语。",
+                                "collocation": "毎日勉強する",
+                                "tip": "每（まい）+日（にち），毎週（まいしゅう）是每周。",
+                                "wordAudioUrl": "assets-ja/mainichi-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/mainichi-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "shuumatsu",
+                        "primaryLang": "ja",
+                        "meaning": "周末",
+                        "imageUrl": "img/shuumatsu.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "weekend",
+                                "phonetic": "/ˈwiːkend/",
+                                "example": "I rest on the weekend.",
+                                "exampleZh": "我周末休息。",
+                                "tip": "week（周）+end（结束）=周末，拼写拆开记。",
+                                "wordAudioUrl": "assets-en/shuumatsu-en.mp3"
+                        },
+                        "ja": {
+                                "word": "週末",
+                                "rubyHtml": "<ruby>週末<rt>しゅうまつ</rt></ruby>",
+                                "kana": "しゅうまつ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "週末は休みたいです。",
+                                "exampleZh": "周末想休息。",
+                                "collocation": "週末は休む",
+                                "tip": "末（まつ）是末尾，月末（げつまつ）是月底。",
+                                "wordAudioUrl": "assets-ja/shuumatsu-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/shuumatsu-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "hayai",
+                        "primaryLang": "ja",
+                        "meaning": "早",
+                        "imageUrl": "img/hayai.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "early",
+                                "phonetic": "/ˈɜːrli/",
+                                "example": "I woke up early today.",
+                                "exampleZh": "我今天起得早。",
+                                "tip": "early 里 ear 读「厄」，别按 ear（耳朵）读。",
+                                "wordAudioUrl": "assets-en/hayai-en.mp3"
+                        },
+                        "ja": {
+                                "word": "早い",
+                                "rubyHtml": "<ruby>早<rt>はや</rt></ruby>い",
+                                "kana": "はやい",
+                                "pitch": null,
+                                "pos": "い形容詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "今日は早く起きました。",
+                                "exampleZh": "今天起得早。",
+                                "collocation": "早く起きる",
+                                "tip": "早い是时间早；速い（はやい）是速度快，同音靠汉字分。",
+                                "wordAudioUrl": "assets-ja/hayai-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/hayai-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "osoi",
+                        "primaryLang": "ja",
+                        "meaning": "晚/迟",
+                        "imageUrl": "img/osoi.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "late",
+                                "phonetic": "/leɪt/",
+                                "example": "I was late for class.",
+                                "exampleZh": "我上课迟到了。",
+                                "tip": "late 也表示「已故的」，日常先记「晚、迟到」。",
+                                "wordAudioUrl": "assets-en/osoi-en.mp3"
+                        },
+                        "ja": {
+                                "word": "遅い",
+                                "rubyHtml": "<ruby>遅<rt>おそ</rt></ruby>い",
+                                "kana": "おそい",
+                                "pitch": null,
+                                "pos": "い形容詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "授業に遅れました。",
+                                "exampleZh": "上课迟到了。",
+                                "collocation": "遅れる",
+                                "tip": "遅い也指速度慢，电车慢、动作慢都用它。",
+                                "wordAudioUrl": "assets-ja/osoi-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/osoi-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "jikan",
+                        "primaryLang": "ja",
+                        "meaning": "时间",
+                        "imageUrl": "img/jikan.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "time",
+                                "phonetic": "/taɪm/",
+                                "example": "I don't have time.",
+                                "exampleZh": "我没有时间。",
+                                "tip": "What time is it? 是问几点，time 前面不加 a。",
+                                "wordAudioUrl": "assets-en/jikan-en.mp3"
+                        },
+                        "ja": {
+                                "word": "時間",
+                                "rubyHtml": "<ruby>時間<rt>じかん</rt></ruby>",
+                                "kana": "じかん",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "時間がありません。",
+                                "exampleZh": "没有时间。",
+                                "collocation": "時間がない",
+                                "tip": "〜時間是「几个小时」，如二時間（にじかん）两小时。",
+                                "wordAudioUrl": "assets-ja/jikan-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/jikan-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "atode",
+                        "primaryLang": "ja",
+                        "meaning": "等会儿/之后",
+                        "imageUrl": "img/atode.jpg",
+                        "scene": "time",
+                        "sceneLabel": "时间",
+                        "en": {
+                                "word": "later",
+                                "phonetic": "/ˈleɪtər/",
+                                "example": "See you later.",
+                                "exampleZh": "回头见。",
+                                "tip": "later 是 late 的比较级，字面「更晚些」就是等会儿。",
+                                "wordAudioUrl": "assets-en/atode-en.mp3"
+                        },
+                        "ja": {
+                                "word": "後で",
+                                "rubyHtml": "<ruby>後<rt>あと</rt></ruby>で",
+                                "kana": "あとで",
+                                "pitch": null,
+                                "pos": "副詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "後で電話します。",
+                                "exampleZh": "等会儿打电话。",
+                                "collocation": "後で電話する",
+                                "tip": "店里忙时先说後で，意思是「稍后再处理」。",
+                                "wordAudioUrl": "assets-ja/atode-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/atode-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "hidari",
+                        "primaryLang": "ja",
+                        "meaning": "左",
+                        "imageUrl": "img/hidari.jpg",
+                        "scene": "direction",
+                        "sceneLabel": "方位",
+                        "en": {
+                                "word": "left",
+                                "phonetic": "/left/",
+                                "example": "Turn left here.",
+                                "exampleZh": "在这里左转。",
+                                "tip": "left 也表示「剩下的」，如 time left 剩余时间。",
+                                "wordAudioUrl": "assets-en/hidari-en.mp3"
+                        },
+                        "ja": {
+                                "word": "左",
+                                "rubyHtml": "<ruby>左<rt>ひだり</rt></ruby>",
+                                "kana": "ひだり",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "左に曲がってください。",
+                                "exampleZh": "请向左转。",
+                                "collocation": "左に曲がる",
+                                "tip": "左右（さゆう）一起记：左さ、右ゆう是音读。",
+                                "wordAudioUrl": "assets-ja/hidari-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/hidari-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "migi",
+                        "primaryLang": "ja",
+                        "meaning": "右",
+                        "imageUrl": "img/migi.jpg",
+                        "scene": "direction",
+                        "sceneLabel": "方位",
+                        "en": {
+                                "word": "right",
+                                "phonetic": "/raɪt/",
+                                "example": "Turn right here.",
+                                "exampleZh": "在这里右转。",
+                                "tip": "right 也表示「对的」，right hand 右手。",
+                                "wordAudioUrl": "assets-en/migi-en.mp3"
+                        },
+                        "ja": {
+                                "word": "右",
+                                "rubyHtml": "<ruby>右<rt>みぎ</rt></ruby>",
+                                "kana": "みぎ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "右に曲がってください。",
+                                "exampleZh": "请向右转。",
+                                "collocation": "右に曲がる",
+                                "tip": "右手是右手（みぎて），左手是左手（ひだりて）。",
+                                "wordAudioUrl": "assets-ja/migi-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/migi-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "ue",
+                        "primaryLang": "ja",
+                        "meaning": "上面",
+                        "imageUrl": "img/ue.jpg",
+                        "scene": "direction",
+                        "sceneLabel": "方位",
+                        "en": {
+                                "word": "up / on top",
+                                "phonetic": "/ʌp/",
+                                "example": "The book is on top of the desk.",
+                                "exampleZh": "书在桌子上面。",
+                                "tip": "up 是方向「向上」，on top of 是「在……上面」。",
+                                "wordAudioUrl": "assets-en/ue-en.mp3"
+                        },
+                        "ja": {
+                                "word": "上",
+                                "rubyHtml": "<ruby>上<rt>うえ</rt></ruby>",
+                                "kana": "うえ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "本は机の上にあります。",
+                                "exampleZh": "书在桌子上面。",
+                                "collocation": "机の上",
+                                "tip": "上手（じょうず）是擅长，和上（うえ）读音不同。",
+                                "wordAudioUrl": "assets-ja/ue-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/ue-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "shita",
+                        "primaryLang": "ja",
+                        "meaning": "下面",
+                        "imageUrl": "img/shita.jpg",
+                        "scene": "direction",
+                        "sceneLabel": "方位",
+                        "en": {
+                                "word": "down / under",
+                                "phonetic": "/daʊn/",
+                                "example": "The cat is under the chair.",
+                                "exampleZh": "猫在椅子下面。",
+                                "tip": "down 是方向「向下」，under 是「在……下面」。",
+                                "wordAudioUrl": "assets-en/shita-en.mp3"
+                        },
+                        "ja": {
+                                "word": "下",
+                                "rubyHtml": "<ruby>下<rt>した</rt></ruby>",
+                                "kana": "した",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "猫は椅子の下にいます。",
+                                "exampleZh": "猫在椅子下面。",
+                                "collocation": "椅子の下",
+                                "tip": "下手（へた）是不擅长，和下（した）读音不同。",
+                                "wordAudioUrl": "assets-ja/shita-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/shita-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "naka",
+                        "primaryLang": "ja",
+                        "meaning": "里面",
+                        "imageUrl": "img/naka.jpg",
+                        "scene": "direction",
+                        "sceneLabel": "方位",
+                        "en": {
+                                "word": "inside",
+                                "phonetic": "/ɪnˈsaɪd/",
+                                "example": "It's inside the box.",
+                                "exampleZh": "在箱子里面。",
+                                "tip": "in+side（边）=里面，拼写拆开记。",
+                                "wordAudioUrl": "assets-en/naka-en.mp3"
+                        },
+                        "ja": {
+                                "word": "中",
+                                "rubyHtml": "<ruby>中<rt>なか</rt></ruby>",
+                                "kana": "なか",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "箱の中にあります。",
+                                "exampleZh": "在箱子里面。",
+                                "collocation": "箱の中",
+                                "tip": "中野（なかの）就是「中间的原野」，你住的地方。",
+                                "wordAudioUrl": "assets-ja/naka-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/naka-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "ame",
+                        "primaryLang": "ja",
+                        "meaning": "雨",
+                        "imageUrl": "img/ame.jpg",
+                        "scene": "weather",
+                        "sceneLabel": "天气",
+                        "en": {
+                                "word": "rain",
+                                "phonetic": "/reɪn/",
+                                "example": "It's raining today.",
+                                "exampleZh": "今天在下雨。",
+                                "tip": "rain 里 ai 读「哎」，下雨说 It's raining。",
+                                "wordAudioUrl": "assets-en/ame-en.mp3"
+                        },
+                        "ja": {
+                                "word": "雨",
+                                "rubyHtml": "<ruby>雨<rt>あめ</rt></ruby>",
+                                "kana": "あめ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "今日は雨です。",
+                                "exampleZh": "今天下雨。",
+                                "collocation": "雨が降る",
+                                "tip": "雨（あめ）和糖果飴（あめ）同音，靠上下文分。",
+                                "wordAudioUrl": "assets-ja/ame-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/ame-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "yuki",
+                        "primaryLang": "ja",
+                        "meaning": "雪",
+                        "imageUrl": "img/yuki.jpg",
+                        "scene": "weather",
+                        "sceneLabel": "天气",
+                        "en": {
+                                "word": "snow",
+                                "phonetic": "/snoʊ/",
+                                "example": "Snow is falling.",
+                                "exampleZh": "雪在下。",
+                                "tip": "snow 里 ow 读「欧」，别读成「斯诺乌」拖长。",
+                                "wordAudioUrl": "assets-en/yuki-en.mp3"
+                        },
+                        "ja": {
+                                "word": "雪",
+                                "rubyHtml": "<ruby>雪<rt>ゆき</rt></ruby>",
+                                "kana": "ゆき",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "雪が降っています。",
+                                "exampleZh": "正在下雪。",
+                                "collocation": "雪が降る",
+                                "tip": "下雪和下雨都用降る（ふる）。",
+                                "wordAudioUrl": "assets-ja/yuki-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/yuki-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "kaze",
+                        "primaryLang": "ja",
+                        "meaning": "风",
+                        "imageUrl": "img/kaze.jpg",
+                        "scene": "weather",
+                        "sceneLabel": "天气",
+                        "en": {
+                                "word": "wind",
+                                "phonetic": "/wɪnd/",
+                                "example": "The wind is strong today.",
+                                "exampleZh": "今天风很大。",
+                                "tip": "wind 作名词读「温德」；作动词缠绕时读「外恩德」。",
+                                "wordAudioUrl": "assets-en/kaze-en.mp3"
+                        },
+                        "ja": {
+                                "word": "風",
+                                "rubyHtml": "<ruby>風<rt>かぜ</rt></ruby>",
+                                "kana": "かぜ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "今日は風が強いです。",
+                                "exampleZh": "今天风大。",
+                                "collocation": "風が強い",
+                                "tip": "感冒也是風邪（かぜ），同音，风邪をひく是感冒了。",
+                                "wordAudioUrl": "assets-ja/kaze-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/kaze-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "atsui",
+                        "primaryLang": "ja",
+                        "meaning": "热（天气）",
+                        "imageUrl": "img/atsui.jpg",
+                        "scene": "weather",
+                        "sceneLabel": "天气",
+                        "en": {
+                                "word": "hot",
+                                "phonetic": "/hɑːt/",
+                                "example": "It's hot today.",
+                                "exampleZh": "今天很热。",
+                                "tip": "hot 也指辣和烫，先记天气热 It's hot。",
+                                "wordAudioUrl": "assets-en/atsui-en.mp3"
+                        },
+                        "ja": {
+                                "word": "暑い",
+                                "rubyHtml": "<ruby>暑<rt>あつ</rt></ruby>い",
+                                "kana": "あつい",
+                                "pitch": null,
+                                "pos": "い形容詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "今日は暑いです。",
+                                "exampleZh": "今天很热。",
+                                "collocation": "今日は暑い",
+                                "tip": "暑い是天气热，熱い（あつい）是东西烫，同音靠汉字分。",
+                                "wordAudioUrl": "assets-ja/atsui-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/atsui-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "samui",
+                        "primaryLang": "ja",
+                        "meaning": "冷（天气）",
+                        "imageUrl": "img/samui.jpg",
+                        "scene": "weather",
+                        "sceneLabel": "天气",
+                        "en": {
+                                "word": "cold",
+                                "phonetic": "/koʊld/",
+                                "example": "It's cold today.",
+                                "exampleZh": "今天很冷。",
+                                "tip": "cold 也表示感冒，catch a cold 就是感冒。",
+                                "wordAudioUrl": "assets-en/samui-en.mp3"
+                        },
+                        "ja": {
+                                "word": "寒い",
+                                "rubyHtml": "<ruby>寒<rt>さむ</rt></ruby>い",
+                                "kana": "さむい",
+                                "pitch": null,
+                                "pos": "い形容詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "今日は寒いです。",
+                                "exampleZh": "今天很冷。",
+                                "collocation": "今日は寒い",
+                                "tip": "寒い是天气冷，冷たい（つめたい）是东西凉。",
+                                "wordAudioUrl": "assets-ja/samui-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/samui-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "kagi",
+                        "primaryLang": "ja",
+                        "meaning": "钥匙",
+                        "imageUrl": "img/kagi.jpg",
+                        "scene": "home",
+                        "sceneLabel": "家里物品",
+                        "en": {
+                                "word": "key",
+                                "phonetic": "/kiː/",
+                                "example": "I lost my key.",
+                                "exampleZh": "我把钥匙弄丢了。",
+                                "tip": "key 读「key」，键盘也叫 keyboard。",
+                                "wordAudioUrl": "assets-en/kagi-en.mp3"
+                        },
+                        "ja": {
+                                "word": "鍵",
+                                "rubyHtml": "<ruby>鍵<rt>かぎ</rt></ruby>",
+                                "kana": "かぎ",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "鍵をなくしました。",
+                                "exampleZh": "把钥匙弄丢了。",
+                                "collocation": "鍵をなくす",
+                                "tip": "锁门是鍵をかける，开锁是鍵を開ける。",
+                                "wordAudioUrl": "assets-ja/kagi-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/kagi-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "heya",
+                        "primaryLang": "ja",
+                        "meaning": "房间",
+                        "imageUrl": "img/heya.jpg",
+                        "scene": "home",
+                        "sceneLabel": "家里物品",
+                        "en": {
+                                "word": "room",
+                                "phonetic": "/ruːm/",
+                                "example": "My room is small.",
+                                "exampleZh": "我的房间很小。",
+                                "tip": "room 里 oo 读长音「乌」，别读短。",
+                                "wordAudioUrl": "assets-en/heya-en.mp3"
+                        },
+                        "ja": {
+                                "word": "部屋",
+                                "rubyHtml": "<ruby>部屋<rt>へや</rt></ruby>",
+                                "kana": "へや",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "私の部屋は狭いです。",
+                                "exampleZh": "我的房间很小。",
+                                "collocation": "部屋が狭い",
+                                "tip": "租房广告的1K、2LDK，K是厨房，L是客厅。",
+                                "wordAudioUrl": "assets-ja/heya-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/heya-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "doa",
+                        "primaryLang": "ja",
+                        "meaning": "门",
+                        "imageUrl": "img/doa.jpg",
+                        "scene": "home",
+                        "sceneLabel": "家里物品",
+                        "en": {
+                                "word": "door",
+                                "phonetic": "/dɔːr/",
+                                "example": "Please close the door.",
+                                "exampleZh": "请关门。",
+                                "tip": "door 里 oor 读「奥」，别读成「多尔」。",
+                                "wordAudioUrl": "assets-en/doa-en.mp3"
+                        },
+                        "ja": {
+                                "word": "ドア",
+                                "rubyHtml": "ドア",
+                                "kana": "ドア",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "ドアを閉めてください。",
+                                "exampleZh": "请关门。",
+                                "collocation": "ドアを閉める",
+                                "tip": "和式推拉门常说戸（と），西式平开门是ドア。",
+                                "wordAudioUrl": "assets-ja/doa-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/doa-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "mado",
+                        "primaryLang": "ja",
+                        "meaning": "窗户",
+                        "imageUrl": "img/mado.jpg",
+                        "scene": "home",
+                        "sceneLabel": "家里物品",
+                        "en": {
+                                "word": "window",
+                                "phonetic": "/ˈwɪndoʊ/",
+                                "example": "Open the window, please.",
+                                "exampleZh": "请打开窗户。",
+                                "tip": "window 结尾 ow 读「欧」，重音在前面。",
+                                "wordAudioUrl": "assets-en/mado-en.mp3"
+                        },
+                        "ja": {
+                                "word": "窓",
+                                "rubyHtml": "<ruby>窓<rt>まど</rt></ruby>",
+                                "kana": "まど",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "窓を開けてください。",
+                                "exampleZh": "请打开窗户。",
+                                "collocation": "窓を開ける",
+                                "tip": "窗口（まどぐち）是办事窗口，区役所最常用。",
+                                "wordAudioUrl": "assets-ja/mado-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/mado-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "denki",
+                        "primaryLang": "ja",
+                        "meaning": "灯/电",
+                        "imageUrl": "img/denki.jpg",
+                        "scene": "home",
+                        "sceneLabel": "家里物品",
+                        "en": {
+                                "word": "light",
+                                "phonetic": "/laɪt/",
+                                "example": "Turn on the light.",
+                                "exampleZh": "把灯打开。",
+                                "tip": "light 里 gh 不发音；也表示「轻的」。",
+                                "wordAudioUrl": "assets-en/denki-en.mp3"
+                        },
+                        "ja": {
+                                "word": "電気",
+                                "rubyHtml": "<ruby>電気<rt>でんき</rt></ruby>",
+                                "kana": "でんき",
+                                "pitch": null,
+                                "pos": "名詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "電気をつけてください。",
+                                "exampleZh": "请开灯。",
+                                "collocation": "電気をつける",
+                                "tip": "電気也指电本身，電気代（でんきだい）是电费。",
+                                "wordAudioUrl": "assets-ja/denki-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/denki-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "akeru",
+                        "primaryLang": "ja",
+                        "meaning": "打开",
+                        "imageUrl": "img/akeru.jpg",
+                        "scene": "action",
+                        "sceneLabel": "基本动作",
+                        "en": {
+                                "word": "open",
+                                "phonetic": "/ˈoʊpən/",
+                                "example": "Open the door, please.",
+                                "exampleZh": "请打开门。",
+                                "tip": "open 重音在前面，o 读「欧」。",
+                                "wordAudioUrl": "assets-en/akeru-en.mp3"
+                        },
+                        "ja": {
+                                "word": "開ける",
+                                "rubyHtml": "<ruby>開<rt>あ</rt></ruby>ける",
+                                "kana": "あける",
+                                "pitch": null,
+                                "pos": "他動詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "ドアを開けてください。",
+                                "exampleZh": "请打开门。",
+                                "collocation": "ドアを開ける",
+                                "tip": "開ける是人去开，開く（あく）是门自己开了。",
+                                "wordAudioUrl": "assets-ja/akeru-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/akeru-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "shimeru",
+                        "primaryLang": "ja",
+                        "meaning": "关上",
+                        "imageUrl": "img/shimeru.jpg",
+                        "scene": "action",
+                        "sceneLabel": "基本动作",
+                        "en": {
+                                "word": "close",
+                                "phonetic": "/kloʊz/",
+                                "example": "Close the window, please.",
+                                "exampleZh": "请关上窗户。",
+                                "tip": "close 作动词结尾 s 读 z，作形容词接近时读 s。",
+                                "wordAudioUrl": "assets-en/shimeru-en.mp3"
+                        },
+                        "ja": {
+                                "word": "閉める",
+                                "rubyHtml": "<ruby>閉<rt>し</rt></ruby>める",
+                                "kana": "しめる",
+                                "pitch": null,
+                                "pos": "他動詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "窓を閉めてください。",
+                                "exampleZh": "请关上窗户。",
+                                "collocation": "窓を閉める",
+                                "tip": "閉める是关门窗；締める是系紧，絞める是勒紧，同音。",
+                                "wordAudioUrl": "assets-ja/shimeru-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/shimeru-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "motsu",
+                        "primaryLang": "ja",
+                        "meaning": "拿着/持有",
+                        "imageUrl": "img/motsu.jpg",
+                        "scene": "action",
+                        "sceneLabel": "基本动作",
+                        "en": {
+                                "word": "hold",
+                                "phonetic": "/hoʊld/",
+                                "example": "Hold this, please.",
+                                "exampleZh": "请拿着这个。",
+                                "tip": "hold 里 o 读「欧」长音，别读短。",
+                                "wordAudioUrl": "assets-en/motsu-en.mp3"
+                        },
+                        "ja": {
+                                "word": "持つ",
+                                "rubyHtml": "<ruby>持<rt>も</rt></ruby>つ",
+                                "kana": "もつ",
+                                "pitch": null,
+                                "pos": "他動詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "これを持ってください。",
+                                "exampleZh": "请拿着这个。",
+                                "collocation": "物を持つ",
+                                "tip": "持って行く是带去，持って来る是带来。",
+                                "wordAudioUrl": "assets-ja/motsu-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/motsu-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "oku",
+                        "primaryLang": "ja",
+                        "meaning": "放/搁",
+                        "imageUrl": "img/oku.jpg",
+                        "scene": "action",
+                        "sceneLabel": "基本动作",
+                        "en": {
+                                "word": "put",
+                                "phonetic": "/pʊt/",
+                                "example": "Put it on the table.",
+                                "exampleZh": "把它放在桌上。",
+                                "tip": "put 里 u 读短「乌」，和 pull 的 u 一样短。",
+                                "wordAudioUrl": "assets-en/oku-en.mp3"
+                        },
+                        "ja": {
+                                "word": "置く",
+                                "rubyHtml": "<ruby>置<rt>お</rt></ruby>く",
+                                "kana": "おく",
+                                "pitch": null,
+                                "pos": "他動詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "机の上に置いてください。",
+                                "exampleZh": "请放在桌子上。",
+                                "collocation": "机の上に置く",
+                                "tip": "置いておく是「放着不管」，口语常说置いとく。",
+                                "wordAudioUrl": "assets-ja/oku-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/oku-ja-ex.mp3"
+                        }
+                },
+                {
+                        "id": "tsukau",
+                        "primaryLang": "ja",
+                        "meaning": "用",
+                        "imageUrl": "img/tsukau.jpg",
+                        "scene": "action",
+                        "sceneLabel": "基本动作",
+                        "en": {
+                                "word": "use",
+                                "phonetic": "/juːz/",
+                                "example": "Can I use this?",
+                                "exampleZh": "我可以用这个吗？",
+                                "tip": "use 作动词结尾 s 读 z；useful 是有用的。",
+                                "wordAudioUrl": "assets-en/tsukau-en.mp3"
+                        },
+                        "ja": {
+                                "word": "使う",
+                                "rubyHtml": "<ruby>使<rt>つか</rt></ruby>う",
+                                "kana": "つかう",
+                                "pitch": null,
+                                "pos": "他動詞",
+                                "level": "N5",
+                                "group": null,
+                                "example": "これを使ってもいいですか。",
+                                "exampleZh": "可以用这个吗？",
+                                "collocation": "物を使う",
+                                "tip": "使い方（つかいかた）是用法，说明图上常见。",
+                                "wordAudioUrl": "assets-ja/tsukau-ja.mp3",
+                                "exampleAudioUrl": "assets-ja/tsukau-ja-ex.mp3"
+                        }
+                }
+        ];
 
       // 「学习背诵」专攻词池（严手动给词表，Muse 备好图片与本地 Emma/Nanami 音频后往这里追加）
       // 字段同 CARDS，额外支持可选字段：
