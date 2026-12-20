@@ -1568,7 +1568,16 @@
       "type": "income",
       "note": "8小时",
       "person": "毛"
+    },
+    {
+      "date": "2026-12-20",
+      "item": "星巴克咖啡豆250克",
+      "amount": 1640,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "Pike Place Roast整豆250g，口头报账"
     }
   ],
-  "updatedAt": "2026-12-20T16:52:22+09:00"
+  "updatedAt": "2026-12-20T20:21:36+09:00"
 }
