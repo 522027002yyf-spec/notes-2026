@@ -1558,7 +1558,17 @@
       "category": "日用家用",
       "type": "expense",
       "note": "毛经小榴同步，原分类：日常购物"
+    },
+    {
+      "date": "2026-12-20",
+      "item": "兼职工资",
+      "amount": 10400,
+      "currency": "JPY",
+      "category": "兼职",
+      "type": "income",
+      "note": "8小时",
+      "person": "毛"
     }
   ],
-  "updatedAt": "2026-12-19T18:56:49+09:00"
+  "updatedAt": "2026-12-20T16:52:22+09:00"
 }
