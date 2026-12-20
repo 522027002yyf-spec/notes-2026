@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="app-version" content="7.1" />
+  <meta name="app-version" content="7.2" />
   <title>英日双语图片词卡</title>
   <style>
     :root {
@@ -355,26 +355,26 @@
       max-width: 440px;
       min-height: 100dvh;
       margin: 0 auto;
-      padding: 0 16px calc(24px + env(safe-area-inset-bottom));
+      padding: 0 14px calc(20px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
-    /* ===== Unified Sticky App Navigation Bar (Minimal 2-Tier Glass Header) ===== */
+    /* ===== Unified Sticky App Navigation Bar (Compact 2-Tier Glass Header) ===== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      margin: 0 -16px;
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      margin: 0 -14px;
+      padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
       background: var(--nav-glass);
       -webkit-backdrop-filter: blur(20px) saturate(170%);
       backdrop-filter: blur(20px) saturate(170%);
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
       transition: box-shadow 0.22s ease, background 0.22s ease;
     }
@@ -392,8 +392,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 22px;
-      padding-top: 1px;
+      min-height: 18px;
+      padding-top: 0;
     }
 
     .nav-meta-bar[hidden] {
@@ -469,7 +469,7 @@
     .word-subbar {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
@@ -477,15 +477,23 @@
       display: none;
     }
 
+    .word-daily-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 17px;
+      margin: -1px 0;
+    }
+
     /* Mode Tabs */
     .segmented {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       background: var(--surface-2);
-      padding: 4px;
-      border-radius: 15px;
+      padding: 3px;
+      border-radius: 14px;
       border: 1px solid var(--border);
-      gap: 4px;
+      gap: 3px;
     }
 
     .seg-btn {
@@ -926,8 +934,26 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 7px;
       padding: 4px 8px 0;
+    }
+
+    .front-scene-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .front-scene-tag[hidden] {
+      display: none !important;
     }
 
     .front-meaning {
@@ -1196,6 +1222,25 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
+    }
+
+    .back-card-note {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      margin-top: 2px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .back-card-note[hidden] {
+      display: none !important;
     }
 
     /* ===== Back Section 2 & 3: EN / JA Language Blocks ===== */
@@ -2180,9 +2225,10 @@
 
     .summary-title {
       margin: 0;
-      font-size: 26px;
+      font-size: clamp(21px, 5.6vw, 24px);
       font-weight: 800;
       letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
     .summary-sub {
@@ -2235,11 +2281,25 @@
       margin-top: 4px;
     }
 
-    /* ===== Word List View ===== */
+    .summary-actions .primary-btn,
+    .summary-actions .ghost-btn {
+      padding: 0 16px;
+      font-size: 15px;
+      line-height: 1.3;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .summary-actions .primary-btn {
+        background: #2557D6;
+        color: #FFFFFF;
+      }
+    }
+
+    /* ===== Word List View (Compact High-Density Bilingual Cards) ===== */
     .wordlist-wrap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       padding-bottom: 12px;
     }
 
@@ -2247,86 +2307,263 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 2px 4px;
-      font-size: 13px;
+      padding: 0 4px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
+    }
+
+    .wordlist-header[hidden] {
+      display: none !important;
     }
 
     .word-row {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 10px 10px;
-      min-height: 78px;
+      border-radius: 15px;
+      padding: 7px 9px;
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 5px;
       box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease;
     }
 
     .word-row:active {
-      transform: scale(0.985);
+      transform: scale(0.988);
+    }
+
+    .word-row-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .word-thumb {
-      width: 52px;
-      height: 52px;
-      border-radius: 13px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       object-fit: cover;
       background: var(--surface-2);
+      border: 1px solid var(--border);
       flex-shrink: 0;
     }
 
-    .word-row-main {
+    .word-row-head-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .word-row-head-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 3px 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .word-row-zh-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .word-row-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .wl-meta-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5.5px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      line-height: 1.35;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .wl-meta-tag.is-jlpt {
+      background: var(--primary-soft);
+      color: var(--ds-en-pill-text);
+    }
+
+    .wl-meta-colloc {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ja-tip-text);
+      background: var(--ja-tip-bg);
+      border: 1px solid var(--ja-tip-border);
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      line-height: 1.4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .word-row-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 5px;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .word-row-examples {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .word-ex-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: var(--text-secondary);
+      font-weight: 500;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    .word-ex-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transform: translateY(-1px);
+    }
+
+    .word-ex-dot.is-en { background: var(--primary); }
+    .word-ex-dot.is-ja { background: var(--ja-accent); }
+
+    .word-ex-line .colloc-hl {
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .word-row-bilingual {
       flex: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
-    .word-row-top {
+    .word-bili-line {
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .word-bili-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 1px 4.5px;
+      border-radius: 5px;
+      line-height: 1.3;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    .word-bili-tag.is-en {
+      background: var(--primary-soft);
+      color: var(--ds-en-pill-text);
+    }
+
+    .word-bili-tag.is-ja {
+      background: var(--ja-soft);
+      color: var(--ds-ja-pill-text);
     }
 
     .word-row-en {
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 800;
       color: var(--text);
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .word-row-phonetic {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
 
     .word-row-ja {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       color: var(--ja-accent);
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .word-row-bottom {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .word-row-zh {
-      font-size: 13px;
+    .word-row-kana {
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-secondary);
-      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .word-row-pitch {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background: var(--ds-ja-pill-bg);
+      color: var(--ds-ja-pill-text);
+      border: 1px solid var(--ds-ja-pill-border);
+      line-height: 1.35;
+      flex-shrink: 0;
+      align-self: center;
     }
 
     .level-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: var(--radius-pill);
       background: var(--surface-2);
       color: var(--text-muted);
+      white-space: nowrap;
+      line-height: 1.35;
     }
 
     .level-tag.due { background: var(--warning-soft); color: var(--warning); }
@@ -2334,11 +2571,11 @@
     .level-tag.learning { background: var(--primary-soft); color: var(--primary); }
     .level-tag.skipped { background: var(--surface-3); color: var(--text-muted); }
 
-    /* Dual EN / JA Speaker Group in Word List */
+    /* Dual EN / JA Speaker Group (side by side, >= 44px touch targets) */
     .word-row-audio-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -2346,7 +2583,7 @@
       min-width: 44px;
       min-height: 44px;
       padding: 4px 6px;
-      border-radius: 13px;
+      border-radius: 11px;
       border: 1.5px solid transparent;
       display: inline-flex;
       flex-direction: column;
@@ -2391,14 +2628,14 @@
     }
 
     .word-audio-icon {
-      height: 16px;
+      height: 15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .word-audio-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.04em;
     }
@@ -2427,9 +2664,9 @@
     /* Restore Skipped Card Button (44px touch target with balanced pill visual) */
     .restore-skip-btn {
       min-height: 44px;
-      min-width: 48px;
-      padding: 6px 2px;
-      margin: -10px 0;
+      min-width: 44px;
+      padding: 6px 0;
+      margin: -12px 0;
       background: transparent;
       display: inline-flex;
       align-items: center;
@@ -2441,13 +2678,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 26px;
-      padding: 0 11px;
+      height: 24px;
+      padding: 0 9px;
       border-radius: var(--radius-pill);
       background: var(--primary-soft);
       border: 1px solid var(--ds-en-sec-border);
       color: var(--ds-en-pill-text);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       transition: transform 0.12s ease, background 0.16s ease;
     }
@@ -2457,20 +2694,333 @@
     }
 
     @media (prefers-color-scheme: dark) {
+      .wl-meta-tag.is-jlpt,
+      .word-bili-tag.is-en {
+        background: rgba(91, 138, 245, 0.20);
+        color: #A8C5FA;
+      }
+      .word-bili-tag.is-ja {
+        background: rgba(245, 158, 11, 0.20);
+        color: #FCD9A4;
+      }
       .word-audio-btn.is-en {
         background: rgba(91, 138, 245, 0.18);
         border-color: rgba(147, 180, 250, 0.36);
-        color: #93B4FA;
+        color: #A8C5FA;
       }
       .word-audio-btn.is-ja {
         background: rgba(245, 158, 11, 0.18);
         border-color: rgba(251, 191, 36, 0.36);
-        color: #FCD34D;
+        color: #FCD9A4;
       }
       .restore-skip-pill {
         background: rgba(91, 138, 245, 0.20);
         border-color: rgba(147, 180, 250, 0.38);
         color: #93B4FA;
+      }
+    }
+
+    /* ===== Word Deck Dual-Section Switcher (日常生活 / 学习背诵) ===== */
+    .word-section-switch {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .word-section-switch[hidden] {
+      display: none !important;
+    }
+
+    .word-sec-btn {
+      min-height: 44px;
+      padding: 0 10px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+
+    .word-sec-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) {
+      .word-sec-btn:not(.active):hover {
+        background: var(--surface-2);
+        border-color: var(--text-muted);
+      }
+    }
+
+    .word-sec-icon {
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .word-sec-btn.active {
+      background: #2557D6;
+      border-color: #2557D6;
+      color: #FFFFFF;
+      font-weight: 800;
+      box-shadow: 0 4px 12px -4px rgba(37, 87, 214, 0.36);
+    }
+
+    .word-sec-btn.active .word-sec-icon {
+      opacity: 1;
+    }
+
+    .word-sec-count {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .word-sec-btn.active .word-sec-count {
+      background: rgba(15, 23, 42, 0.26);
+      color: #FFFFFF;
+    }
+
+    /* ===== Word List Scene Filter & Grouping ===== */
+    .wordlist-filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      margin: -5px 0 -4px;
+    }
+
+    .wordlist-filter-row[hidden] {
+      display: none !important;
+    }
+
+    .wl-filter-btn {
+      min-height: 44px;
+      padding: 4px 0;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .wl-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .wl-filter-btn:active .wl-filter-pill {
+      transform: scale(0.95);
+    }
+
+    .wl-filter-btn.active .wl-filter-pill {
+      background: var(--ink-solid);
+      border-color: var(--ink-solid);
+      color: var(--ink-on-solid);
+      font-weight: 800;
+    }
+
+    .wl-filter-cnt {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+    }
+
+    .wordlist-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .wordlist-group + .wordlist-group {
+      margin-top: 5px;
+    }
+
+    .wordlist-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 1px 4px 0;
+    }
+
+    .wordlist-group-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .wordlist-group-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .word-thumb-fallback {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* ===== Empty Section State (学习背诵暂未添加词卡) ===== */
+    .empty-section-card {
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+
+    .empty-section-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-section-title {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .empty-section-sub {
+      margin: -8px 0 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 320px;
+    }
+
+    .empty-steps {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .empty-steps-head {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .empty-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .empty-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ink-solid);
+      color: var(--ink-on-solid);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-section-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .empty-section-actions .primary-btn,
+    .empty-section-actions .ghost-btn {
+      width: 100%;
+      min-height: 48px;
+      font-size: 15px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .word-sec-btn.active {
+        background: #2557D6;
+        border-color: #4B79EC;
+        color: #FFFFFF;
+        box-shadow: 0 6px 16px -6px rgba(37, 87, 214, 0.55);
+      }
+      .word-sec-btn.active .word-sec-count {
+        background: rgba(10, 14, 28, 0.34);
+        color: #FFFFFF;
+      }
+      .empty-section-actions .primary-btn {
+        background: #2557D6;
+        color: #FFFFFF;
+      }
+    }
+
+    @media (max-height: 740px) {
+      .photo-box {
+        height: 204px;
+      }
+      .card-front {
+        padding: 12px 12px 14px;
+        gap: 10px;
       }
     }
 
@@ -4407,7 +4957,7 @@
       <!-- Primary Floating Pill Deck Switcher: 词卡 / 句子卡 / 音标图 -->
       <nav class="deck-switch" role="tablist" aria-label="板块切换">
         <button class="deck-btn active" id="deck-words-btn" role="tab" aria-selected="true" data-deck="words">
-          <span>词卡</span><span class="deck-count-pill">20</span>
+          <span>词卡</span><span class="deck-count-pill" id="deck-words-count">20</span>
         </button>
         <button class="deck-btn" id="deck-sentences-btn" role="tab" aria-selected="false" data-deck="sentences">
           <span>句子卡</span><span class="deck-count-pill">265</span>
@@ -4417,9 +4967,9 @@
         </button>
       </nav>
 
-      <!-- Compact Contextual Status Line (Shown on Word, Phoneme, Chat & Detail views) -->
-      <div class="nav-meta-bar" id="nav-meta-bar">
-        <span class="daily-meta" id="daily-summary-text">今日新卡 <strong>0/10</strong> · 待复习 <strong>0</strong></span>
+      <!-- Compact Contextual Status Line (Shown on Phoneme, Dialogue Chat & Detail views) -->
+      <div class="nav-meta-bar" id="nav-meta-bar" hidden>
+        <span class="daily-meta" id="daily-summary-text"></span>
       </div>
 
       <!-- Scroll-Activated Sticky Quick Category Bar (Shown only after scrolling past top filter card) -->
@@ -4458,8 +5008,26 @@
 
     <div class="dlg-sheet-backdrop" id="dlg-filter-backdrop" aria-hidden="true"></div>
 
-    <!-- Word Deck Subbar (Mode Switcher & Progress) -->
+    <!-- Word Deck Subbar (Dual-Section Switcher, Single Status Line, Mode Switcher & Progress) -->
     <div class="word-subbar" id="word-subbar">
+      <!-- Word Deck Dual-Section Switcher: 日常生活 / 学习背诵 -->
+      <nav class="word-section-switch" id="word-section-switch" role="tablist" aria-label="词卡双板块切换">
+        <button class="word-sec-btn active" id="wsec-daily-btn" type="button" role="tab" aria-selected="true" data-wsec="daily">
+          <svg class="word-sec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="word-sec-label">日常生活</span>
+          <span class="word-sec-count" id="wsec-daily-count">20</span>
+        </button>
+        <button class="word-sec-btn" id="wsec-study-btn" type="button" role="tab" aria-selected="false" data-wsec="study">
+          <svg class="word-sec-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span class="word-sec-label">学习背诵</span>
+          <span class="word-sec-count" id="wsec-study-count">0</span>
+        </button>
+      </nav>
+
+      <div class="word-daily-meta-row" id="word-daily-meta-row">
+        <span class="daily-meta" id="word-daily-summary">日常生活 · 今日新卡 <strong>0/10</strong> · 待复习 <strong>0</strong></span>
+      </div>
+
       <nav class="segmented" id="word-mode-tabs" role="tablist" aria-label="学习模式切换">
         <button class="seg-btn active" id="tab-recognize" role="tab" aria-selected="true" data-mode="recognize">认词</button>
         <button class="seg-btn" id="tab-spell" role="tab" aria-selected="false" data-mode="spell">拼写</button>
@@ -4508,6 +5076,7 @@
               </div>
 
               <div class="front-cue-block">
+                <div class="front-scene-tag" id="front-scene-tag">买菜超市 · 名词</div>
                 <div class="front-meaning" id="front-meaning">鸡蛋</div>
                 <div class="front-task-prompt">
                   <span class="prompt-dots" aria-hidden="true">
@@ -4540,6 +5109,7 @@
                 <div class="back-hero-text">
                   <div class="back-zh-meaning" id="back-meaning">鸡蛋</div>
                   <div class="back-hero-sub" id="back-hero-sub">英日双语对照</div>
+                  <div class="back-card-note" id="back-card-note" hidden></div>
                 </div>
               </div>
 
@@ -4747,12 +5317,42 @@
     <!-- View 4: Word List View -->
     <main class="view" id="view-list">
       <div class="wordlist-wrap">
-        <div class="wordlist-header">
-          <span id="wordlist-title">全部 20 张英日双语卡</span>
+        <div class="wordlist-header" id="wordlist-header" hidden>
+          <span id="wordlist-title">日常生活 · 共 20 张双语卡</span>
           <span id="wordlist-due-summary"></span>
         </div>
-        <div id="wordlist-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        <div class="wordlist-filter-row" id="wordlist-filter-row" role="tablist" aria-label="按场景筛选词表" hidden></div>
+        <div id="wordlist-container" style="display: flex; flex-direction: column; gap: 6px;"></div>
       </div>
+    </main>
+
+    <!-- View 4B: Empty Word Section State (e.g. 学习背诵 before first batch is added) -->
+    <main class="view" id="view-section-empty" aria-label="板块暂无词卡">
+      <section class="empty-section-card" id="empty-section-card">
+        <div class="empty-section-badge" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <h2 class="empty-section-title" id="empty-section-title">「学习背诵」暂未添加词卡</h2>
+        <p class="empty-section-sub" id="empty-section-sub">这里专门放你手动指定的背诵词表，进度、每日新卡上限与复习计划都和「日常生活」完全独立。</p>
+        <div class="empty-steps">
+          <div class="empty-steps-head">如何往这个板块加词</div>
+          <div class="empty-step-item">
+            <span class="empty-step-num">1</span>
+            <span>把想背的词发给 Muse（写中文意思或日/英原词，可附出处）</span>
+          </div>
+          <div class="empty-step-item">
+            <span class="empty-step-num">2</span>
+            <span>Muse 备好写实配图与本地音频（英语 Emma / 日语 Nanami）</span>
+          </div>
+          <div class="empty-step-item">
+            <span class="empty-step-num">3</span>
+            <span>合入词池后即可在此独立认词、拼写、按计划复习</span>
+          </div>
+        </div>
+        <div class="empty-section-actions">
+          <button class="primary-btn" id="empty-goto-daily-btn" type="button">先去「日常生活」背词（20 张）</button>
+        </div>
+      </section>
     </main>
 
     <!-- View 5: Sentence Card Mode -->
@@ -5680,7 +6280,10 @@
         }
       };
 
-      const STORAGE_KEY = 'english_pic_cards_srs_v1';
+      // ===== 1B. Dual Word Sections Registry (日常生活 / 学习背诵) =====
+      // 红线保障：上方 CARDS 数组 20 词逐字段保持原样；仅通过 LEGACY_CARD_META 归入「日常生活」板块并标定场景
+      const STORAGE_KEY = 'english_pic_cards_srs_v1';             // 「日常生活」SRS 进度（沿用旧键，现有进度 100% 保留）
+      const STUDY_STORAGE_KEY = 'english_pic_cards_srs_study_v1'; // 「学习背诵」独立 SRS 进度（物理隔离，互不干扰）
       const PREFS_KEY = 'bilingual_cards_prefs_v1';
       const GOOD_INTERVALS = [1, 3, 7, 14, 30];
       // 模糊(hard)间隔表（按当前有效等级 0..5 索引）：
@@ -5690,7 +6293,163 @@
       const DAILY_NEW_LIMIT = 10;
       const DAY_MS = 24 * 60 * 60 * 1000;
 
-      // ===== 2. Storage & Unified SRS (Daily New Cap = 10 for entire deck) =====
+      const WORD_SECTIONS = {
+        daily: {
+          id: 'daily',
+          label: '日常生活',
+          storageKey: STORAGE_KEY,
+          dailyNewLimit: DAILY_NEW_LIMIT
+        },
+        study: {
+          id: 'study',
+          label: '学习背诵',
+          storageKey: STUDY_STORAGE_KEY,
+          dailyNewLimit: DAILY_NEW_LIMIT
+        }
+      };
+
+      // 「日常生活」场景字典：支持按生活场景分组与后续分批扩词（仅展示已有词卡的场景）
+      const DAILY_SCENES = [
+        { id: 'grocery',  label: '买菜超市', order: 1 },
+        { id: 'verbs',    label: '高频动词', order: 2 },
+        { id: 'parttime', label: '兼职店',   order: 3 },
+        { id: 'school',   label: '语校',     order: 4 },
+        { id: 'transit',  label: '出行',     order: 5 },
+        { id: 'medical',  label: '看病',     order: 6 },
+        { id: 'housing',  label: '租房手续', order: 7 }
+      ];
+      const DAILY_SCENE_MAP = Object.fromEntries(DAILY_SCENES.map(s => [s.id, s]));
+
+      // 现有 20 词归入「日常生活」的场景映射（不修改原 CARDS 数组任何既有字段）
+      const LEGACY_CARD_META = {
+        egg:       { section: 'daily', scene: 'grocery' },
+        tomato:    { section: 'daily', scene: 'grocery' },
+        carrot:    { section: 'daily', scene: 'grocery' },
+        onion:     { section: 'daily', scene: 'grocery' },
+        potato:    { section: 'daily', scene: 'grocery' },
+        chicken:   { section: 'daily', scene: 'grocery' },
+        fish:      { section: 'daily', scene: 'grocery' },
+        rice:      { section: 'daily', scene: 'grocery' },
+        bread:     { section: 'daily', scene: 'grocery' },
+        milk:      { section: 'daily', scene: 'grocery' },
+        fueru:     { section: 'daily', scene: 'verbs' },
+        heru:      { section: 'daily', scene: 'verbs' },
+        kuraberu:  { section: 'daily', scene: 'verbs' },
+        shiraberu: { section: 'daily', scene: 'verbs' },
+        atsumeru:  { section: 'daily', scene: 'verbs' },
+        tsutaeru:  { section: 'daily', scene: 'verbs' },
+        todokeru:  { section: 'daily', scene: 'verbs' },
+        tsutomeru: { section: 'daily', scene: 'verbs' },
+        oujiru:    { section: 'daily', scene: 'verbs' },
+        nozomu:    { section: 'daily', scene: 'verbs' }
+      };
+
+      // 「日常生活」后续分批扩充词池（Muse 备好写实图片与本地 Emma/Nanami 音频后往这里追加）
+      // 字段同 CARDS，额外带 scene: 'grocery' | 'parttime' | 'school' | 'transit' | 'medical' | 'housing' | ...
+      const DAILY_EXTRA_CARDS = [];
+
+      // 「学习背诵」专攻词池（严手动给词表，Muse 备好图片与本地 Emma/Nanami 音频后往这里追加）
+      // 字段同 CARDS，额外支持可选字段：
+      //   groupTag: '第1批 · N2真题'（可选，用于词表按批次/主题分组）
+      //   addedAt:  '2026-12-20'（可选，入站日期）
+      //   note:     '新完全掌握 第3课'（可选，卡背显示出处或备注）
+      const STUDY_CARDS = [];
+
+      const POS_ZH_MAP = {
+        '名詞': '名词',
+        '自動詞': '自动词',
+        '他動詞': '他动词',
+        '動詞': '动词',
+        'い形容詞': '形容词',
+        'な形容詞': '形容动词',
+        '形容詞': '形容词',
+        '形容動詞': '形容动词',
+        '副詞': '副词',
+        '接続詞': '接续词',
+        '表現': '常用表达'
+      };
+
+      function getPosZhLabel(pos) {
+        if (!pos) return '';
+        return POS_ZH_MAP[pos] || pos;
+      }
+
+      function normalizeWordCard(raw, defaultSection) {
+        if (!raw || !raw.id) return null;
+        const legacy = defaultSection === 'daily' ? LEGACY_CARD_META[raw.id] : null;
+        const section = raw.section || (legacy && legacy.section) || defaultSection;
+        const scene = raw.scene || (legacy && legacy.scene) || (section === 'daily' ? 'other' : null);
+        return {
+          ...raw,
+          section,
+          scene,
+          sceneLabel: raw.sceneLabel || null,
+          groupTag: raw.groupTag || null,
+          addedAt: raw.addedAt || null,
+          note: raw.note || null
+        };
+      }
+
+      const SECTION_CARDS = {
+        daily: [
+          ...CARDS.map(c => normalizeWordCard(c, 'daily')),
+          ...DAILY_EXTRA_CARDS.map(c => normalizeWordCard(c, 'daily'))
+        ].filter(Boolean),
+        study: STUDY_CARDS.map(c => normalizeWordCard(c, 'study')).filter(Boolean)
+      };
+
+      const SECTION_CARD_MAPS = {
+        daily: Object.fromEntries(SECTION_CARDS.daily.map(c => [c.id, c])),
+        study: Object.fromEntries(SECTION_CARDS.study.map(c => [c.id, c]))
+      };
+
+      function getSectionMeta(sec = activeWordSection) {
+        return WORD_SECTIONS[sec] || WORD_SECTIONS.daily;
+      }
+
+      function getSectionCards(sec = activeWordSection) {
+        return SECTION_CARDS[sec] || [];
+      }
+
+      function getCardById(id, sec = activeWordSection) {
+        if (!id) return null;
+        const map = SECTION_CARD_MAPS[sec];
+        return (map && map[id]) || null;
+      }
+
+      function getCardGroupInfo(card) {
+        if (!card) return { key: 'other', label: '其他', order: 99 };
+        if (card.section === 'daily') {
+          const key = card.scene || 'other';
+          const def = DAILY_SCENE_MAP[key];
+          if (def) return { key: def.id, label: card.sceneLabel || def.label, order: def.order };
+          return { key, label: card.sceneLabel || (key === 'other' ? '其他日常' : key), order: 99 };
+        }
+        const tag = card.groupTag && String(card.groupTag).trim();
+        if (tag) return { key: tag, label: tag, order: 1 };
+        return { key: 'default', label: '自定义背诵', order: 99 };
+      }
+
+      function getSectionGroups(sec = activeWordSection) {
+        const cards = getSectionCards(sec);
+        const map = new Map();
+        cards.forEach((c, idx) => {
+          const info = getCardGroupInfo(c);
+          if (!map.has(info.key)) {
+            map.set(info.key, {
+              key: info.key,
+              label: info.label,
+              order: info.order,
+              firstIdx: idx,
+              cards: []
+            });
+          }
+          map.get(info.key).cards.push(c);
+        });
+        return Array.from(map.values()).sort((a, b) => a.order - b.order || a.firstIdx - b.firstIdx);
+      }
+
+      // ===== 2. Dual-Key Storage & Independent Per-Section SRS (Daily New Cap = 10 per section) =====
       function getTodayStart() {
         const now = new Date();
         return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -5701,9 +6460,10 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
 
-      function loadProgress() {
+      function loadSectionProgress(sec) {
+        const key = getSectionMeta(sec).storageKey;
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(key);
           if (!raw) return {};
           const parsed = JSON.parse(raw);
           return parsed && typeof parsed === 'object' ? parsed : {};
@@ -5712,22 +6472,24 @@
         }
       }
 
-      function saveProgress(obj) {
+      function saveSectionProgress(sec = activeWordSection) {
+        const key = getSectionMeta(sec).storageKey;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+          localStorage.setItem(key, JSON.stringify(sectionProgress[sec] || {}));
         } catch (e) {}
       }
 
       function loadPrefs() {
         try {
           const raw = localStorage.getItem(PREFS_KEY);
-          if (!raw) return { furiganaMode: 'ruby' };
+          if (!raw) return { furiganaMode: 'ruby', activeWordSection: 'daily' };
           const parsed = JSON.parse(raw);
           return {
-            furiganaMode: ['ruby', 'kanji', 'kana'].includes(parsed.furiganaMode) ? parsed.furiganaMode : 'ruby'
+            furiganaMode: ['ruby', 'kanji', 'kana'].includes(parsed.furiganaMode) ? parsed.furiganaMode : 'ruby',
+            activeWordSection: ['daily', 'study'].includes(parsed.activeWordSection) ? parsed.activeWordSection : 'daily'
           };
         } catch (e) {
-          return { furiganaMode: 'ruby' };
+          return { furiganaMode: 'ruby', activeWordSection: 'daily' };
         }
       }
 
@@ -5737,21 +6499,30 @@
         } catch (e) {}
       }
 
-      let progress = loadProgress();
+      const sectionProgress = {
+        daily: loadSectionProgress('daily'),
+        study: loadSectionProgress('study')
+      };
       let prefs = loadPrefs();
+      let activeWordSection = prefs.activeWordSection || 'daily';
 
-      function getCardState(id) {
-        return progress[id] || { level: 0, dueAt: 0, reviews: 0, lastRating: null, skipped: false, firstLearnedDate: null };
+      function getProgressMap(sec = activeWordSection) {
+        return sectionProgress[sec] || sectionProgress.daily;
       }
 
-      function getEffectiveLevel(id, resetLevel = false) {
+      function getCardState(id, sec = activeWordSection) {
+        const prog = getProgressMap(sec);
+        return prog[id] || { level: 0, dueAt: 0, reviews: 0, lastRating: null, skipped: false, firstLearnedDate: null };
+      }
+
+      function getEffectiveLevel(id, resetLevel = false, sec = activeWordSection) {
         if (resetLevel) return 0;
-        const st = getCardState(id);
+        const st = getCardState(id, sec);
         return Math.max(0, Math.min(GOOD_INTERVALS.length, st.level || 0));
       }
 
-      function getNextHardSpec(id, resetLevel = false) {
-        const effLevel = getEffectiveLevel(id, resetLevel);
+      function getNextHardSpec(id, resetLevel = false, sec = activeWordSection) {
+        const effLevel = getEffectiveLevel(id, resetLevel, sec);
         const days = HARD_INTERVALS[effLevel] || 1;
         return {
           nextLevel: effLevel,
@@ -5760,8 +6531,8 @@
         };
       }
 
-      function getNextGoodSpec(id, resetLevel = false) {
-        const effLevel = getEffectiveLevel(id, resetLevel);
+      function getNextGoodSpec(id, resetLevel = false, sec = activeWordSection) {
+        const effLevel = getEffectiveLevel(id, resetLevel, sec);
         const nextLevel = Math.min(GOOD_INTERVALS.length, effLevel + 1);
         const days = GOOD_INTERVALS[nextLevel - 1];
         return {
@@ -5771,17 +6542,18 @@
         };
       }
 
-      function applyRating(id, rating, resetLevel = false) {
+      function applyRating(id, rating, resetLevel = false, sec = activeWordSection) {
         if (rating !== 'hard' && rating !== 'good') return;
-        const st = getCardState(id);
+        const prog = getProgressMap(sec);
+        const st = getCardState(id, sec);
         const today = getTodayStart();
         const todayKey = getTodayKey();
         const spec = rating === 'hard'
-          ? getNextHardSpec(id, resetLevel)
-          : getNextGoodSpec(id, resetLevel);
+          ? getNextHardSpec(id, resetLevel, sec)
+          : getNextGoodSpec(id, resetLevel, sec);
 
         const isFirstReview = !st.reviews;
-        progress[id] = {
+        prog[id] = {
           level: spec.nextLevel,
           dueAt: today + spec.days * DAY_MS,
           reviews: (st.reviews || 0) + 1,
@@ -5789,13 +6561,14 @@
           skipped: false,
           firstLearnedDate: st.firstLearnedDate || (isFirstReview ? todayKey : null)
         };
-        saveProgress(progress);
-        updateDailyCounter();
+        saveSectionProgress(sec);
+        if (sec === activeWordSection) updateDailyCounter();
       }
 
-      function applySkipEasy(id) {
-        const st = getCardState(id);
-        progress[id] = {
+      function applySkipEasy(id, sec = activeWordSection) {
+        const prog = getProgressMap(sec);
+        const st = getCardState(id, sec);
+        prog[id] = {
           level: GOOD_INTERVALS.length,
           dueAt: getTodayStart() + 3650 * DAY_MS,
           reviews: (st.reviews || 0) + 1,
@@ -5803,16 +6576,17 @@
           skipped: true,
           firstLearnedDate: st.firstLearnedDate || null
         };
-        saveProgress(progress);
-        updateDailyCounter();
+        saveSectionProgress(sec);
+        if (sec === activeWordSection) updateDailyCounter();
       }
 
-      function restoreSkippedCard(id) {
-        const st = getCardState(id);
+      function restoreSkippedCard(id, sec = activeWordSection) {
+        const prog = getProgressMap(sec);
+        const st = getCardState(id, sec);
         if (!st.skipped) return false;
         const today = getTodayStart();
-        // 恢复已跳过卡片：到期时间设为今天、level 归 0，确保立即可回到今日待复习队列
-        progress[id] = {
+        // 恢复已跳过卡片：到期时间设为今天、level 归 0，确保立即可回到该板块今日待复习队列
+        prog[id] = {
           level: 0,
           dueAt: today,
           reviews: Math.max(1, st.reviews || 1),
@@ -5820,37 +6594,44 @@
           skipped: false,
           firstLearnedDate: st.firstLearnedDate || null
         };
-        saveProgress(progress);
-        updateDailyCounter();
+        saveSectionProgress(sec);
+        if (sec === activeWordSection) updateDailyCounter();
         return true;
       }
 
-      function getDeckDailyStats() {
+      function getDeckDailyStats(sec = activeWordSection) {
         const today = getTodayStart();
         const todayKey = getTodayKey();
+        const cards = getSectionCards(sec);
         let newLearnedToday = 0;
         let dueCount = 0;
 
-        CARDS.forEach(c => {
-          const st = getCardState(c.id);
+        cards.forEach(c => {
+          const st = getCardState(c.id, sec);
           if (st.skipped) return;
           if (st.firstLearnedDate === todayKey) newLearnedToday++;
           if (st.reviews > 0 && st.dueAt <= today) dueCount++;
         });
 
-        return { newLearnedToday, dueCount };
+        return {
+          newLearnedToday,
+          dueCount,
+          totalCount: cards.length,
+          dailyLimit: getSectionMeta(sec).dailyNewLimit
+        };
       }
 
-      function getTomorrowDueInfo() {
+      function getTomorrowDueInfo(sec = activeWordSection) {
         const today = getTodayStart();
         const tomorrow = today + DAY_MS;
+        const cards = getSectionCards(sec);
         let tomorrowDueCount = 0;
         let remainingNewPool = 0;
         let skippedCount = 0;
         let earliestFutureDueAt = Infinity;
 
-        CARDS.forEach(c => {
-          const st = getCardState(c.id);
+        cards.forEach(c => {
+          const st = getCardState(c.id, sec);
           if (st.skipped) {
             skippedCount++;
             return;
@@ -5868,18 +6649,20 @@
           ? Math.max(2, Math.round((earliestFutureDueAt - today) / DAY_MS))
           : null;
 
-        return { tomorrowDueCount, remainingNewPool, skippedCount, earliestFutureDays };
+        return { tomorrowDueCount, remainingNewPool, skippedCount, earliestFutureDays, totalCards: cards.length };
       }
 
-      function buildTodayStudyQueue() {
+      function buildTodayStudyQueue(sec = activeWordSection) {
         const today = getTodayStart();
         const todayKey = getTodayKey();
+        const cards = getSectionCards(sec);
+        const dailyLimit = getSectionMeta(sec).dailyNewLimit;
         let newLearnedToday = 0;
         const dueCards = [];
         const newCards = [];
 
-        CARDS.forEach((c, idx) => {
-          const st = getCardState(c.id);
+        cards.forEach((c, idx) => {
+          const st = getCardState(c.id, sec);
           if (st.skipped) return;
           if (st.firstLearnedDate === todayKey) newLearnedToday++;
           if (!st.reviews) {
@@ -5891,7 +6674,7 @@
 
         dueCards.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
 
-        const remainingNew = Math.max(0, DAILY_NEW_LIMIT - newLearnedToday);
+        const remainingNew = Math.max(0, dailyLimit - newLearnedToday);
         const allowedNew = newCards.slice(0, remainingNew);
         const combined = [...dueCards, ...allowedNew];
 
@@ -5899,13 +6682,15 @@
         return combined.map(item => ({ id: item.id, isRetry: false }));
       }
 
-      function buildExtraPracticeQueue() {
+      function buildExtraPracticeQueue(sec = activeWordSection) {
         const today = getTodayStart();
+        const cards = getSectionCards(sec);
+        const dailyLimit = getSectionMeta(sec).dailyNewLimit;
         const dueOrRecent = [];
         const newPool = [];
 
-        CARDS.forEach((c, idx) => {
-          const st = getCardState(c.id);
+        cards.forEach((c, idx) => {
+          const st = getCardState(c.id, sec);
           if (st.skipped) return;
           if (st.reviews > 0) {
             dueOrRecent.push({ id: c.id, dueAt: st.dueAt || today, order: idx });
@@ -5915,12 +6700,12 @@
         });
 
         dueOrRecent.sort((a, b) => a.dueAt - b.dueAt || a.order - b.order);
-        const merged = [...dueOrRecent, ...newPool].slice(0, DAILY_NEW_LIMIT);
+        const merged = [...dueOrRecent, ...newPool].slice(0, dailyLimit);
         return merged.map(item => ({ id: item.id, isRetry: false }));
       }
 
-      function getLevelBadgeInfo(id) {
-        const st = getCardState(id);
+      function getLevelBadgeInfo(id, sec = activeWordSection) {
+        const st = getCardState(id, sec);
         if (st.skipped) return { text: '已跳过', cls: 'skipped' };
         const today = getTodayStart();
         if (!st.reviews) return { text: '新词', cls: '' };
@@ -6006,6 +6791,7 @@
       }
 
       function conjugateJapaneseVerb(word, group) {
+        if (!word || !group) return [];
         const stem = word.slice(0, -1);
         if (group === 'ichidan') {
           return [
@@ -6032,6 +6818,90 @@
             { k: 'て', v: stem + 'んで' },
             { k: 'た', v: stem + 'んだ' },
             { k: 'ない', v: stem + 'まない' }
+          ];
+        }
+        if (group === 'godan-ka') {
+          const isIku = word === '行く' || word === 'いく';
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'きます' },
+            { k: 'て', v: stem + (isIku ? 'って' : 'いて') },
+            { k: 'た', v: stem + (isIku ? 'った' : 'いた') },
+            { k: 'ない', v: stem + 'かない' }
+          ];
+        }
+        if (group === 'godan-ga') {
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'ぎます' },
+            { k: 'て', v: stem + 'いで' },
+            { k: 'た', v: stem + 'いだ' },
+            { k: 'ない', v: stem + 'がない' }
+          ];
+        }
+        if (group === 'godan-sa') {
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'します' },
+            { k: 'て', v: stem + 'して' },
+            { k: 'た', v: stem + 'した' },
+            { k: 'ない', v: stem + 'さない' }
+          ];
+        }
+        if (group === 'godan-ta') {
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'ちます' },
+            { k: 'て', v: stem + 'って' },
+            { k: 'た', v: stem + 'った' },
+            { k: 'ない', v: stem + 'たない' }
+          ];
+        }
+        if (group === 'godan-na') {
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'にます' },
+            { k: 'て', v: stem + 'んで' },
+            { k: 'た', v: stem + 'んだ' },
+            { k: 'ない', v: stem + 'なない' }
+          ];
+        }
+        if (group === 'godan-ba') {
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'びます' },
+            { k: 'て', v: stem + 'んで' },
+            { k: 'た', v: stem + 'んだ' },
+            { k: 'ない', v: stem + 'ばない' }
+          ];
+        }
+        if (group === 'godan-wa') {
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: stem + 'います' },
+            { k: 'て', v: stem + 'って' },
+            { k: 'た', v: stem + 'った' },
+            { k: 'ない', v: stem + 'わない' }
+          ];
+        }
+        if (group === 'suru') {
+          const base = word.endsWith('する') ? word.slice(0, -2) : stem;
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: base + 'します' },
+            { k: 'て', v: base + 'して' },
+            { k: 'た', v: base + 'した' },
+            { k: 'ない', v: base + 'しない' }
+          ];
+        }
+        if (group === 'kuru') {
+          const isKanji = word.includes('来');
+          return [
+            { k: '辞书', v: word },
+            { k: 'ます', v: isKanji ? '来ます' : 'きます' },
+            { k: 'て', v: isKanji ? '来て' : 'きて' },
+            { k: 'た', v: isKanji ? '来た' : 'きた' },
+            { k: 'ない', v: isKanji ? '来ない' : 'こない' }
           ];
         }
         return [];
@@ -6129,9 +6999,14 @@
 
       function preloadCardAudio(card) {
         if (!card) return;
-        preloadLocalAudio(card.en.wordAudioUrl);
-        preloadLocalAudio(card.ja.wordAudioUrl);
-        preloadLocalAudio(card.ja.exampleAudioUrl);
+        if (card.en) {
+          preloadLocalAudio(card.en.wordAudioUrl);
+          if (card.en.exampleAudioUrl) preloadLocalAudio(card.en.exampleAudioUrl);
+        }
+        if (card.ja) {
+          preloadLocalAudio(card.ja.wordAudioUrl);
+          preloadLocalAudio(card.ja.exampleAudioUrl);
+        }
       }
 
       function playCachedAudio(audio, token, btnEl) {
@@ -6243,7 +7118,7 @@
       }
 
       async function playLocalMp3(url, btnEl, fallbackText, fallbackLang) {
-        if (!url) return;
+        if (!url && !fallbackText) return;
         stopAllAudio();
         const myToken = playToken;
         if (btnEl) {
@@ -6259,18 +7134,20 @@
         };
 
         try {
-          let audio = localAudioCache.get(url);
-          if (!audio) {
-            audio = new Audio();
-            audio.preload = 'auto';
-            audio.src = url;
-            localAudioCache.set(url, audio);
+          if (url) {
+            let audio = localAudioCache.get(url);
+            if (!audio) {
+              audio = new Audio();
+              audio.preload = 'auto';
+              audio.src = url;
+              localAudioCache.set(url, audio);
+            }
+            try {
+              await playCachedAudio(audio, myToken, btnEl);
+              finish();
+              return;
+            } catch (e) {}
           }
-          try {
-            await playCachedAudio(audio, myToken, btnEl);
-            finish();
-            return;
-          } catch (e) {}
 
           if (myToken !== playToken) return;
           if (fallbackText) {
@@ -6283,17 +7160,18 @@
 
       async function speakEnglishWord(cardOrId, btnEl) {
         const card = typeof cardOrId === 'string'
-          ? (CARD_MAP[cardOrId] || CARDS.find(c => c.en.word.toLowerCase() === cardOrId.toLowerCase()))
+          ? (getCardById(cardOrId, activeWordSection) || CARD_MAP[cardOrId] || getSectionCards(activeWordSection).find(c => c.en.word.toLowerCase() === cardOrId.toLowerCase()))
           : cardOrId;
         if (!card || !card.en) return;
         const url = card.en.wordAudioUrl || `assets-en/${card.id}-en.mp3`;
         await playLocalMp3(url, btnEl, card.en.word, 'en-US');
       }
 
-      async function speakEnglishExample(sentence, btnEl, wordId) {
+      async function speakEnglishExample(sentence, btnEl, wordId, exampleAudioUrl = null) {
         if (!sentence) return;
-        if (wordId) {
-          await playLocalMp3(`examples/${wordId}.mp3`, btnEl, sentence, 'en-US');
+        const url = exampleAudioUrl || (wordId ? `examples/${wordId}.mp3` : null);
+        if (url) {
+          await playLocalMp3(url, btnEl, sentence, 'en-US');
           return;
         }
         stopAllAudio();
@@ -6360,7 +7238,7 @@
       }
 
       async function speakWordSlow(wordId, btnEl) {
-        const card = CARD_MAP[wordId];
+        const card = getCardById(wordId, activeWordSection) || CARD_MAP[wordId];
         const info = PHONEME_DATA[wordId];
         if (!card || !info || !Array.isArray(info.segments) || info.segments.length === 0) return;
         stopAllAudio();
@@ -6425,41 +7303,68 @@
         }
       }
 
-      // ===== 5. App State =====
+      // ===== 5. App State (Per-Section Isolated Session State) =====
       let currentMode = 'recognize';
       let lastStudyMode = 'recognize';
 
-      let recQueue = [];
-      let recIndex = 0;
-      let recFlipped = false;
-      let recHintStep = 0;
-      let recFirstRatings = {};
-      let recRoundOriginalIds = [];
-      let recRoundHadAgain = new Set();
-      let recIsExtraPractice = false;
-      let recPreviewCardId = null;
-      let recTodayCompleted = false;
-      let lastRecognizeRoundCardIds = [];
-      let wordlistScrollY = 0;
+      function createSectionState() {
+        return {
+          recInitialized: false,
+          recQueue: [],
+          recIndex: 0,
+          recFlipped: false,
+          recHintStep: 0,
+          recFirstRatings: {},
+          recRoundOriginalIds: [],
+          recRoundHadAgain: new Set(),
+          recIsExtraPractice: false,
+          recPreviewCardId: null,
+          recTodayCompleted: false,
+          lastRecognizeRoundCardIds: [],
+          lastUndoSnapshot: null,
 
-      let lastUndoSnapshot = null;
+          spellQueue: [],
+          spellQueueSource: 'practice', // 'recognize' | 'practice'
+          spellIndex: 0,
+          spellLang: 'en', // 'en' | 'ja' for current card
+          spellTiles: [],
+          spellSlots: [],
+          spellGapAfter: new Set(),
+          spellLocked: false,
+          spellCurrentHadError: false,
+          spellStats: { perfect: 0, retried: 0 },
+
+          activeGroupFilter: 'all',
+          wordlistScrollY: 0
+        };
+      }
+
+      const sectionStates = {
+        daily: createSectionState(),
+        study: createSectionState()
+      };
+
+      function S(sec = activeWordSection) {
+        return sectionStates[sec] || sectionStates.daily;
+      }
+
       let toastTimer = null;
       let toastActionHandler = null;
-
-      let spellQueue = [];
-      let spellQueueSource = 'practice'; // 'recognize' | 'practice'
-      let spellIndex = 0;
-      let spellLang = 'en'; // 'en' | 'ja' for current card
-      let spellTiles = [];
-      let spellSlots = [];
-      let spellGapAfter = new Set(); // slot indices that have a word-space after them
-      let spellLocked = false;
-      let spellCurrentHadError = false;
-      let spellStats = { perfect: 0, retried: 0 };
       let spellAutoTimer = null;
 
       // ===== 6. DOM References =====
       const dailySummaryText = document.getElementById('daily-summary-text');
+      const deckWordsCountEl = document.getElementById('deck-words-count');
+      const wordSectionSwitch = document.getElementById('word-section-switch');
+      const wordSecBtns = {
+        daily: document.getElementById('wsec-daily-btn'),
+        study: document.getElementById('wsec-study-btn')
+      };
+      const wordSecCountEls = {
+        daily: document.getElementById('wsec-daily-count'),
+        study: document.getElementById('wsec-study-count')
+      };
+
       const tabs = {
         recognize: document.getElementById('tab-recognize'),
         spell: document.getElementById('tab-spell'),
@@ -6469,7 +7374,8 @@
         recognize: document.getElementById('view-recognize'),
         spell: document.getElementById('view-spell'),
         summary: document.getElementById('view-summary'),
-        list: document.getElementById('view-list')
+        list: document.getElementById('view-list'),
+        empty: document.getElementById('view-section-empty')
       };
 
       const progressRow = document.getElementById('progress-row');
@@ -6488,6 +7394,7 @@
       const frontPhotoBox = document.getElementById('front-photo-box');
       const frontImg = document.getElementById('front-img');
       const retryBadge = document.getElementById('retry-badge');
+      const frontSceneTagEl = document.getElementById('front-scene-tag');
       const frontMeaningEl = document.getElementById('front-meaning');
       const frontHintBoxEl = document.getElementById('front-hint-box');
       const frontHintBtn = document.getElementById('front-hint-btn');
@@ -6496,6 +7403,7 @@
       const backMiniImg = document.getElementById('back-mini-img');
       const backMeaning = document.getElementById('back-meaning');
       const backHeroSub = document.getElementById('back-hero-sub');
+      const backCardNoteEl = document.getElementById('back-card-note');
 
       const enWordEl = document.getElementById('en-word');
       const enPhoneticEl = document.getElementById('en-phonetic');
@@ -6555,8 +7463,16 @@
       const restartRoundBtn = document.getElementById('restart-round-btn');
       const summarySwitchBtn = document.getElementById('summary-switch-btn');
 
+      const wordlistHeaderEl = document.getElementById('wordlist-header');
+      const wordlistTitleEl = document.getElementById('wordlist-title');
+      const wordlistFilterRow = document.getElementById('wordlist-filter-row');
       const wordlistContainer = document.getElementById('wordlist-container');
       const wordlistDueSummary = document.getElementById('wordlist-due-summary');
+      const wordDailySummaryEl = document.getElementById('word-daily-summary');
+
+      const emptySectionTitleEl = document.getElementById('empty-section-title');
+      const emptySectionSubEl = document.getElementById('empty-section-sub');
+      const emptyGotoDailyBtn = document.getElementById('empty-goto-daily-btn');
 
       const appToast = document.getElementById('app-toast');
       const appToastText = document.getElementById('app-toast-text');
@@ -6591,7 +7507,7 @@
           toastActionHandler = null;
           appToastAction.hidden = true;
         }
-        appToast.classList.toggle('is-low', views.summary.classList.contains('active') || views.list.classList.contains('active'));
+        appToast.classList.toggle('is-low', views.summary.classList.contains('active') || views.list.classList.contains('active') || views.empty.classList.contains('active'));
         appToast.hidden = false;
         if (durationMs > 0) {
           toastTimer = setTimeout(() => {
@@ -6608,14 +7524,52 @@
         });
       }
 
+      function syncWordSectionUI() {
+        const dailyTotal = SECTION_CARDS.daily.length;
+        const studyTotal = SECTION_CARDS.study.length;
+        if (deckWordsCountEl) deckWordsCountEl.textContent = String(dailyTotal + studyTotal);
+        if (wordSecCountEls.daily) wordSecCountEls.daily.textContent = String(dailyTotal);
+        if (wordSecCountEls.study) wordSecCountEls.study.textContent = String(studyTotal);
+        Object.entries(wordSecBtns).forEach(([sec, btn]) => {
+          if (!btn) return;
+          const isActive = sec === activeWordSection;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+      }
+
       function updateDailyCounter() {
-        const { newLearnedToday, dueCount } = getDeckDailyStats();
-        dailySummaryText.innerHTML = `今日新卡 <strong>${newLearnedToday}/${DAILY_NEW_LIMIT}</strong> · 待复习 <strong>${dueCount}</strong>`;
+        const meta = getSectionMeta(activeWordSection);
+        const { newLearnedToday, dueCount, totalCount, dailyLimit } = getDeckDailyStats(activeWordSection);
+        const targetEl = wordDailySummaryEl || dailySummaryText;
+        if (!targetEl) return;
+        if (totalCount === 0) {
+          targetEl.innerHTML = `${escapeHtml(meta.label)} · 暂未添加词卡 · <strong>0</strong> 张`;
+        } else if (currentMode === 'list') {
+          const cards = getSectionCards(activeWordSection);
+          let newCount = 0;
+          let skippedCount = 0;
+          cards.forEach(c => {
+            const st = getCardState(c.id, activeWordSection);
+            if (st.skipped) skippedCount++;
+            else if (!st.reviews) newCount++;
+          });
+          targetEl.innerHTML = skippedCount > 0
+            ? `${escapeHtml(meta.label)} · 待复习 <strong>${dueCount}</strong> · 新词 <strong>${newCount}</strong> · 已跳过 <strong>${skippedCount}</strong>`
+            : `${escapeHtml(meta.label)} · 待复习 <strong>${dueCount}</strong> · 新词 <strong>${newCount}</strong>`;
+        } else {
+          targetEl.innerHTML = `${escapeHtml(meta.label)} · 今日新卡 <strong>${newLearnedToday}/${dailyLimit}</strong> · 待复习 <strong>${dueCount}</strong>`;
+        }
       }
 
       function loadPhoto(imgEl, boxEl, url, altText) {
         boxEl.classList.remove('loaded', 'errored');
         imgEl.alt = altText;
+        if (!url) {
+          imgEl.removeAttribute('src');
+          boxEl.classList.add('errored');
+          return;
+        }
         imgEl.onload = () => boxEl.classList.add('loaded');
         imgEl.onerror = () => boxEl.classList.add('errored');
         imgEl.src = url;
@@ -6624,10 +7578,10 @@
         }
       }
 
-      function preloadCardAssets(cardId) {
-        const card = CARD_MAP[cardId];
+      function preloadCardAssets(cardId, sec = activeWordSection) {
+        const card = getCardById(cardId, sec);
         if (!card) return;
-        if (!preloadedImageUrls.has(card.imageUrl)) {
+        if (card.imageUrl && !preloadedImageUrls.has(card.imageUrl)) {
           preloadedImageUrls.add(card.imageUrl);
           const img = new Image();
           img.decoding = 'async';
@@ -6637,12 +7591,13 @@
       }
 
       function getActiveRecognizeCard() {
-        if (recPreviewCardId) return CARD_MAP[recPreviewCardId] || null;
-        const entry = recQueue[recIndex];
-        return entry ? CARD_MAP[entry.id] : null;
+        const s = S();
+        if (s.recPreviewCardId) return getCardById(s.recPreviewCardId, activeWordSection);
+        const entry = s.recQueue[s.recIndex];
+        return entry ? getCardById(entry.id, activeWordSection) : null;
       }
 
-      // ===== 8. View & Furigana Helpers =====
+      // ===== 8. View, Section & Furigana Helpers =====
       function setActiveTabUI(mode) {
         Object.entries(tabs).forEach(([name, el]) => {
           const isActive = name === mode;
@@ -6653,12 +7608,43 @@
 
       function showView(viewName, options = {}) {
         Object.entries(views).forEach(([name, el]) => {
-          el.classList.toggle('active', name === viewName);
+          if (el) el.classList.toggle('active', name === viewName);
         });
         const hideProgress = viewName === 'list'
-          || Boolean(recPreviewCardId)
+          || viewName === 'empty'
+          || Boolean(S().recPreviewCardId)
           || Boolean(options.hideProgress);
         progressRow.style.display = hideProgress ? 'none' : 'flex';
+      }
+
+      function showEmptySectionView(mode = currentMode) {
+        const meta = getSectionMeta(activeWordSection);
+        const otherSec = activeWordSection === 'daily' ? 'study' : 'daily';
+        const otherMeta = getSectionMeta(otherSec);
+        const otherCount = getSectionCards(otherSec).length;
+
+        if (emptySectionTitleEl) {
+          emptySectionTitleEl.textContent = mode === 'spell'
+            ? `「${meta.label}」暂无可拼写词卡`
+            : `「${meta.label}」暂未添加词卡`;
+        }
+        if (emptySectionSubEl) {
+          emptySectionSubEl.textContent = activeWordSection === 'study'
+            ? '这里专门放你手动指定的背诵词表，进度、每日新卡上限与复习计划都和「日常生活」完全独立。'
+            : '当前板块还没有词卡，添加后即可按场景独立认词、拼写与复习。';
+        }
+        if (emptyGotoDailyBtn) {
+          if (otherCount > 0) {
+            emptyGotoDailyBtn.hidden = false;
+            emptyGotoDailyBtn.dataset.targetSec = otherSec;
+            emptyGotoDailyBtn.textContent = mode === 'spell'
+              ? `先去「${otherMeta.label}」练拼写（${otherCount} 张）`
+              : `先去「${otherMeta.label}」背词（${otherCount} 张）`;
+          } else {
+            emptyGotoDailyBtn.hidden = true;
+          }
+        }
+        showView('empty', { hideProgress: true });
       }
 
       function syncFuriganaButtons() {
@@ -6668,13 +7654,97 @@
       }
 
       function renderJaBackWord(card) {
-        if (!card) return;
+        if (!card || !card.ja) return;
         if (prefs.furiganaMode === 'ruby') {
-          jaWordEl.innerHTML = card.ja.rubyHtml;
+          jaWordEl.innerHTML = card.ja.rubyHtml || escapeHtml(card.ja.word);
         } else if (prefs.furiganaMode === 'kanji') {
           jaWordEl.textContent = card.ja.word;
         } else {
           jaWordEl.textContent = card.ja.kana;
+        }
+      }
+
+      function renderCurrentSectionMode(mode) {
+        const s = S();
+        const cards = getSectionCards(activeWordSection);
+
+        if (mode === 'recognize') {
+          lastStudyMode = 'recognize';
+          if (cards.length === 0) {
+            showEmptySectionView('recognize');
+            return;
+          }
+          if (!s.recInitialized) {
+            startRecognizeRound();
+            return;
+          }
+          if (s.recQueue.length > 0 && s.recIndex < s.recQueue.length) {
+            showView('recognize');
+            renderRecognizeCard(false, 0, { startFlipped: s.recFlipped, preserveHint: true });
+          } else {
+            // 若今天又有新恢复的待复习卡，开始学习；否则停留本板块完成页，不自动塞未来卡
+            const freshToday = buildTodayStudyQueue(activeWordSection);
+            if (freshToday.length > 0) {
+              startRecognizeRound();
+            } else if (s.recQueue.length > 0 && s.recIndex >= s.recQueue.length) {
+              showRecognizeSummary();
+            } else {
+              showTodayCompletedView();
+            }
+          }
+        } else if (mode === 'spell') {
+          lastStudyMode = 'spell';
+          if (cards.length === 0) {
+            showEmptySectionView('spell');
+            return;
+          }
+          if (s.spellQueue.length > 0 && s.spellIndex < s.spellQueue.length) {
+            showView('spell');
+            renderSpellCard(false);
+          } else if (s.spellQueue.length > 0 && s.spellIndex >= s.spellQueue.length) {
+            showSpellSummary();
+          } else {
+            startSpellRound();
+          }
+        } else if (mode === 'list') {
+          renderWordList();
+          showView('list');
+        }
+      }
+
+      function switchWordSection(targetSec) {
+        if (!WORD_SECTIONS[targetSec] || targetSec === activeWordSection) return;
+        stopAllAudio();
+        hideToast();
+        resetRecognizeSwipeVisual();
+        if (spellAutoTimer) {
+          clearTimeout(spellAutoTimer);
+          spellAutoTimer = null;
+        }
+
+        const prevState = S(activeWordSection);
+        if (currentMode === 'list' && !prevState.recPreviewCardId) {
+          prevState.wordlistScrollY = window.scrollY || 0;
+        }
+        // 切换双板块时若原板块正处于词表预览，平稳退出预览且完全不动其今日队列与位置
+        if (prevState.recPreviewCardId) {
+          prevState.recPreviewCardId = null;
+          if (previewModeBar) previewModeBar.hidden = true;
+          if (previewActionBar) previewActionBar.style.display = 'none';
+        }
+
+        activeWordSection = targetSec;
+        prefs.activeWordSection = targetSec;
+        savePrefs(prefs);
+        syncWordSectionUI();
+        updateDailyCounter();
+        setActiveTabUI(currentMode);
+        renderCurrentSectionMode(currentMode);
+
+        if (currentMode === 'list') {
+          window.scrollTo({ top: S().wordlistScrollY || 0, behavior: 'auto' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }
       }
 
@@ -6686,43 +7756,20 @@
           clearTimeout(spellAutoTimer);
           spellAutoTimer = null;
         }
+        const s = S();
+        if (currentMode === 'list' && !s.recPreviewCardId) {
+          s.wordlistScrollY = window.scrollY || 0;
+        }
         // 切换顶部子标签时若正处于词表预览，平稳退出预览且不动今日队列
-        if (recPreviewCardId) {
-          recPreviewCardId = null;
+        if (s.recPreviewCardId) {
+          s.recPreviewCardId = null;
           if (previewModeBar) previewModeBar.hidden = true;
           if (previewActionBar) previewActionBar.style.display = 'none';
         }
         currentMode = mode;
         setActiveTabUI(mode);
-
-        if (mode === 'recognize') {
-          lastStudyMode = 'recognize';
-          if (recQueue.length > 0 && recIndex < recQueue.length) {
-            showView('recognize');
-            renderRecognizeCard(false);
-          } else {
-            // 若今天又有新恢复的待复习卡，开始学习；否则停留今日完成页，不自动塞未来卡
-            const freshToday = buildTodayStudyQueue();
-            if (freshToday.length > 0) {
-              startRecognizeRound();
-            } else if (recQueue.length > 0 && recIndex >= recQueue.length) {
-              showRecognizeSummary();
-            } else {
-              showTodayCompletedView();
-            }
-          }
-        } else if (mode === 'spell') {
-          lastStudyMode = 'spell';
-          if (spellQueue.length > 0 && spellIndex < spellQueue.length) {
-            showView('spell');
-            renderSpellCard(false);
-          } else {
-            startSpellRound();
-          }
-        } else if (mode === 'list') {
-          renderWordList();
-          showView('list');
-        }
+        updateDailyCounter();
+        renderCurrentSectionMode(mode);
       }
 
       // ===== 9. Recognize Mode =====
@@ -6736,25 +7783,35 @@
       function startRecognizeRound() {
         stopAllAudio();
         hideToast();
-        recPreviewCardId = null;
-        recIsExtraPractice = false;
-        lastUndoSnapshot = null;
+        const s = S();
+        s.recInitialized = true;
+        s.recPreviewCardId = null;
+        s.recIsExtraPractice = false;
+        s.lastUndoSnapshot = null;
 
-        recQueue = buildTodayStudyQueue();
-        recIndex = 0;
-        recFlipped = false;
-        recHintStep = 0;
-        recFirstRatings = {};
-        recRoundHadAgain = new Set();
-        recRoundOriginalIds = recQueue.map(item => item.id);
+        if (getSectionCards(activeWordSection).length === 0) {
+          s.recQueue = [];
+          s.recIndex = 0;
+          s.recTodayCompleted = false;
+          showEmptySectionView('recognize');
+          return;
+        }
 
-        if (recQueue.length === 0) {
-          recTodayCompleted = true;
+        s.recQueue = buildTodayStudyQueue(activeWordSection);
+        s.recIndex = 0;
+        s.recFlipped = false;
+        s.recHintStep = 0;
+        s.recFirstRatings = {};
+        s.recRoundHadAgain = new Set();
+        s.recRoundOriginalIds = s.recQueue.map(item => item.id);
+
+        if (s.recQueue.length === 0) {
+          s.recTodayCompleted = true;
           showTodayCompletedView();
           return;
         }
 
-        recTodayCompleted = false;
+        s.recTodayCompleted = false;
         showView('recognize');
         renderRecognizeCard(true);
       }
@@ -6762,41 +7819,50 @@
       function startExtraPracticeRound() {
         stopAllAudio();
         hideToast();
-        recPreviewCardId = null;
-        lastUndoSnapshot = null;
+        const s = S();
+        s.recPreviewCardId = null;
+        s.lastUndoSnapshot = null;
 
-        const queue = buildExtraPracticeQueue();
-        if (queue.length === 0) {
-          showToast('当前全部词卡均已跳过，请先到词表恢复后再练习');
+        if (getSectionCards(activeWordSection).length === 0) {
+          showEmptySectionView('recognize');
           return;
         }
 
-        recIsExtraPractice = true;
-        recTodayCompleted = false;
-        recQueue = queue;
-        recIndex = 0;
-        recFlipped = false;
-        recHintStep = 0;
-        recFirstRatings = {};
-        recRoundHadAgain = new Set();
-        recRoundOriginalIds = recQueue.map(item => item.id);
+        const queue = buildExtraPracticeQueue(activeWordSection);
+        if (queue.length === 0) {
+          showToast('当前板块词卡均已跳过，请先到词表恢复后再练习');
+          return;
+        }
+
+        s.recInitialized = true;
+        s.recIsExtraPractice = true;
+        s.recTodayCompleted = false;
+        s.recQueue = queue;
+        s.recIndex = 0;
+        s.recFlipped = false;
+        s.recHintStep = 0;
+        s.recFirstRatings = {};
+        s.recRoundHadAgain = new Set();
+        s.recRoundOriginalIds = s.recQueue.map(item => item.id);
 
         currentMode = 'recognize';
         lastStudyMode = 'recognize';
         setActiveTabUI('recognize');
+        updateDailyCounter();
         showView('recognize');
         renderRecognizeCard(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
       function openCardPreview(cardId) {
-        if (!CARD_MAP[cardId]) return;
-        wordlistScrollY = window.scrollY || 0;
+        if (!getCardById(cardId, activeWordSection)) return;
+        const s = S();
+        s.wordlistScrollY = window.scrollY || 0;
         stopAllAudio();
         hideToast();
         resetRecognizeSwipeVisual();
-        recPreviewCardId = cardId;
-        // 保持词表高亮，不触碰 recQueue / recIndex / progress / dailyCounter
+        s.recPreviewCardId = cardId;
+        // 保持词表高亮，完全不触碰本板块的 recQueue / recIndex / progress / dailyCounter
         currentMode = 'list';
         setActiveTabUI('list');
         showView('recognize', { hideProgress: true });
@@ -6805,17 +7871,18 @@
       }
 
       function exitCardPreview() {
-        if (!recPreviewCardId) return;
+        const s = S();
+        if (!s.recPreviewCardId) return;
         stopAllAudio();
         resetRecognizeSwipeVisual();
-        recPreviewCardId = null;
+        s.recPreviewCardId = null;
         if (previewModeBar) previewModeBar.hidden = true;
         if (previewActionBar) previewActionBar.style.display = 'none';
         currentMode = 'list';
         setActiveTabUI('list');
         renderWordList();
         showView('list');
-        window.scrollTo({ top: wordlistScrollY, behavior: 'auto' });
+        window.scrollTo({ top: s.wordlistScrollY || 0, behavior: 'auto' });
       }
 
       function renderPhonemeBreakdown(cardId) {
@@ -6889,7 +7956,8 @@
       }
 
       function renderFrontHint(card) {
-        if (!card || recHintStep === 0) {
+        const s = S();
+        if (!card || s.recHintStep === 0) {
           frontHintBoxEl.classList.remove('visible');
           frontHintBoxEl.innerHTML = '';
           frontHintBtn.disabled = false;
@@ -6897,13 +7965,16 @@
           return;
         }
 
-        const enMask = buildMaskedEnglish(card.en.word, recHintStep);
-        const jaMask = buildMaskedKana(card.ja.kana, recHintStep);
+        const enMask = buildMaskedEnglish(card.en.word, s.recHintStep);
+        const jaMask = buildMaskedKana(card.ja.kana, s.recHintStep);
         const enLettersCount = card.en.word.replace(/\s+/g, '').length;
         const jaMoraCount = splitKanaTiles(card.ja.kana).length;
 
-        const enExtra = recHintStep >= 2 ? `共 ${enLettersCount} 字母` : '';
-        const jaExtra = recHintStep >= 2 ? `${card.ja.pos} · ${card.ja.level}` : `${jaMoraCount} 拍`;
+        const enExtra = s.recHintStep >= 2 ? `共 ${enLettersCount} 字母` : '';
+        const jaPosZh = getPosZhLabel(card.ja.pos);
+        const jaExtra = s.recHintStep >= 2
+          ? [jaPosZh, card.ja.level].filter(Boolean).join(' · ')
+          : `${jaMoraCount} 拍`;
 
         frontHintBoxEl.innerHTML = `
           <div class="front-hint-row">
@@ -6919,7 +7990,7 @@
         `;
         frontHintBoxEl.classList.add('visible');
 
-        if (recHintStep === 1) {
+        if (s.recHintStep === 1) {
           frontHintBtn.disabled = false;
           frontHintBtnLabel.textContent = '再多点提示 (1/2)';
         } else {
@@ -6952,25 +8023,29 @@
       }
 
       function renderRecognizeCard(animate, swipeDir = 0, opts = {}) {
-        const isPreview = Boolean(recPreviewCardId);
+        const s = S();
+        const isPreview = Boolean(s.recPreviewCardId);
         const startFlipped = Boolean(opts.startFlipped);
+        const preserveHint = Boolean(opts.preserveHint);
 
-        if (!isPreview && recIndex >= recQueue.length) {
+        if (!isPreview && s.recIndex >= s.recQueue.length) {
           resetRecognizeSwipeVisual();
           showRecognizeSummary();
           return;
         }
 
-        const entry = isPreview ? { id: recPreviewCardId, isRetry: false } : recQueue[recIndex];
-        const card = CARD_MAP[entry.id];
+        const entry = isPreview ? { id: s.recPreviewCardId, isRetry: false } : s.recQueue[s.recIndex];
+        const card = getCardById(entry.id, activeWordSection);
         if (!card) return;
 
         resetRecognizeSwipeVisual();
-        recFlipped = startFlipped;
-        recHintStep = 0;
+        s.recFlipped = startFlipped;
+        if (!preserveHint) {
+          s.recHintStep = 0;
+        }
 
         if (previewModeBar) previewModeBar.hidden = !isPreview;
-        if (extraModeBar) extraModeBar.hidden = isPreview || !recIsExtraPractice;
+        if (extraModeBar) extraModeBar.hidden = isPreview || !s.recIsExtraPractice;
 
         if (startFlipped) {
           flashcard.classList.add('no-flip-transition');
@@ -6995,25 +8070,55 @@
           }
         }
 
-        // Front: Photo + Chinese cue + task prompt + reset progressive hint (never leak answers)
+        const secMeta = getSectionMeta(activeWordSection);
+        const groupInfo = getCardGroupInfo(card);
+        const posZh = getPosZhLabel(card.ja && card.ja.pos);
+
+        // Front: Photo + pure Chinese scene/POS tag + Chinese cue + task prompt (STRICT: never leak EN/JA answers)
         loadPhoto(frontImg, frontPhotoBox, card.imageUrl, card.meaning);
         retryBadge.classList.toggle('visible', !isPreview && Boolean(entry.isRetry));
+        if (frontSceneTagEl) {
+          const frontTagParts = [groupInfo.label, posZh].filter(Boolean);
+          frontSceneTagEl.textContent = frontTagParts.join(' · ');
+          frontSceneTagEl.hidden = frontTagParts.length === 0;
+        }
         frontMeaningEl.textContent = card.meaning;
         renderFrontHint(card);
 
-        // Back ①: Mini photo + Chinese meaning (once)
-        backMiniImg.src = card.imageUrl;
-        backMiniImg.alt = card.meaning;
+        // Back ①: Mini photo + Chinese meaning + section/scene subtitle (+ optional manual note)
+        if (card.imageUrl) {
+          backMiniImg.src = card.imageUrl;
+          backMiniImg.alt = card.meaning;
+          backMiniImg.style.display = '';
+        } else {
+          backMiniImg.removeAttribute('src');
+          backMiniImg.style.display = 'none';
+        }
         backMeaning.textContent = card.meaning;
-        backHeroSub.textContent = card.primaryLang === 'en' ? '日常食物 · 英日对照' : '高频动词 · 英日对照';
+        backHeroSub.textContent = `${secMeta.label} · ${groupInfo.label} · 英日对照`;
+        if (backCardNoteEl) {
+          if (card.note) {
+            backCardNoteEl.textContent = `备注：${card.note}`;
+            backCardNoteEl.hidden = false;
+          } else {
+            backCardNoteEl.textContent = '';
+            backCardNoteEl.hidden = true;
+          }
+        }
 
         // Back ②: English Section
         enWordEl.textContent = card.en.word;
-        enPhoneticEl.textContent = card.en.phonetic;
+        enPhoneticEl.textContent = card.en.phonetic || '';
         renderPhonemeBreakdown(card.id);
-        enExampleEl.textContent = card.en.example;
-        enExampleZhEl.textContent = card.en.exampleZh;
-        enTipEl.textContent = card.en.tip;
+        enExampleEl.textContent = card.en.example || '';
+        enExampleZhEl.textContent = card.en.exampleZh || '';
+        if (enExampleEl.closest('.example-box')) {
+          enExampleEl.closest('.example-box').style.display = card.en.example ? '' : 'none';
+        }
+        enTipEl.textContent = card.en.tip || '';
+        if (enTipEl.closest('.tip-bar')) {
+          enTipEl.closest('.tip-bar').style.display = card.en.tip ? '' : 'none';
+        }
 
         // Back ③: Japanese Section
         syncFuriganaButtons();
@@ -7022,24 +8127,39 @@
 
         const groupLabel = card.ja.group === 'ichidan'
           ? '一段动词'
-          : (card.ja.group && card.ja.group.startsWith('godan') ? '五段动词' : null);
+          : (card.ja.group && card.ja.group.startsWith('godan')
+            ? '五段动词'
+            : (card.ja.group === 'suru' ? 'サ变动词' : (card.ja.group === 'kuru' ? 'カ变动词' : null)));
 
         jaTagsRow.innerHTML = `
-          <span class="meta-tag jlpt">${card.ja.level}</span>
-          <span class="meta-tag">${card.ja.pos}</span>
+          ${card.ja.level ? `<span class="meta-tag jlpt">${escapeHtml(card.ja.level)}</span>` : ''}
+          ${card.ja.pos ? `<span class="meta-tag">${escapeHtml(card.ja.pos)}</span>` : ''}
           ${groupLabel ? `<span class="meta-tag">${groupLabel}</span>` : ''}
         `;
 
-        jaExampleEl.innerHTML = formatExampleWithCollocation(card.ja.example, card.ja.collocation);
-        jaExampleZhEl.textContent = card.ja.exampleZh;
-        jaTipEl.textContent = card.ja.tip;
+        jaExampleEl.innerHTML = card.ja.example
+          ? formatExampleWithCollocation(card.ja.example, card.ja.collocation)
+          : '';
+        jaExampleZhEl.textContent = card.ja.exampleZh || '';
+        if (jaExampleEl.closest('.example-box')) {
+          jaExampleEl.closest('.example-box').style.display = card.ja.example ? '' : 'none';
+        }
+        jaTipEl.textContent = card.ja.tip || '';
+        if (jaTipEl.closest('.tip-bar')) {
+          jaTipEl.closest('.tip-bar').style.display = card.ja.tip ? '' : 'none';
+        }
 
         if (card.ja.group) {
           const forms = conjugateJapaneseVerb(card.ja.word, card.ja.group);
-          jaConjBox.classList.add('visible');
-          jaConjRow.innerHTML = forms
-            .map(f => `<span class="conj-item"><span class="conj-k">${f.k}</span><span class="conj-v">${f.v}</span></span>`)
-            .join('');
+          if (forms.length > 0) {
+            jaConjBox.classList.add('visible');
+            jaConjRow.innerHTML = forms
+              .map(f => `<span class="conj-item"><span class="conj-k">${f.k}</span><span class="conj-v">${f.v}</span></span>`)
+              .join('');
+          } else {
+            jaConjBox.classList.remove('visible');
+            jaConjRow.innerHTML = '';
+          }
         } else {
           jaConjBox.classList.remove('visible');
           jaConjRow.innerHTML = '';
@@ -7047,15 +8167,15 @@
 
         // Back ④: Rating intervals / Preview actions
         if (!isPreview) {
-          if (recIsExtraPractice) {
+          if (s.recIsExtraPractice) {
             if (againIntervalLabel) againIntervalLabel.textContent = '本轮重现';
             if (hardIntervalLabel) hardIntervalLabel.textContent = '仅练习';
             goodIntervalLabel.textContent = '仅练习';
             btnSkip.style.display = 'none';
           } else {
-            const resetLevel = recRoundHadAgain.has(card.id);
-            const hardSpec = getNextHardSpec(card.id, resetLevel);
-            const goodSpec = getNextGoodSpec(card.id, resetLevel);
+            const resetLevel = s.recRoundHadAgain.has(card.id);
+            const hardSpec = getNextHardSpec(card.id, resetLevel, activeWordSection);
+            const goodSpec = getNextGoodSpec(card.id, resetLevel, activeWordSection);
             if (againIntervalLabel) againIntervalLabel.textContent = '本轮重现';
             if (hardIntervalLabel) hardIntervalLabel.textContent = hardSpec.label;
             goodIntervalLabel.textContent = goodSpec.label;
@@ -7075,24 +8195,25 @@
         }
 
         if (!isPreview) {
-          updateProgress(recIndex + 1, recQueue.length);
+          updateProgress(s.recIndex + 1, s.recQueue.length);
         }
 
         // Preload current card audio + next 2 cards' images & audio
         preloadCardAudio(card);
         if (!isPreview) {
-          if (recIndex + 1 < recQueue.length) preloadCardAssets(recQueue[recIndex + 1].id);
-          if (recIndex + 2 < recQueue.length) preloadCardAssets(recQueue[recIndex + 2].id);
+          if (s.recIndex + 1 < s.recQueue.length) preloadCardAssets(s.recQueue[s.recIndex + 1].id, activeWordSection);
+          if (s.recIndex + 2 < s.recQueue.length) preloadCardAssets(s.recQueue[s.recIndex + 2].id, activeWordSection);
         }
       }
 
       function flipToBack() {
-        if (recFlipped) return;
+        const s = S();
+        if (s.recFlipped) return;
         const card = getActiveRecognizeCard();
         if (!card) return;
-        const isPreview = Boolean(recPreviewCardId);
+        const isPreview = Boolean(s.recPreviewCardId);
 
-        recFlipped = true;
+        s.recFlipped = true;
         flashcard.classList.add('is-flipped');
         flipBtn.style.display = 'none';
         ratingWrap.style.display = isPreview ? 'none' : 'flex';
@@ -7110,9 +8231,10 @@
       }
 
       function flipToFront() {
-        if (!recFlipped) return;
+        const s = S();
+        if (!s.recFlipped) return;
         stopAllAudio();
-        recFlipped = false;
+        s.recFlipped = false;
         flashcard.classList.remove('is-flipped');
         flipBtn.style.display = 'inline-flex';
         ratingWrap.style.display = 'none';
@@ -7120,35 +8242,39 @@
       }
 
       function undoLastRating() {
-        if (!lastUndoSnapshot) return;
-        const snap = lastUndoSnapshot;
-        lastUndoSnapshot = null;
+        const sec = activeWordSection;
+        const s = S(sec);
+        if (!s.lastUndoSnapshot || s.lastUndoSnapshot.section !== sec) return;
+        const snap = s.lastUndoSnapshot;
+        s.lastUndoSnapshot = null;
         stopAllAudio();
         resetRecognizeSwipeVisual();
 
-        // 恢复评分前 SRS 状态（若之前无记录则删除键，保证 localStorage 精确还原）
+        const prog = getProgressMap(sec);
+        // 恢复评分前 SRS 状态（若之前无记录则删除键，保证本板块 localStorage 精确还原）
         if (snap.hadProgressEntry && snap.prevProgressEntry) {
-          progress[snap.cardId] = { ...snap.prevProgressEntry };
+          prog[snap.cardId] = { ...snap.prevProgressEntry };
         } else {
-          delete progress[snap.cardId];
+          delete prog[snap.cardId];
         }
-        saveProgress(progress);
+        saveSectionProgress(sec);
         updateDailyCounter();
 
-        // 恢复队列、位置与轮次统计
-        recPreviewCardId = null;
-        recQueue = snap.prevRecQueue.map(item => ({ ...item }));
-        recIndex = snap.prevRecIndex;
-        recFirstRatings = { ...snap.prevRecFirstRatings };
-        recRoundOriginalIds = [...snap.prevRecRoundOriginalIds];
-        recRoundHadAgain = new Set(snap.prevRecRoundHadAgain);
-        recIsExtraPractice = snap.prevRecIsExtraPractice;
-        lastRecognizeRoundCardIds = [...snap.prevLastRecognizeRoundCardIds];
-        recTodayCompleted = false;
+        // 恢复本板块队列、位置与轮次统计
+        s.recPreviewCardId = null;
+        s.recQueue = snap.prevRecQueue.map(item => ({ ...item }));
+        s.recIndex = snap.prevRecIndex;
+        s.recFirstRatings = { ...snap.prevRecFirstRatings };
+        s.recRoundOriginalIds = [...snap.prevRecRoundOriginalIds];
+        s.recRoundHadAgain = new Set(snap.prevRecRoundHadAgain);
+        s.recIsExtraPractice = snap.prevRecIsExtraPractice;
+        s.lastRecognizeRoundCardIds = [...snap.prevLastRecognizeRoundCardIds];
+        s.recTodayCompleted = false;
 
         currentMode = 'recognize';
         lastStudyMode = 'recognize';
         setActiveTabUI('recognize');
+        updateDailyCounter();
         showView('recognize');
         renderRecognizeCard(false, 0, { startFlipped: true });
         showToast('已撤销刚才的评分', { durationMs: 2000 });
@@ -7156,50 +8282,54 @@
 
       function handleRate(rating, options = {}) {
         const { swipeDir = 0 } = options;
+        const sec = activeWordSection;
+        const s = S(sec);
         // 护栏：未翻面看答案或处于单卡预览模式时禁止评分
-        if (recPreviewCardId || !recFlipped || recIndex >= recQueue.length) return;
-        if (rating === 'skip' && recIsExtraPractice) return;
+        if (s.recPreviewCardId || !s.recFlipped || s.recIndex >= s.recQueue.length) return;
+        if (rating === 'skip' && s.recIsExtraPractice) return;
 
         stopAllAudio();
-        const entry = recQueue[recIndex];
+        const entry = s.recQueue[s.recIndex];
         const id = entry.id;
-        const card = CARD_MAP[id];
+        const card = getCardById(id, sec);
+        const prog = getProgressMap(sec);
 
-        // 评分前保存完整快照，支持一键撤销
-        const hadEntry = Object.prototype.hasOwnProperty.call(progress, id);
-        lastUndoSnapshot = {
+        // 评分前保存本板块完整快照，支持一键撤销
+        const hadEntry = Object.prototype.hasOwnProperty.call(prog, id);
+        s.lastUndoSnapshot = {
+          section: sec,
           cardId: id,
           rating,
           hadProgressEntry: hadEntry,
-          prevProgressEntry: hadEntry ? { ...progress[id] } : null,
-          prevRecQueue: recQueue.map(item => ({ ...item })),
-          prevRecIndex: recIndex,
-          prevRecFirstRatings: { ...recFirstRatings },
-          prevRecRoundOriginalIds: [...recRoundOriginalIds],
-          prevRecRoundHadAgain: Array.from(recRoundHadAgain),
-          prevRecIsExtraPractice: recIsExtraPractice,
-          prevLastRecognizeRoundCardIds: [...lastRecognizeRoundCardIds]
+          prevProgressEntry: hadEntry ? { ...prog[id] } : null,
+          prevRecQueue: s.recQueue.map(item => ({ ...item })),
+          prevRecIndex: s.recIndex,
+          prevRecFirstRatings: { ...s.recFirstRatings },
+          prevRecRoundOriginalIds: [...s.recRoundOriginalIds],
+          prevRecRoundHadAgain: Array.from(s.recRoundHadAgain),
+          prevRecIsExtraPractice: s.recIsExtraPractice,
+          prevLastRecognizeRoundCardIds: [...s.lastRecognizeRoundCardIds]
         };
 
-        if (!recFirstRatings[id]) recFirstRatings[id] = rating;
+        if (!s.recFirstRatings[id]) s.recFirstRatings[id] = rating;
 
         if (rating === 'skip') {
-          if (!recIsExtraPractice) applySkipEasy(id);
+          if (!s.recIsExtraPractice) applySkipEasy(id, sec);
         } else if (rating === 'again') {
           // 「不认识」同轮重试期间不写 SRS，仅排到本轮末尾重现；最终答出时写一次
-          recRoundHadAgain.add(id);
-          recQueue.push({ id, isRetry: true });
+          s.recRoundHadAgain.add(id);
+          s.recQueue.push({ id, isRetry: true });
         } else {
           // hard / good：整轮对该卡最终评分时写入一次 SRS（reviews 每轮至多 +1）
-          if (!recIsExtraPractice) {
-            applyRating(id, rating, recRoundHadAgain.has(id));
+          if (!s.recIsExtraPractice) {
+            applyRating(id, rating, s.recRoundHadAgain.has(id), sec);
           }
         }
 
-        recIndex += 1;
-        if (recIndex >= recQueue.length) {
-          const learnedIds = recRoundOriginalIds.filter(cid => recFirstRatings[cid] !== 'skip');
-          lastRecognizeRoundCardIds = learnedIds.length > 0 ? learnedIds : [...recRoundOriginalIds];
+        s.recIndex += 1;
+        if (s.recIndex >= s.recQueue.length) {
+          const learnedIds = s.recRoundOriginalIds.filter(cid => s.recFirstRatings[cid] !== 'skip');
+          s.lastRecognizeRoundCardIds = learnedIds.length > 0 ? learnedIds : [...s.recRoundOriginalIds];
           resetRecognizeSwipeVisual();
           showRecognizeSummary();
         } else {
@@ -7223,7 +8353,7 @@
       function renderSummaryForecast(options = {}) {
         if (!summaryForecast) return;
         const { includeTomorrowRow = true } = options;
-        const info = getTomorrowDueInfo();
+        const info = getTomorrowDueInfo(activeWordSection);
         const rows = [];
         if (includeTomorrowRow) {
           rows.push(`<div class="forecast-row"><span>明日待复习</span><strong>${info.tomorrowDueCount} 张</strong></div>`);
@@ -7232,42 +8362,69 @@
           rows.push(`<div class="forecast-row"><span>最近下次复习</span><strong>${info.earliestFutureDays} 天后</strong></div>`);
         }
         if (info.remainingNewPool > 0) {
-          rows.push(`<div class="forecast-row"><span>未学新词余量</span><strong>${info.remainingNewPool} 张</strong></div>`);
+          rows.push(`<div class="forecast-row"><span>本板块未学新词</span><strong>${info.remainingNewPool} 张</strong></div>`);
         }
         if (info.skippedCount > 0) {
-          rows.push(`<div class="forecast-note">另有 ${info.skippedCount} 张已跳过词卡，可在「词表」中随时恢复。</div>`);
+          rows.push(`<div class="forecast-note">本板块另有 ${info.skippedCount} 张已跳过词卡，可在「词表」中随时恢复。</div>`);
         }
         summaryForecast.innerHTML = rows.join('');
         summaryForecast.hidden = rows.length === 0;
       }
 
       function showTodayCompletedView() {
-        recTodayCompleted = true;
-        recIsExtraPractice = false;
-        const { newLearnedToday } = getDeckDailyStats();
-        const info = getTomorrowDueInfo();
+        const sec = activeWordSection;
+        const s = S(sec);
+        const meta = getSectionMeta(sec);
+        if (getSectionCards(sec).length === 0) {
+          showEmptySectionView('recognize');
+          return;
+        }
+
+        s.recTodayCompleted = true;
+        s.recIsExtraPractice = false;
+        const { newLearnedToday, dailyLimit } = getDeckDailyStats(sec);
+        const info = getTomorrowDueInfo(sec);
+        const allSkipped = info.totalCards > 0 && info.skippedCount === info.totalCards;
 
         if (summaryBadge) summaryBadge.classList.add('is-done');
-        summaryTitle.textContent = '今日词卡已学完！';
-        summarySub.textContent = '到期复习与今日新卡均已完成，不会自动续轮';
-        summaryStats.className = 'stat-grid two-col';
-        summaryStats.innerHTML = `
-          <div class="stat-pill good"><span class="stat-num">${newLearnedToday}/${DAILY_NEW_LIMIT}</span><span class="stat-label">今日新卡</span></div>
-          <div class="stat-pill hard"><span class="stat-num">${info.tomorrowDueCount}</span><span class="stat-label">明日待复习</span></div>
-        `;
-        renderSummaryForecast({ includeTomorrowRow: false });
+        if (allSkipped) {
+          summaryTitle.textContent = `「${meta.label}」词卡均已跳过`;
+          summarySub.textContent = `本板块全部 ${info.totalCards} 张词卡已设为跳过，可在「词表」中恢复`;
+          summaryStats.className = 'stat-grid two-col';
+          summaryStats.innerHTML = `
+            <div class="stat-pill good"><span class="stat-num">${info.totalCards}</span><span class="stat-label">本板块总词数</span></div>
+            <div class="stat-pill hard"><span class="stat-num">${info.skippedCount}</span><span class="stat-label">已跳过</span></div>
+          `;
+          renderSummaryForecast({ includeTomorrowRow: false });
+          restartRoundBtn.textContent = '前往词表恢复词卡';
+          restartRoundBtn.dataset.action = 'goto-list';
+          summarySwitchBtn.textContent = sec === 'daily' ? '去「学习背诵」看看' : '去「日常生活」背词';
+          summarySwitchBtn.dataset.action = sec === 'daily' ? 'switch-study' : 'switch-daily';
+        } else {
+          summaryTitle.textContent = `「${meta.label}」今日已学完！`;
+          summarySub.textContent = '本板块到期复习与今日新卡均已完成，不会自动续轮';
+          summaryStats.className = 'stat-grid two-col';
+          summaryStats.innerHTML = `
+            <div class="stat-pill good"><span class="stat-num">${newLearnedToday}/${dailyLimit}</span><span class="stat-label">今日新卡</span></div>
+            <div class="stat-pill hard"><span class="stat-num">${info.tomorrowDueCount}</span><span class="stat-label">明日待复习</span></div>
+          `;
+          renderSummaryForecast({ includeTomorrowRow: false });
 
-        restartRoundBtn.textContent = '额外练习一轮（不计入复习计划）';
-        restartRoundBtn.dataset.action = 'extra';
-        summarySwitchBtn.textContent = '去拼写练习（仅练习）';
-        summarySwitchBtn.dataset.action = 'spell-practice';
+          restartRoundBtn.textContent = '额外练习一轮（不计入复习计划）';
+          restartRoundBtn.dataset.action = 'extra';
+          summarySwitchBtn.textContent = '去拼写练习（仅练习）';
+          summarySwitchBtn.dataset.action = 'spell-practice';
+        }
         showView('summary', { hideProgress: true });
       }
 
       function showRecognizeSummary() {
-        updateProgress(recQueue.length, recQueue.length);
+        const sec = activeWordSection;
+        const s = S(sec);
+        const meta = getSectionMeta(sec);
+        updateProgress(s.recQueue.length, s.recQueue.length);
         let good = 0, hard = 0, again = 0, skipped = 0;
-        Object.values(recFirstRatings).forEach(r => {
+        Object.values(s.recFirstRatings).forEach(r => {
           if (r === 'good') good++;
           else if (r === 'hard') hard++;
           else if (r === 'again') again++;
@@ -7275,8 +8432,10 @@
         });
 
         const totalDone = good + hard + again + skipped;
-        const remainingToday = buildTodayStudyQueue().length;
-        const spellBatchCount = lastRecognizeRoundCardIds.length;
+        const remainingToday = buildTodayStudyQueue(sec).length;
+        const spellBatchCount = s.lastRecognizeRoundCardIds.length;
+        const info = getTomorrowDueInfo(sec);
+        const allSkipped = info.totalCards > 0 && info.skippedCount === info.totalCards;
 
         summaryStats.className = 'stat-grid';
         summaryStats.innerHTML = `
@@ -7286,44 +8445,51 @@
         `;
         renderSummaryForecast({ includeTomorrowRow: true });
 
-        if (recIsExtraPractice) {
+        if (s.recIsExtraPractice) {
           if (summaryBadge) summaryBadge.classList.remove('is-done');
-          summaryTitle.textContent = '额外练习完成！';
+          summaryTitle.textContent = `「${meta.label}」额外练习完成！`;
           summarySub.textContent = `本次共练习 ${totalDone} 张词卡，未改动复习计划`;
           restartRoundBtn.textContent = '再来一轮额外练习（不计入复习计划）';
           restartRoundBtn.dataset.action = 'extra';
           summarySwitchBtn.textContent = spellBatchCount > 0
-            ? `去拼写模式巩固（本轮 ${spellBatchCount} 张 · 仅练习）`
+            ? `去拼写巩固（本轮 ${spellBatchCount} 张 · 仅练习）`
             : '去拼写练习（仅练习）';
           summarySwitchBtn.dataset.action = spellBatchCount > 0 ? 'spell-same' : 'spell-practice';
         } else if (remainingToday === 0) {
-          recTodayCompleted = true;
+          s.recTodayCompleted = true;
           if (summaryBadge) summaryBadge.classList.add('is-done');
-          summaryTitle.textContent = '今日词卡已学完！';
+          summaryTitle.textContent = `「${meta.label}」今日已学完！`;
           summarySub.textContent = skipped > 0
-            ? `本轮完成 ${totalDone} 张（含跳过 ${skipped} 张），今日计划已清空`
-            : `本轮完成 ${totalDone} 张，今日计划已全部学完`;
-          restartRoundBtn.textContent = spellBatchCount > 0
-            ? `去拼写模式巩固（本轮 ${spellBatchCount} 张 · 仅练习）`
-            : '额外练习一轮（不计入复习计划）';
-          restartRoundBtn.dataset.action = spellBatchCount > 0 ? 'spell-same' : 'extra';
-          summarySwitchBtn.textContent = '额外练习一轮（不计入复习计划）';
-          summarySwitchBtn.dataset.action = 'extra';
-          if (spellBatchCount === 0) {
-            summarySwitchBtn.textContent = '浏览词表';
-            summarySwitchBtn.dataset.action = 'goto-list';
+            ? `本轮完成 ${totalDone} 张（含跳过 ${skipped} 张），本板块今日计划已清空`
+            : `本轮完成 ${totalDone} 张，本板块今日计划已全部学完`;
+          if (allSkipped) {
+            restartRoundBtn.textContent = '前往词表恢复词卡';
+            restartRoundBtn.dataset.action = 'goto-list';
+            summarySwitchBtn.textContent = sec === 'daily' ? '去「学习背诵」看看' : '去「日常生活」背词';
+            summarySwitchBtn.dataset.action = sec === 'daily' ? 'switch-study' : 'switch-daily';
+          } else {
+            restartRoundBtn.textContent = spellBatchCount > 0
+              ? `去拼写巩固（本轮 ${spellBatchCount} 张 · 仅练习）`
+              : '额外练习一轮（不计入复习计划）';
+            restartRoundBtn.dataset.action = spellBatchCount > 0 ? 'spell-same' : 'extra';
+            summarySwitchBtn.textContent = '额外练习一轮（不计入复习计划）';
+            summarySwitchBtn.dataset.action = 'extra';
+            if (spellBatchCount === 0) {
+              summarySwitchBtn.textContent = '浏览词表';
+              summarySwitchBtn.dataset.action = 'goto-list';
+            }
           }
         } else {
-          recTodayCompleted = false;
+          s.recTodayCompleted = false;
           if (summaryBadge) summaryBadge.classList.remove('is-done');
-          summaryTitle.textContent = '本轮认词完成！';
+          summaryTitle.textContent = `「${meta.label}」本轮完成！`;
           summarySub.textContent = skipped > 0
-            ? `本轮 ${totalDone} 张（含跳过 ${skipped} 张），今日还有 ${remainingToday} 张待学`
-            : `本轮 ${totalDone} 张已完成，今日还有 ${remainingToday} 张待学`;
+            ? `本轮 ${totalDone} 张（含跳过 ${skipped} 张），本板块今日还有 ${remainingToday} 张待学`
+            : `本轮 ${totalDone} 张已完成，本板块今日还有 ${remainingToday} 张待学`;
           restartRoundBtn.textContent = `继续今日剩余词卡（${remainingToday} 张）`;
           restartRoundBtn.dataset.action = 'continue-today';
           summarySwitchBtn.textContent = spellBatchCount > 0
-            ? `去拼写模式巩固（本轮 ${spellBatchCount} 张 · 仅练习）`
+            ? `去拼写巩固（本轮 ${spellBatchCount} 张 · 仅练习）`
             : '去拼写练习（仅练习）';
           summarySwitchBtn.dataset.action = spellBatchCount > 0 ? 'spell-same' : 'spell-practice';
         }
@@ -7331,14 +8497,14 @@
         showView('summary');
       }
 
-      // ===== 10. Spelling Mode (Practice Only — Never Writes SRS; Shares Recognize Round Queue) =====
+      // ===== 10. Spelling Mode (Practice Only — Never Writes SRS; Per-Section Isolated Queue) =====
       function parseEnglishSpellUnits(enWord) {
-        const clean = enWord.toLowerCase();
+        const clean = String(enWord || '').toLowerCase();
         const units = [];
         const gaps = new Set();
         for (let i = 0; i < clean.length; i++) {
           const ch = clean[i];
-          if (ch === ' ') {
+          if (ch === ' ' || ch === '-') {
             if (units.length > 0) gaps.add(units.length - 1);
           } else {
             units.push(ch);
@@ -7373,17 +8539,20 @@
       }
 
       function syncSpellLangButtons() {
+        const s = S();
         spellLangBtns.forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.slang === spellLang);
+          btn.classList.toggle('active', btn.dataset.slang === s.spellLang);
         });
       }
 
       function updateSpellPracticeNote() {
         if (!spellPracticeNoteEl) return;
-        if (spellQueueSource === 'recognize' && spellQueue.length > 0) {
-          spellPracticeNoteEl.textContent = `同队列巩固（共 ${spellQueue.length} 张）· 仅拼写练习，不影响复习计划`;
+        const s = S();
+        const meta = getSectionMeta(activeWordSection);
+        if (s.spellQueueSource === 'recognize' && s.spellQueue.length > 0) {
+          spellPracticeNoteEl.textContent = `${meta.label} · 同队列巩固（${s.spellQueue.length} 张）· 仅拼写练习`;
         } else {
-          spellPracticeNoteEl.textContent = '仅拼写练习 · 不影响复习计划';
+          spellPracticeNoteEl.textContent = `${meta.label} · 仅拼写练习，不影响复习计划`;
         }
       }
 
@@ -7394,26 +8563,37 @@
           clearTimeout(spellAutoTimer);
           spellAutoTimer = null;
         }
-        if (recPreviewCardId) {
-          recPreviewCardId = null;
+        const sec = activeWordSection;
+        const s = S(sec);
+        if (s.recPreviewCardId) {
+          s.recPreviewCardId = null;
           if (previewModeBar) previewModeBar.hidden = true;
           if (previewActionBar) previewActionBar.style.display = 'none';
         }
 
-        const validIds = (cardIds || []).filter(id => Boolean(CARD_MAP[id]));
-        if (validIds.length === 0) {
-          showToast('暂无可拼写的词卡，请先到词表恢复词卡');
+        if (getSectionCards(sec).length === 0) {
+          currentMode = 'spell';
+          lastStudyMode = 'spell';
+          setActiveTabUI('spell');
+          showEmptySectionView('spell');
           return;
         }
 
-        spellQueue = [...validIds];
-        spellQueueSource = source;
-        spellIndex = 0;
-        spellStats = { perfect: 0, retried: 0 };
+        const validIds = (cardIds || []).filter(id => Boolean(getCardById(id, sec)));
+        if (validIds.length === 0) {
+          showToast('当前板块暂无可拼写的词卡，请先到词表恢复词卡');
+          return;
+        }
+
+        s.spellQueue = [...validIds];
+        s.spellQueueSource = source;
+        s.spellIndex = 0;
+        s.spellStats = { perfect: 0, retried: 0 };
 
         currentMode = 'spell';
         lastStudyMode = 'spell';
         setActiveTabUI('spell');
+        updateDailyCounter();
         updateSpellPracticeNote();
         showView('spell');
         renderSpellCard(true);
@@ -7421,40 +8601,52 @@
       }
 
       function startSpellRound() {
-        // 优先使用刚完成或正在进行的认词同队列，其次按非跳过卡构建练习队列（不写 SRS）
-        if (lastRecognizeRoundCardIds.length > 0) {
-          openSpellWithQueue(lastRecognizeRoundCardIds, 'recognize');
+        const sec = activeWordSection;
+        const s = S(sec);
+        if (getSectionCards(sec).length === 0) {
+          showEmptySectionView('spell');
           return;
         }
-        if (recRoundOriginalIds.length > 0) {
-          openSpellWithQueue(recRoundOriginalIds, 'recognize');
+        // 优先使用本板块刚完成或正在进行的认词同队列，其次按本板块非跳过卡构建练习队列（不写 SRS）
+        if (s.lastRecognizeRoundCardIds.length > 0) {
+          openSpellWithQueue(s.lastRecognizeRoundCardIds, 'recognize');
           return;
         }
-        const todayQueue = buildTodayStudyQueue();
-        const fallbackIds = (todayQueue.length > 0 ? todayQueue : buildExtraPracticeQueue()).map(item => item.id);
+        if (s.recRoundOriginalIds.length > 0) {
+          openSpellWithQueue(s.recRoundOriginalIds, 'recognize');
+          return;
+        }
+        const todayQueue = buildTodayStudyQueue(sec);
+        const fallbackIds = (todayQueue.length > 0 ? todayQueue : buildExtraPracticeQueue(sec)).map(item => item.id);
         openSpellWithQueue(fallbackIds, 'practice');
       }
 
       function renderSpellCard(resetToPrimaryLang = true) {
-        if (spellIndex >= spellQueue.length) {
+        const sec = activeWordSection;
+        const s = S(sec);
+        if (s.spellIndex >= s.spellQueue.length) {
           showSpellSummary();
           return;
         }
-        const card = CARD_MAP[spellQueue[spellIndex]];
+        const card = getCardById(s.spellQueue[s.spellIndex], sec);
+        if (!card) {
+          showEmptySectionView('spell');
+          return;
+        }
         if (resetToPrimaryLang) {
-          spellLang = card.primaryLang;
+          s.spellLang = card.primaryLang || 'en';
         }
         syncSpellLangButtons();
         updateSpellPracticeNote();
 
-        const spec = getSpellSpec(card, spellLang);
-        spellLocked = false;
-        spellCurrentHadError = false;
-        spellGapAfter = spec.gaps;
-        spellTiles = shuffleUnits(spec.units, spec.target);
-        spellSlots = new Array(spec.units.length).fill(null);
+        const spec = getSpellSpec(card, s.spellLang);
+        s.spellLocked = false;
+        s.spellCurrentHadError = false;
+        s.spellGapAfter = spec.gaps;
+        s.spellTiles = shuffleUnits(spec.units, spec.target);
+        s.spellSlots = new Array(spec.units.length).fill(null);
 
-        spellHintEl.textContent = spellLang === 'ja'
+        spellHintEl.textContent = s.spellLang === 'ja'
           ? '点击假名块，拼出图片里的日语'
           : '点击字母，拼出图片里的单词';
 
@@ -7464,27 +8656,28 @@
         confettiLayer.innerHTML = '';
 
         renderSpellSlotsAndBank();
-        updateProgress(spellIndex + 1, spellQueue.length);
+        updateProgress(s.spellIndex + 1, s.spellQueue.length);
 
         preloadCardAudio(card);
-        if (spellIndex + 1 < spellQueue.length) preloadCardAssets(spellQueue[spellIndex + 1]);
-        if (spellIndex + 2 < spellQueue.length) preloadCardAssets(spellQueue[spellIndex + 2]);
+        if (s.spellIndex + 1 < s.spellQueue.length) preloadCardAssets(s.spellQueue[s.spellIndex + 1], sec);
+        if (s.spellIndex + 2 < s.spellQueue.length) preloadCardAssets(s.spellQueue[s.spellIndex + 2], sec);
       }
 
       function renderSpellSlotsAndBank(slotState = '') {
+        const s = S();
         spellSlotsEl.innerHTML = '';
-        spellSlots.forEach((tileId, idx) => {
+        s.spellSlots.forEach((tileId, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'letter-slot';
           if (tileId) {
-            const tile = spellTiles.find(t => t.id === tileId);
+            const tile = s.spellTiles.find(t => t.id === tileId);
             btn.textContent = tile ? tile.char : '';
             btn.classList.add('filled');
             if (slotState) btn.classList.add(slotState);
             btn.setAttribute('aria-label', `移除第 ${idx + 1} 格 ${btn.textContent}`);
             btn.addEventListener('click', () => {
-              if (spellLocked) return;
+              if (S().spellLocked) return;
               removeSlotAt(idx);
             });
           } else {
@@ -7492,7 +8685,7 @@
           }
           spellSlotsEl.appendChild(btn);
 
-          if (spellGapAfter.has(idx)) {
+          if (s.spellGapAfter.has(idx)) {
             const gap = document.createElement('span');
             gap.className = 'slot-word-gap';
             gap.setAttribute('aria-hidden', 'true');
@@ -7501,7 +8694,7 @@
         });
 
         tileBankEl.innerHTML = '';
-        spellTiles.forEach(tile => {
+        s.spellTiles.forEach(tile => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'letter-tile' + (tile.used ? ' used' : '');
@@ -7509,7 +8702,7 @@
           btn.disabled = tile.used;
           btn.setAttribute('aria-label', `选择 ${tile.char}`);
           btn.addEventListener('click', () => {
-            if (spellLocked || tile.used) return;
+            if (S().spellLocked || tile.used) return;
             placeTile(tile.id);
           });
           tileBankEl.appendChild(btn);
@@ -7517,46 +8710,53 @@
       }
 
       function placeTile(tileId) {
-        const emptyIdx = spellSlots.indexOf(null);
+        const s = S();
+        const emptyIdx = s.spellSlots.indexOf(null);
         if (emptyIdx === -1) return;
-        const tile = spellTiles.find(t => t.id === tileId);
+        const tile = s.spellTiles.find(t => t.id === tileId);
         if (!tile || tile.used) return;
 
         tile.used = true;
-        spellSlots[emptyIdx] = tileId;
+        s.spellSlots[emptyIdx] = tileId;
         renderSpellSlotsAndBank();
 
-        if (!spellSlots.includes(null)) {
+        if (!s.spellSlots.includes(null)) {
           checkSpelling();
         }
       }
 
       function removeSlotAt(slotIdx) {
-        const tileId = spellSlots[slotIdx];
+        const s = S();
+        const tileId = s.spellSlots[slotIdx];
         if (!tileId) return;
-        const tile = spellTiles.find(t => t.id === tileId);
+        const tile = s.spellTiles.find(t => t.id === tileId);
         if (tile) tile.used = false;
-        spellSlots[slotIdx] = null;
+        s.spellSlots[slotIdx] = null;
         renderSpellSlotsAndBank();
       }
 
       function resetCurrentSpelling() {
-        if (spellLocked && spellFeedbackEl.classList.contains('show-success')) return;
-        spellLocked = false;
-        const card = CARD_MAP[spellQueue[spellIndex]];
-        const spec = getSpellSpec(card, spellLang);
-        spellGapAfter = spec.gaps;
-        spellTiles = shuffleUnits(spec.units, spec.target);
-        spellSlots = new Array(spec.units.length).fill(null);
+        const sec = activeWordSection;
+        const s = S(sec);
+        if (s.spellLocked && spellFeedbackEl.classList.contains('show-success')) return;
+        s.spellLocked = false;
+        const card = getCardById(s.spellQueue[s.spellIndex], sec);
+        if (!card) return;
+        const spec = getSpellSpec(card, s.spellLang);
+        s.spellGapAfter = spec.gaps;
+        s.spellTiles = shuffleUnits(spec.units, spec.target);
+        s.spellSlots = new Array(spec.units.length).fill(null);
         spellFeedbackEl.className = 'spell-feedback';
         spellFeedbackEl.innerHTML = '';
         renderSpellSlotsAndBank();
       }
 
       function playCurrentSpellAudio() {
-        const card = CARD_MAP[spellQueue[spellIndex]];
+        const sec = activeWordSection;
+        const s = S(sec);
+        const card = getCardById(s.spellQueue[s.spellIndex], sec);
         if (!card) return;
-        if (spellLang === 'ja') {
+        if (s.spellLang === 'ja') {
           playLocalMp3(card.ja.wordAudioUrl, spellSpeakBtn, card.ja.kana, 'ja-JP');
         } else {
           speakEnglishWord(card, spellSpeakBtn);
@@ -7580,48 +8780,54 @@
       }
 
       function checkSpelling() {
-        const card = CARD_MAP[spellQueue[spellIndex]];
-        const spec = getSpellSpec(card, spellLang);
-        const attempt = spellSlots
+        const sec = activeWordSection;
+        const s = S(sec);
+        const card = getCardById(s.spellQueue[s.spellIndex], sec);
+        if (!card) return;
+        const spec = getSpellSpec(card, s.spellLang);
+        const attempt = s.spellSlots
           .map(id => {
-            const t = spellTiles.find(tile => tile.id === id);
+            const t = s.spellTiles.find(tile => tile.id === id);
             return t ? t.char : '';
           })
           .join('');
 
-        spellLocked = true;
+        s.spellLocked = true;
 
         // 拼写只当练习，对错均不写入 SRS、不改等级与到期时间
         if (attempt === spec.target) {
-          if (spellCurrentHadError) spellStats.retried++;
-          else spellStats.perfect++;
+          if (s.spellCurrentHadError) s.spellStats.retried++;
+          else s.spellStats.perfect++;
 
           renderSpellSlotsAndBank('correct');
           triggerConfetti();
           spellFeedbackEl.className = 'spell-feedback show-success';
-          const label = spellLang === 'ja'
+          const label = s.spellLang === 'ja'
             ? `${card.ja.word}（${card.ja.kana} · ${card.meaning}）`
             : `${card.en.word}（${card.meaning}）`;
-          spellFeedbackEl.innerHTML = `<span>太棒了！${label}</span>`;
+          spellFeedbackEl.innerHTML = `<span>太棒了！${escapeHtml(label)}</span>`;
           playCurrentSpellAudio();
 
+          const scheduledSec = sec;
           spellAutoTimer = setTimeout(() => {
-            spellIndex += 1;
+            spellAutoTimer = null;
+            if (activeWordSection !== scheduledSec) return;
+            s.spellIndex += 1;
             renderSpellCard(true);
           }, 1250);
         } else {
-          spellCurrentHadError = true;
+          s.spellCurrentHadError = true;
           renderSpellSlotsAndBank('wrong');
           spellSlotsEl.classList.remove('shake');
           void spellSlotsEl.offsetWidth;
           spellSlotsEl.classList.add('shake');
 
           spellFeedbackEl.className = 'spell-feedback show-error';
-          const correctText = spellLang === 'ja' ? `${card.ja.kana}（${card.ja.word}）` : card.en.word;
+          const correctText = s.spellLang === 'ja' ? `${card.ja.kana}（${card.ja.word}）` : card.en.word;
           spellFeedbackEl.innerHTML = `
             <div>
               <span>正确拼写：</span>
-              <span class="spell-correct-word">${correctText}</span>
+              <span class="spell-correct-word">${escapeHtml(correctText)}</span>
             </div>
             <button class="retry-pill-btn" id="spell-retry-now" type="button">再试一次</button>
           `;
@@ -7635,126 +8841,281 @@
       }
 
       function showSpellSummary() {
-        updateProgress(spellQueue.length, spellQueue.length);
+        const sec = activeWordSection;
+        const s = S(sec);
+        const meta = getSectionMeta(sec);
+        updateProgress(s.spellQueue.length, s.spellQueue.length);
         if (summaryBadge) summaryBadge.classList.remove('is-done');
-        summaryTitle.textContent = '本轮拼写完成！';
-        summarySub.textContent = `已完成 ${spellQueue.length} 张双语卡的拼写练习（不影响复习计划）`;
+        summaryTitle.textContent = `「${meta.label}」拼写完成！`;
+        summarySub.textContent = `已完成 ${s.spellQueue.length} 张双语卡的拼写练习（不影响复习计划）`;
         summaryStats.className = 'stat-grid two-col';
         summaryStats.innerHTML = `
-          <div class="stat-pill good"><span class="stat-num">${spellStats.perfect}</span><span class="stat-label">一次拼对</span></div>
-          <div class="stat-pill hard"><span class="stat-num">${spellStats.retried}</span><span class="stat-label">重试后拼对</span></div>
+          <div class="stat-pill good"><span class="stat-num">${s.spellStats.perfect}</span><span class="stat-label">一次拼对</span></div>
+          <div class="stat-pill hard"><span class="stat-num">${s.spellStats.retried}</span><span class="stat-label">重试后拼对</span></div>
         `;
         if (summaryForecast) summaryForecast.hidden = true;
-        restartRoundBtn.textContent = `再拼一轮（同队列 ${spellQueue.length} 张）`;
+        restartRoundBtn.textContent = `再拼一轮（同队列 ${s.spellQueue.length} 张）`;
         restartRoundBtn.dataset.action = 'spell-replay';
         summarySwitchBtn.textContent = '回认词模式';
         summarySwitchBtn.dataset.action = 'goto-recognize';
         showView('summary');
       }
 
-      // ===== 11. Word List View (All 20 Bilingual Cards · Dual EN/JA Speakers + Restore Skipped + Preview) =====
-      function renderWordList() {
-        const today = getTodayStart();
-        let dueCount = 0;
-        let newCount = 0;
-        let skippedCount = 0;
+      // ===== 11. Word List View (Per-Section · Scene/Batch Grouping · Dual EN/JA Speakers · Restore Skipped · Preview) =====
+      function createWordRowElement(c, sec) {
+        const st = getCardState(c.id, sec);
+        const badge = getLevelBadgeInfo(c.id, sec);
+        const row = document.createElement('div');
+        row.className = 'word-row';
+        row.dataset.cardId = c.id;
+        row.setAttribute('role', 'button');
+        row.setAttribute('tabindex', '0');
+        row.setAttribute('aria-label', `预览词卡 ${c.en.word} ${c.ja.word} ${c.meaning}`);
 
-        wordlistContainer.innerHTML = '';
+        const restoreHtml = st.skipped
+          ? `<button class="restore-skip-btn" type="button" aria-label="恢复词卡 ${escapeHtml(c.en.word)} 到复习队列"><span class="restore-skip-pill">恢复</span></button>`
+          : '';
 
-        CARDS.forEach(c => {
-          const st = getCardState(c.id);
-          if (st.skipped) {
-            skippedCount++;
-          } else {
-            if (!st.reviews) newCount++;
-            else if (st.dueAt <= today) dueCount++;
-          }
+        const thumbHtml = c.imageUrl
+          ? `<img class="word-thumb" src="${escapeHtml(c.imageUrl)}" alt="${escapeHtml(c.meaning)}" loading="lazy" decoding="async" />`
+          : `<span class="word-thumb-fallback" aria-hidden="true">${escapeHtml(String(c.meaning || '?').slice(0, 1))}</span>`;
 
-          const badge = getLevelBadgeInfo(c.id);
-          const row = document.createElement('div');
-          row.className = 'word-row';
-          row.dataset.cardId = c.id;
-          row.setAttribute('role', 'button');
-          row.setAttribute('tabindex', '0');
-          row.setAttribute('aria-label', `预览词卡 ${c.en.word} ${c.ja.word} ${c.meaning}`);
+        const posZh = getPosZhLabel(c.ja && c.ja.pos);
+        const verbGroupShort = c.ja && c.ja.group === 'ichidan'
+          ? '一段'
+          : (c.ja && c.ja.group && c.ja.group.startsWith('godan')
+            ? '五段'
+            : (c.ja && c.ja.group === 'suru' ? 'サ变' : (c.ja && c.ja.group === 'kuru' ? 'カ变' : '')));
 
-          const restoreHtml = st.skipped
-            ? `<button class="restore-skip-btn" type="button" aria-label="恢复词卡 ${escapeHtml(c.en.word)} 到复习队列"><span class="restore-skip-pill">恢复</span></button>`
-            : '';
+        const posCombined = [posZh, verbGroupShort].filter(Boolean).join('·');
+        const metaParts = [];
+        if (c.ja && c.ja.level) metaParts.push(`<span class="wl-meta-tag is-jlpt">${escapeHtml(c.ja.level)}</span>`);
+        if (posCombined) metaParts.push(`<span class="wl-meta-tag">${escapeHtml(posCombined)}</span>`);
+        if (c.note) metaParts.push(`<span class="wl-meta-colloc">${escapeHtml(c.note)}</span>`);
 
-          row.innerHTML = `
-            <img class="word-thumb" src="${c.imageUrl}" alt="${escapeHtml(c.meaning)}" loading="lazy" decoding="async" />
-            <div class="word-row-main">
-              <div class="word-row-top">
-                <span class="word-row-en">${escapeHtml(c.en.word)}</span>
-                <span class="word-row-ja">${escapeHtml(c.ja.word)}</span>
+        const showKana = Boolean(c.ja && c.ja.kana && c.ja.kana !== c.ja.word);
+        const circledNums = ['⓪', '①', '②', '③', '④', '⑤', '⑥'];
+        const hasPitch = c.ja && c.ja.pitch !== null && c.ja.pitch !== undefined;
+        const pitchLabel = hasPitch ? (circledNums[c.ja.pitch] || String(c.ja.pitch)) : '';
+
+        const exLines = [];
+        if (c.en && c.en.example) {
+          exLines.push(`<div class="word-ex-line"><i class="word-ex-dot is-en" aria-hidden="true"></i><span>${escapeHtml(c.en.example)}</span></div>`);
+        }
+        if (c.ja && c.ja.example) {
+          exLines.push(`<div class="word-ex-line"><i class="word-ex-dot is-ja" aria-hidden="true"></i><span>${formatExampleWithCollocation(c.ja.example, c.ja.collocation)}</span></div>`);
+        }
+        const examplesHtml = exLines.length
+          ? `<div class="word-row-examples">${exLines.join('')}</div>`
+          : '';
+
+        row.innerHTML = `
+          <div class="word-row-head">
+            ${thumbHtml}
+            <div class="word-row-head-main">
+              <div class="word-row-head-left">
+                <span class="word-row-zh-title">${escapeHtml(c.meaning)}</span>
+                ${metaParts.join('')}
               </div>
-              <div class="word-row-bottom">
-                <span class="word-row-zh">${escapeHtml(c.meaning)}</span>
+              <div class="word-row-status-group">
                 <span class="level-tag ${badge.cls}">${escapeHtml(badge.text)}</span>
                 ${restoreHtml}
+              </div>
+            </div>
+          </div>
+          <div class="word-row-body">
+            <div class="word-row-bilingual">
+              <div class="word-bili-line">
+                <span class="word-bili-tag is-en">EN</span>
+                <span class="word-row-en">${escapeHtml(c.en.word)}</span>
+                ${c.en.phonetic ? `<span class="word-row-phonetic">${escapeHtml(c.en.phonetic)}</span>` : ''}
+              </div>
+              <div class="word-bili-line">
+                <span class="word-bili-tag is-ja">JA</span>
+                <span class="word-row-ja">${escapeHtml(c.ja.word)}</span>
+                ${showKana ? `<span class="word-row-kana">${escapeHtml(c.ja.kana)}</span>` : ''}
+                ${hasPitch ? `<span class="word-row-pitch" aria-label="声调 ${c.ja.pitch}">${pitchLabel}</span>` : ''}
               </div>
             </div>
             <div class="word-row-audio-group">
               <button class="word-audio-btn is-en" type="button" aria-label="播放英语 ${escapeHtml(c.en.word)} 发音">
                 <span class="word-audio-icon">
-                  <svg class="audio-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                   <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
                 </span>
                 <span class="word-audio-tag">EN</span>
               </button>
               <button class="word-audio-btn is-ja" type="button" aria-label="播放日语 ${escapeHtml(c.ja.word)} 发音">
                 <span class="word-audio-icon">
-                  <svg class="audio-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <svg class="audio-icon-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
                   <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
                 </span>
                 <span class="word-audio-tag">JA</span>
               </button>
             </div>
-          `;
+          </div>
+          ${examplesHtml}
+        `;
 
-          const enBtn = row.querySelector('.word-audio-btn.is-en');
-          const jaBtn = row.querySelector('.word-audio-btn.is-ja');
-          enBtn.addEventListener('click', e => {
-            e.stopPropagation();
-            speakEnglishWord(c, enBtn);
-          });
-          jaBtn.addEventListener('click', e => {
-            e.stopPropagation();
-            playLocalMp3(c.ja.wordAudioUrl, jaBtn, c.ja.kana, 'ja-JP');
-          });
+        const enBtn = row.querySelector('.word-audio-btn.is-en');
+        const jaBtn = row.querySelector('.word-audio-btn.is-ja');
+        enBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          speakEnglishWord(c, enBtn);
+        });
+        jaBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          playLocalMp3(c.ja.wordAudioUrl, jaBtn, c.ja.kana, 'ja-JP');
+        });
 
-          const restoreBtn = row.querySelector('.restore-skip-btn');
-          if (restoreBtn) {
-            restoreBtn.addEventListener('click', e => {
-              e.stopPropagation();
-              if (restoreSkippedCard(c.id)) {
-                // 若当前有进行中的正常认词队列且尚未包含此卡，顺便加入待学队列
-                if (!recIsExtraPractice && recQueue.length > 0 && recIndex < recQueue.length) {
-                  const inRemaining = recQueue.slice(recIndex).some(item => item.id === c.id);
-                  if (!inRemaining) {
-                    recQueue.push({ id: c.id, isRetry: false });
-                    if (!recRoundOriginalIds.includes(c.id)) recRoundOriginalIds.push(c.id);
-                  }
+        const restoreBtn = row.querySelector('.restore-skip-btn');
+        if (restoreBtn) {
+          restoreBtn.addEventListener('click', e => {
+            e.stopPropagation();
+            if (restoreSkippedCard(c.id, sec)) {
+              const secState = S(sec);
+              // 若本板块有进行中的正常认词队列且尚未包含此卡，顺便加入本板块待学队列
+              if (!secState.recIsExtraPractice && secState.recQueue.length > 0 && secState.recIndex < secState.recQueue.length) {
+                const inRemaining = secState.recQueue.slice(secState.recIndex).some(item => item.id === c.id);
+                if (!inRemaining) {
+                  secState.recQueue.push({ id: c.id, isRetry: false });
+                  if (!secState.recRoundOriginalIds.includes(c.id)) secState.recRoundOriginalIds.push(c.id);
                 }
-                recTodayCompleted = false;
-                renderWordList();
-                showToast(`已恢复「${c.meaning}」，已回到今日待复习队列`);
               }
-            });
-          }
-
-          const openPreview = () => openCardPreview(c.id);
-          row.addEventListener('click', openPreview);
-          row.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openPreview();
+              secState.recTodayCompleted = false;
+              renderWordList();
+              showToast(`已恢复「${c.meaning}」，已回到「${getSectionMeta(sec).label}」今日待复习队列`);
             }
           });
+        }
 
-          wordlistContainer.appendChild(row);
+        const openPreview = () => openCardPreview(c.id);
+        row.addEventListener('click', openPreview);
+        row.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPreview();
+          }
         });
+
+        return row;
+      }
+
+      function renderWordList() {
+        const sec = activeWordSection;
+        const s = S(sec);
+        const meta = getSectionMeta(sec);
+        const cards = getSectionCards(sec);
+        const today = getTodayStart();
+
+        if (wordlistHeaderEl) {
+          wordlistHeaderEl.hidden = true;
+        }
+        if (wordlistTitleEl) {
+          wordlistTitleEl.textContent = `${meta.label} · 共 ${cards.length} 张双语卡`;
+        }
+
+        wordlistContainer.innerHTML = '';
+
+        if (cards.length === 0) {
+          if (wordlistFilterRow) {
+            wordlistFilterRow.innerHTML = '';
+            wordlistFilterRow.hidden = true;
+          }
+          wordlistDueSummary.textContent = '暂无词卡';
+
+          const otherSec = sec === 'daily' ? 'study' : 'daily';
+          const otherMeta = getSectionMeta(otherSec);
+          const otherCount = getSectionCards(otherSec).length;
+          const emptyCard = document.createElement('section');
+          emptyCard.className = 'empty-section-card';
+          emptyCard.innerHTML = `
+            <div class="empty-section-badge" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h2 class="empty-section-title">「${escapeHtml(meta.label)}」词表为空</h2>
+            <p class="empty-section-sub">把需要专攻背诵的词发给 Muse，备好配图与本地音频后即可加入这里，支持双喇叭点读、单卡预览与独立复习。</p>
+            ${otherCount > 0 ? `<div class="empty-section-actions"><button class="primary-btn" type="button" data-switch-wsec="${otherSec}">切换到「${escapeHtml(otherMeta.label)}」词表（${otherCount} 张）</button></div>` : ''}
+          `;
+          const swBtn = emptyCard.querySelector('[data-switch-wsec]');
+          if (swBtn) {
+            swBtn.addEventListener('click', () => switchWordSection(swBtn.dataset.switchWsec));
+          }
+          wordlistContainer.appendChild(emptyCard);
+          return;
+        }
+
+        let dueCount = 0;
+        let newCount = 0;
+        let skippedCount = 0;
+        cards.forEach(c => {
+          const st = getCardState(c.id, sec);
+          if (st.skipped) {
+            skippedCount++;
+          } else {
+            if (!st.reviews) newCount++;
+            else if (st.dueAt <= today) dueCount++;
+          }
+        });
+
+        const groups = getSectionGroups(sec);
+        const validFilterKeys = new Set(groups.map(g => g.key));
+        if (s.activeGroupFilter !== 'all' && !validFilterKeys.has(s.activeGroupFilter)) {
+          s.activeGroupFilter = 'all';
+        }
+
+        // 当本板块包含 2 个及以上场景/分组时展示筛选胶囊
+        if (wordlistFilterRow) {
+          if (groups.length >= 2) {
+            wordlistFilterRow.hidden = false;
+            const filterItems = [
+              { key: 'all', label: '全部', count: cards.length },
+              ...groups.map(g => ({ key: g.key, label: g.label, count: g.cards.length }))
+            ];
+            wordlistFilterRow.innerHTML = filterItems.map(item => {
+              const active = s.activeGroupFilter === item.key;
+              return `
+                <button class="wl-filter-btn${active ? ' active' : ''}" type="button" role="tab" aria-selected="${active}" data-group-key="${escapeHtml(item.key)}">
+                  <span class="wl-filter-pill">
+                    <span>${escapeHtml(item.label)}</span>
+                    <span class="wl-filter-cnt">${item.count}</span>
+                  </span>
+                </button>
+              `;
+            }).join('');
+          } else {
+            wordlistFilterRow.innerHTML = '';
+            wordlistFilterRow.hidden = true;
+          }
+        }
+
+        if (s.activeGroupFilter === 'all' && groups.length >= 2) {
+          groups.forEach(g => {
+            const groupWrap = document.createElement('section');
+            groupWrap.className = 'wordlist-group';
+            groupWrap.setAttribute('aria-label', g.label);
+
+            const head = document.createElement('div');
+            head.className = 'wordlist-group-head';
+            head.innerHTML = `
+              <span class="wordlist-group-title">${escapeHtml(g.label)}</span>
+              <span class="wordlist-group-count">${g.cards.length} 词</span>
+            `;
+            groupWrap.appendChild(head);
+
+            g.cards.forEach(c => {
+              groupWrap.appendChild(createWordRowElement(c, sec));
+            });
+            wordlistContainer.appendChild(groupWrap);
+          });
+        } else {
+          const targetCards = s.activeGroupFilter === 'all'
+            ? cards
+            : (groups.find(g => g.key === s.activeGroupFilter)?.cards || cards);
+          targetCards.forEach(c => {
+            wordlistContainer.appendChild(createWordRowElement(c, sec));
+          });
+        }
 
         wordlistDueSummary.textContent = skippedCount > 0
           ? `待复习 ${dueCount} · 新词 ${newCount} · 已跳过 ${skippedCount}`
@@ -7762,6 +9123,30 @@
       }
 
       // ===== 13. Event Listeners =====
+      Object.entries(wordSecBtns).forEach(([sec, btn]) => {
+        if (!btn) return;
+        btn.addEventListener('click', () => switchWordSection(sec));
+      });
+
+      if (emptyGotoDailyBtn) {
+        emptyGotoDailyBtn.addEventListener('click', () => {
+          const target = emptyGotoDailyBtn.dataset.targetSec || 'daily';
+          switchWordSection(target);
+        });
+      }
+
+      if (wordlistFilterRow) {
+        wordlistFilterRow.addEventListener('click', e => {
+          const btn = e.target.closest('.wl-filter-btn');
+          if (!btn) return;
+          const key = btn.dataset.groupKey || 'all';
+          const s = S();
+          if (s.activeGroupFilter === key) return;
+          s.activeGroupFilter = key;
+          renderWordList();
+        });
+      }
+
       Object.values(tabs).forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.mode));
       });
@@ -7773,10 +9158,11 @@
         extraExitBtn.addEventListener('click', () => {
           stopAllAudio();
           hideToast();
-          recIsExtraPractice = false;
-          recQueue = [];
-          recIndex = 0;
-          const todayLeft = buildTodayStudyQueue();
+          const s = S();
+          s.recIsExtraPractice = false;
+          s.recQueue = [];
+          s.recIndex = 0;
+          const todayLeft = buildTodayStudyQueue(activeWordSection);
           if (todayLeft.length > 0) startRecognizeRound();
           else showTodayCompletedView();
         });
@@ -7799,7 +9185,7 @@
 
       enExSpeakBtn.addEventListener('click', () => {
         const card = getActiveRecognizeCard();
-        if (card) speakEnglishExample(card.en.example, enExSpeakBtn, card.id);
+        if (card) speakEnglishExample(card.en.example, enExSpeakBtn, card.id, card.en.exampleAudioUrl || null);
       });
 
       slowReadBtn.addEventListener('click', () => {
@@ -7825,10 +9211,10 @@
 
       cardFrontEl.addEventListener('click', () => {
         if (Date.now() < recSuppressFrontClickUntil || recSwipeAnimating) return;
-        if (!recFlipped) flipToBack();
+        if (!S().recFlipped) flipToBack();
       });
 
-      // 词卡认词模式滑动：未翻面禁止评分（轻阻力弹回＋提示）；翻面后支持左右滑动标「认识」并可撤销
+      // 词卡认词模式滑动：未翻面禁止评分（轻阻力弹回＋提示）；翻面后支持左右滑动标「认识」并可撤销（双板块通用）
       (function initRecognizeSwipe() {
         if (!recCardSwipe) return;
 
@@ -7869,9 +9255,10 @@
         });
 
         recCardSwipe.addEventListener('pointerdown', e => {
+          const s = S();
           if (recSwipeAnimating) return;
-          if (recPreviewCardId !== null) return;
-          if (currentMode !== 'recognize' || recIndex >= recQueue.length) return;
+          if (s.recPreviewCardId !== null) return;
+          if (currentMode !== 'recognize' || s.recIndex >= s.recQueue.length) return;
           if (e.pointerType === 'mouse' && e.button !== 0) return;
           if (isInteractiveTarget(e.target)) return;
 
@@ -7912,7 +9299,7 @@
 
           lastDx = dx;
 
-          if (!recFlipped) {
+          if (!S().recFlipped) {
             // 未翻面护栏：强阻尼位移 + 提示先翻面，绝不触发评分
             const damped = Math.max(-34, Math.min(34, dx * 0.24));
             recCardSwipe.style.transform = `translate3d(${damped}px, 0, 0)`;
@@ -7959,9 +9346,9 @@
             }
           } catch (_) {}
 
-          if (isCancel || !recFlipped) {
+          if (isCancel || !S().recFlipped) {
             snapBack();
-            if (!isCancel && !recFlipped && Math.abs(dx) >= 26) {
+            if (!isCancel && !S().recFlipped && Math.abs(dx) >= 26) {
               showToast('请先轻点卡片翻面看答案，再滑动评分', { durationMs: 2200 });
             }
             return;
@@ -7995,7 +9382,7 @@
       })();
 
       cardFrontEl.addEventListener('keydown', e => {
-        if ((e.key === 'Enter' || e.key === ' ') && !recFlipped) {
+        if ((e.key === 'Enter' || e.key === ' ') && !S().recFlipped) {
           e.preventDefault();
           flipToBack();
         }
@@ -8003,9 +9390,10 @@
 
       frontHintBtn.addEventListener('click', e => {
         e.stopPropagation();
+        const s = S();
         const card = getActiveRecognizeCard();
-        if (!card || recFlipped || recHintStep >= 2) return;
-        recHintStep += 1;
+        if (!card || s.recFlipped || s.recHintStep >= 2) return;
+        s.recHintStep += 1;
         renderFrontHint(card);
       });
 
@@ -8021,7 +9409,7 @@
             spellAutoTimer = null;
           }
           stopAllAudio();
-          spellLang = btn.dataset.slang;
+          S().spellLang = btn.dataset.slang;
           renderSpellCard(false);
         });
       });
@@ -8029,9 +9417,10 @@
       spellSpeakBtn.addEventListener('click', playCurrentSpellAudio);
 
       spellBackspaceBtn.addEventListener('click', () => {
-        if (spellLocked) return;
-        for (let i = spellSlots.length - 1; i >= 0; i--) {
-          if (spellSlots[i] !== null) {
+        const s = S();
+        if (s.spellLocked) return;
+        for (let i = s.spellSlots.length - 1; i >= 0; i--) {
+          if (s.spellSlots[i] !== null) {
             removeSlotAt(i);
             break;
           }
@@ -8039,25 +9428,30 @@
       });
 
       spellClearBtn.addEventListener('click', () => {
-        if (spellLocked && spellFeedbackEl.classList.contains('show-success')) return;
+        if (S().spellLocked && spellFeedbackEl.classList.contains('show-success')) return;
         resetCurrentSpelling();
       });
 
       function handleSummaryAction(action) {
+        const s = S();
         if (action === 'extra') {
           startExtraPracticeRound();
         } else if (action === 'continue-today') {
           startRecognizeRound();
         } else if (action === 'spell-same') {
-          openSpellWithQueue(lastRecognizeRoundCardIds, 'recognize');
+          openSpellWithQueue(s.lastRecognizeRoundCardIds, 'recognize');
         } else if (action === 'spell-practice') {
           startSpellRound();
         } else if (action === 'spell-replay') {
-          openSpellWithQueue(spellQueue, spellQueueSource);
+          openSpellWithQueue(s.spellQueue, s.spellQueueSource);
         } else if (action === 'goto-list') {
           switchTab('list');
         } else if (action === 'goto-recognize') {
           switchTab('recognize');
+        } else if (action === 'switch-daily') {
+          switchWordSection('daily');
+        } else if (action === 'switch-study') {
+          switchWordSection('study');
         } else {
           startRecognizeRound();
         }
@@ -8072,12 +9466,14 @@
       });
 
       // ===== 14. Boot =====
+      syncWordSectionUI();
       syncFuriganaButtons();
       updateDailyCounter();
       startRecognizeRound();
 
       setTimeout(() => {
-        CARDS.forEach(c => {
+        [...SECTION_CARDS.daily, ...SECTION_CARDS.study].forEach(c => {
+          if (!c.imageUrl) return;
           const thumb = new Image();
           thumb.decoding = 'async';
           thumb.src = c.imageUrl;
@@ -16915,11 +18311,12 @@
       function showSentenceView(which) {
         activeSentenceView = which;
         if (which !== 'list') closeFilterSheet();
-        Object.values(views).forEach(el => el.classList.remove('active'));
+        Object.values(views).forEach(el => { if (el) el.classList.remove('active'); });
         viewSentenceList.classList.toggle('active', which === 'list');
         viewSentenceChat.classList.toggle('active', which === 'chat');
         viewSentenceDetail.classList.toggle('active', which === 'detail');
         if (navMetaBar) navMetaBar.hidden = which === 'list';
+        if (wordSectionSwitch) wordSectionSwitch.hidden = true;
         if (wordSubbar) wordSubbar.hidden = true;
         progressRow.style.display = 'none';
         updateStickyFilterBar();
@@ -16931,8 +18328,9 @@
         resetChatVideo();
         stopAllAudio();
         hideToast();
-        if (recPreviewCardId) {
-          recPreviewCardId = null;
+        const curSecState = S();
+        if (curSecState.recPreviewCardId) {
+          curSecState.recPreviewCardId = null;
           if (previewModeBar) previewModeBar.hidden = true;
           if (previewActionBar) previewActionBar.style.display = 'none';
         }
@@ -16952,12 +18350,13 @@
         if (deck === 'phonemes') {
           document.title = '英语音标图';
           dailySummaryText.innerHTML = '美式发音 · <strong>44</strong> 音 · 点击发音';
+          if (wordSectionSwitch) wordSectionSwitch.hidden = true;
           if (wordSubbar) wordSubbar.hidden = true;
           if (dlgStickyBar) dlgStickyBar.hidden = true;
           if (navMetaBar) navMetaBar.hidden = false;
           wordModeTabs.style.display = 'none';
           progressRow.style.display = 'none';
-          Object.values(views).forEach(el => el.classList.remove('active'));
+          Object.values(views).forEach(el => { if (el) el.classList.remove('active'); });
           viewSentenceList.classList.remove('active');
           viewSentenceChat.classList.remove('active');
           viewSentenceDetail.classList.remove('active');
@@ -16968,6 +18367,7 @@
           closePhonemeVideo();
           viewPhonemes.classList.remove('active');
           document.title = '英日双语句子卡';
+          if (wordSectionSwitch) wordSectionSwitch.hidden = true;
           if (wordSubbar) wordSubbar.hidden = true;
           wordModeTabs.style.display = 'none';
           openSentenceList(false);
@@ -16975,13 +18375,15 @@
           closePhonemeVideo();
           viewPhonemes.classList.remove('active');
           document.title = '英日双语图片词卡';
+          if (wordSectionSwitch) wordSectionSwitch.hidden = false;
           if (wordSubbar) wordSubbar.hidden = false;
           if (dlgStickyBar) dlgStickyBar.hidden = true;
-          if (navMetaBar) navMetaBar.hidden = false;
+          if (navMetaBar) navMetaBar.hidden = true;
           wordModeTabs.style.display = 'grid';
           viewSentenceList.classList.remove('active');
           viewSentenceChat.classList.remove('active');
           viewSentenceDetail.classList.remove('active');
+          syncWordSectionUI();
           updateDailyCounter();
           switchTab(currentMode);
         }
