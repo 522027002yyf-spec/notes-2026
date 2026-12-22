@@ -1623,6 +1623,15 @@
    "category": "食材买菜",
    "type": "expense",
    "note": "味わい茜 白 2盒×269，含税581，WeChatPay，小票入账"
+  },
+  {
+   "date": "2026-12-22",
+   "item": "7-Eleven冰淇淋",
+   "amount": 354,
+   "currency": "JPY",
+   "category": "饮料零食",
+   "type": "expense",
+   "note": "毛经小榴同步"
   }
  ],
  "updatedAt": "2026-12-22"
