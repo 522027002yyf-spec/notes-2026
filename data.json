@@ -1677,6 +1677,33 @@
       "category": "日用家用",
       "type": "expense",
       "note": "百元店小票，各¥110含税"
+    },
+    {
+      "date": "2026-12-22",
+      "item": "牛奶+豆芽（唐吉诃德）",
+      "amount": 245,
+      "currency": "JPY",
+      "category": "食材买菜",
+      "type": "expense",
+      "note": "小票含税：大地牛奶¥198+豆芽¥29，8%税"
+    },
+    {
+      "date": "2026-12-22",
+      "item": "GUM牙膏2支（唐吉诃德）",
+      "amount": 1757,
+      "currency": "JPY",
+      "category": "日用家用",
+      "type": "expense",
+      "note": "小票含税，2支x¥799"
+    },
+    {
+      "date": "2026-12-22",
+      "item": "面膜2款（唐吉诃德）",
+      "amount": 1868,
+      "currency": "JPY",
+      "category": "衣物美容",
+      "type": "expense",
+      "note": "小票含税：BeMe面膜¥500+面膜¥1,200，マジ値引-¥2"
     }
   ],
   "updatedAt": "2026-12-22"
