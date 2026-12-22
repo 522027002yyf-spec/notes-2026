@@ -1632,6 +1632,15 @@
    "category": "饮料零食",
    "type": "expense",
    "note": "毛经小榴同步"
+  },
+  {
+   "date": "2026-12-22",
+   "item": "面膜等（Sundrug）",
+   "amount": 2739,
+   "currency": "JPY",
+   "category": "衣物美容",
+   "type": "expense",
+   "note": "毛经小榴同步，原分类：美妆护肤"
   }
  ],
  "updatedAt": "2026-12-22"
