@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ea">
+<title>严毛小家</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="phone">
+  <header class="top">
+    <div><div class="date" id="todayLabel"></div></div>
+    <div class="weather" id="weather">中野 · 晴</div>
+  </header>
+  <section class="week card" id="weekStrip" aria-label="一周日历"></section>
+
+  <div id="view-today" class="view">
+    <section class="card">
+      <div class="card-head"><h2 id="dayTitle">今天</h2><span class="chev">›</span></div>
+      <ul class="rows" id="dayEvents"></ul>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>到期提醒</h2><span class="badge">临近</span></div>
+      <ul class="rows" id="reminders"></ul>
+    </section>
+    <section class="duo">
+      <div class="card mini"><div class="mini-label">本月结余</div><div class="mini-num neg" id="balanceNum"></div><div class="mini-sub" id="balanceSub"></div></div>
+      <div class="card mini"><div class="mini-label">12月工资</div><div class="mini-num teal" id="wageNum"></div><div class="mini-sub" id="wageSub"></div></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>待办</h2><button class="add" id="addTodo">＋ 添加</button></div>
+      <ul class="rows" id="todos"></ul>
+    </section>
+    <section class="duo">
+      <div class="card mini"><div class="mini-label">⌖ 想去的地方</div><div class="wish" id="wishPlace"></div><div class="mini-sub" id="wishPlaceSub"></div></div>
+      <div class="card mini"><div class="mini-label">▦ 想买的东西</div><div class="wish" id="wishBuy"></div><div class="mini-sub" id="wishBuySub"></div></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>接下来</h2><span class="chev">›</span></div>
+      <ul class="rows" id="upcoming"></ul>
+    </section>
+  </div>
+
+  <div id="view-list" class="view hidden"><section class="card"><div class="card-head"><h2>清单</h2></div><ul class="rows" id="allTodos"></ul></section></div>
+  <div id="view-cal" class="view hidden"><section class="card"><div class="card-head"><h2>未来日程</h2></div><ul class="rows" id="allEvents"></ul></section></div>
+  <div id="view-ledger" class="view hidden"><section class="card"><div class="card-head"><h2>记账 · 12月</h2></div><ul class="rows" id="ledgerRows"></ul><p class="note">框架版先显示汇总；部署后接 D1 数据库，现有账本全量迁入并逐月核对。</p></section></div>
+  <div id="view-more" class="view hidden"><section class="card"><div class="card-head"><h2>更多</h2></div><ul class="rows">
+    <li class="row"><span class="row-main">想去的地方</span><span class="row-side">›</span></li>
+    <li class="row"><span class="row-main">想买的东西</span><span class="row-side">›</span></li>
+    <li class="row"><span class="row-main">长期规划</span><span class="row-side">2028 升学 ›</span></li>
+    <li class="row"><span class="row-main">设置</span><span class="row-side">›</span></li>
+  </ul></section></div>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-view="today" class="active"><span>⌂</span>今日</button>
+    <button data-view="list"><span>☰</span>清单</button>
+    <button data-view="cal"><span>▦</span>日程</button>
+    <button data-view="ledger"><span>¥</span>记账</button>
+    <button data-view="more"><span>···</span>更多</button>
+  </nav>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
