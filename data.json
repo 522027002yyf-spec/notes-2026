@@ -1731,6 +1731,15 @@
       "category": "日用家用",
       "type": "expense",
       "note": "毛经小榴同步，原分类：日常购物"
+    },
+    {
+      "date": "2026-12-23",
+      "item": "咖啡店",
+      "amount": 550,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "毛经小榴同步，原分类：餐饮"
     }
   ],
   "updatedAt": "2026-12-23"
