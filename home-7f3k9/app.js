@@ -42,7 +42,7 @@ $("wageNum").textContent = fmt(D.ledger.wage);
 $("wageSub").textContent = D.ledger.wageNote;
 $("wishPlace").textContent = D.wishPlace.name; $("wishPlaceSub").textContent = D.wishPlace.sub;
 $("wishBuy").textContent = D.wishBuy.name; $("wishBuySub").textContent = D.wishBuy.sub;
-$("upcoming").innerHTML = D.events.filter(e=>e.date>=iso(today)).slice(0,5)
+$("upcoming").innerHTML = D.events.filter(e=>e.date>=iso(today)).slice(0,3)
   .map(e=>row(e.date.slice(5).replace("-","/")+" "+e.time, e.icon, e.title, e.side)).join("");
 $("allEvents").innerHTML = D.events.map(e=>row(e.date.slice(5).replace("-","/")+" "+e.time, e.icon, e.title, e.side)).join("");
 $("ledgerRows").innerHTML =
