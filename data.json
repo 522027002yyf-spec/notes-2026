@@ -1713,6 +1713,15 @@
       "category": "饮料零食",
       "type": "expense",
       "note": "Xuân Shop Shinokubo小票：Bánh tráng trộn ngon 1包¥360"
+    },
+    {
+      "date": "2026-12-23",
+      "item": "优衣库罗纹亨利领（酒红 XL）",
+      "amount": 1990,
+      "currency": "JPY",
+      "category": "衣物美容",
+      "type": "expense",
+      "note": "毛经小榴同步记账"
     }
   ],
   "updatedAt": "2026-12-22"
