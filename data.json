@@ -1704,6 +1704,15 @@
       "category": "衣物美容",
       "type": "expense",
       "note": "小票含税：BeMe面膜¥500+面膜¥1,200，マジ値引-¥2"
+    },
+    {
+      "date": "2026-12-23",
+      "item": "越南拌米纸（新大久保越南超市）",
+      "amount": 360,
+      "currency": "JPY",
+      "category": "饮料零食",
+      "type": "expense",
+      "note": "Xuân Shop Shinokubo小票：Bánh tráng trộn ngon 1包¥360"
     }
   ],
   "updatedAt": "2026-12-22"
