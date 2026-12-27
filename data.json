@@ -1840,7 +1840,17 @@
       "category": "饮料零食",
       "type": "expense",
       "note": "三得利Craft Boss黑咖啡¥100×2，8%税¥16，信用卡支付，小票合计¥656"
+    },
+    {
+      "date": "2026-12-27",
+      "item": "兼职工资",
+      "amount": 10400,
+      "currency": "JPY",
+      "category": "兼职",
+      "type": "income",
+      "note": "8小时",
+      "person": "毛"
     }
   ],
-  "updatedAt": "2026-12-27T14:13:25.404722+09:00"
+  "updatedAt": "2026-12-27T14:17:15.056647+09:00"
 }
